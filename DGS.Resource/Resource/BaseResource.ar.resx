@@ -1,0 +1,1022 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AboutSeller" xml:space="preserve">
+    <value>حول البائع</value>
+  </data>
+  <data name="AcceptableDocuments" xml:space="preserve">
+    <value>المستندات المقبولة:</value>
+  </data>
+  <data name="AcceptButton" xml:space="preserve">
+    <value>اقبل الطلب</value>
+  </data>
+  <data name="AcceptedPaymentMethods" xml:space="preserve">
+    <value>طرق الدفع المقبولة:</value>
+  </data>
+  <data name="AccountVerification" xml:space="preserve">
+    <value>تأكيد الحساب</value>
+  </data>
+  <data name="ActivatesIn" xml:space="preserve">
+    <value>يتم التفعيل في</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>اضافة</value>
+  </data>
+  <data name="AddNewSection" xml:space="preserve">
+    <value>إضافة قسم جديد</value>
+  </data>
+  <data name="AddressAttachmentsMessage" xml:space="preserve">
+    <value>يجب أن يكون المستند مؤرخًا ولا يمكن أن يكون أقدم من 3 أشهر. يجب أن يؤكد اسم وعنوان الفرد. نحن لا نقبل لقطات. يرجى تزويدنا بمستند PDF أو مسح ضوئي أو صورة ضوئية. TXT ، PDF ، JPG ، JPEG ، PNG (الحد الأقصى لحجم الملف 2 ميجابايت)</value>
+  </data>
+  <data name="AddToWishlist" xml:space="preserve">
+    <value>أضف إلى قائمة الامنيات</value>
+  </data>
+  <data name="AddUserToBlackList" xml:space="preserve">
+    <value>تمت إضافة المستخدم إلى القائمة السوداء</value>
+  </data>
+  <data name="AddYourProduct" xml:space="preserve">
+    <value>أضف منتجك</value>
+  </data>
+  <data name="AddYourWishlist" xml:space="preserve">
+    <value>أضف إلى قائمة الامنيات الخاصة بك</value>
+  </data>
+  <data name="AllCopyrights" xml:space="preserve">
+    <value>جميع حقوق النشر والعلامات التجارية وعلامات الخدمة مملوكة لأصحابها.</value>
+  </data>
+  <data name="AllWalletCodesSuccessfullyExported" xml:space="preserve">
+    <value>تم تصدير جميع رموز المحفظة بنجاح</value>
+  </data>
+  <data name="And" xml:space="preserve">
+    <value>و</value>
+  </data>
+  <data name="AnErrorOccurred" xml:space="preserve">
+    <value>حدث خطأ ما</value>
+  </data>
+  <data name="AnnualProfit" xml:space="preserve">
+    <value>الأرباح السنوية</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>تطبيق</value>
+  </data>
+  <data name="Arabic" xml:space="preserve">
+    <value>اللغة العربية</value>
+  </data>
+  <data name="Attachments" xml:space="preserve">
+    <value>المرفقات</value>
+  </data>
+  <data name="AttachmentsTitleMessage" xml:space="preserve">
+    <value>البيانات الخاصة بك آمنة معنا! نقوم بجمع هذه المعلومات بشكل صارم لأغراض المصادقة.</value>
+  </data>
+  <data name="AUniqueIdentificationNumber" xml:space="preserve">
+    <value>رقم تعريف فريد خاص لعملك يمنح من قبل المؤسسة المسجلة (أي رقم سجل الأعمال الرسمي).</value>
+  </data>
+  <data name="AUniqueTaxNumberMessage" xml:space="preserve">
+    <value>رقم فريد تقدمه السلطات الضريبية في بلدك ، وعادة ما يكون مطلوبًا على جميع الفواتير أو المستندات المالية الأخرى الصادرة عن شركتك.</value>
+  </data>
+  <data name="AvailableProducts" xml:space="preserve">
+    <value>المنتجات المتاحة</value>
+  </data>
+  <data name="BackToTop" xml:space="preserve">
+    <value>عد إلى الأعلى</value>
+  </data>
+  <data name="BankStatement" xml:space="preserve">
+    <value>كشف حساب بنكي أو أي مراسلات من البنك</value>
+  </data>
+  <data name="BecomeSeller" xml:space="preserve">
+    <value>ابدأ بالبيع</value>
+  </data>
+  <data name="BillForService" xml:space="preserve">
+    <value>فاتورة للخدمات التالية: هاتف ، موبايل ، انترنت ، تلفزيون</value>
+  </data>
+  <data name="BillForWater" xml:space="preserve">
+    <value>فاتورة للمياه والغاز والكهرباء والتدفئة والصرف الصحي والتخلص من القمامة</value>
+  </data>
+  <data name="Blog" xml:space="preserve">
+    <value>المدونة</value>
+  </data>
+  <data name="BrowseAll" xml:space="preserve">
+    <value>تصفح الكل</value>
+  </data>
+  <data name="BusinessAttachmentsMessage" xml:space="preserve">
+    <value>وثيقة تؤكد أن النشاط التجاري تم تسجيله لدى السلطات الحكومية المختصة. يجب أن يتضمن المستند: الاسم المسجل (القانوني) ، والاسم التجاري الإضافي (إن وجد) ، ورقم التسجيل ، واسم السلطة التي أصدرت المستند ، وتاريخ التسجيل (اختياري). TXT ، PDF ، JPG ، JPEG ، PNG (الحد الأقصى لحجم الملف 2 ميجابايت)</value>
+  </data>
+  <data name="BusinessDetails" xml:space="preserve">
+    <value>تفاصيل العمل</value>
+  </data>
+  <data name="BusinessPersonalAttachmentsMessage" xml:space="preserve">
+    <value>جواز سفر أو بطاقة هوية وطنية سارية وغير منتهية الصلاحية. يجب أن يتضمن المستند: الاسم الكامل ، وتاريخ الميلاد ، وتاريخ انتهاء الصلاحية (إن وجد) ، والجنسية ، ورمز MRZ (إن وجد). في حالة كان المستند ذو وجهين ، يلزم كلا الجانبين. TXT ، PDF ، JPG ، JPEG ، PNG (الحد الأقصى لحجم الملف 2 ميجابايت)</value>
+  </data>
+  <data name="BusinessSeller" xml:space="preserve">
+    <value>بائع تجاري</value>
+  </data>
+  <data name="BusinessSellerVerification" xml:space="preserve">
+    <value>التحقق من البائع التجاري</value>
+  </data>
+  <data name="CannotBePrivateProduct" xml:space="preserve">
+    <value>تمت إضافة المخزون إلى هذا المنتج من قبل بائعين آخرين ولا يمكن أن يكون خاصًا.</value>
+  </data>
+  <data name="CertificateAttachmentsMessage" xml:space="preserve">
+    <value>مستند صادر عن مصلحة الضرائب بالولاية يؤكد تسجيل رقم ضريبة القيمة المضافة / ضريبة القيمة المضافة للنشاط التجاري. يجب أن يتضمن المستند: الاسم القانوني ، والاسم التجاري (إن وجد) ، ورقم الضريبة / ضريبة القيمة المضافة ، واسم السلطة التي أصدرت المستند ، وتاريخ التسجيل (اختياري). TXT ، PDF ، JPG ، JPEGF ، PNG (الحد الأقصى لحجم الملف 2 ميجابايت)</value>
+  </data>
+  <data name="ChangePassword" xml:space="preserve">
+    <value>تغيير كلمة المرور</value>
+  </data>
+  <data name="Chat" xml:space="preserve">
+    <value>محادثة</value>
+  </data>
+  <data name="ChatHistory" xml:space="preserve">
+    <value>تاريخ الدردشة</value>
+  </data>
+  <data name="CheckAcceptTerms" xml:space="preserve">
+    <value>يرجى التحقق من الشروط والأحكام</value>
+  </data>
+  <data name="CheckCountryRestrictions" xml:space="preserve">
+    <value>تحقق من قيود الدولة</value>
+  </data>
+  <data name="ChooseCompany" xml:space="preserve">
+    <value>اختر ما إذا كنت تمتلك شركة / أو تريد البدء في بيع سلع مادية</value>
+  </data>
+  <data name="ChooseNoCompany" xml:space="preserve">
+    <value>اختر ما إذا كنت لا تملك شركة / أو كنت ترغب فقط في بيع السلع الرقمية</value>
+  </data>
+  <data name="ChooseYourCountry" xml:space="preserve">
+    <value>اختر بلدك:</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>مسح</value>
+  </data>
+  <data name="ClearWishlist" xml:space="preserve">
+    <value>مسح قائمة الامنيات</value>
+  </data>
+  <data name="ClickSellerButtonMessage" xml:space="preserve">
+    <value>انقر فوق الزر أدناه لتصبح بائعًا الآن!</value>
+  </data>
+  <data name="Comments" xml:space="preserve">
+    <value>تعليقات</value>
+  </data>
+  <data name="CompanyInformation" xml:space="preserve">
+    <value>معلومات الشركة</value>
+  </data>
+  <data name="ConfirmYourEmail" xml:space="preserve">
+    <value>تم إرسال رمز التحقق إلى بريدك الإلكتروني ، يرجى إدخاله</value>
+  </data>
+  <data name="ConnectWithUs" xml:space="preserve">
+    <value>اتصل بنا</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>معلومات الاتصال</value>
+  </data>
+  <data name="ContactInformation" xml:space="preserve">
+    <value>معلومات الاتصال</value>
+  </data>
+  <data name="ContactMessageOne" xml:space="preserve">
+    <value>لا تتردد في الاتصال بخدمة دعم العملاء من خلال هذه البوابة.
+                 يرجى الإشارة إلى مشكلتك في إرسال لقطات شاشة للمشكلة إذا لزم الأمر.
+                 من فضلك ليس هذا ، سوف تحصل على ردنا على البريد الإلكتروني الخاص بك. تحتاج أحيانًا إلى التحقق من مجلد البريد العشوائي أو البريد العشوائي.</value>
+  </data>
+  <data name="ContentUs" xml:space="preserve">
+    <value>المحتوى لنا</value>
+  </data>
+  <data name="Coupon" xml:space="preserve">
+    <value>قسيمة</value>
+  </data>
+  <data name="CouponInvalid" xml:space="preserve">
+    <value>القسيمة التي قمت بإدخالها غير صحيحة</value>
+  </data>
+  <data name="CouponList" xml:space="preserve">
+    <value>قائمة القسائم</value>
+  </data>
+  <data name="Coupons" xml:space="preserve">
+    <value>القسائم</value>
+  </data>
+  <data name="CouponSuccessfullyAplly" xml:space="preserve">
+    <value>تم استرداد القسيمة بنجاح</value>
+  </data>
+  <data name="CreateAccount" xml:space="preserve">
+    <value>إنشاء حساب</value>
+  </data>
+  <data name="CurrencyNotFound" xml:space="preserve">
+    <value>العملة غير موجودة</value>
+  </data>
+  <data name="CustomerPart" xml:space="preserve">
+    <value>جزء العميل</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>لوحة القيادة</value>
+  </data>
+  <data name="DataAnalysis" xml:space="preserve">
+    <value>تحليل البيانات</value>
+  </data>
+  <data name="Discord" xml:space="preserve">
+    <value>دسكورد</value>
+  </data>
+  <data name="DocumentsOfCorrespondence" xml:space="preserve">
+    <value>وثائق مراسلات من جهات حكومية أو حكومة محلية</value>
+  </data>
+  <data name="DoHaveCouponCode" xml:space="preserve">
+    <value>هل لديك رمز قسيمة؟</value>
+  </data>
+  <data name="DoHaveQuestion" xml:space="preserve">
+    <value>هل لديك اي سؤال؟</value>
+  </data>
+  <data name="DownloadLink" xml:space="preserve">
+    <value>رابط التحميل</value>
+  </data>
+  <data name="DoYouHaveAcount" xml:space="preserve">
+    <value>هل لديك حساب EGADM؟</value>
+  </data>
+  <data name="DoYouWantSeller" xml:space="preserve">
+    <value>هل تريد ان تصبح بائعا؟</value>
+  </data>
+  <data name="EditingInformation" xml:space="preserve">
+    <value>تعديل المعلومات</value>
+  </data>
+  <data name="EditRequestButton" xml:space="preserve">
+    <value>تعديل الطلب</value>
+  </data>
+  <data name="EditWithdrawalTime" xml:space="preserve">
+    <value>تعديل وقت السحب</value>
+  </data>
+  <data name="EGADMAccessDenied" xml:space="preserve">
+    <value>تم رفض الوصول إلى EGADM</value>
+  </data>
+  <data name="EGADMAdminSignIn" xml:space="preserve">
+    <value>تسجيل دخول مسؤول EGADM</value>
+  </data>
+  <data name="EGADMResetPassword" xml:space="preserve">
+    <value>إعادة تعيين كلمة المرور EGADM</value>
+  </data>
+  <data name="EmailList" xml:space="preserve">
+    <value>قائمة البريد الالكتروني</value>
+  </data>
+  <data name="English" xml:space="preserve">
+    <value>اللغة الانجليزية</value>
+  </data>
+  <data name="EnterCouponCode" xml:space="preserve">
+    <value>أدخل رمز القسيمة</value>
+  </data>
+  <data name="EnterVerificationCodeErrorMessage" xml:space="preserve">
+    <value>الرمز الذي قمت إدخاله غير صحيح أو انتهت صلاحيته</value>
+  </data>
+  <data name="ErrorMessage" xml:space="preserve">
+    <value>رسالة الخطأ:</value>
+  </data>
+  <data name="ExportCodesButton" xml:space="preserve">
+    <value>أكواد التصدير</value>
+  </data>
+  <data name="Facebook" xml:space="preserve">
+    <value>فيسبوك</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>فشل</value>
+  </data>
+  <data name="Favorite" xml:space="preserve">
+    <value>المفضلة</value>
+  </data>
+  <data name="FinancialInfo" xml:space="preserve">
+    <value>المعلومات المالية</value>
+  </data>
+  <data name="ForceUploadKeyMessage" xml:space="preserve">
+    <value>يجب عليك تحميل {0} مفتاح على الأقل</value>
+  </data>
+  <data name="ForgotPassword" xml:space="preserve">
+    <value>نسيت كلمة المرور</value>
+  </data>
+  <data name="From" xml:space="preserve">
+    <value>من</value>
+  </data>
+  <data name="GenerateLink" xml:space="preserve">
+    <value>إنشاء ارتباط</value>
+  </data>
+  <data name="GetGreatDeals" xml:space="preserve">
+    <value>احصل على صفقات رائعة على الألعاب أينما ذهبت!</value>
+  </data>
+  <data name="HappyCustomers" xml:space="preserve">
+    <value>العملاء السعداء</value>
+  </data>
+  <data name="HideFilter" xml:space="preserve">
+    <value>إخفاء عامل التصفية</value>
+  </data>
+  <data name="HomePage" xml:space="preserve">
+    <value>الصفحة الرئيسية</value>
+  </data>
+  <data name="HomeSectionSetting" xml:space="preserve">
+    <value>إعداد قسم الصفحة الرئيسية</value>
+  </data>
+  <data name="IndividualSeller" xml:space="preserve">
+    <value>بائع رقمي</value>
+  </data>
+  <data name="IndividualSellerVerification" xml:space="preserve">
+    <value>التحقق من البائع الفردي</value>
+  </data>
+  <data name="Instagram" xml:space="preserve">
+    <value>انستغرام</value>
+  </data>
+  <data name="InvalidDiscountPercentage" xml:space="preserve">
+    <value>نسبة الخصم غير صالحة</value>
+  </data>
+  <data name="Invoices" xml:space="preserve">
+    <value>الفواتير</value>
+  </data>
+  <data name="ItemDeletedSuccessfully" xml:space="preserve">
+    <value>تم حذف العنصر بنجاح</value>
+  </data>
+  <data name="ItemEditedSuccessfully" xml:space="preserve">
+    <value>تم تحرير العنصر بنجاح</value>
+  </data>
+  <data name="ItemSavedSuccessfully" xml:space="preserve">
+    <value>تم حفظ العنصر بنجاح</value>
+  </data>
+  <data name="JustWait" xml:space="preserve">
+    <value>فقط انتظر</value>
+  </data>
+  <data name="KeepSignIn" xml:space="preserve">
+    <value>ابقني مسجلا</value>
+  </data>
+  <data name="Kurdish" xml:space="preserve">
+    <value>اللغة الكردية</value>
+  </data>
+  <data name="LightTheme" xml:space="preserve">
+    <value>مظهر خفيف</value>
+  </data>
+  <data name="List of products for sale" xml:space="preserve">
+    <value>قائمة المنتجات المعروضة للبيع</value>
+  </data>
+  <data name="ListOfSellers" xml:space="preserve">
+    <value>قائمة البائعين</value>
+  </data>
+  <data name="LocationNotDetectedCorrectly" xml:space="preserve">
+    <value>لم يتم اكتشاف الموقع بشكل صحيح</value>
+  </data>
+  <data name="LoggedInAs" xml:space="preserve">
+    <value>تسجيل دخولك كــ</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>رسالة</value>
+  </data>
+  <data name="MonthlyAdded" xml:space="preserve">
+    <value>يضاف شهريا</value>
+  </data>
+  <data name="MyAccount" xml:space="preserve">
+    <value>حسابي</value>
+  </data>
+  <data name="MyCart" xml:space="preserve">
+    <value>عربة التسوق الخاصة بي</value>
+  </data>
+  <data name="MyWishlist" xml:space="preserve">
+    <value>قائمة امنياتي</value>
+  </data>
+  <data name="NeverMissDeal" xml:space="preserve">
+    <value>لا تفوت أي صفقة</value>
+  </data>
+  <data name="NewMessage" xml:space="preserve">
+    <value>رسالة جديدة</value>
+  </data>
+  <data name="Newsletter" xml:space="preserve">
+    <value>النشرة الإخبارية</value>
+  </data>
+  <data name="NewsRelatedProduct" xml:space="preserve">
+    <value>أخبار المنتجات ذات الصلة</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  <data name="NoCommentYet" xml:space="preserve">
+    <value>لا تعليقات حتى الآن</value>
+  </data>
+  <data name="NoFile" xml:space="preserve">
+    <value>لا يوجد ملف</value>
+  </data>
+  <data name="NoPaymentMethodSelected" xml:space="preserve">
+    <value>لم يتم تحديد طريقة الدفع</value>
+  </data>
+  <data name="NotActivatesIn" xml:space="preserve">
+    <value>لا يمكن تفعيله في</value>
+  </data>
+  <data name="Notification" xml:space="preserve">
+    <value>الاشعارات</value>
+  </data>
+  <data name="NotificationsList" xml:space="preserve">
+    <value>قائمة الاشعارات</value>
+  </data>
+  <data name="NotLoggedIn" xml:space="preserve">
+    <value>لم تقم بتسجيل الدخول</value>
+  </data>
+  <data name="NotSet" xml:space="preserve">
+    <value>غير مضبوط</value>
+  </data>
+  <data name="NumberOfComplaint" xml:space="preserve">
+    <value>رقم الشكوى</value>
+  </data>
+  <data name="NumberOfCustomers" xml:space="preserve">
+    <value>عدد العملاء</value>
+  </data>
+  <data name="NumberOfSales" xml:space="preserve">
+    <value>عدد المبيعات</value>
+  </data>
+  <data name="NumberOfSeller" xml:space="preserve">
+    <value>عدد البائعين</value>
+  </data>
+  <data name="Offered" xml:space="preserve">
+    <value>تم عرضه</value>
+  </data>
+  <data name="Operations" xml:space="preserve">
+    <value>العمليات</value>
+  </data>
+  <data name="Order History" xml:space="preserve">
+    <value>تاريخ الطلب</value>
+  </data>
+  <data name="OrderHistory" xml:space="preserve">
+    <value>تاريخ الطلب</value>
+  </data>
+  <data name="Orders" xml:space="preserve">
+    <value>الطلبات</value>
+  </data>
+  <data name="OutOfStockList" xml:space="preserve">
+    <value>قائمة المنتجات غير المتوفرة</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>تم دفعه</value>
+  </data>
+  <data name="PaidBy" xml:space="preserve">
+    <value>تم دفعه بواسطة</value>
+  </data>
+  <data name="PaymentList" xml:space="preserve">
+    <value>قائمة الدفع</value>
+  </data>
+  <data name="PaymentMethod" xml:space="preserve">
+    <value>طرق الدفع</value>
+  </data>
+  <data name="PaymentMethodAlreadyExists" xml:space="preserve">
+    <value>طريقة الدفع لهذا المنتج موجودة بالفعل</value>
+  </data>
+  <data name="PerOrderOrderKeyMessage" xml:space="preserve">
+    <value>هذا منتج تم طلبه مسبقًا. ستتلقى مفتاحك على {0}.</value>
+  </data>
+  <data name="PersonalAttachmentsMessage" xml:space="preserve">
+    <value>نسخة واضحة من بطاقة الهوية أو جواز السفر أو رخصة القيادة سارية وغير منتهية مع صورة. في حالة المستندات ذات الوجهين ، نطلب نسخة من كلا الجانبين. لا يمكن أن تكون أي بيانات غير واضحة أو مغطاة أو مقصوصة أو ذات جودة منخفضة. TXT ، PDF ، JPG ، JPEG ، PNG (الحد الأقصى لحجم الملف 2 ميجابايت)</value>
+  </data>
+  <data name="PersonalInformation" xml:space="preserve">
+    <value>معلومات شخصية</value>
+  </data>
+  <data name="PleaseCheckNotRobot" xml:space="preserve">
+    <value>يرجى التحقق من أنني لست روبوتًا.</value>
+  </data>
+  <data name="PostedAt" xml:space="preserve">
+    <value>تم النشر في</value>
+  </data>
+  <data name="PreOrderProductMessage1" xml:space="preserve">
+    <value>هذا المنتج هو الطلب المسبق. الرجاء إدخال المخزون الخاص بك وعندما يتم إصدار المنتج وتحصل على المفاتيح الخاصة بك ، قم بتحميلها.</value>
+  </data>
+  <data name="PreOrderProductMessage2" xml:space="preserve">
+    <value>لا يمكنك سحب أرباح مبيعاتك حتى تقوم بتحميل مفاتيحك</value>
+  </data>
+  <data name="PreOrderProductMessage3" xml:space="preserve">
+    <value>تم طلب المنتج مسبقًا. لم يتم تحميل المفتاح بعد</value>
+  </data>
+  <data name="PreOrderProductTitle" xml:space="preserve">
+    <value>اطلب المنتج مسبقًا</value>
+  </data>
+  <data name="PreorderReleased" xml:space="preserve">
+    <value>طلب مسبق | تم اطلاقه</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>السابق</value>
+  </data>
+  <data name="PrivatePublic" xml:space="preserve">
+    <value>خاص/عمومي</value>
+  </data>
+  <data name="ProductAnalysis" xml:space="preserve">
+    <value>تحليل المنتج</value>
+  </data>
+  <data name="ProductCharts" xml:space="preserve">
+    <value>مخططات المنتج</value>
+  </data>
+  <data name="ProductCoverSizeMessage" xml:space="preserve">
+    <value>يجب أن يكون الغلاف بتنسيق PNG أو JPG أو JPEG ويجب أن يكون حجمه 740 × 416 بكسل</value>
+  </data>
+  <data name="ProductForSale" xml:space="preserve">
+    <value>منتج للبيع</value>
+  </data>
+  <data name="ProductGallerySizeMessage" xml:space="preserve">
+    <value>يجب أن تكون صور المعرض بتنسيق PNG أو JPG أو JPEG ويجب أن يكون حجمها 740 × 416 بكسل</value>
+  </data>
+  <data name="Products" xml:space="preserve">
+    <value>المنتجات</value>
+  </data>
+  <data name="ProductSetting" xml:space="preserve">
+    <value>اعدادات المنتج</value>
+  </data>
+  <data name="ProductUserCheckKeyErrorMessage" xml:space="preserve">
+    <value>حدث خطأ. يرجى التحقق من المفاتيح الخاصة بك ، لا توجد مفاتيح مضافة</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>الملف الشخصي</value>
+  </data>
+  <data name="Purchase" xml:space="preserve">
+    <value>شراء</value>
+  </data>
+  <data name="RefundAnalysis" xml:space="preserve">
+    <value>تحليل عمليات استرداد الاموال</value>
+  </data>
+  <data name="RefundCharts" xml:space="preserve">
+    <value>مخططات عمليات استرداد الاموال</value>
+  </data>
+  <data name="RefundList" xml:space="preserve">
+    <value>قائمة عمليات استرداد الاموال</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>تسجيل</value>
+  </data>
+  <data name="RejectButton" xml:space="preserve">
+    <value>رفض الطلب</value>
+  </data>
+  <data name="RelatedGames" xml:space="preserve">
+    <value>منتجات ذات صلة</value>
+  </data>
+  <data name="Released" xml:space="preserve">
+    <value>یتم اطلاقها فی</value>
+  </data>
+  <data name="RemoveFromWishlist" xml:space="preserve">
+    <value>إزالة من قائمة الامنيات</value>
+  </data>
+  <data name="RemoveUserToBlackList" xml:space="preserve">
+    <value>تمت إزالة المستخدم من القائمة السوداء</value>
+  </data>
+  <data name="Representatives" xml:space="preserve">
+    <value>المندوبين</value>
+  </data>
+  <data name="RepresentativeTitleMessage" xml:space="preserve">
+    <value>قدم معلومات ممثل صالح يمكنه التحدث نيابة عنك</value>
+  </data>
+  <data name="RequestToBecomeSeller" xml:space="preserve">
+    <value>قدم طلبا لكي تصبح بائعا</value>
+  </data>
+  <data name="RequestToRefund" xml:space="preserve">
+    <value>طلب إلى قائمة عمليات استرداد الاموال</value>
+  </data>
+  <data name="RequestType" xml:space="preserve">
+    <value>نوع الطلب</value>
+  </data>
+  <data name="RequirementsUploadSuccess" xml:space="preserve">
+    <value>لقد قمت بتحميل المتطلبات بنجاح ، يرجى الانتظار من 1 إلى 24 ساعة حتى نراجع هويتك</value>
+  </data>
+  <data name="ResendCode" xml:space="preserve">
+    <value>أعد إرسال الرمز</value>
+  </data>
+  <data name="Reviews" xml:space="preserve">
+    <value>المراجعات</value>
+  </data>
+  <data name="ReviewsOnSeller" xml:space="preserve">
+    <value>مراجعات على البائع</value>
+  </data>
+  <data name="RowIndex" xml:space="preserve">
+    <value>صف</value>
+  </data>
+  <data name="Russian" xml:space="preserve">
+    <value>اللغة الروسية</value>
+  </data>
+  <data name="SaleHistory" xml:space="preserve">
+    <value>تاريخ البيع</value>
+  </data>
+  <data name="Sales" xml:space="preserve">
+    <value>المبيعات</value>
+  </data>
+  <data name="SalesAnalysis" xml:space="preserve">
+    <value>تحليل المبيعات</value>
+  </data>
+  <data name="SalesCharts" xml:space="preserve">
+    <value>مخططات المبيعات</value>
+  </data>
+  <data name="SalesHistory" xml:space="preserve">
+    <value>تاريخ المبيعات</value>
+  </data>
+  <data name="SalesList" xml:space="preserve">
+    <value>قائمة المبيعات</value>
+  </data>
+  <data name="SaveSettings" xml:space="preserve">
+    <value>حفظ التغييرات</value>
+  </data>
+  <data name="See" xml:space="preserve">
+    <value>انظر </value>
+  </data>
+  <data name="SelectAItem" xml:space="preserve">
+    <value>حدد عنصرًا</value>
+  </data>
+  <data name="SelectCountry" xml:space="preserve">
+    <value>اختر دولة</value>
+  </data>
+  <data name="SelectCountryVerifyActivation" xml:space="preserve">
+    <value>حدد دولة للتحقق من التفعيل:</value>
+  </data>
+  <data name="SellDigitalItem" xml:space="preserve">
+    <value>قم ببيع العناصر الرقمية (الألعاب ، وبطاقات الهدايا ، وما إلى ذلك) بلا حدود</value>
+  </data>
+  <data name="SellerDetails" xml:space="preserve">
+    <value>تفاصيل البائع</value>
+  </data>
+  <data name="SellerList" xml:space="preserve">
+    <value>قائمة البائعين</value>
+  </data>
+  <data name="SellerPart" xml:space="preserve">
+    <value>جزء البائع</value>
+  </data>
+  <data name="SellerRating" xml:space="preserve">
+    <value>تقييم البائع</value>
+  </data>
+  <data name="SellPhysicalItem" xml:space="preserve">
+    <value>بيع الأشياء المادية (إلكترونيات ، سلع ، إلخ.)</value>
+  </data>
+  <data name="Setting" xml:space="preserve">
+    <value>الاعدادات</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>الاعدادت</value>
+  </data>
+  <data name="Share" xml:space="preserve">
+    <value>مشاركة</value>
+  </data>
+  <data name="ShowFilter" xml:space="preserve">
+    <value>إظهار عامل التصفية</value>
+  </data>
+  <data name="Shutdown" xml:space="preserve">
+    <value>قم بإيقاف تشغيل الموقع</value>
+  </data>
+  <data name="SignIn" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>تسجيل الخروج</value>
+  </data>
+  <data name="SiteLogoSizeMessage" xml:space="preserve">
+    <value>يجب أن يكون شعار الموقع بتنسيق PNG أو JPG ويجب أن يكون حجمه 817 × 408 بكسل</value>
+  </data>
+  <data name="SiteProfit" xml:space="preserve">
+    <value>ارباح الموقع</value>
+  </data>
+  <data name="StartSelling" xml:space="preserve">
+    <value>ابدأ البيع</value>
+  </data>
+  <data name="StartSellingMesseage" xml:space="preserve">
+    <value>يمكنك الوصول إلى ملايين العملاء اليوم! ابدأ البيع على منصتنا الآن!</value>
+  </data>
+  <data name="StartVerification" xml:space="preserve">
+    <value>بدأ عملية التحقق</value>
+  </data>
+  <data name="Statistics" xml:space="preserve">
+    <value>الإحصائيات</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="Steam" xml:space="preserve">
+    <value>منصة ستيم</value>
+  </data>
+  <data name="SteamWishlistSync" xml:space="preserve">
+    <value>مزامنة قائمة أمنيات منصة ستيم</value>
+  </data>
+  <data name="Store" xml:space="preserve">
+    <value>متجر</value>
+  </data>
+  <data name="StoreBlackList" xml:space="preserve">
+    <value>القائمة السوداء الخاصة بالمتجر</value>
+  </data>
+  <data name="Submit" xml:space="preserve">
+    <value>تقديم</value>
+  </data>
+  <data name="SubmitVerificationSuccessfullyMessage" xml:space="preserve">
+    <value>نشكرك على الإرسال ، نحن نراجع المستندات التي قدمتها في غضون 24 ساعة.</value>
+  </data>
+  <data name="Support" xml:space="preserve">
+    <value>الدعم</value>
+  </data>
+  <data name="ThisMonth" xml:space="preserve">
+    <value>هذا الشهر</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="TodayAdded" xml:space="preserve">
+    <value>تم اضافته اليوم</value>
+  </data>
+  <data name="TopCustomers" xml:space="preserve">
+    <value>افضل العملاء</value>
+  </data>
+  <data name="TopProducts" xml:space="preserve">
+    <value>افضل المنتجات</value>
+  </data>
+  <data name="TopSellers" xml:space="preserve">
+    <value>افضل البائعين</value>
+  </data>
+  <data name="TopUpCredit" xml:space="preserve">
+    <value>اشحن رصيدك</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>المجموع</value>
+  </data>
+  <data name="TurnOn" xml:space="preserve">
+    <value>قم بتشغيل الموقع</value>
+  </data>
+  <data name="Twitter" xml:space="preserve">
+    <value>تويتر</value>
+  </data>
+  <data name="TwoFactorAuthentication" xml:space="preserve">
+    <value>المصادقة الثنائية</value>
+  </data>
+  <data name="TwoFactorEnabledEmailMessage" xml:space="preserve">
+    <value>سنرسل رمزًا إلى</value>
+  </data>
+  <data name="TypeYourMessage" xml:space="preserve">
+    <value>اكتب رسالتك</value>
+  </data>
+  <data name="UniqueTextProduct" xml:space="preserve">
+    <value>منتج نصي فريد</value>
+  </data>
+  <data name="UploadCoverImageIsRequiredMessage" xml:space="preserve">
+    <value>تحميل صورة الغلاف مطلوب لإنشاء المنتج. يرجى تحميله</value>
+  </data>
+  <data name="UseOfThisWebSite" xml:space="preserve">
+    <value>يعتبر استخدام هذا الموقع الإلكتروني بمثابة قبول لـ</value>
+  </data>
+  <data name="UserAddress" xml:space="preserve">
+    <value>عناوين المستخدم</value>
+  </data>
+  <data name="UserBusinessAddress" xml:space="preserve">
+    <value>عنوان عمل المستخدم</value>
+  </data>
+  <data name="UserFile" xml:space="preserve">
+    <value>الملفات المرفوعة</value>
+  </data>
+  <data name="UserInformation" xml:space="preserve">
+    <value>معلومات المستخدم</value>
+  </data>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>لم يتم العثور على المستخدم</value>
+  </data>
+  <data name="UserRegisteredAddress" xml:space="preserve">
+    <value>عنوان المستخدم المسجل</value>
+  </data>
+  <data name="UserRequestToSellerList" xml:space="preserve">
+    <value>قائمة المستخدمين الذين يطلبون أن يصبحوا بائعين</value>
+  </data>
+  <data name="UserResidentialAddress" xml:space="preserve">
+    <value>عنوان سكن المستخدم</value>
+  </data>
+  <data name="UserSetting" xml:space="preserve">
+    <value>اعدادات المستخدم</value>
+  </data>
+  <data name="UsersList" xml:space="preserve">
+    <value>قائمة المستخدمين</value>
+  </data>
+  <data name="Verification" xml:space="preserve">
+    <value>تحقق</value>
+  </data>
+  <data name="VerificationAmount" xml:space="preserve">
+    <value>مبلغ التحقق</value>
+  </data>
+  <data name="VerificationCode" xml:space="preserve">
+    <value>رمز التحقق</value>
+  </data>
+  <data name="VerificationRequestList" xml:space="preserve">
+    <value>قائمة طلبات التحقق</value>
+  </data>
+  <data name="VerifyAccount" xml:space="preserve">
+    <value>التحقق من الحساب</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>عرض</value>
+  </data>
+  <data name="ViewSellerDescription" xml:space="preserve">
+    <value>عرض وصف البائع</value>
+  </data>
+  <data name="Waiting" xml:space="preserve">
+    <value>انتظار...</value>
+  </data>
+  <data name="Wallet" xml:space="preserve">
+    <value>المحفظة</value>
+  </data>
+  <data name="WalletBalance" xml:space="preserve">
+    <value>رصيد المحفظة</value>
+  </data>
+  <data name="WalletCode" xml:space="preserve">
+    <value>رمز تعبئة رصيد المحفظة</value>
+  </data>
+  <data name="WalletHistory" xml:space="preserve">
+    <value>سجل استرداد المحفظة</value>
+  </data>
+  <data name="WalletList" xml:space="preserve">
+    <value>قائمة المحفظات</value>
+  </data>
+  <data name="WeeklyAdded" xml:space="preserve">
+    <value>المضافة الأسبوعية</value>
+  </data>
+  <data name="WeeklyRefund" xml:space="preserve">
+    <value>عمليات الاسترداد الأسبوعية</value>
+  </data>
+  <data name="WeeklySale" xml:space="preserve">
+    <value>البيع الأسبوعي</value>
+  </data>
+  <data name="WeeklySales" xml:space="preserve">
+    <value>المبيعات الأسبوعية</value>
+  </data>
+  <data name="WeHaveDetectedIn" xml:space="preserve">
+    <value>لقد اكتشفنا أنك في</value>
+  </data>
+  <data name="WillActivateIn" xml:space="preserve">
+    <value>سيتم تفعيله في</value>
+  </data>
+  <data name="WishListMessageFive" xml:space="preserve">
+    <value>احصل على تنبيهات عبر البريد الإلكتروني عندما يتم طرح عناصر قائمة الرغبات للبيع أو في حزمة</value>
+  </data>
+  <data name="WishListMessageFour" xml:space="preserve">
+    <value>استورد قائمة أمنياتك من منصة ستيم باستخدام مساعد EGAA</value>
+  </data>
+  <data name="WishListMessageOne" xml:space="preserve">
+    <value>قائمة امنياتك هي طريقة رائعة لتتبع الألعاب التي تريدها. قم بإنشاء قائمة امنياتك الآن من خلال النقر على أيقونة "إضافة إلى قائمة الامنيات"</value>
+  </data>
+  <data name="WishListMessageThree" xml:space="preserve">
+    <value>اكتشف الألعاب والحزم الجديدة وتتبع كل ما تفضله</value>
+  </data>
+  <data name="WishListMessageTwo" xml:space="preserve">
+    <value>من صفحة المنتج ، أو عند تحريك مؤشر الماوس فوق منتج في الصفحة الأولى (سطح المكتب فقط).</value>
+  </data>
+  <data name="WithdrawalCost" xml:space="preserve">
+    <value>تكلفة عملية السحب</value>
+  </data>
+  <data name="WithdrawalHistory" xml:space="preserve">
+    <value>تاريخ السحب</value>
+  </data>
+  <data name="WithdrawalPaymentType" xml:space="preserve">
+    <value>نوع الدفع الذي تم السحب من خلاله</value>
+  </data>
+  <data name="Year" xml:space="preserve">
+    <value>السنة</value>
+  </data>
+  <data name="YearlyAdded" xml:space="preserve">
+    <value>يضاف سنويا</value>
+  </data>
+  <data name="YearlyRefund" xml:space="preserve">
+    <value>عمليات استرداد الاموال السنوية</value>
+  </data>
+  <data name="YearlySale" xml:space="preserve">
+    <value>البيع السنوي</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>نعم</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>أنت</value>
+  </data>
+  <data name="YouDontHaveAccount" xml:space="preserve">
+    <value>ليس لديك حساب EGADM؟</value>
+  </data>
+  <data name="YouHaveReceivedNewFile" xml:space="preserve">
+    <value>You have received a new file</value>
+  </data>
+  <data name="YourAccount" xml:space="preserve">
+    <value>حسابك</value>
+  </data>
+  <data name="YourDefaultAddress" xml:space="preserve">
+    <value>عنوانك الافتراضي</value>
+  </data>
+  <data name="YourFavorite" xml:space="preserve">
+    <value>مفضلاتك</value>
+  </data>
+  <data name="YourInformation" xml:space="preserve">
+    <value>معلوماتك</value>
+  </data>
+  <data name="YourRequestSent" xml:space="preserve">
+    <value>تم إرسال طلبك لتصبح بائعًا.</value>
+  </data>
+  <data name="YourRequestSuccessfullySentMessage" xml:space="preserve">
+    <value>تم إرسال طلبك بنجاح لتصبح بائعًا</value>
+  </data>
+  <data name="YourSearchHere" xml:space="preserve">
+    <value>بحثك هنا</value>
+  </data>
+  <data name="YourWallet" xml:space="preserve">
+    <value>محفظتك</value>
+  </data>
+  <data name="YouTube" xml:space="preserve">
+    <value>يوتيوب</value>
+  </data>
+  <data name="YouTubeVideos" xml:space="preserve">
+    <value>مقاطع فديو يوتيوب</value>
+  </data>
+</root>

@@ -1,0 +1,627 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AcceptRefundEmailSubject" xml:space="preserve">
+    <value>Refund of purchased product has been done</value>
+  </data>
+  <data name="AcceptWithdrawalHistory" xml:space="preserve">
+    <value>Accept Seller Withdrawal </value>
+  </data>
+  <data name="AdditionalPriceValue" xml:space="preserve">
+    <value>Additional Price</value>
+  </data>
+  <data name="AddWithdrawalCost" xml:space="preserve">
+    <value>Add Withdrawal Cost</value>
+  </data>
+  <data name="AddWithdrawalPaymentType" xml:space="preserve">
+    <value>Add Withdrawal Payment Type</value>
+  </data>
+  <data name="AddWithdrawalTime" xml:space="preserve">
+    <value>Add Withdrawal Time</value>
+  </data>
+  <data name="AdvancedSearch" xml:space="preserve">
+    <value>Advanced Search</value>
+  </data>
+  <data name="AllAvailableWithdrawals" xml:space="preserve">
+    <value>All available withdrawals</value>
+  </data>
+  <data name="AllWithdrawalReciveAmount" xml:space="preserve">
+    <value>The amount of profit you will withdraw</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="AmountToPaid" xml:space="preserve">
+    <value>Amount To Be Paid</value>
+  </data>
+  <data name="ApplyTo" xml:space="preserve">
+    <value>Apply to</value>
+  </data>
+  <data name="AsiaHawalaNumber" xml:space="preserve">
+    <value>ENTER YOUR ASIAHWALA NUMBER</value>
+  </data>
+  <data name="CanNotWithdrawal" xml:space="preserve">
+    <value>YOU CANNOT WITHDRAWAL FOR THIS ORDER. YOUR PROFIT FROM THIS ORDER WILL BE IN CASH.</value>
+  </data>
+  <data name="CategoryEnglishName" xml:space="preserve">
+    <value>Category Name</value>
+  </data>
+  <data name="CategoryId" xml:space="preserve">
+    <value>CategoryId</value>
+  </data>
+  <data name="CouponCode" xml:space="preserve">
+    <value>Coupon Code</value>
+  </data>
+  <data name="CouponRate" xml:space="preserve">
+    <value>Coupon Rate</value>
+  </data>
+  <data name="CreatedDate" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>Currency</value>
+  </data>
+  <data name="CustomerEmail" xml:space="preserve">
+    <value>Customer Email</value>
+  </data>
+  <data name="CustomerEmails" xml:space="preserve">
+    <value>Buyer</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="DeptMessage" xml:space="preserve">
+    <value>Debt includes the cost of refund your product by the buyer or the refund of your product by the buyer after you have withdrawal that product profit. We will deduct this amount of debt from your profit on your first withdrawal request</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Detail" xml:space="preserve">
+    <value>Detail</value>
+  </data>
+  <data name="DiscountPrice" xml:space="preserve">
+    <value>Discount Amount</value>
+  </data>
+  <data name="EditWithdrawalCost" xml:space="preserve">
+    <value>Edit Withdrawal Cost</value>
+  </data>
+  <data name="EditWithdrawalTime" xml:space="preserve">
+    <value>Edit Withdrawal Time</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Customer Email</value>
+  </data>
+  <data name="EmailBillTo" xml:space="preserve">
+    <value>BILL TO</value>
+  </data>
+  <data name="EmailCurrency" xml:space="preserve">
+    <value>CURRENCY</value>
+  </data>
+  <data name="EmailDescription" xml:space="preserve">
+    <value>DESCRIPTION</value>
+  </data>
+  <data name="EmailExchangeRate" xml:space="preserve">
+    <value>EXCHANGE RATE</value>
+  </data>
+  <data name="EmailHereWhatYouOrdered" xml:space="preserve">
+    <value>HERE WHAT YOU ORDERED</value>
+  </data>
+  <data name="EmailPaymentOption" xml:space="preserve">
+    <value>PAYMENT OPTION</value>
+  </data>
+  <data name="EmailProfit" xml:space="preserve">
+    <value>PROFIT</value>
+  </data>
+  <data name="EmailRequestDate" xml:space="preserve">
+    <value>REQUEST DATE</value>
+  </data>
+  <data name="EmailRequestType" xml:space="preserve">
+    <value>REQUEST TYPE</value>
+  </data>
+  <data name="EmailRequestTypeMultiMessage" xml:space="preserve">
+    <value>ALL AVAILABLE ITEM</value>
+  </data>
+  <data name="EmailRequestTypeSingleMessage" xml:space="preserve">
+    <value>SINGLE ITEM</value>
+  </data>
+  <data name="EmailTotal" xml:space="preserve">
+    <value>TOTAL</value>
+  </data>
+  <data name="EmailTotalReceived" xml:space="preserve">
+    <value>TOTAL RECEIVED</value>
+  </data>
+  <data name="EmailTransactionId" xml:space="preserve">
+    <value>TRANSACTION ID</value>
+  </data>
+  <data name="EmailWithdrawalDoneMessage" xml:space="preserve">
+    <value>Your Withdrawal Request Has Been Done!</value>
+  </data>
+  <data name="EmailWithdrawalNo" xml:space="preserve">
+    <value>WITHDRAWAL NO.</value>
+  </data>
+  <data name="EmailWithdrawalTo" xml:space="preserve">
+    <value>WITHDRAWAL TO</value>
+  </data>
+  <data name="EmailWithdrawalToMessage" xml:space="preserve">
+    <value>USDT, LTC, FASTPAY, etc, Address or Number</value>
+  </data>
+  <data name="EnglishTitle" xml:space="preserve">
+    <value>Product Title</value>
+  </data>
+  <data name="EnterTransactionId" xml:space="preserve">
+    <value>ENTER TRANSACTION ID</value>
+  </data>
+  <data name="EnterWithdrawalCost" xml:space="preserve">
+    <value>ENTER WITHDRAWAL COST</value>
+  </data>
+  <data name="ExchangeRate" xml:space="preserve">
+    <value>Exchange rate</value>
+  </data>
+  <data name="ExchangeRateMessage" xml:space="preserve">
+    <value>For the amount entered, enter the corresponding exchange rate</value>
+  </data>
+  <data name="FastPayNumber" xml:space="preserve">
+    <value>ENTER YOUR FASTPAY NUMBER</value>
+  </data>
+  <data name="FromCreateDate" xml:space="preserve">
+    <value>From Order Date</value>
+  </data>
+  <data name="FromPrice" xml:space="preserve">
+    <value>From Price</value>
+  </data>
+  <data name="InvalidRefund" xml:space="preserve">
+    <value>Invalid refund</value>
+  </data>
+  <data name="InvalidWithdrawal" xml:space="preserve">
+    <value>INVALID WITHDRAWAL</value>
+  </data>
+  <data name="InvoiceEmailSendSuccessfully" xml:space="preserve">
+    <value>Invoice email sent to seller successfully.</value>
+  </data>
+  <data name="InvoiceId" xml:space="preserve">
+    <value>INVOICE ID</value>
+  </data>
+  <data name="Ip" xml:space="preserve">
+    <value>Ip</value>
+  </data>
+  <data name="LTCNumber" xml:space="preserve">
+    <value>ENTER YOUR LTC ADDRESS</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="OrderList" xml:space="preserve">
+    <value>Orders List</value>
+  </data>
+  <data name="OrderNo" xml:space="preserve">
+    <value>Order No</value>
+  </data>
+  <data name="OrderOrderNo" xml:space="preserve">
+    <value>Order No.</value>
+  </data>
+  <data name="OrginalAmount" xml:space="preserve">
+    <value>Orginal Amount</value>
+  </data>
+  <data name="PaidAmount" xml:space="preserve">
+    <value>Paid Amount</value>
+  </data>
+  <data name="PayedAmount" xml:space="preserve">
+    <value>Payed Amount</value>
+  </data>
+  <data name="PaymentMethodCommission" xml:space="preserve">
+    <value>Gateway Commission</value>
+  </data>
+  <data name="PaymentMethodCommissionAmount" xml:space="preserve">
+    <value>Gateway Commission Amount</value>
+  </data>
+  <data name="PaymentMethodNumber" xml:space="preserve">
+    <value>Payment Information</value>
+  </data>
+  <data name="PaymentStatus" xml:space="preserve">
+    <value>Payment Status</value>
+  </data>
+  <data name="PaymentType" xml:space="preserve">
+    <value>Payment Type</value>
+  </data>
+  <data name="PaymentTypeDefaultMessage" xml:space="preserve">
+    <value>ENTER YOUR PAYMENT TYPE NUMBER</value>
+  </data>
+  <data name="PleaseRememberReceipt" xml:space="preserve">
+    <value>Please remember to keep a copy of your receipt</value>
+  </data>
+  <data name="Price" xml:space="preserve">
+    <value>Price</value>
+  </data>
+  <data name="ProductEnglishName" xml:space="preserve">
+    <value>Product Name</value>
+  </data>
+  <data name="ProductId" xml:space="preserve">
+    <value>Select a product</value>
+  </data>
+  <data name="ProductTitle" xml:space="preserve">
+    <value>Product Content</value>
+  </data>
+  <data name="PurchaseDate" xml:space="preserve">
+    <value>Purchase Date</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+  <data name="ReceiveDebt" xml:space="preserve">
+    <value>Receive Debt</value>
+  </data>
+  <data name="Refund" xml:space="preserve">
+    <value>Refund</value>
+  </data>
+  <data name="RefundAcceptMessage" xml:space="preserve">
+    <value>Would you like to accept this refund?</value>
+  </data>
+  <data name="RefundAcceptSuccessfully" xml:space="preserve">
+    <value>The refund was successfully confirmed</value>
+  </data>
+  <data name="RefundDetail" xml:space="preserve">
+    <value>Refund Detail</value>
+  </data>
+  <data name="RefundFee" xml:space="preserve">
+    <value>Refund Fee</value>
+  </data>
+  <data name="RefundList" xml:space="preserve">
+    <value>Refund List</value>
+  </data>
+  <data name="RefundMessage" xml:space="preserve">
+    <value>Would you like to refund this order?</value>
+  </data>
+  <data name="RefundPurchasedProductRequested" xml:space="preserve">
+    <value>Refund of purchased product has been requested</value>
+  </data>
+  <data name="RefundRequsetSent" xml:space="preserve">
+    <value>A refund request has already been sent for this order</value>
+  </data>
+  <data name="RefundStatus" xml:space="preserve">
+    <value>Refund Status</value>
+  </data>
+  <data name="RefunsSubmitSuccessfully" xml:space="preserve">
+    <value>The refund request was successfully submitted</value>
+  </data>
+  <data name="RejectWithdrawalHistory" xml:space="preserve">
+    <value>Reject Seller Withdrawal</value>
+  </data>
+  <data name="RemainingPrice" xml:space="preserve">
+    <value>Remaining Amount</value>
+  </data>
+  <data name="RemainingWithdrawalTime" xml:space="preserve">
+    <value>Remaining Withdrawal Time</value>
+  </data>
+  <data name="SatisfyOrder" xml:space="preserve">
+    <value>Mark as Satisfy</value>
+  </data>
+  <data name="SellerAddPaymentType" xml:space="preserve">
+    <value>Add your payment type</value>
+  </data>
+  <data name="SellerAllProfitCanWithdrawal" xml:space="preserve">
+    <value>All the profits that sellers can withdrawal</value>
+  </data>
+  <data name="SellerDebt" xml:space="preserve">
+    <value>Seller Debt</value>
+  </data>
+  <data name="SellerDeductedDept" xml:space="preserve">
+    <value>The amount of debt deducted from your profit</value>
+  </data>
+  <data name="SellerEmail" xml:space="preserve">
+    <value>Seller Email</value>
+  </data>
+  <data name="SellerEmails" xml:space="preserve">
+    <value>Seller</value>
+  </data>
+  <data name="SellerProfit" xml:space="preserve">
+    <value>Total seller's profit</value>
+  </data>
+  <data name="SellerRefundFee" xml:space="preserve">
+    <value>Seller's refund fee</value>
+  </data>
+  <data name="SellerTotalDept" xml:space="preserve">
+    <value>Total debt of sellers</value>
+  </data>
+  <data name="SellerWithdrawalCost" xml:space="preserve">
+    <value>THE COST OF WITHDRAWING YOUR MONEY FOR THE AMOUNT OF {0} ({1}) IS EQUAL TO {2} ({3})</value>
+  </data>
+  <data name="SellerWithdrawalRefunded" xml:space="preserve">
+    <value>You have withdrawal the profits from the sale of your product but the buyer has refund it</value>
+  </data>
+  <data name="SentRefundRequest" xml:space="preserve">
+    <value>Request for refund sent</value>
+  </data>
+  <data name="SiteProfit" xml:space="preserve">
+    <value>Total site profit</value>
+  </data>
+  <data name="SuccessOrder" xml:space="preserve">
+    <value>Mark as Paid</value>
+  </data>
+  <data name="ThisSellerProfit" xml:space="preserve">
+    <value>Profit of this seller</value>
+  </data>
+  <data name="ThisSellerRefundFee" xml:space="preserve">
+    <value>Refund fee for this seller</value>
+  </data>
+  <data name="ThisSellerSiteProfitTotalSales" xml:space="preserve">
+    <value>Site profit from the sale of this seller</value>
+  </data>
+  <data name="ThisSellerTotalSales" xml:space="preserve">
+    <value>Total sales of this seller</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="ToCreateDate" xml:space="preserve">
+    <value>To Order Date</value>
+  </data>
+  <data name="ToPrice" xml:space="preserve">
+    <value>To Price</value>
+  </data>
+  <data name="TotalProfit" xml:space="preserve">
+    <value>Total Profit</value>
+  </data>
+  <data name="TotalSale" xml:space="preserve">
+    <value>Total sales</value>
+  </data>
+  <data name="TotalWithdrawalsPrevious" xml:space="preserve">
+    <value>Total withdrawal previous</value>
+  </data>
+  <data name="TotalWithdrawalsPreviousCost" xml:space="preserve">
+    <value>Total Withdrawal Previous Cost</value>
+  </data>
+  <data name="TransactionId" xml:space="preserve">
+    <value>Transaction Id</value>
+  </data>
+  <data name="TransactionInformation" xml:space="preserve">
+    <value>Transaction Information</value>
+  </data>
+  <data name="TypeMessageForSeller" xml:space="preserve">
+    <value>TYPE A MESSAGE FOR SELLER</value>
+  </data>
+  <data name="USDTNumber" xml:space="preserve">
+    <value>ENTER YOUR USDT ADDRESS</value>
+  </data>
+  <data name="UserEmail" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="WaitingWithdrawalConfirmation" xml:space="preserve">
+    <value>Waiting for cash withdrawal confirmation</value>
+  </data>
+  <data name="WebMoneyNumber" xml:space="preserve">
+    <value>ENTER YOUR WMZ ID</value>
+  </data>
+  <data name="WebSiteProfit" xml:space="preserve">
+    <value>WebSite Profit</value>
+  </data>
+  <data name="Withdrawal" xml:space="preserve">
+    <value>Withdrawal</value>
+  </data>
+  <data name="WithdrawalAcceptSuccessfully" xml:space="preserve">
+    <value>The withdrawal was successfully confirmed</value>
+  </data>
+  <data name="WithdrawalAllItem" xml:space="preserve">
+    <value>WITHDRAW ALL AVAILABLE ITEMS</value>
+  </data>
+  <data name="WithdrawalCost" xml:space="preserve">
+    <value>Cost</value>
+  </data>
+  <data name="WithdrawalCostDeletedSuccessfully" xml:space="preserve">
+    <value>Withdrawal cost deleted successfully</value>
+  </data>
+  <data name="WithdrawalCostEditedSuccessfully" xml:space="preserve">
+    <value>Withdrawal cost edited successfully</value>
+  </data>
+  <data name="WithdrawalCostPaymentType" xml:space="preserve">
+    <value>THE EXCHANGE RATE OF WITHDRAWING MONEY BY PAYMENT METHOD {0} PER {1} ({2}) IS EQUAL TO {3} ({4})</value>
+  </data>
+  <data name="WithdrawalCostSavedSuccessfully" xml:space="preserve">
+    <value>Withdrawal cost saved successfully</value>
+  </data>
+  <data name="WithdrawalCostTitle" xml:space="preserve">
+    <value>Withdrawal Cost List</value>
+  </data>
+  <data name="WithdrawalCurrency" xml:space="preserve">
+    <value>Choose your currency for Withdrawal</value>
+  </data>
+  <data name="WithdrawalDeletedSuccessfully" xml:space="preserve">
+    <value>Withdrawal deleted successfully</value>
+  </data>
+  <data name="WithdrawalEditedSuccessfully" xml:space="preserve">
+    <value>Withdrawal edited successfully</value>
+  </data>
+  <data name="WithdrawalHistoryTitle" xml:space="preserve">
+    <value>Withdrawal History List</value>
+  </data>
+  <data name="WithdrawalInvoice" xml:space="preserve">
+    <value>Withdrawal Invoice</value>
+  </data>
+  <data name="WithdrawalMoney" xml:space="preserve">
+    <value>Withdrawal Money</value>
+  </data>
+  <data name="WithdrawalNo" xml:space="preserve">
+    <value>Withdrawal No.</value>
+  </data>
+  <data name="WithdrawalPaymentMethodNumber" xml:space="preserve">
+    <value>Payment Information</value>
+  </data>
+  <data name="WithdrawalPaymentType" xml:space="preserve">
+    <value>Payment Type</value>
+  </data>
+  <data name="WithdrawalPaymentTypeDeletedSuccessfully" xml:space="preserve">
+    <value>Payment type deleted successfully</value>
+  </data>
+  <data name="WithdrawalPaymentTypeEditedSuccessfully" xml:space="preserve">
+    <value>Payment type edited successfully</value>
+  </data>
+  <data name="WithdrawalPaymentTypeSavedSuccessfully" xml:space="preserve">
+    <value>Payment type saved successfully</value>
+  </data>
+  <data name="WithdrawalPaymentTypesId" xml:space="preserve">
+    <value>Select payment type</value>
+  </data>
+  <data name="WithdrawalPaymentTypesTitle" xml:space="preserve">
+    <value>Payment Type</value>
+  </data>
+  <data name="WithdrawalPaymentTypeTitle" xml:space="preserve">
+    <value>Withdrawal Payment Type List</value>
+  </data>
+  <data name="WithdrawalRejectSuccessfully" xml:space="preserve">
+    <value>The withdrawal was successfully rejected</value>
+  </data>
+  <data name="WithdrawalStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="WithdrawalTime" xml:space="preserve">
+    <value>Withdrawal time</value>
+  </data>
+  <data name="WithdrawalTimeSavedSuccessfully" xml:space="preserve">
+    <value>Withdrawal time saved successfully</value>
+  </data>
+  <data name="WithdrawalTimeTitle" xml:space="preserve">
+    <value>Withdrawal Time List</value>
+  </data>
+  <data name="WithdrawaSuccessMessage" xml:space="preserve">
+    <value>DONE, YOUR REQUEST HAS BEEN SUBMITTED. YOU WILL GET YOUR FUNDS WITHIN 24 HOURS. IN CASE IN FURTHER DELAYS, PLEASE CONTACT US.</value>
+  </data>
+  <data name="YesAcceptRefundButton" xml:space="preserve">
+    <value>Yes,accept it!</value>
+  </data>
+  <data name="YesRefundButton" xml:space="preserve">
+    <value>Yes, refund it!</value>
+  </data>
+  <data name="YouAllProfitCanWithdrawal" xml:space="preserve">
+    <value>All the profit you can withdrawal</value>
+  </data>
+  <data name="YourProfit" xml:space="preserve">
+    <value>Your profit</value>
+  </data>
+  <data name="YourRefundFee" xml:space="preserve">
+    <value>Your refund fee</value>
+  </data>
+  <data name="YourTotalDept" xml:space="preserve">
+    <value>Your total debt</value>
+  </data>
+  <data name="YourWithdrawalInformation" xml:space="preserve">
+    <value>YOUR WITHDRAWAL INFORMATION:</value>
+  </data>
+  <data name="ZainCashNumber" xml:space="preserve">
+    <value>ENTER YOUR ZAIN CASH NUMBER</value>
+  </data>
+</root>

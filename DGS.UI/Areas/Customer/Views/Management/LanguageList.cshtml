@@ -1,0 +1,107 @@
+﻿@model string
+
+@{
+    Layout = null;
+}
+
+<div class="topbar-item" data-toggle="dropdown" data-offset="10px,0px">
+    <div class="btn btn-icon btn-clean btn-dropdown btn-lg mr-3">
+        @if (Model == "en")
+        {
+            <img class="h-20px w-20px rounded-sm" src="~/image/en.png" alt="" />
+        }
+        else if (Model == "ku")
+        {
+            <img class="h-20px w-20px rounded-sm" src="~/image/ku.png" alt="" />
+        }
+        else if (Model == "ar")
+        {
+            <img class="h-20px w-20px rounded-sm" src="~/image/ar.png" alt="" />
+        }
+        else if (Model == "ru")
+        {
+            <img class="h-20px w-20px rounded-sm" src="~/image/ru.png" alt="" />
+        }
+    </div>
+</div>
+
+<div class="dropdown-menu p-0 m-0 dropdown-menu-anim-up dropdown-menu-sm dropdown-menu-right">
+    <ul class="navi navi-hover py-4">
+        <li class="navi-item @(Model == "en" ? "active" : "")">
+            <a onclick="setCulture('en')" style="cursor:pointer" class="navi-link">
+                <span class="symbol symbol-20 mr-3">
+                    <img src="~/image/en.png" alt="united-states" />
+                </span>
+                <span class="navi-text">
+                    @DGS.Resource.Resource.BaseResource.English
+                    @if (Model == "en")
+                    {
+                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1.5em" height="1.5em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 16 16"><g fill="currentColor"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06a.733.733 0 0 1 1.047 0l3.052 3.093l5.4-6.425a.247.247 0 0 1 .02-.022z" /></g></svg>
+                    }
+                </span>
+            </a>
+        </li>
+        <li class="navi-item @(Model == "ku" ? "active" : "")">
+            <a onclick="setCulture('ku')" style="cursor:pointer" class="navi-link">
+                <span class="symbol symbol-20 mr-3">
+                    <img src="~/image/ku.png" alt="kurdish" />
+                </span>
+                <span class="navi-text">
+                    @DGS.Resource.Resource.BaseResource.Kurdish
+                    @if (Model == "ku")
+                    {
+                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1.5em" height="1.5em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 16 16"><g fill="currentColor"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06a.733.733 0 0 1 1.047 0l3.052 3.093l5.4-6.425a.247.247 0 0 1 .02-.022z" /></g></svg>
+                    }
+                </span>
+            </a>
+        </li>
+        <li class="navi-item @(Model == "ar" ? "active" : "")">
+            <a onclick="setCulture('ar')" style="cursor:pointer" class="navi-link">
+                <span class="symbol symbol-20 mr-3">
+                    <img src="~/image/ar.png" alt="arabic" />
+                </span>
+                <span class="navi-text">
+                    @DGS.Resource.Resource.BaseResource.Arabic
+                    @if (Model == "ar")
+                    {
+                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1.5em" height="1.5em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 16 16"><g fill="currentColor"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06a.733.733 0 0 1 1.047 0l3.052 3.093l5.4-6.425a.247.247 0 0 1 .02-.022z" /></g></svg>
+                    }
+                </span>
+            </a>
+        </li>
+        <li class="navi-item @(Model == "ru" ? "active" : "")">
+            <a onclick="setCulture('ru')" style="cursor:pointer" class="navi-link">
+                <span class="symbol symbol-20 mr-3">
+                    <img src="~/image/ru.png" alt="russian" />
+                </span>
+                <span class="navi-text">
+                    @DGS.Resource.Resource.BaseResource.Russian
+                    @if (Model == "ru")
+                    {
+                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1.5em" height="1.5em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 16 16"><g fill="currentColor"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06a.733.733 0 0 1 1.047 0l3.052 3.093l5.4-6.425a.247.247 0 0 1 .02-.022z" /></g></svg>
+                    }
+                </span>
+            </a>
+        </li>
+    </ul>
+</div>
+
+<script>
+    var currentCulture = '@(Model)'
+
+    function setCulture(culture) {
+        if (culture != currentCulture) {
+            var postUrl = '/Customer/Management/SetCulture';
+            var callBack =
+                function (result) {
+                    location.reload(true);
+                }
+
+            Agrin2.AjaxManager.GeneralRequest(postUrl, callBack,
+                { 'culture': culture },
+                "Form - Add Item", "body", "json");
+
+            return false;
+        }
+    }
+</script>

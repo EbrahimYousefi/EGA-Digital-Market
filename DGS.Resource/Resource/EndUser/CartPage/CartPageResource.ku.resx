@@ -1,0 +1,300 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AddInformation" xml:space="preserve">
+    <value>زانیاری داخڵ بکە</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>ناونیشان</value>
+  </data>
+  <data name="AddYourAddress" xml:space="preserve">
+    <value>ناونیشانەکەت بنوسە</value>
+  </data>
+  <data name="AddYourPhone" xml:space="preserve">
+    <value>ژمارە مۆبایلەکەت بنوسە</value>
+  </data>
+  <data name="Browsedeals" xml:space="preserve">
+    <value>ئۆفەری تر ببینە</value>
+  </data>
+  <data name="CartMessageOne" xml:space="preserve">
+    <value>ئەم بەرهەمانەی هەڵتبژاردووە ئەتوانیت گۆرانکاریان تێدا بکەیت، بەرهەمی زیاتر بکڕی، کۆبۆن داخڵ بکەیت، بیان سڕیتەوە و یاخوود ژمارەکانیان کەم بکەیتەوە. هەر کە کلیکت لە کڕین کرد ئەوا ئەم بەرهەمانە بۆتۆ دەستنیشان ئەکرێت تا لەماوەی ٣٠ دەقە پارەکەت بدەیت و بیانكڕیت ئەگەرنا کانسڵ دەکرێت.</value>
+  </data>
+  <data name="CartMessageTwo" xml:space="preserve">
+    <value>تکایە ئاگادار بە کە تۆ هەموو یاساو ڕێساکانت خوێندبێتەوە و ڕازیبیت بەهەموویان و پاشان بەجوانی دیسکریپشنی فرۆشیارەکەت خوویندبیتەوە پیشئەوەی پارەکەت بدەیت. ئەگەر یەکەمجارتە شت بکڕیت لەم وێبسایتە ئەوا لەوانەیە دوای کڕین ڤێرفیکەیشن بکەیت.</value>
+  </data>
+  <data name="CartSummary" xml:space="preserve">
+    <value>کۆکراوەی سەبەتە</value>
+  </data>
+  <data name="CashDelivery" xml:space="preserve">
+    <value>کۆبۆنی پارەدان بە کاش</value>
+  </data>
+  <data name="Checkout" xml:space="preserve">
+    <value>کڕین</value>
+  </data>
+  <data name="CheckoutTo" xml:space="preserve">
+    <value>پارەدان لە ڕێگەی</value>
+  </data>
+  <data name="ClearAll" xml:space="preserve">
+    <value>سڕینەوە</value>
+  </data>
+  <data name="CompletePayment" xml:space="preserve">
+    <value>یەکێ لە ڕیگاکانی پارەدان هەڵبژێرە تا کڕینەکەت تەواو بکەیت</value>
+  </data>
+  <data name="Completetheorder" xml:space="preserve">
+    <value>داواکاریەکانت تەواو بکە - زیادکردنی بەرهەمەکان بۆ ئەم بەشە مانای کڕین نایەت -زانیاریەکانت بە دروستی داخل بکە - کلیک لە کڕین بکە تا داواکاریەکەت تەواو بکەیت</value>
+  </data>
+  <data name="ContinueCheckoutButton" xml:space="preserve">
+    <value>بەردەوامبە</value>
+  </data>
+  <data name="CouponApplied" xml:space="preserve">
+    <value>کۆپون داخل کراوە</value>
+  </data>
+  <data name="Donthaveanaccount" xml:space="preserve">
+    <value>هیچ هەرژمارێکت نیە?</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>ئیمەیلەکەت داخڵ بکە</value>
+  </data>
+  <data name="EnterCouponCode" xml:space="preserve">
+    <value>کۆپون داخڵبکە</value>
+  </data>
+  <data name="Fromseller" xml:space="preserve">
+    <value>فرۆشیار</value>
+  </data>
+  <data name="FullPrice" xml:space="preserve">
+    <value>نرخی تەواوەتی</value>
+  </data>
+  <data name="Goaheadandaddsomecoolstufftoit" xml:space="preserve">
+    <value>لەناو وێبستاتەکەمان بگەڕی و ئەوەی حەزت پییەتی زیادی بکە!</value>
+  </data>
+  <data name="HavePhysicalProduct" xml:space="preserve">
+    <value>ئاگاداربە - تۆ بەرهەمێکت زیارد کردوە کە پێویستە بگەیەندرێتە ناونیشانەکەت، بۆیە تکایە ئاگاردبە لەوەی کە بە دروستی ناونیشانەکەت داخڵ کردبێ.</value>
+  </data>
+  <data name="Informationform" xml:space="preserve">
+    <value>فۆڕمی زانیاری</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>بابەتەکان</value>
+  </data>
+  <data name="Mobile" xml:space="preserve">
+    <value>ژمارە مۆبایل</value>
+  </data>
+  <data name="MoneyBack" xml:space="preserve">
+    <value>گرەنتی پارە گەڕاندنەوە</value>
+  </data>
+  <data name="MoneyBackGuarantee" xml:space="preserve">
+    <value>گرەنتی پارە گەڕاندنەوە</value>
+  </data>
+  <data name="MoneyBackGuaranteeMessage" xml:space="preserve">
+    <value>هەرشێک لەم وێبسایتە بکڕدرێ دەتوانرێ داوای پارەکەت بکەیتەوە بە تۆمارکردنی سکاڵا بەومەرجەی کە لەگەڵ یاساو رێساکان بیتەوە یاخوود ئەو بەرهەمەی گەیشتووە بە دەستت ئیش ناکا- کۆدەکە داخڵ کراوە - یاخوود شکاوە و ئیش ناکا</value>
+  </data>
+  <data name="OFF" xml:space="preserve">
+    <value>OFF</value>
+  </data>
+  <data name="Or" xml:space="preserve">
+    <value>یان</value>
+  </data>
+  <data name="OrEnterthefollowingdetailsforsignin" xml:space="preserve">
+    <value>یان لێرەوە داخڵ ببە</value>
+  </data>
+  <data name="Outofstock" xml:space="preserve">
+    <value>هەموو فرۆشراوە</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>وشەی نهێنی</value>
+  </data>
+  <data name="PayInCash" xml:space="preserve">
+    <value>پارەدان بە کاش</value>
+  </data>
+  <data name="Platform" xml:space="preserve">
+    <value>پلاتفۆرم</value>
+  </data>
+  <data name="Pleasecompleteyourinformation" xml:space="preserve">
+    <value>تکایە زانیاریەکانت تەواو بکە</value>
+  </data>
+  <data name="Price" xml:space="preserve">
+    <value>نرخ</value>
+  </data>
+  <data name="PricesDisplayed" xml:space="preserve">
+    <value>نرخەکان نیشاندراون بەپێی</value>
+  </data>
+  <data name="ProceedToCheckout" xml:space="preserve">
+    <value>بەردەوامی لە کڕین</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>بەرهەم</value>
+  </data>
+  <data name="Productnotfound" xml:space="preserve">
+    <value>هیچ بەرهەمێک نەدۆزرایەوە</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>بڕ</value>
+  </data>
+  <data name="SelectPaymentMethod" xml:space="preserve">
+    <value>شێوازی پارەدان دیاری بکە</value>
+  </data>
+  <data name="SignIn" xml:space="preserve">
+    <value>چوونەژوورەوە</value>
+  </data>
+  <data name="SignInToCheckout" xml:space="preserve">
+    <value>کڕین</value>
+  </data>
+  <data name="Signup" xml:space="preserve">
+    <value>خۆتۆمارکردن</value>
+  </data>
+  <data name="Subtotal" xml:space="preserve">
+    <value>کۆی گشتی</value>
+  </data>
+  <data name="Theinformationenteredisincorrect" xml:space="preserve">
+    <value>ئەم زانیاریانەی داخڵت کردوە هەڵەیە</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>ناونیشان</value>
+  </data>
+  <data name="Tocheckiftheresomethinginitalready" xml:space="preserve">
+    <value>بۆ دڵنیا بوون کە ئایا هیچ بەرهەمێکی تێدایە یاخوود نا</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>کۆی گشتی</value>
+  </data>
+  <data name="TotalPrice" xml:space="preserve">
+    <value>کۆی گشتی نرخ</value>
+  </data>
+  <data name="UpdateCart" xml:space="preserve">
+    <value>نوێکردنەوە</value>
+  </data>
+  <data name="UserIsBlock" xml:space="preserve">
+    <value>ئەم فرۆشیارە تۆی بلۆک کردوە لە کڕینی کاڵاکانی- تکایە لە کەسێکی تر ئەم بەرهەمە بکڕە</value>
+  </data>
+  <data name="ViewAllDeals" xml:space="preserve">
+    <value>بینینی ئۆفەرەکان</value>
+  </data>
+  <data name="Yourcart" xml:space="preserve">
+    <value>سەبەتەی کڕینەکان</value>
+  </data>
+  <data name="YourCartEmpty" xml:space="preserve">
+    <value>سەبەتەی کڕینەکانت بەتاڵە</value>
+  </data>
+  <data name="YourSaving" xml:space="preserve">
+    <value>ئەو بڕەی کە بۆت ئەگەڕیتەوە</value>
+  </data>
+  <data name="YourSecureCart" xml:space="preserve">
+    <value>سەبەتەی کڕینەکانت</value>
+  </data>
+</root>

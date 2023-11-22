@@ -1,0 +1,113 @@
+﻿@model CountryActivationCheckViewModel
+
+@{
+    Layout = null;
+}
+
+@if (Model.IsInValid)
+{
+    <div class="associated-account-container" style="color:#dc3545; font-weight:bold">@DGS.Resource.Resource.BaseResource.LocationNotDetectedCorrectly</div>
+}
+
+else
+{
+    <div class="associated-account-container">@DGS.Resource.Resource.BaseResource.WeHaveDetectedIn: <b style="color:#007bff; font-weight:bold">@Model.Title</b></div>
+}
+
+<div class="dropdown-container">
+    <div class="pb-1">@DGS.Resource.Resource.BaseResource.SelectCountryVerifyActivation</div>
+    <cache expires-after="TimeSpan.FromDays(7)">
+        @Html.DropDownListFor(model => model.CountryId, Model.CountryList, htmlAttributes: new { @id = "kt_select2_1", @style = "width: 100%;" })
+    </cache>
+</div>
+
+@if (!Model.IsInValid)
+{
+    @if (Model.IsActivates || Model.CountryActiveList.Contains(Model.CurrentCountryId))
+    {
+        <div class="d-flex activation-container" id="currentIsActive">
+            <svg id="currentActiveSvg" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="check-circle" class="svg-inline--fa fa-check-circle fa-w-16 fa-lg yes-activate" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"> <path fill="currentColor" d="M504 256c0 136.967-111.033 248-248 248S8 392.967 8 256 119.033 8 256 8s248 111.033 248 248zM227.314 387.314l184-184c6.248-6.248 6.248-16.379 0-22.627l-22.627-22.627c-6.248-6.249-16.379-6.249-22.628 0L216 308.118l-70.059-70.059c-6.248-6.248-16.379-6.248-22.628 0l-22.627 22.627c-6.248 6.248-6.248 16.379 0 22.627l104 104c6.249 6.249 16.379 6.249 22.628.001z"></path></svg>
+            <div id="currentActiveSpan" class="yes-activate">@DGS.Resource.Resource.BaseResource.WillActivateIn @Model.Title</div>
+        </div>
+    }
+    else
+    {
+        <div class="d-flex activation-container" id="currentIsNotActive">
+            <svg id="currentNotActiveSvg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.5em" height="1.4em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 36 36"><path class="clr-i-outline clr-i-outline-path-1" d="M18 6a12 12 0 1 0 12 12A12 12 0 0 0 18 6zm0 22a10 10 0 1 1 10-10a10 10 0 0 1-10 10z" fill="#dc3545" /><path class="clr-i-outline clr-i-outline-path-2" d="M18 20.07a1.3 1.3 0 0 1-1.3-1.3v-6a1.3 1.3 0 1 1 2.6 0v6a1.3 1.3 0 0 1-1.3 1.3z" fill="#dc3545" /><circle class="clr-i-outline clr-i-outline-path-3" cx="17.95" cy="23.02" r="1.5" fill="#dc3545" /><rect x="0" y="0" width="36" height="36" fill="rgba(0, 0, 0, 0)" /></svg>
+            <div id="currentNotActiveSpan" class="no-activate">@DGS.Resource.Resource.BaseResource.NotActivatesIn @Model.Title</div>
+        </div>
+    }
+}
+
+<div class="d-flex activation-container" id="isActive">
+    <svg id="activeSvg" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="check-circle" class="svg-inline--fa fa-check-circle fa-w-16 fa-lg yes-activate" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"> <path fill="currentColor" d="M504 256c0 136.967-111.033 248-248 248S8 392.967 8 256 119.033 8 256 8s248 111.033 248 248zM227.314 387.314l184-184c6.248-6.248 6.248-16.379 0-22.627l-22.627-22.627c-6.248-6.249-16.379-6.249-22.628 0L216 308.118l-70.059-70.059c-6.248-6.248-16.379-6.248-22.628 0l-22.627 22.627c-6.248 6.248-6.248 16.379 0 22.627l104 104c6.249 6.249 16.379 6.249 22.628.001z"></path></svg>
+    <div id="isActiveSpan" class="yes-activate"></div>
+</div>
+
+<div class="d-flex activation-container" id="isNotActive">
+    <svg id="noAciveSvg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.5em" height="1.4em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 36 36"><path class="clr-i-outline clr-i-outline-path-1" d="M18 6a12 12 0 1 0 12 12A12 12 0 0 0 18 6zm0 22a10 10 0 1 1 10-10a10 10 0 0 1-10 10z" fill="#dc3545" /><path class="clr-i-outline clr-i-outline-path-2" d="M18 20.07a1.3 1.3 0 0 1-1.3-1.3v-6a1.3 1.3 0 1 1 2.6 0v6a1.3 1.3 0 0 1-1.3 1.3z" fill="#dc3545" /><circle class="clr-i-outline clr-i-outline-path-3" cx="17.95" cy="23.02" r="1.5" fill="#dc3545" /><rect x="0" y="0" width="36" height="36" fill="rgba(0, 0, 0, 0)" /></svg>
+    <div id="notActiveSpan" class="no-activate"></div>
+</div>
+
+<script>
+    var activeCountryList = JSON.parse('@Html.Raw(Json.Serialize(Model.CountryActiveList))');
+
+    $(document).ready(function () {
+        $("#isActive").hide();
+        $("#isNotActive").hide();
+        $("#activeSvg").hide();
+        $("#noAciveSvg").hide();
+        $("#isActiveSpan").hide();
+        $("#notActiveSpan").hide();
+
+        $('#kt_select2_1').on('change', checkCountryConfiguration);
+        checkCountryConfiguration();
+    });
+
+    function checkCountryConfiguration() {
+        var value = this.value;
+        if (!value) value = $('#kt_select2_1').val();
+
+        if (value && value != '') {
+            $("#currentIsActive").hide();
+            $("#currentIsNotActive").hide();
+            $("#currentActiveSvg").hide();
+            $("#currentNotActiveSvg").hide();
+            $("#currentActiveSpan").hide();
+            $("#currentNotActiveSpan").hide();
+
+            if (Array.isArray(activeCountryList) && activeCountryList.length) {
+                if (activeCountryList.includes(value)) {
+                    $("#isNotActive").hide();
+                    $("#noAciveSvg").hide();
+                    $("#notActiveSpan").hide();
+
+                    $("#isActive").show();
+                    $("#activeSvg").show();
+                    $("#isActiveSpan").show();
+                    $("#isActiveSpan").text('@Html.Raw(DGS.Resource.Resource.BaseResource.WillActivateIn) ' + $("#kt_select2_1 option:selected").text());
+                }
+                else {
+                    $("#isActive").hide();
+                    $("#activeSvg").hide();
+                    $("#isActiveSpan").hide();
+
+                    $("#isNotActive").show();
+                    $("#noAciveSvg").show();
+                    $("#notActiveSpan").show();
+                    $("#notActiveSpan").text('@Html.Raw(DGS.Resource.Resource.BaseResource.NotActivatesIn) ' + $("#kt_select2_1 option:selected").text());
+                }
+            }
+            else {
+                $("#isNotActive").hide();
+                $("#noAciveSvg").hide();
+                $("#notActiveSpan").hide();
+
+                $("#isActive").show();
+                $("#activeSvg").show();
+                $("#isActiveSpan").show();
+                $("#isActiveSpan").text('@Html.Raw(DGS.Resource.Resource.BaseResource.WillActivateIn) ' + $("#kt_select2_1 option:selected").text());
+            }
+        }
+    }
+</script>

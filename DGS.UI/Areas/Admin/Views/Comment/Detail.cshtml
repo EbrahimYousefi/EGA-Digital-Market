@@ -1,0 +1,63 @@
+﻿
+@model CommentViewModel
+
+@{
+    Layout = null;
+}
+
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.CustomerEmail)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.CustomerEmail</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.SelleEmail)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.SelleEmail</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.EnglishTitle)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.EnglishTitle</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.CommentTypes)</label>
+        <div class="col-md-12">
+            @if (Model.CommentTypes == DGS.Core.DomainModels.Review.CommentType.Like)
+            {
+                <b style="font-size:13px;" class="badge badge-success">@Model.CommentTypes</b>
+                <i style="color:green" class="fa fa-thumbs-up" aria-hidden="true"></i>
+            }
+            else
+            {
+                <b style="font-size:13px;" class="badge badge-danger">@Model.CommentTypes</b>
+                <i style="color:red" class="fa fa-thumbs-down" aria-hidden="true"></i>
+            }
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-12">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Date)</label>
+        <div class="col-md-12">
+            <b style="font-size:13px;" class="badge badge-light">@Model.Date</b> 
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-12">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Description)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.Description</span>
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+</div>

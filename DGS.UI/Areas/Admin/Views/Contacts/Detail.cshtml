@@ -1,0 +1,110 @@
+﻿@model ContactsViewModel
+
+@{
+    Layout = null;
+}
+
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Name)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.Name</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Email)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.Email</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Subject)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.Subject</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.OrderNumber)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.OrderNumber</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-12">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Message)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.Message</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-12">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Attachment)</label>
+        @if (Model.Attachment != null)
+        {
+            <div class="col-md-12">
+                <a onclick="downloadFile('@(Model.Code)', '@(Model.Attachment.EntityName)', '@(Model.Attachment.FileName)')" style="cursor:pointer; color:#3699FF" class="font-weight-bold text-dark-60 text-hover-primary font-size-lg mb-1">@DGS.Resource.Resource.BaseResource.DownloadLink</a>
+            </div>
+        }
+        else
+        {
+            <div class="col-md-12">
+                <span class="form-control-plaintext font-weight-bolder">@CompanyResource.NoFile</span>
+            </div>
+        }
+    </div>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+    <button onclick="replayContacts('@(Model.Id)')" type="button" class="btn btn-primary font-weight-bold">@CompanyResource.Replay</button>
+</div>
+<div id="replyContactList">
+
+</div>
+
+<script>
+    $(document).ready(function () {
+        getReplyList();
+    });
+
+    function getReplyList() {
+        var url = `/Admin/ReplyContact/Index?contactsUsId=@(Model.Id)`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#replyContactList").html(data);
+        }, "#replyContactList");
+    }
+
+    function downloadFile(folderCode, entityName, fileName) {
+        var postUrl = '@Url.Action("DownloadFile", "Documents", new { Area = ""})';
+        var callBack =
+            function (data) {
+                var url = `/Documents/ShowFile?fileName=${data.fileName}`;
+                window.location = url;
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack,
+            { 'folderCode': folderCode, 'entityName': entityName, 'fileName': fileName},
+            "Form - Add Item", "body", "json");
+
+        return false;
+    }
+
+    function replayContacts(id) {
+        Agrin2.View.CloseModal("contactsDetailModal");
+        Agrin2.View.LoadModal("/Admin/Contacts/ReplayContacts/" + id, '@Html.Raw(CompanyResource.ReplayContacts)', "replayContactsModal");
+    }
+
+    function afterReplayContacts(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("replayContactsModal");
+            Agrin2.View.LoadModal("/Admin/Contacts/Detail/" + '@(Model.Id)', '@Html.Raw(CompanyResource.ContactsDetail)', "contactsDetailModal");
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+</script>

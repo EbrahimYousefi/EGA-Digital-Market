@@ -1,0 +1,100 @@
+﻿@model AdminOrderItemRefundDetailViewModel
+
+@{
+    Layout = null;
+}
+
+<div class="form-group row">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.OrderItemOrderItemNo)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.OrderItemOrderItemNo</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.EnglishTitle)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.EnglishTitle</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.SellerEmail)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.SellerEmail</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.PaymentMethodNumber)</label>
+        <div class="col-md-12">
+            <span style="font-size:15px;" class="form-control-plaintext font-weight-bolder text-info">@Model.PaymentMethodNumber</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Price)</label>
+        <div class="col-md-12">
+            <span style="font-size:15px;" class="form-control-plaintext font-weight-bolder text-warning">@Model.Price</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Currency)</label>
+        <div class="col-md-12">
+            <span style="font-size:15px;" class="form-control-plaintext font-weight-bolder text-info">@Model.Currency</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.PaymentType)</label>
+        <div class="col-md-12">
+            @if (Model.PaymentType == DGS.Core.DomainModels.Sale.PaymentType.QI)
+            {
+                <span style="font-size:15px;" class="form-control-plaintext font-weight-bolder text-info">Visa/Mastercard</span>
+            }
+            else
+            {
+                <span style="font-size:15px;" class="form-control-plaintext font-weight-bolder text-info">@Model.PaymentType</span>
+            }
+        </div>
+    </div>
+</div>
+<div class="form-group row">
+    <div class="col-md-12" id="refundSection">
+
+    </div>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+</div>
+
+<script>
+    $(document).ready(function () {
+        setRefundSection();
+    });
+
+    function setRefundSection() {
+        var url = '@Url.Action("GetRefundInformation", "Order", new { Area = "Customer", orderItemId = Model.OrderItemId })';
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#refundSection").html(data);
+        }, "#refundSection");
+    }
+
+    function afterSubmitRefund(data) {
+        if (data.success) {
+            var orderId = '@(Model.Id)';
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("refundDetailModal");
+            setTimeout(function () {
+                if (!data.error) {
+                    location.reload();
+                }
+            }, 3000);
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+</script>

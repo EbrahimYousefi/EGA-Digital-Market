@@ -1,0 +1,283 @@
+﻿
+@{
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>EGADM | Dashboard</title>
+    <meta name="description" content="Updates and statistics" />
+    <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
+    <meta http-equiv="pragma" content="no-cache" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" />
+    <script src="~/lib/jquery/dist/jquery.min.js?@version"></script>
+    <script src="~/js/contentLayout.js?@version"></script>
+    <link href="~/css/plugins.bundle.css?@version" rel="stylesheet" type="text/css" />
+    <link href="~/css/style.bundle.css?@version" rel="stylesheet" type="text/css" />
+    <link href="~/css/header.css?@version" rel="stylesheet" type="text/css" />
+    <link href="~/css/brand.css?@version" rel="stylesheet" type="text/css" />
+    <link href="~/css/aside.css?@version" rel="stylesheet" type="text/css" />
+    <link href="~/css/sellers.css?@version" rel="stylesheet" />
+    <link href="~/css/sweetalert/sweetalert.css?@version" rel="stylesheet" />
+    <link href="~/css/loading/preloader.css?@version" rel="stylesheet" />
+    <link href="~/css/custom/custom-panel.css?@version" rel="stylesheet" />
+
+    <link rel="icon" type="image/png" href="~/icon/favicon-32x32.png" sizes="32x32">
+    <link rel="apple-touch-icon" href="~/icon/favicon-32x32.png">
+</head>
+
+<body id="kt_body" class="header-mobile-fixed subheader-enabled subheader-fixed aside-enabled aside-fixed aside-minimize-hoverable page-loading">
+    <div id="kt_header_mobile" class="header-mobile align-items-center header-mobile-fixed">
+        <a href="/">
+            <img alt="Logo" class="logo-small" src="~/image/ega-logo-light.png" />
+        </a>
+        <div class="d-flex align-items-center">
+            <button class="btn p-0 burger-icon burger-icon-left" id="kt_aside_mobile_toggle">
+                <span></span>
+            </button>
+            <button class="btn btn-hover-text-primary p-0 ml-2" id="kt_header_mobile_topbar_toggle">
+                <span class="svg-icon svg-icon-xl">
+                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                        <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                            <polygon points="0 0 24 0 24 24 0 24" />
+                            <path d="M12,11 C9.790861,11 8,9.209139 8,7 C8,4.790861 9.790861,3 12,3 C14.209139,3 16,4.790861 16,7 C16,9.209139 14.209139,11 12,11 Z" fill="#000000" fill-rule="nonzero" opacity="0.3" />
+                            <path d="M3.00065168,20.1992055 C3.38825852,15.4265159 7.26191235,13 11.9833413,13 C16.7712164,13 20.7048837,15.2931929 20.9979143,20.2 C21.0095879,20.3954741 20.9979143,21 20.2466999,21 C16.541124,21 11.0347247,21 3.72750223,21 C3.47671215,21 2.97953825,20.45918 3.00065168,20.1992055 Z" fill="#000000" fill-rule="nonzero" />
+                        </g>
+                    </svg>
+                </span>
+            </button>
+        </div>
+    </div>
+    <div class="d-flex flex-column flex-root">
+        <div class="d-flex flex-row flex-column-fluid page">
+            @await Component.InvokeAsync(typeof(DGS.UI.Areas.Customer.ViewComponents.MenuViewComponents));
+            <div class="d-flex flex-column flex-row-fluid wrapper" id="kt_wrapper">
+                <div id="kt_header" class="header">
+                    <div class="container-fluid d-flex align-items-stretch justify-content-end">
+                        <div class="topbar">
+                            <div class="dropdown" id="customerWalletSummSections"></div>
+                            <div class="dropdown" id="searchSection"></div>
+                            <div class="dropdown">
+                                <div class="topbar-item" data-toggle="dropdown" data-offset="10px,0px">
+                                    <div onclick="getAllNotification()" class="btn btn-icon btn-clean btn-dropdown btn-lg mr-1 pulse pulse-primary">
+                                        <span class="svg-icon svg-icon-primary svg-icon-2x allNotifiIconForShake">
+                                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                                    <path d="M17,12 L18.5,12 C19.3284271,12 20,12.6715729 20,13.5 C20,14.3284271 19.3284271,15 18.5,15 L5.5,15 C4.67157288,15 4,14.3284271 4,13.5 C4,12.6715729 4.67157288,12 5.5,12 L7,12 L7.5582739,6.97553494 C7.80974924,4.71225688 9.72279394,3 12,3 C14.2772061,3 16.1902508,4.71225688 16.4417261,6.97553494 L17,12 Z" fill="#000000" />
+                                                    <rect fill="#000000" opacity="0.3" x="10" y="16" width="4" height="4" rx="2" />
+                                                </g>
+                                            </svg>
+                                        </span>
+                                        <span id="allNotificationCountringSpan"></span>
+                                        <span id="notifcountSection" class="notif-count">0</span>
+                                    </div>
+                                </div>
+                                <div class="dropdown-menu p-0 m-0 dropdown-menu-right dropdown-menu-anim-up dropdown-menu-lg">
+                                    <form>
+                                        <div class="d-flex flex-column pt-10 pb-10 bgi-size-cover bgi-no-repeat rounded-top" style="background-image: url(/image/bg-1.jpg)">
+                                            <h4 class="d-flex flex-center rounded-top">
+                                                <span class="text-white">@BaseResource.UserNotifications</span>
+                                                <span class="btn btn-text btn-success btn-sm font-weight-bold btn-font-md ml-2"><span id="notifUnreadcountSection">0</span> @BaseResource.Unreadnotifications </span>
+                                            </h4>
+                                        </div>
+                                        <div class="tab-content">
+                                            <div class="tab-pane active show p-8" id="topbar_notifications_notifications" role="tabpanel">
+                                                <div class="scroll pr-7 mr-n7" data-scroll="true" data-height="200" data-mobile-height="200">
+                                                    <div id="getAllNotification">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <button onclick="goToNotificationList()" type="button" class="btn btn-link">@BaseResource.ViewAllNotification (<span id="viewAllNotificationCount">0</span>)</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="dropdown" id="languageListSection"></div>
+                            <div class="dropdown topbar-item align-items-center" data-toggle="dropdown" data-offset="10px,0px">
+                                <div id="userLoginInformation">
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gradient-primary pb-8 pt-5 pt-md-8">
+                    <div class="container-fluid">
+                        <div class="header-body">
+                        </div>
+                    </div>
+                </div>
+                <div class="content d-flex flex-column flex-column-fluid" id="kt_content">
+                    <div id="menuContent" style="overflow:visible;">
+                        @RenderBody()
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="kt_scrolltop" class="scrolltop">
+        <span class="svg-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                    <polygon points="0 0 24 0 24 24 0 24" />
+                    <rect fill="#000000" opacity="0.3" x="11" y="10" width="2" height="10" rx="1" />
+                    <path d="M6.70710678,12.7071068 C6.31658249,13.0976311 5.68341751,13.0976311 5.29289322,12.7071068 C4.90236893,12.3165825 4.90236893,11.6834175 5.29289322,11.2928932 L11.2928932,5.29289322 C11.6714722,4.91431428 12.2810586,4.90106866 12.6757246,5.26284586 L18.6757246,10.7628459 C19.0828436,11.1360383 19.1103465,11.7686056 18.7371541,12.1757246 C18.3639617,12.5828436 17.7313944,12.6103465 17.3242754,12.2371541 L12.0300757,7.38413782 L6.70710678,12.7071068 Z" fill="#000000" fill-rule="nonzero" />
+                </g>
+            </svg>
+        </span>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js?@version"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js?@version"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js?@version"></script>
+    <script src="~/js/plugins.bundle.js?@version"></script>
+    <script src="~/js/scripts.bundle.js?@version"></script>
+    <script src="~/js/bootstrap-datepicker.js?@version"></script>
+    <script src="~/js/chat.js?@version"></script>
+    <script src="~/js/app.js?@version"></script>
+    <script src="~/js/AjaxManager.js?@version"></script>
+    <script src="~/js/agrin2Grid.js?@version"></script>
+    <script src="~/js/sweetalert/sweetalert.min.js?@version"></script>
+    <script src="~/js/loading/jquery.preloader.js?@version"></script>
+    <script src="~/js/pre-load.js?@version"></script>
+    <script src="https://unpkg.com/@@aspnet/signalr@@1.0.2/dist/browser/signalr.js" integrity="sha384-gjN8HGdgW45EWYHOqrWrZ8XHLv1zKBralQ9UU94n//6MvoCdsF3NJrBt9FssrFK3" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.22.2/moment.min.js" integrity="sha256-CutOzxCRucUsn6C6TcEYsauvvYilEniTXldPa6/wu0k=" crossorigin="anonymous"></script>
+    <script src="~/js/bootstrap-switchc3e8.js?@version"></script>
+    <script src="~/js/widgetsc3e8.js?@version"></script>
+    <script src="~/js/apexchartsc3e8.js?@version"></script>
+    <script src="~/js/profilec3e8.js?@version"></script>
+    <script src="~/js/jqueryui/jquery-ui.js?@version"></script>
+    <script src="~/js/signalR/notifications.js?@version"></script>
+    <script src="~/js/signalR/userHub.js?@version"></script>
+    <script src="~/js/signalR/customerDetailChat.js?@version"></script>
+    <script src="~/js/xlsx.mini.min.js?@version"></script>
+</body>
+
+</html>
+
+<script>
+    $(document).ready(function () {
+        getUnreadNotificationCount();
+        getUserLoinInformation();
+        getSiteLogo();
+        fixGrid();
+        loadSearch();
+        loadWalletSummary();
+        loadLanguageList();
+    });
+
+    function getAllNotification() {
+        getUnreadNotificationCount();
+        getAllNotificationCount();
+        var url = `/Customer/Notification/GetAllNotification`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#getAllNotification").html(data);
+        }, "#getAllNotification");
+    }
+
+    function getAllNotificationCount() {
+        var postUrl = `/Customer/Notification/GetNotificationCount`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    $('#viewAllNotificationCount').text(data.notificationCount);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, "Form - Add Item", "body", "json");
+
+        return false;
+    }
+
+    function getUnreadNotificationCount() {
+        var postUrl = `/Customer/Notification/GetUnreadNotificationCount`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    if (data.notificationUnreadCount > 0) {
+                        $("#allNotificationCountringSpan").addClass("pulse-ring");
+                    }
+                    else {
+                        $("#allNotificationCountringSpan").removeClass("pulse-ring");
+                    }
+                    $('#notifcountSection').text(data.notificationUnreadCount);
+                    $('#notifUnreadcountSection').text(data.notificationUnreadCount);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, "Form - Add Item", "body", "json");
+
+        return false;
+    }
+
+    function goToNotificationList() {
+        window.location = "/Customer/Notification/Index";
+    }
+
+    function notificationDetail(id) {
+        Agrin2.View.LoadModal("/Customer/Notification/Detail/" + id, '@Html.Raw(BaseResource.NotificationDetail)', "notificationDetailModal");
+    }
+
+    function getUserLoinInformation() {
+        Agrin2.Loader.ShowLoader("body");
+        var url = '@Url.Action("GetUserInformation", "Management", new { Area = "Customer" })';
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#userLoginInformation").html(data);
+            Agrin2.Loader.HideLoader("body");
+        }, "#userLoginInformation");
+    }
+
+    function getSiteLogo() {
+        var url = `/Home/GetSiteLogo`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $('#siteLogoSection').html(data);
+        }, "#siteLogoSection");
+    }
+
+    function fixGrid() {
+        var printSection = document.getElementsByClassName("d-flex flex-wrap py-2 mr-3");
+        if (printSection.length > 0) {
+            for (var i = 0; i < printSection.length; i++) {
+                printSection[i].classList.remove("flex-wrap");
+            }
+        }
+
+        var warpSection = document.getElementsByClassName("d-flex justify-content-between align-items-center flex-wrap pt-4 pb-3");
+
+        if (warpSection.length > 0) {
+            for (var i = 0; i < warpSection.length; i++) {
+                warpSection[i].classList.add("px-8");
+            }
+        }
+    }
+
+    function loadSearch() {
+        var url = `/Customer/Management/Search`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#searchSection").html(data);
+        }, "#searchSection");
+    }
+
+    function loadWalletSummary() {
+        var url = `/Customer/Management/WalletSummary`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#customerWalletSummSections").html(data);
+        }, "#customerWalletSummSections");
+    }
+
+    function loadLanguageList() {
+        var url = `/Customer/Management/LanguageList`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#languageListSection").html(data);
+        }, "#languageListSection");
+    }
+</script>

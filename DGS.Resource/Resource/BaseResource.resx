@@ -1,0 +1,1025 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AboutSeller" xml:space="preserve">
+    <value>About Seller</value>
+  </data>
+  <data name="AcceptableDocuments" xml:space="preserve">
+    <value>Acceptable documents:</value>
+  </data>
+  <data name="AcceptButton" xml:space="preserve">
+    <value>Accept Request</value>
+  </data>
+  <data name="AcceptedPaymentMethods" xml:space="preserve">
+    <value>Accepted payment methods:</value>
+  </data>
+  <data name="AccountVerification" xml:space="preserve">
+    <value>Account Verification</value>
+  </data>
+  <data name="ActivatesIn" xml:space="preserve">
+    <value>Activates in</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="AddNewSection" xml:space="preserve">
+    <value>Add new section</value>
+  </data>
+  <data name="AddressAttachmentsMessage" xml:space="preserve">
+    <value>The document must be dated and can't be older than 3 months. It must confirm the name and address of the individual. We do not accept screenshots. Please provide us with a PDF document, scan, photocopy. TXT, PDF, JPG, JPEG, PNG  (max file size 2MB)</value>
+  </data>
+  <data name="AddToWishlist" xml:space="preserve">
+    <value>Add to Wishlist</value>
+  </data>
+  <data name="AddUserToBlackList" xml:space="preserve">
+    <value>User added to blacklist</value>
+  </data>
+  <data name="AddYourProduct" xml:space="preserve">
+    <value>Add Your Product</value>
+  </data>
+  <data name="AddYourWishlist" xml:space="preserve">
+    <value>Add to your wishlist</value>
+  </data>
+  <data name="AllCopyrights" xml:space="preserve">
+    <value>All copyrights, trade marks, service marks belong to the corresponding owners.</value>
+  </data>
+  <data name="AllWalletCodesSuccessfullyExported" xml:space="preserve">
+    <value>All wallet codes successfully exported</value>
+  </data>
+  <data name="And" xml:space="preserve">
+    <value>and</value>
+  </data>
+  <data name="AnErrorOccurred" xml:space="preserve">
+    <value>An error has occurred</value>
+  </data>
+  <data name="AnnualProfit" xml:space="preserve">
+    <value>Annual Profit</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="Arabic" xml:space="preserve">
+    <value>Arabic</value>
+  </data>
+  <data name="Attachments" xml:space="preserve">
+    <value>Attachments</value>
+  </data>
+  <data name="AttachmentsTitleMessage" xml:space="preserve">
+    <value>Your data is safe with us! We collect this information strictly for authentication purposes.</value>
+  </data>
+  <data name="AUniqueIdentificationNumber" xml:space="preserve">
+    <value>A unique identification number given to your business by the registering institution (i.e. an official business registry number).</value>
+  </data>
+  <data name="AUniqueTaxNumberMessage" xml:space="preserve">
+    <value>A unique number given by the tax authorities in your country, usually required on all invoices or other financial documents issued by your business.</value>
+  </data>
+  <data name="AvailableProducts" xml:space="preserve">
+    <value>Available products</value>
+  </data>
+  <data name="BackToTop" xml:space="preserve">
+    <value>Back to top</value>
+  </data>
+  <data name="BankStatement" xml:space="preserve">
+    <value>Bank statement or any correspondence from the bank</value>
+  </data>
+  <data name="BecomeSeller" xml:space="preserve">
+    <value>Start selling</value>
+  </data>
+  <data name="BillForService" xml:space="preserve">
+    <value>Bill for the following services: phone, mobile, internet, television</value>
+  </data>
+  <data name="BillForWater" xml:space="preserve">
+    <value>Bill for water, gas, electricity, heating, sewage and garbage disposal</value>
+  </data>
+  <data name="Blog" xml:space="preserve">
+    <value>Blog</value>
+  </data>
+  <data name="BrowseAll" xml:space="preserve">
+    <value>Browse All</value>
+  </data>
+  <data name="BusinessAttachmentsMessage" xml:space="preserve">
+    <value>A document confirming that the business was registered with appropriate state authorities. Document should include: registered (legal) name, additional trade name (if available), registration number, name of the authority issuing the document, registration date (optional). TXT, PDF, JPG, JPEG, PNG (max file size 2MB)</value>
+  </data>
+  <data name="BusinessDetails" xml:space="preserve">
+    <value>Business details</value>
+  </data>
+  <data name="BusinessPersonalAttachmentsMessage" xml:space="preserve">
+    <value>Valid and unexpired passport or national ID. Document should include: full name, date of birth, expiry date (if applicable), nationality, MRZ code (if applicable). In case document is two-sided, both sides are required. TXT, PDF, JPG, JPEG, PNG  (max file size 2MB)</value>
+  </data>
+  <data name="BusinessSeller" xml:space="preserve">
+    <value>Business seller</value>
+  </data>
+  <data name="BusinessSellerVerification" xml:space="preserve">
+    <value>Business seller verification</value>
+  </data>
+  <data name="CannotBePrivateProduct" xml:space="preserve">
+    <value>Stock has been added to this product by other sellers and cannot be private.</value>
+  </data>
+  <data name="CertificateAttachmentsMessage" xml:space="preserve">
+    <value>Document issued by the state tax authority confirming registration of VAT/TAX number of the business. Document should include: legal name, trade name (if available), TAX/VAT number, name of the authority issuing the document, registration date (optional). TXT, PDF, JPG, JPEGF, PNG (max file size 2MB)</value>
+  </data>
+  <data name="ChangePassword" xml:space="preserve">
+    <value>Change Password</value>
+  </data>
+  <data name="Chat" xml:space="preserve">
+    <value>Chat</value>
+  </data>
+  <data name="ChatHistory" xml:space="preserve">
+    <value>Chat History</value>
+  </data>
+  <data name="CheckAcceptTerms" xml:space="preserve">
+    <value>Please check the terms and conditions</value>
+  </data>
+  <data name="CheckCountryRestrictions" xml:space="preserve">
+    <value>Check country restrictions</value>
+  </data>
+  <data name="ChooseCompany" xml:space="preserve">
+    <value>Choose if you own a company/or you want to start selling physical items</value>
+  </data>
+  <data name="ChooseNoCompany" xml:space="preserve">
+    <value>Choose if you don't own a company/or you only want to sell digital goods</value>
+  </data>
+  <data name="ChooseYourCountry" xml:space="preserve">
+    <value>Choose your country:</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="ClearWishlist" xml:space="preserve">
+    <value>Clear Wishlist</value>
+  </data>
+  <data name="ClickSellerButtonMessage" xml:space="preserve">
+    <value>Click the button below to become a seller now!</value>
+  </data>
+  <data name="Comments" xml:space="preserve">
+    <value>Comments</value>
+  </data>
+  <data name="CompanyInformation" xml:space="preserve">
+    <value>Company information</value>
+  </data>
+  <data name="ConfirmYourEmail" xml:space="preserve">
+    <value>A verification code has been sent to your email, please enter it</value>
+  </data>
+  <data name="ConnectWithUs" xml:space="preserve">
+    <value>Connect with us</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>Contact information</value>
+  </data>
+  <data name="ContactInformation" xml:space="preserve">
+    <value>Contact information</value>
+  </data>
+  <data name="ContactMessageOne" xml:space="preserve">
+    <value>Feel free to contact our customer support service through this portal.
+                Please indicate your issue with sending screen shots of the issue if required.
+                Please not that, you will get our response on your email. Sometimes you need to check your junk or spam folder.</value>
+  </data>
+  <data name="ContentUs" xml:space="preserve">
+    <value>Content Us</value>
+  </data>
+  <data name="Coupon" xml:space="preserve">
+    <value>Coupon</value>
+  </data>
+  <data name="CouponInvalid" xml:space="preserve">
+    <value>The coupon entered is incorrect</value>
+  </data>
+  <data name="CouponList" xml:space="preserve">
+    <value>Coupon List</value>
+  </data>
+  <data name="Coupons" xml:space="preserve">
+    <value>Coupons</value>
+  </data>
+  <data name="CouponSuccessfullyAplly" xml:space="preserve">
+    <value>The coupon was successfully applied</value>
+  </data>
+  <data name="CreateAccount" xml:space="preserve">
+    <value>Create Account</value>
+  </data>
+  <data name="CurrencyNotFound" xml:space="preserve">
+    <value>CURRENCY NOT FOUND</value>
+  </data>
+  <data name="CustomerPart" xml:space="preserve">
+    <value>Customer part</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>DASHBOARD</value>
+  </data>
+  <data name="DataAnalysis" xml:space="preserve">
+    <value>Data Analysis</value>
+  </data>
+  <data name="Discord" xml:space="preserve">
+    <value>Discord</value>
+  </data>
+  <data name="DocumentsOfCorrespondence" xml:space="preserve">
+    <value>Documents of correspondence from government agencies or a local government</value>
+  </data>
+  <data name="DoHaveCouponCode" xml:space="preserve">
+    <value>Do you have a coupon code?</value>
+  </data>
+  <data name="DoHaveQuestion" xml:space="preserve">
+    <value>Do you have any question?</value>
+  </data>
+  <data name="DownloadLink" xml:space="preserve">
+    <value>Download Link</value>
+  </data>
+  <data name="DoYouHaveAcount" xml:space="preserve">
+    <value>Do you have an EGADM account?</value>
+  </data>
+  <data name="DoYouWantSeller" xml:space="preserve">
+    <value>Do you want to be a seller?</value>
+  </data>
+  <data name="EditingInformation" xml:space="preserve">
+    <value>Editing information</value>
+  </data>
+  <data name="EditRequestButton" xml:space="preserve">
+    <value>Edit request</value>
+  </data>
+  <data name="EditWithdrawalTime" xml:space="preserve">
+    <value>Edit Withdrawal Time</value>
+  </data>
+  <data name="EGADMAccessDenied" xml:space="preserve">
+    <value>EGADM access denied</value>
+  </data>
+  <data name="EGADMAdminSignIn" xml:space="preserve">
+    <value>EGADM admin sign in</value>
+  </data>
+  <data name="EGADMResetPassword" xml:space="preserve">
+    <value>EGADM Reset Password</value>
+  </data>
+  <data name="EmailList" xml:space="preserve">
+    <value>Email List</value>
+  </data>
+  <data name="English" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="EnterCouponCode" xml:space="preserve">
+    <value>Enter coupon code</value>
+  </data>
+  <data name="EnterVerificationCodeErrorMessage" xml:space="preserve">
+    <value>The code entered is incorrect, or has expired</value>
+  </data>
+  <data name="ErrorMessage" xml:space="preserve">
+    <value>Error message:</value>
+  </data>
+  <data name="ExportCodesButton" xml:space="preserve">
+    <value>Export Codes</value>
+  </data>
+  <data name="Facebook" xml:space="preserve">
+    <value>Facebook</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="Favorite" xml:space="preserve">
+    <value>Favorite</value>
+  </data>
+  <data name="FinancialInfo" xml:space="preserve">
+    <value>Financial info</value>
+  </data>
+  <data name="ForceUploadKeyMessage" xml:space="preserve">
+    <value>You must upload at least {0} keys</value>
+  </data>
+  <data name="ForgotPassword" xml:space="preserve">
+    <value>Forgot Password</value>
+  </data>
+  <data name="From" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="GenerateLink" xml:space="preserve">
+    <value>Generate Link</value>
+  </data>
+  <data name="GetGreatDeals" xml:space="preserve">
+    <value>Get great deals on games wherever you go!</value>
+  </data>
+  <data name="HappyCustomers" xml:space="preserve">
+    <value>Happy customers</value>
+  </data>
+  <data name="HideFilter" xml:space="preserve">
+    <value>Hide Filter</value>
+  </data>
+  <data name="HomePage" xml:space="preserve">
+    <value>Home page</value>
+  </data>
+  <data name="HomeSectionSetting" xml:space="preserve">
+    <value>Home Section Setting</value>
+  </data>
+  <data name="IndividualSeller" xml:space="preserve">
+    <value>Digital seller</value>
+  </data>
+  <data name="IndividualSellerVerification" xml:space="preserve">
+    <value>Individual seller verification</value>
+  </data>
+  <data name="Instagram" xml:space="preserve">
+    <value>Instagram</value>
+  </data>
+  <data name="InvalidDiscountPercentage" xml:space="preserve">
+    <value>Invalid discount percentage</value>
+  </data>
+  <data name="Invoices" xml:space="preserve">
+    <value>Invoices</value>
+  </data>
+  <data name="ItemDeletedSuccessfully" xml:space="preserve">
+    <value>Item deleted successfully</value>
+  </data>
+  <data name="ItemEditedSuccessfully" xml:space="preserve">
+    <value>Item edited successfully</value>
+  </data>
+  <data name="ItemSavedSuccessfully" xml:space="preserve">
+    <value>Item saved successfully</value>
+  </data>
+  <data name="JustWait" xml:space="preserve">
+    <value>Just wait</value>
+  </data>
+  <data name="KeepSignIn" xml:space="preserve">
+    <value>Keep me signed in</value>
+  </data>
+  <data name="Kurdish" xml:space="preserve">
+    <value>Kurdish</value>
+  </data>
+  <data name="LightTheme" xml:space="preserve">
+    <value>Light Theme</value>
+  </data>
+  <data name="List of products for sale" xml:space="preserve">
+    <value>List of products for sale</value>
+  </data>
+  <data name="ListOfSellers" xml:space="preserve">
+    <value>List of sellers</value>
+  </data>
+  <data name="LocationNotDetectedCorrectly" xml:space="preserve">
+    <value>Location not detected correctly</value>
+  </data>
+  <data name="LoggedInAs" xml:space="preserve">
+    <value>Logged in as</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="MonthlyAdded" xml:space="preserve">
+    <value>Monthly Added</value>
+  </data>
+  <data name="MyAccount" xml:space="preserve">
+    <value>MY ACCOUNT</value>
+  </data>
+  <data name="MyCart" xml:space="preserve">
+    <value>My Cart</value>
+  </data>
+  <data name="MyWishlist" xml:space="preserve">
+    <value>My Wishlist</value>
+  </data>
+  <data name="NeverMissDeal" xml:space="preserve">
+    <value>Never miss a deal</value>
+  </data>
+  <data name="NewMessage" xml:space="preserve">
+    <value>New message</value>
+  </data>
+  <data name="Newsletter" xml:space="preserve">
+    <value>Newsletter</value>
+  </data>
+  <data name="NewsRelatedProduct" xml:space="preserve">
+    <value>News Related Product</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="NoCommentYet" xml:space="preserve">
+    <value>NO COMMENTS YET</value>
+  </data>
+  <data name="NoFile" xml:space="preserve">
+    <value>THERE IS NO FILE</value>
+  </data>
+  <data name="NoPaymentMethodSelected" xml:space="preserve">
+    <value>No payment method selected</value>
+  </data>
+  <data name="NotActivatesIn" xml:space="preserve">
+    <value>Not activates in</value>
+  </data>
+  <data name="Notification" xml:space="preserve">
+    <value>Notification</value>
+  </data>
+  <data name="NotificationsList" xml:space="preserve">
+    <value>Notifications List</value>
+  </data>
+  <data name="NotLoggedIn" xml:space="preserve">
+    <value>Not logged in</value>
+  </data>
+  <data name="NotSet" xml:space="preserve">
+    <value>NOT SET</value>
+  </data>
+  <data name="NumberOfComplaint" xml:space="preserve">
+    <value>Number of complaint</value>
+  </data>
+  <data name="NumberOfCustomers" xml:space="preserve">
+    <value>Number of customers</value>
+  </data>
+  <data name="NumberOfSales" xml:space="preserve">
+    <value>Number of sales</value>
+  </data>
+  <data name="NumberOfSeller" xml:space="preserve">
+    <value>Number of seller's</value>
+  </data>
+  <data name="Offered" xml:space="preserve">
+    <value>Offered</value>
+  </data>
+  <data name="Operations" xml:space="preserve">
+    <value>Operations</value>
+  </data>
+  <data name="Order History" xml:space="preserve">
+    <value>Order History</value>
+  </data>
+  <data name="OrderHistory" xml:space="preserve">
+    <value>Order history</value>
+  </data>
+  <data name="Orders" xml:space="preserve">
+    <value>Orders</value>
+  </data>
+  <data name="OutOfStockList" xml:space="preserve">
+    <value>Out Of Stock Product List</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>Paid</value>
+  </data>
+  <data name="PaidBy" xml:space="preserve">
+    <value>Paid by</value>
+  </data>
+  <data name="PaymentList" xml:space="preserve">
+    <value>Payment List</value>
+  </data>
+  <data name="PaymentMethod" xml:space="preserve">
+    <value>Payment Method</value>
+  </data>
+  <data name="PaymentMethodAlreadyExists" xml:space="preserve">
+    <value>Payment method for this product already exists</value>
+  </data>
+  <data name="PerOrderOrderKeyMessage" xml:space="preserve">
+    <value>This is a pre-ordered product. You will receive your key on the {0}.</value>
+  </data>
+  <data name="PersonalAttachmentsMessage" xml:space="preserve">
+    <value>A clear copy of a valid and unexpired ID card, passport, or driving license with a photo. In case of two-sided documents, we require a copy of both sides. No data can be blurred, covered, cropped or of low quality. TXT, PDF, JPG, JPEG, PNG  (max file size 2MB)</value>
+  </data>
+  <data name="PersonalInformation" xml:space="preserve">
+    <value>Personal information</value>
+  </data>
+  <data name="PleaseCheckNotRobot" xml:space="preserve">
+    <value>Please check I am not a robot.</value>
+  </data>
+  <data name="PostedAt" xml:space="preserve">
+    <value>Posted at</value>
+  </data>
+  <data name="PostedAt1" xml:space="preserve">
+    <value>Posted at</value>
+  </data>
+  <data name="PreOrderProductMessage1" xml:space="preserve">
+    <value>This product is pre-order. Please enter your stock and when the product is released and you get your keys, upload them.</value>
+  </data>
+  <data name="PreOrderProductMessage2" xml:space="preserve">
+    <value>You can not withdraw the profit of your sales until you upload your keys</value>
+  </data>
+  <data name="PreOrderProductMessage3" xml:space="preserve">
+    <value>The product is pre-ordered. The key has not been uploaded yet</value>
+  </data>
+  <data name="PreOrderProductTitle" xml:space="preserve">
+    <value>Pre-Order product</value>
+  </data>
+  <data name="PreorderReleased" xml:space="preserve">
+    <value>Pre-order | Released</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>previous</value>
+  </data>
+  <data name="PrivatePublic" xml:space="preserve">
+    <value>Private/Public</value>
+  </data>
+  <data name="ProductAnalysis" xml:space="preserve">
+    <value>Product Analysis</value>
+  </data>
+  <data name="ProductCharts" xml:space="preserve">
+    <value>Product Charts</value>
+  </data>
+  <data name="ProductCoverSizeMessage" xml:space="preserve">
+    <value>THE COVER SHOULD BE PNG, JPG OR JPEG AND ITS SIZE SHOULD BE 740 X 416 PIXELS</value>
+  </data>
+  <data name="ProductForSale" xml:space="preserve">
+    <value>Product For Sale</value>
+  </data>
+  <data name="ProductGallerySizeMessage" xml:space="preserve">
+    <value>THE GALLERY IMAGES SHOULD BE PNG, JPG OR JPEG AND ITS SIZE SHOULD BE 740 X 416 PIXELS</value>
+  </data>
+  <data name="Products" xml:space="preserve">
+    <value>Products</value>
+  </data>
+  <data name="ProductSetting" xml:space="preserve">
+    <value>Product Setting</value>
+  </data>
+  <data name="ProductUserCheckKeyErrorMessage" xml:space="preserve">
+    <value>An error occurred. Please check your keys, no keys added</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="Purchase" xml:space="preserve">
+    <value>Purchase</value>
+  </data>
+  <data name="RefundAnalysis" xml:space="preserve">
+    <value>Refund Analysis</value>
+  </data>
+  <data name="RefundCharts" xml:space="preserve">
+    <value>Refund Charts</value>
+  </data>
+  <data name="RefundList" xml:space="preserve">
+    <value>Refund List</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>Register</value>
+  </data>
+  <data name="RejectButton" xml:space="preserve">
+    <value>Reject Request</value>
+  </data>
+  <data name="RelatedGames" xml:space="preserve">
+    <value>Related products</value>
+  </data>
+  <data name="Released" xml:space="preserve">
+    <value>Released</value>
+  </data>
+  <data name="RemoveFromWishlist" xml:space="preserve">
+    <value>Remove from Wishlist</value>
+  </data>
+  <data name="RemoveUserToBlackList" xml:space="preserve">
+    <value>User removed from blacklist</value>
+  </data>
+  <data name="Representatives" xml:space="preserve">
+    <value>Representatives</value>
+  </data>
+  <data name="RepresentativeTitleMessage" xml:space="preserve">
+    <value>Provide the information of a valid representative who may speak on behalf of your entity</value>
+  </data>
+  <data name="RequestToBecomeSeller" xml:space="preserve">
+    <value>Request to become seller</value>
+  </data>
+  <data name="RequestToRefund" xml:space="preserve">
+    <value>Request To Refund List</value>
+  </data>
+  <data name="RequestType" xml:space="preserve">
+    <value>Request Type</value>
+  </data>
+  <data name="RequirementsUploadSuccess" xml:space="preserve">
+    <value>You have successfully uploaded the requirements, please wait 1-24 hour until we review your ID</value>
+  </data>
+  <data name="ResendCode" xml:space="preserve">
+    <value>Resend Code</value>
+  </data>
+  <data name="Reviews" xml:space="preserve">
+    <value>Reviews</value>
+  </data>
+  <data name="ReviewsOnSeller" xml:space="preserve">
+    <value>Reviews on seller</value>
+  </data>
+  <data name="RowIndex" xml:space="preserve">
+    <value>Row</value>
+  </data>
+  <data name="Russian" xml:space="preserve">
+    <value>Russian</value>
+  </data>
+  <data name="SaleHistory" xml:space="preserve">
+    <value>Sale history</value>
+  </data>
+  <data name="Sales" xml:space="preserve">
+    <value>sales</value>
+  </data>
+  <data name="SalesAnalysis" xml:space="preserve">
+    <value>Sales Analysis</value>
+  </data>
+  <data name="SalesCharts" xml:space="preserve">
+    <value>Sales Charts</value>
+  </data>
+  <data name="SalesHistory" xml:space="preserve">
+    <value>Sales History</value>
+  </data>
+  <data name="SalesList" xml:space="preserve">
+    <value>Sales List</value>
+  </data>
+  <data name="SaveSettings" xml:space="preserve">
+    <value>Save settings</value>
+  </data>
+  <data name="See" xml:space="preserve">
+    <value>See</value>
+  </data>
+  <data name="SelectAItem" xml:space="preserve">
+    <value>Select a item</value>
+  </data>
+  <data name="SelectCountry" xml:space="preserve">
+    <value>Select a country</value>
+  </data>
+  <data name="SelectCountryVerifyActivation" xml:space="preserve">
+    <value>Select a country to verify activation:</value>
+  </data>
+  <data name="SellDigitalItem" xml:space="preserve">
+    <value>Sell digital items (games, gift cards, etc.) without limits</value>
+  </data>
+  <data name="SellerDetails" xml:space="preserve">
+    <value>Seller details</value>
+  </data>
+  <data name="SellerList" xml:space="preserve">
+    <value>Seller's List</value>
+  </data>
+  <data name="SellerPart" xml:space="preserve">
+    <value>Seller part</value>
+  </data>
+  <data name="SellerRating" xml:space="preserve">
+    <value>Seller Rating</value>
+  </data>
+  <data name="SellPhysicalItem" xml:space="preserve">
+    <value>Sell physical items (electronics, merchandise, etc.)</value>
+  </data>
+  <data name="Setting" xml:space="preserve">
+    <value>SETTING</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Share" xml:space="preserve">
+    <value>Share</value>
+  </data>
+  <data name="ShowFilter" xml:space="preserve">
+    <value>Show Filter</value>
+  </data>
+  <data name="Shutdown" xml:space="preserve">
+    <value>Turn off the website</value>
+  </data>
+  <data name="SignIn" xml:space="preserve">
+    <value>Sign In</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>Sign Out</value>
+  </data>
+  <data name="SiteLogoSizeMessage" xml:space="preserve">
+    <value>THE LOGO OF THE SITE SHOULD BE PNG OR JPG AND ITS SIZE SHOULD BE 817 X 408 PIXELS</value>
+  </data>
+  <data name="SiteProfit" xml:space="preserve">
+    <value>Site profit</value>
+  </data>
+  <data name="StartSelling" xml:space="preserve">
+    <value>Start selling</value>
+  </data>
+  <data name="StartSellingMesseage" xml:space="preserve">
+    <value>Reach millions of customers today! Start selling on our platform now!</value>
+  </data>
+  <data name="StartVerification" xml:space="preserve">
+    <value>Start verification</value>
+  </data>
+  <data name="Statistics" xml:space="preserve">
+    <value>Statistics</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Steam" xml:space="preserve">
+    <value>Steam</value>
+  </data>
+  <data name="SteamWishlistSync" xml:space="preserve">
+    <value>Steam wishlist sync</value>
+  </data>
+  <data name="Store" xml:space="preserve">
+    <value>store</value>
+  </data>
+  <data name="StoreBlackList" xml:space="preserve">
+    <value>Store BlackList</value>
+  </data>
+  <data name="Submit" xml:space="preserve">
+    <value>Submit</value>
+  </data>
+  <data name="SubmitVerificationSuccessfullyMessage" xml:space="preserve">
+    <value>Thanks for submitting, we are reviewing your documents you have provided within 24 hours.</value>
+  </data>
+  <data name="Support" xml:space="preserve">
+    <value>Support</value>
+  </data>
+  <data name="ThisMonth" xml:space="preserve">
+    <value>This Month</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="TodayAdded" xml:space="preserve">
+    <value>Today Added</value>
+  </data>
+  <data name="TopCustomers" xml:space="preserve">
+    <value>Top Customers</value>
+  </data>
+  <data name="TopProducts" xml:space="preserve">
+    <value>Top Products</value>
+  </data>
+  <data name="TopSellers" xml:space="preserve">
+    <value>Top Sellers</value>
+  </data>
+  <data name="TopUpCredit" xml:space="preserve">
+    <value>Top up credit</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="TurnOn" xml:space="preserve">
+    <value>Turn on the website</value>
+  </data>
+  <data name="Twitter" xml:space="preserve">
+    <value>Twitter</value>
+  </data>
+  <data name="TwoFactorAuthentication" xml:space="preserve">
+    <value>Two-Factor Authentication</value>
+  </data>
+  <data name="TwoFactorEnabledEmailMessage" xml:space="preserve">
+    <value>We'll send a code to</value>
+  </data>
+  <data name="TypeYourMessage" xml:space="preserve">
+    <value>Type your message</value>
+  </data>
+  <data name="UniqueTextProduct" xml:space="preserve">
+    <value>Unique text product</value>
+  </data>
+  <data name="UploadCoverImageIsRequiredMessage" xml:space="preserve">
+    <value>Uploading a cover image is required to create the product. Please upload it</value>
+  </data>
+  <data name="UseOfThisWebSite" xml:space="preserve">
+    <value>Use of this Web site constitutes acceptance of the</value>
+  </data>
+  <data name="UserAddress" xml:space="preserve">
+    <value>User Addresses</value>
+  </data>
+  <data name="UserBusinessAddress" xml:space="preserve">
+    <value>User Business Address</value>
+  </data>
+  <data name="UserFile" xml:space="preserve">
+    <value>Uploaded files</value>
+  </data>
+  <data name="UserInformation" xml:space="preserve">
+    <value>User information</value>
+  </data>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>User not found</value>
+  </data>
+  <data name="UserRegisteredAddress" xml:space="preserve">
+    <value>User Registered Address</value>
+  </data>
+  <data name="UserRequestToSellerList" xml:space="preserve">
+    <value>List of users requesting to become a seller</value>
+  </data>
+  <data name="UserResidentialAddress" xml:space="preserve">
+    <value>User Residential Address</value>
+  </data>
+  <data name="UserSetting" xml:space="preserve">
+    <value>User Setting</value>
+  </data>
+  <data name="UsersList" xml:space="preserve">
+    <value>Users List</value>
+  </data>
+  <data name="Verification" xml:space="preserve">
+    <value>Verification</value>
+  </data>
+  <data name="VerificationAmount" xml:space="preserve">
+    <value>Verification Amount</value>
+  </data>
+  <data name="VerificationCode" xml:space="preserve">
+    <value>Verification Code</value>
+  </data>
+  <data name="VerificationRequestList" xml:space="preserve">
+    <value>Verification Request List</value>
+  </data>
+  <data name="VerifyAccount" xml:space="preserve">
+    <value>Verify Account</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>View</value>
+  </data>
+  <data name="ViewSellerDescription" xml:space="preserve">
+    <value>View Seller Description</value>
+  </data>
+  <data name="Waiting" xml:space="preserve">
+    <value>Waiting</value>
+  </data>
+  <data name="Wallet" xml:space="preserve">
+    <value>Wallet</value>
+  </data>
+  <data name="WalletBalance" xml:space="preserve">
+    <value>Wallet Balance</value>
+  </data>
+  <data name="WalletCode" xml:space="preserve">
+    <value>Wallet Code</value>
+  </data>
+  <data name="WalletHistory" xml:space="preserve">
+    <value>Wallet Redeeming History</value>
+  </data>
+  <data name="WalletList" xml:space="preserve">
+    <value>Wallet List</value>
+  </data>
+  <data name="WeeklyAdded" xml:space="preserve">
+    <value>Weekly added</value>
+  </data>
+  <data name="WeeklyRefund" xml:space="preserve">
+    <value>Weekly refund</value>
+  </data>
+  <data name="WeeklySale" xml:space="preserve">
+    <value>Weekly Sale</value>
+  </data>
+  <data name="WeeklySales" xml:space="preserve">
+    <value>Weekly sales</value>
+  </data>
+  <data name="WeHaveDetectedIn" xml:space="preserve">
+    <value>We have detected that you are in</value>
+  </data>
+  <data name="WillActivateIn" xml:space="preserve">
+    <value>Will activate in</value>
+  </data>
+  <data name="WishListMessageFive" xml:space="preserve">
+    <value>Get email alerts when your Wishlist items go on sale or into a bundle</value>
+  </data>
+  <data name="WishListMessageFour" xml:space="preserve">
+    <value>Import your Wishlist from Steam with EGAA Assistant</value>
+  </data>
+  <data name="WishListMessageOne" xml:space="preserve">
+    <value>Your Wishlist is a great way to keep track of the games you want. Create your own Wishlist now by clicking on the "Add to Wishlist" icon</value>
+  </data>
+  <data name="WishListMessageThree" xml:space="preserve">
+    <value>Discover new games and bundles and keep track of all your favourites</value>
+  </data>
+  <data name="WishListMessageTwo" xml:space="preserve">
+    <value>from the product page, or when you hover over a product on the front page (desktop only).</value>
+  </data>
+  <data name="WithdrawalCost" xml:space="preserve">
+    <value>Withdrawal Cost</value>
+  </data>
+  <data name="WithdrawalHistory" xml:space="preserve">
+    <value>Withdrawal History</value>
+  </data>
+  <data name="WithdrawalPaymentType" xml:space="preserve">
+    <value>Withdrawal Payment Type</value>
+  </data>
+  <data name="Year" xml:space="preserve">
+    <value>Year</value>
+  </data>
+  <data name="YearlyAdded" xml:space="preserve">
+    <value>Yearly Added</value>
+  </data>
+  <data name="YearlyRefund" xml:space="preserve">
+    <value>Yearly Refund</value>
+  </data>
+  <data name="YearlySale" xml:space="preserve">
+    <value>Yearly Sale</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>You</value>
+  </data>
+  <data name="YouDontHaveAccount" xml:space="preserve">
+    <value>You don't have an EGADM account?</value>
+  </data>
+  <data name="YouHaveReceivedNewFile" xml:space="preserve">
+    <value>You have received a new file</value>
+  </data>
+  <data name="YourAccount" xml:space="preserve">
+    <value>Your Account</value>
+  </data>
+  <data name="YourDefaultAddress" xml:space="preserve">
+    <value>Your default address</value>
+  </data>
+  <data name="YourFavorite" xml:space="preserve">
+    <value>Your Favorite</value>
+  </data>
+  <data name="YourInformation" xml:space="preserve">
+    <value>Your information</value>
+  </data>
+  <data name="YourRequestSent" xml:space="preserve">
+    <value>Your request to become a seller has been sent.</value>
+  </data>
+  <data name="YourRequestSuccessfullySentMessage" xml:space="preserve">
+    <value>Your request was successfully sent to become a seller</value>
+  </data>
+  <data name="YourSearchHere" xml:space="preserve">
+    <value>Your search here</value>
+  </data>
+  <data name="YourWallet" xml:space="preserve">
+    <value>Your Wallet</value>
+  </data>
+  <data name="YouTube" xml:space="preserve">
+    <value>YouTube</value>
+  </data>
+  <data name="YouTubeVideos" xml:space="preserve">
+    <value>YouTube Videos</value>
+  </data>
+</root>

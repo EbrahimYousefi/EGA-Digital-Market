@@ -1,0 +1,1283 @@
+﻿@model PaymentInformationViewModel
+@using DGS.Core.DomainModels.Sale
+
+@{
+    ViewData["Title"] = "EGADM | Checkout";
+
+    var currentCulture = _entityHelper.GetCurrentCulture();
+}
+
+<style>
+    .filter__group {
+        margin-bottom: 14px !important;
+    }
+
+    .filter__label {
+        margin-bottom: 8px !important;
+    }
+
+    .nalidParametrForm {
+        border: 1px solid red;
+        border-radius: 5px;
+        padding: 10px;
+    }
+</style>
+
+<div class="content" id="paymentDivMethod">
+    <div id="content">
+        <div class="inner">
+            <section id="payment_info_wrp">
+                <h2>@PaymentPageResource.PaymentInformation</h2>
+                <div id="payment_info">
+                    <div id="payment_number" class="ega">
+                        <div class="logo">
+                            <img src="~/image/brand/ega-logo-light.png" />
+                        </div>
+                        <div class="info">
+                            <div id="tradeId" style="font-size: 1.2em;">WWW.EGADM.COM</div>
+                            <div id="siteName"><span>@Model.UserEmail</span></div>
+                        </div>
+                    </div>
+                    <div id="payment_details">
+                        <ul>
+                            <li>
+                                <div class="T">@PaymentPageResource.Created</div>
+                                <div class="C"><span class="time" id="createdDateSection"></span></div>
+                            </li>
+                            <li>
+                                <div class="T">@PaymentPageResource.Expiry</div>
+                                <div class="C"><span class="time" id="expiryDateSection"></span></div>
+                            </li>
+                            <li>
+                                <div class="T">@PaymentPageResource.Total</div>
+                                <div class="C">
+                                    <div class="amount_price summary-number">
+                                        <span class="pri credit"><b>@Model.PaymentTotalPrice</b> @Model.Currency</span>
+                                    </div>
+                                    <div class="amount_credits">
+                                        <span style="font-size: 12px;" class="pri credit">@PaymentPageResource.Credits <b>@Model.WalletBalance</b> @Model.Currency</span>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="payment_func">
+                    <div>
+                        <div id="payment_channel">
+                            <ul>
+                                <li class="channel">
+                                    <a class="show_channel"><span icon="menu"></span></a>
+                                    <div class="T">@PaymentPageResource.PayWith</div>
+                                    <div class="C">
+                                        <div class="img"><img id="payWithImage" src="~/image/payments/no-money.png" alt="Pay-With" /></div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="T">@PaymentPageResource.ProcessingFee <i id="processingFeeMethodSection"></i></div>
+                                    <div class="C">
+                                        <div class="pri fee"><b id="processingFeeSection">@PaymentPageResource.NotSelected</b></div>
+                                        <div class="fee_formula"><b id="processingFeeMethodFormula"></b></div>
+                                    </div>
+                                </li>
+                            </ul>
+                            <div class="row" id="cryptoSelectPayCurrencySection" style="display: none; margin-bottom: -40px;">
+                                <div class="col-12">
+                                    <div class="filter">
+                                        <div class="filter__group">
+                                            <label class="filter__label">
+                                                <strong>@PaymentPageResource.PleaseSelectCurrencyType <span class="text-danger"> *</span></strong>
+                                                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1.5em" height="1.5em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 48 48"><g fill="#007ffa" stroke="#007ffa" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M11 34.688L24 42l8-4.5l5-2.813M40 30V15L27.5 7.969m-7 0L8 15v15m13-11.25l-3 1.75v7l3 1.75L24 31l3-1.75l3-1.75v-7l-3-1.75L24 17l-3 1.75ZM24 17v-7m6 17l7 4m-19-4l-7 4" /><circle cx="24" cy="7" r="3" /><circle cx="8" cy="33" r="3" /><circle cx="40" cy="33" r="3" /></g></svg>
+                                            </label>
+                                            <div class="filter__select-wrap">
+                                                <select name="cryptoSelectPayCurrencySelectList" id="cryptoSelectPayCurrencySelectList" class="filter__select">
+                                                    <option value="" selected>@DGS.Resource.Resource.Admin.Commudity.Product.ProductResource.SelectItem</option>
+                                                    <option value="USDT.TRC20">USDT (TRC20 +@Model.TeronFee @Model.Currency)</option>
+                                                    <option value="USDC.TRC20">USDC (TRC20 +@Model.TeronFee @Model.Currency)</option>
+                                                    <option value="USDT.ERC20">USDT (ERC20 +@Model.EthereumFee @Model.Currency)</option>
+                                                    <option value="USDC">USDC (ERC20 +@Model.EthereumFee @Model.Currency)</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="productUserParametersShowFillSection" style="display: none">
+                                @if (Model.ProductUserParameters != null)
+                                {
+                                    if (Model.ProductUserParameters.Count() > 0)
+                                    {
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <div class="filter">
+                                                    <h4 class="filter__title" style="border-bottom: 1px solid rgba(158,158,158,.5); padding: 6px;">@PaymentPageResource.Affiliates</h4>
+                                                    @foreach (var parameterItem in Model.ProductUserParameters)
+                                                    {
+                                                        string name = null, comment = null;
+
+                                                        {
+                                                            if (currentCulture == "en")
+                                                            {
+                                                                name = parameterItem.Name;
+                                                            }
+                                                            else if (currentCulture == "ru" && !string.IsNullOrEmpty(parameterItem.RussianName))
+                                                            {
+                                                                name = parameterItem.RussianName;
+                                                            }
+                                                            else if (currentCulture == "ru" && string.IsNullOrEmpty(parameterItem.RussianName))
+                                                            {
+                                                                name = parameterItem.Name;
+                                                            }
+                                                            else if (currentCulture == "ar" && !string.IsNullOrEmpty(parameterItem.ArabicName))
+                                                            {
+                                                                name = parameterItem.ArabicName;
+                                                            }
+                                                            else if (currentCulture == "ar" && string.IsNullOrEmpty(parameterItem.ArabicName))
+                                                            {
+                                                                name = parameterItem.Name;
+                                                            }
+                                                            else if (currentCulture == "ku" && !string.IsNullOrEmpty(parameterItem.KurdishName))
+                                                            {
+                                                                name = parameterItem.KurdishName;
+                                                            }
+                                                            else if (currentCulture == "ku" && string.IsNullOrEmpty(parameterItem.KurdishName))
+                                                            {
+                                                                name = parameterItem.Name;
+                                                            }
+
+                                                            if (currentCulture == "en")
+                                                            {
+                                                                comment = parameterItem.Comment;
+                                                            }
+                                                            else if (currentCulture == "ru" && !string.IsNullOrEmpty(parameterItem.RussianComment))
+                                                            {
+                                                                comment = parameterItem.RussianComment;
+                                                            }
+                                                            else if (currentCulture == "ru" && string.IsNullOrEmpty(parameterItem.RussianComment))
+                                                            {
+                                                                comment = parameterItem.Comment;
+                                                            }
+                                                            else if (currentCulture == "ar" && !string.IsNullOrEmpty(parameterItem.ArabicComment))
+                                                            {
+                                                                comment = parameterItem.ArabicComment;
+                                                            }
+                                                            else if (currentCulture == "ar" && string.IsNullOrEmpty(parameterItem.ArabicComment))
+                                                            {
+                                                                comment = parameterItem.Comment;
+                                                            }
+                                                            else if (currentCulture == "ku" && !string.IsNullOrEmpty(parameterItem.KurdishComment))
+                                                            {
+                                                                comment = parameterItem.KurdishComment;
+                                                            }
+                                                            else if (currentCulture == "ku" && string.IsNullOrEmpty(parameterItem.KurdishComment))
+                                                            {
+                                                                comment = parameterItem.Comment;
+                                                            }
+
+                                                        }
+                                                        if (parameterItem.Type == "TextField")
+                                                        {
+                                                            <div class="filter__group" id="@parameterItem.Id-filter__group">
+                                                                <label class="filter__label">
+                                                                    <strong>@name</strong>
+                                                                    @if (parameterItem.IsRequired)
+                                                                    {
+                                                                        <span class="text-danger font-weight-bold"> *</span>
+                                                                    }
+                                                                </label>
+                                                                <input onkeyup="textInputKeyUp(this ,'@(parameterItem.Id)')" id="@parameterItem.Id-text" type="text" class="filter__input" placeholder="@comment">
+                                                            </div>
+                                                        }
+                                                        else if (parameterItem.Type == "TextArea")
+                                                        {
+                                                            <div class="filter__group" id="@parameterItem.Id-filter__group">
+                                                                <label class="filter__label">
+                                                                    <strong>@name</strong>
+                                                                    @if (parameterItem.IsRequired)
+                                                                    {
+                                                                        <span class="text-danger font-weight-bold"> *</span>
+                                                                    }
+                                                                </label>
+                                                                <textarea onkeyup="textInputKeyUp(this ,'@(parameterItem.Id)')" id="@parameterItem.Id-textarea" type="text" class="filter__input" placeholder="@comment" style="height: 80px !important;"></textarea>
+                                                            </div>
+                                                        }
+                                                        else if (parameterItem.Type == "DropdownList")
+                                                        {
+                                                            <div class="filter__group" id="@parameterItem.Id-filter__group">
+                                                                <label for="@parameterItem.Id" class="filter__label">
+                                                                    <strong>@name</strong>
+                                                                    @if (parameterItem.IsRequired)
+                                                                    {
+                                                                        <span class="text-danger font-weight-bold"> *</span>
+                                                                    }
+
+                                                                    <span class="ml-1 mr-1" data-toggle="tooltip" data-placement="top" title="@comment">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="margin-bottom: 5px;" role="img" width="1.15em" height="1.15em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><g fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11s11-4.925 11-11S18.075 1 12 1zm-1.108 7.935c.23-.453.4-.668.541-.78c.106-.084.25-.155.567-.155c.625 0 1 .47 1 .978c0 .278-.054.416-.202.592c-.207.246-.59.545-1.348 1.046l-.45.296V13a1 1 0 1 0 2 0v-1.017c.542-.374.997-.732 1.327-1.124c.477-.566.673-1.17.673-1.881C15 7.508 13.867 6 12 6c-.684 0-1.289.176-1.808.587c-.484.383-.814.91-1.084 1.445a1 1 0 1 0 1.784.903zM13 16.5a1 1 0 1 0-2 0v.5a1 1 0 1 0 2 0v-.5z" fill="#007ffa" /></g></svg>
+                                                                    </span>
+                                                                </label>
+                                                                <div class="filter__select-wrap">
+                                                                    <select onchange="selectOnChange(this ,'@(parameterItem.Id)')" name="@parameterItem.Id-select-name" id="@parameterItem.Id-select-id" class="filter__select">
+                                                                        @foreach (var item in parameterItem.Items)
+                                                                        {
+                                                                            <option id="@item.Id-option" value="@item.FinalValue">@item.Text</option>
+                                                                        }
+                                                                    </select>
+                                                                </div>
+                                                            </div>
+                                                        }
+                                                        else if (parameterItem.Type == "Checkboxes")
+                                                        {
+                                                            <div class="filter__group" id="@parameterItem.Id-filter__group">
+                                                                <label for="@parameterItem.Id" class="filter__label">
+                                                                    <strong>@parameterItem.Name</strong>
+                                                                    @if (parameterItem.IsRequired)
+                                                                    {
+                                                                        <span class="text-danger font-weight-bold"> *</span>
+                                                                    }
+
+                                                                    <span class="ml-1 mr-1" data-toggle="tooltip" data-placement="top" title="@comment">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="margin-bottom: 5px;" role="img" width="1.15em" height="1.15em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><g fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11s11-4.925 11-11S18.075 1 12 1zm-1.108 7.935c.23-.453.4-.668.541-.78c.106-.084.25-.155.567-.155c.625 0 1 .47 1 .978c0 .278-.054.416-.202.592c-.207.246-.59.545-1.348 1.046l-.45.296V13a1 1 0 1 0 2 0v-1.017c.542-.374.997-.732 1.327-1.124c.477-.566.673-1.17.673-1.881C15 7.508 13.867 6 12 6c-.684 0-1.289.176-1.808.587c-.484.383-.814.91-1.084 1.445a1 1 0 1 0 1.784.903zM13 16.5a1 1 0 1 0-2 0v.5a1 1 0 1 0 2 0v-.5z" fill="#007ffa" /></g></svg>
+                                                                    </span>
+                                                                </label>
+                                                                <ul style="margin: unset;">
+                                                                    @foreach (var item in parameterItem.Items)
+                                                                    {
+                                                                        <li>
+                                                                            <div>
+                                                                                <input onchange="checkBoxOnChange('@(item.Id)', '@(parameterItem.Id)')" value="@item.FinalValue" type="checkbox" id="@(item.Id)-check-id" name="@(item.Id)-check-name">
+                                                                                <label id="@(item.Id)-check-id">@item.Text</label>
+                                                                            </div>
+                                                                        </li>
+                                                                    }
+                                                                </ul>
+                                                            </div>
+                                                        }
+                                                        else if (parameterItem.Type == "RadioButtons")
+                                                        {
+                                                            <div class="filter__group" id="@parameterItem.Id-filter__group">
+                                                                <label for="@parameterItem.Id" class="filter__label">
+                                                                    <strong>@parameterItem.Name</strong>
+                                                                    @if (parameterItem.IsRequired)
+                                                                    {
+                                                                        <span class="text-danger font-weight-bold"> *</span>
+                                                                    }
+
+                                                                    <span class="ml-1 mr-1" data-toggle="tooltip" data-placement="top" title="@comment">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="margin-bottom: 5px;" role="img" width="1.15em" height="1.15em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><g fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11s11-4.925 11-11S18.075 1 12 1zm-1.108 7.935c.23-.453.4-.668.541-.78c.106-.084.25-.155.567-.155c.625 0 1 .47 1 .978c0 .278-.054.416-.202.592c-.207.246-.59.545-1.348 1.046l-.45.296V13a1 1 0 1 0 2 0v-1.017c.542-.374.997-.732 1.327-1.124c.477-.566.673-1.17.673-1.881C15 7.508 13.867 6 12 6c-.684 0-1.289.176-1.808.587c-.484.383-.814.91-1.084 1.445a1 1 0 1 0 1.784.903zM13 16.5a1 1 0 1 0-2 0v.5a1 1 0 1 0 2 0v-.5z" fill="#007ffa" /></g></svg>
+                                                                    </span>
+                                                                </label>
+                                                                <ul style="margin: unset;">
+                                                                    @foreach (var item in parameterItem.Items)
+                                                                    {
+                                                                        <li>
+                                                                            <div>
+                                                                                <input onchange="radioOnChange('@(item.Id)', '@(parameterItem.Id)')" value="@item.FinalValue" type="radio" id="@(item.Id)-check-id" name="@(parameterItem.Id)-check-name">
+                                                                                <label id="@(item.Id)-check-id">@item.Text</label>
+                                                                            </div>
+                                                                        </li>
+                                                                    }
+                                                                </ul>
+                                                            </div>
+                                                        }
+                                                    }
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                }
+                            </div>
+                            <ul>
+                                <li>
+                                    <div class="T">@PaymentPageResource.TotalPay</div>
+                                    <div class="C">
+                                        <div class="pri fee other"><b id="totalPaySection">@Model.PaymentTotalPrice</b> @Model.Currency</div>
+                                    </div>
+                                </li>
+                            </ul>
+                            <div id="payDivSection" style="cursor:not-allowed" class="btc d-none">
+                                <label class="btw btw-color-T">
+                                    <span>@PaymentPageResource.PayNow</span>
+                                    <button style="cursor:not-allowed" id="completePaymentBtn" disabled="disabled" type="button" onclick="goToPayment(null, null)" />
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="terms">
+                        @PaymentPageResource.PaymentMessageOne <a href="/terms">@PaymentPageResource.TermsOfUse</a> @DGS.Resource.Resource.BaseResource.And
+                        <a href="/privacy-and-Cookies">@PaymentPageResource.PrivacyPolicy</a>.
+                    </div>
+
+                </div>
+            </section>
+            <section id="pay_mtd_wrp" class="pay_mtd_wrp">
+                <h2>@PaymentPageResource.ChoosePaymentMethod</h2>
+                <div id="pay_mtd">
+                    <div id="category_tab_wrp">
+                        <ul class="nav" id="category_tab" role="tablist">
+                            @if (Model.PaymentMethods.Any() && Model.PaymentMethods.Where(a => a.PaymentType == PaymentType.Wallet).Any())
+                            {
+                                <li>
+                                    <a id="category_ewallet" icon="payment" class="nav-link active" data-toggle="tab" href="#pay_category_balance" role="tab" aria-controls="tab-1" aria-selected="true">
+                                        <h3>@PaymentPageResource.EGACredits</h3>
+                                        <span><i>@PaymentPageResource.EGACreditBalance</i></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a id="category_ewallet" icon="wallet" class="nav-link" data-toggle="tab" href="#pay_category_ewallet" role="tab" aria-controls="tab-2" aria-selected="false">
+                                        <h3>@PaymentPageResource.OnlinePayment</h3>
+                                        <span><i>@PaymentPageResource.CreditDebitCard</i> <i>@PaymentPageResource.EWallets</i> <i>@PaymentPageResource.PrepaidCardGiftCard</i></span>
+                                    </a>
+                                </li>
+                            }
+                            else
+                            {
+                                <li>
+                                    <a id="category_ewallet" icon="wallet" class="nav-link active" data-toggle="tab" href="#pay_category_ewallet" role="tab" aria-controls="tab-2" aria-selected="false">
+                                        <h3>@PaymentPageResource.OnlinePayment</h3>
+                                        <span><i>@PaymentPageResource.CreditDebitCard</i> <i>@PaymentPageResource.EWallets</i> <i>@PaymentPageResource.PrepaidCardGiftCard</i></span>
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                    <div id="category_wrp" class="tab-content">
+                        <div id="pay_category_balance" class="pay_cate_wrp tab-pane fade @(Model.PaymentMethods.Any() && Model.PaymentMethods.Where(a => a.PaymentType == PaymentType.Wallet).Any() ? "show active" : "disabled")" role="tabpanel">
+                            <h3><span>@PaymentPageResource.EGACreditBalance</span></h3>
+                            <div id="user_credit_balance">
+                                <h4>@String.Format(PaymentPageResource.YourBalance, Model.Currency)</h4>
+                                <div class="credits_amount"><b>@Model.WalletBalance</b> @Model.Currency</div>
+                            </div>
+                            <ul class="nav channel_list" id="EGA_credits" role="tablist">
+                                <li>
+                                    <label>
+                                        @if (Model.WalletBalance >= Model.PaymentTotalPrice)
+                                        {
+                                            <input onclick="walletPayment(this)" type="radio" name="pay_method_id" />
+                                            <span class="box" icon="check">
+                                                <span class="img"><img src="~/image/payments/scredits.png" /></span>
+                                                <span class="name">@PaymentPageResource.EGACredits</span>
+                                                <span class="ega-pay-wallet">@PaymentPageResource.PayWithCredits</span>
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <input type="radio" name="pay_method_id" disabled="disabled" />
+                                            <span class="box" icon="check">
+                                                <span class="img"><img src="~/image/payments/scredits.png" /></span>
+                                                <span class="name">@PaymentPageResource.EGACredits</span>
+                                                <span class="tips alert">@PaymentPageResource.InsufficientCreditsBalance</span>
+                                                <a onclick="loadToUpModal()" style="font-weight: bold; margin-top:5px;cursor:pointer;" class="btn btn-primary btn-lg font-weight-bold">@DGS.Resource.Resource.BaseResource.TopUpCredit</a>
+                                            </span>
+                                        }
+                                    </label>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div id="pay_category_ewallet" class="pay_cate_wrp tab-pane fade @(Model.PaymentMethods.Any() && Model.PaymentMethods.Where(a => a.PaymentType == PaymentType.Wallet).Any() ? "" : "show active")" role="tabpanel">
+                            <h3><span>@PaymentPageResource.CreditDebitCard</span></h3>
+                            @if (Model.PaymentMethods.Any() && Model.PaymentMethods.Where(a => a.PaymentType == PaymentType.Yana).Any())
+                            {
+                                <ul class="channel_list">
+                                    <li>
+                                        <label>
+                                            <input onclick="yanaPayment(this)" type="radio" name="pay_method_id" />
+                                            <span class="box" icon="check">
+                                                <span class="img"><img src="~/image/payments/stripe_card.png" /></span>
+                                                <span class="name">@PaymentPageResource.CreditDebitCard (IQD, USD)</span>
+                                            </span>
+                                        </label>
+                                    </li>
+                                </ul>
+                            }
+                            @if (Model.PaymentMethods.Any() && Model.PaymentMethods.Where(a => a.PaymentType == PaymentType.QI).Any())
+                            {
+                                <ul class="channel_list">
+                                    <li>
+                                        <label>
+                                            <input onclick="qiPayment()" type="radio" name="pay_method_id" />
+                                            <span class="box" icon="check">
+                                                <span class="img"><img src="~/image/payments/stripe_card.png" /></span>
+                                                <span class="name">Visa/Mastercard (IQD, USD)</span>
+                                            </span>
+                                        </label>
+                                    </li>
+                                </ul>
+                            }
+                            <h3><span>@PaymentPageResource.EWallets</span></h3>
+                            <ul class="channel_list">
+                                @if (Model.PaymentMethods.Any() && Model.PaymentMethods.Where(a => a.PaymentType == PaymentType.WebMoney).Any())
+                                {
+                                    <li>
+                                        <label>
+                                            <input onclick="webMoneyPayment(this)" type="radio" name="pay_method_id" />
+                                            <span class="box" icon="check">
+                                                <span class="img"><img src="~/image/payments/WebMoney-logo.png" /></span>
+                                                <span class="name">@PaymentPageResource.WebMoney</span>
+                                                <span class="tips"></span>
+                                            </span>
+                                        </label>
+                                    </li>
+                                }
+                                @if (Model.PaymentMethods.Any() && Model.PaymentMethods.Where(a => a.PaymentType == PaymentType.FastPay).Any())
+                                {
+                                    <li>
+                                        <label>
+                                            <input onclick="fastPayPayment(this)" type="radio" name="pay_method_id" />
+                                            <span class="box" icon="check">
+                                                <span class="img"><img src="~/image/payments/fastpay.png" /></span>
+                                                <span class="name">@PaymentPageResource.FastPay (IQD)</span>
+                                                <span class="tips"></span>
+                                            </span>
+                                        </label>
+                                    </li>
+                                }
+                                @if (Model.PaymentMethods.Any() && Model.PaymentMethods.Where(a => a.PaymentType == PaymentType.ZainCash).Any())
+                                {
+                                    <li>
+                                        <label>
+                                            <input onclick="zainCashPayment(this)" type="radio" name="pay_method_id" />
+                                            <span class="box" icon="check">
+                                                <span class="img"><img src="~/image/payments/zaincash.png" /></span>
+                                                <span class="name">@PaymentPageResource.ZainCash (IQD)</span>
+                                                <span class="tips"></span>
+                                            </span>
+                                        </label>
+                                    </li>
+                                }
+                            </ul>
+                            @if (Model.PaymentMethods.Any() && Model.PaymentMethods.Where(a => a.PaymentType == PaymentType.Crypto).Any())
+                            {
+                                <h3><span>@PaymentPageResource.Crypto</span></h3>
+                                <ul class="channel_list">
+                                    <li>
+                                        <label>
+                                            <input onclick="cryptoPayment(this)" type="radio" name="pay_method_id" />
+                                            <span class="box" icon="check">
+                                                <span class="img"><img src="~/image/payments/mugglepay.png" /></span>
+                                                <span class="name">@PaymentPageResource.Crypto</span>
+                                                <span class="tips"></span>
+                                            </span>
+                                        </label>
+                                    </li>
+                                </ul>
+                            }
+                        </div>
+                    </div>
+                    <a class="hide_channel"><span icon="close"></span></a>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<script>
+    var totalAmountPayable = parseFloat('@(Model.PaymentTotalPrice)');
+    var modelParameters = '@Html.Raw(Json.Serialize(Model.PaymentProductList))';
+    var models;
+
+    var method = null;
+    var postUrl = null;
+    var hasForm = false;
+    var cryptoSelectPayCurrencySelectListValue = null;
+    var currentNetworkFee = parseFloat(0);
+    var currentFee = parseFloat(0);
+    var currentProcessingFee = parseFloat(0);
+    var modelDisplay = null;
+
+    var parametersObject = [];
+    var selectParametersObject = [];
+
+    @if (Model.ProductUserParameters != null)
+    {
+        if (Model.ProductUserParameters.Count() > 0)
+        {
+            @: parametersObject = @Json.Serialize(Model.ProductUserParameters);
+            @: selectParametersObject = @Json.Serialize(Model.ProductUserParameters);
+            @: hasForm = true;
+        }
+    }
+
+    var completePaymentButton = document.getElementById("completePaymentBtn");
+
+    var walletBalance = '@(Model.WalletBalance)';
+
+    $(document).ready(function () {
+        $('[data-toggle="tooltip"]').tooltip();
+        $('#cryptoSelectPayCurrencySelectList').on('change', cryptoCurrencySelectConfiguration);
+        cryptoCurrencySelectConfiguration();
+        initiateProductUserList();
+        setLocalDateTime();
+    });
+
+    function setLocalDateTime() {
+        var createdDate = moment.utc('@Model.Created.ToString("o")').local();
+
+        document.getElementById("createdDateSection").innerHTML = createdDate._d.toString().split("(", 1);
+
+        var expiryDate = moment.utc('@Model.Expiry.ToString("o")').local();
+
+        document.getElementById("expiryDateSection").innerHTML = expiryDate._d.toString().split("(", 1);
+    }
+
+    function initiateProductUserList() {
+        var postUrl = `/Payment/GetCartProductUserList`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    models = data.result;
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                    setTimeout(function () {
+                        if (!data.error) {
+                            location.reload();
+                        }
+                    }, 2000);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { 'modelParameters': modelParameters}, "Form - Add Item", "body", "json");
+
+        return false;
+    }
+
+    function zainCashPayment(e) {
+        var callBack =
+            function (data) {
+                if (data.success) {
+
+                    resetFinalPay();
+
+                    setFinalPay(data.processingFee, '@(PaymentPageResource.ZainCash)');
+                    postUrl = "/Payment/ZainCashPayment";
+                    method = "zaincash";
+                    modelDisplay = '@(PaymentPageResource.ZainCash)';
+
+                    $("#payWithImage").attr("src", "image/payments/zaincash.png");
+                    $(".pay_mtd_wrp").removeClass("show");
+                    $("#cryptoSelectPayCurrencySection").hide();
+                    $("#productUserParametersShowFillSection").show();
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                    setTimeout(function () {
+                        if (!data.error) {
+                            location.reload();
+                        }
+                    }, 2000);
+                }
+            }
+
+            Agrin2.AjaxManager.GeneralRequest("/Payment/GetProcessingFee", callBack, { 'paymentType': '@(PaymentType.ZainCash)'}, "Form - Add Item", "body", "json");
+
+            return false;
+    }
+
+    function fastPayPayment(e) {
+        var callBack =
+            function (data) {
+                if (data.success) {
+
+                    resetFinalPay();
+
+                    setFinalPay(data.processingFee, '@(PaymentPageResource.FastPay)');
+                    postUrl = "/Payment/FastPayPayment";
+                    method = "fastpay";
+                    modelDisplay = '@(PaymentPageResource.FastPay)';
+
+                    $("#payWithImage").attr("src", "image/payments/fastpay-logo_color.png");
+                    $(".pay_mtd_wrp").removeClass("show");
+                    $("#cryptoSelectPayCurrencySection").hide();
+                    $("#productUserParametersShowFillSection").show();
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                    setTimeout(function () {
+                        if (!data.error) {
+                            location.reload();
+                        }
+                    }, 2000);
+                }
+            }
+
+            Agrin2.AjaxManager.GeneralRequest("/Payment/GetProcessingFee", callBack, { 'paymentType': '@(PaymentType.FastPay)'}, "Form - Add Item", "body", "json");
+
+            return false;
+    }
+
+    function webMoneyPayment(e) {
+        var callBack =
+            function (data) {
+                if (data.success) {
+
+                    resetFinalPay();
+
+                    setFinalPay(data.processingFee, '@(PaymentPageResource.WebMoney)');
+                    postUrl = "/Payment/WebMoneyPayment";
+                    method = "webmoney";
+                    modelDisplay = '@(PaymentPageResource.WebMoney)';
+
+                    $("#payWithImage").attr("src", "image/payments/WebMoney-logo.png");
+                    $(".pay_mtd_wrp").removeClass("show");
+                    $("#cryptoSelectPayCurrencySection").hide();
+                    $("#productUserParametersShowFillSection").show();
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                    setTimeout(function () {
+                        if (!data.error) {
+                            location.reload();
+                        }
+                    }, 2000);
+                }
+            }
+
+            Agrin2.AjaxManager.GeneralRequest("/Payment/GetProcessingFee", callBack, { 'paymentType': '@(PaymentType.WebMoney)'}, "Form - Add Item", "body", "json");
+
+            return false;
+    }
+
+    function yanaPayment(e) {
+        var callBack =
+            function (data) {
+                if (data.success) {
+
+                    resetFinalPay();
+
+                    setFinalPay(data.processingFee, '@PaymentPageResource.CreditDebitCard');
+                    postUrl = "/Payment/YanaPayment";
+                    method = "yana";
+                    modelDisplay = '@(PaymentPageResource.CreditDebitCard)';
+
+                    $("#payWithImage").attr("src", "image/payments/stripe_card.png");
+                    $(".pay_mtd_wrp").removeClass("show");
+                    $("#cryptoSelectPayCurrencySection").hide();
+                    $("#productUserParametersShowFillSection").show();
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                    setTimeout(function () {
+                        if (!data.error) {
+                            location.reload();
+                        }
+                    }, 2000);
+                }
+            }
+
+            Agrin2.AjaxManager.GeneralRequest("/Payment/GetProcessingFee", callBack, { 'paymentType': '@(PaymentType.Yana)'}, "Form - Add Item", "body", "json");
+
+            return false;
+    }
+
+    function stripePayment(e) {
+        var callBack =
+            function (data) {
+                if (data.success) {
+
+                    resetFinalPay();
+
+                    setFinalPay(data.processingFee, '@PaymentPageResource.Stripe');
+                    postUrl = "/Payment/StripePayment";
+                    method = "stripe";
+                    modelDisplay = '@(PaymentPageResource.Stripe)';
+                    $(".pay_mtd_wrp").removeClass("show");
+                    $("#cryptoSelectPayCurrencySection").hide();
+                    $("#productUserParametersShowFillSection").show();
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                    setTimeout(function () {
+                        if (!data.error) {
+                            location.reload();
+                        }
+                    }, 2000);
+                }
+            }
+
+            Agrin2.AjaxManager.GeneralRequest("/Payment/GetProcessingFee", callBack, { 'paymentType': '@(PaymentType.Stripe)'}, "Form - Add Item", "body", "json");
+
+            return false;
+    }
+
+    function walletPayment(e) {
+        var callBack =
+            function (data) {
+                if (data.success) {
+
+                    resetFinalPay();
+
+                    setFinalPay(data.processingFee, '@(PaymentPageResource.EGACredits)');
+                    postUrl = "/Payment/WalletPayment";
+                    method = "wallet";
+                    modelDisplay = '@(PaymentPageResource.EGACredits)';
+                    $("#payWithImage").attr("src", "image/payments/scredits.jpg");
+                    $(".pay_mtd_wrp").removeClass("show");
+                    $("#cryptoSelectPayCurrencySection").hide();
+                    $("#productUserParametersShowFillSection").show();
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                    setTimeout(function () {
+                        if (!data.error) {
+                            location.reload();
+                        }
+                    }, 2000);
+                }
+            }
+
+            Agrin2.AjaxManager.GeneralRequest("/Payment/GetProcessingFee", callBack, { 'paymentType': '@(PaymentType.Wallet)'}, "Form - Add Item", "body", "json");
+
+            return false;
+    }
+
+    function qiPayment() {
+        var callBack =
+            function (data) {
+                if (data.success) {
+
+                    resetFinalPay();
+
+                    setFinalPay(data.processingFee, 'Visa/Mastercard');
+                    postUrl = "/Payment/QIPayment";
+                    method = "qi";
+                    modelDisplay = 'Visa/Mastercard';
+
+                    $("#payWithImage").attr("src", "image/payments/stripe_card.png");
+                    $(".pay_mtd_wrp").removeClass("show");
+                    $("#cryptoSelectPayCurrencySection").hide();
+                    $("#productUserParametersShowFillSection").show();
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                    setTimeout(function () {
+                        if (!data.error) {
+                            location.reload();
+                        }
+                    }, 2000);
+                }
+            }
+
+            Agrin2.AjaxManager.GeneralRequest("/Payment/GetProcessingFee", callBack, { 'paymentType': '@(PaymentType.QI)'}, "Form - Add Item", "body", "json");
+
+            return false;
+    }
+
+    function cryptoPayment(e) {
+        var callBack =
+            function (data) {
+                if (data.success) {
+
+                    resetFinalPay();
+
+                    setFinalPay(data.processingFee, 'Crypto');
+                    postUrl = "/Payment/CryptoPayment";
+                    method = "crypto";
+                    modelDisplay = 'Crypto';
+
+                    $("#payWithImage").attr("src", "image/payments/mugglepay.png");
+                    $(".pay_mtd_wrp").removeClass("show");
+                    $("#cryptoSelectPayCurrencySection").show();
+                    $("#productUserParametersShowFillSection").hide();
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                    setTimeout(function () {
+                        if (!data.error) {
+                            location.reload();
+                        }
+                    }, 2000);
+                }
+            }
+
+            Agrin2.AjaxManager.GeneralRequest("/Payment/GetProcessingFee", callBack, { 'paymentType': '@(PaymentType.Crypto)'}, "Form - Add Item", "body", "json");
+
+            return false;
+    }
+
+    function goToPayment() {
+        var isValidate = true;
+
+        if (postUrl == null && method == null) {
+            Agrin2.Notification.Error('@(PaymentPageResource.ChoosePaymentMethod)');
+        }
+        else {
+            var finalAmountPayable = 0;
+
+            if (totalAmountPayable == 0) {
+                finalAmountPayable = '@(Model.PaymentTotalPrice)';
+            }
+            else {
+                finalAmountPayable = totalAmountPayable;
+            }
+
+            if (hasForm) {
+                isValidate = formValidation();
+                if (isValidate) {
+                    finalPay(finalAmountPayable);
+                }
+            }
+            else {
+                finalPay(finalAmountPayable);
+            }
+        }
+    }
+
+    function finalPay(finalAmountPayable) {
+
+        if (method == "zaincash" || method == "fastpay" || method == "webmoney" || method == "yana" || method == "qi") {
+            settingBeforCompletePayment();
+
+            var callBack =
+                function (data) {
+                    if (data.success) {
+                        localStorage.removeItem("cartHasCouponItem");
+                        window.location.replace(data.url);
+                    }
+                    else {
+                        Agrin2.Notification.Error(data.message);
+                        setTimeout(function () {
+                            if (!data.error) {
+                                location.reload();
+                            }
+                        }, 2000);
+                    }
+                }
+
+            Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { 'models': models, 'amount': finalAmountPayable, 'currency': '@(Model.Currency)', 'productUserParameters': selectParametersObject }, "Form - Add Item", "body", "json");
+
+            return false;
+        }
+        else if (method == "crypto") {
+
+            if (cryptoSelectPayCurrencySelectListValue == "USDC" || cryptoSelectPayCurrencySelectListValue == "USDT.ERC20" || cryptoSelectPayCurrencySelectListValue == "USDC.TRC20" || cryptoSelectPayCurrencySelectListValue == "USDT.TRC20") {
+                $("#cryptoSelectPayCurrencySelectList").css("border", "none");
+                var callBack =
+                    function (data) {
+                        if (data.success) {
+                            settingBeforCompletePayment();
+
+                            localStorage.removeItem("cartHasCouponItem");
+                            window.location.replace(data.url);
+                        }
+                        else {
+                            Agrin2.Notification.Error(data.message);
+                            setTimeout(function () {
+                                if (!data.error) {
+                                    location.reload();
+                                }
+                            }, 2000);
+                        }
+                    }
+
+                Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { 'models': models, 'amount': finalAmountPayable, 'currency': '@(Model.Currency)', 'currency2': cryptoSelectPayCurrencySelectListValue, 'productUserParameters': selectParametersObject }, "Form - Add Item", "body", "json");
+
+                return false;
+            }
+            else {
+                $("#cryptoSelectPayCurrencySelectList").css("border", "1px solid red");
+                $("#cryptoSelectPayCurrencySelectList").focus();
+            }
+        }
+        else if (method == "wallet") {
+            settingBeforCompletePayment();
+
+            var callBack =
+                function (data) {
+                    if (data.success) {
+                        localStorage.removeItem("cartHasCouponItem");
+                        window.location.href = data.url;
+                    }
+                    else {
+                        Agrin2.Notification.Error(data.message);
+                        setTimeout(function () {
+                            if (!data.error) {
+                                location.reload();
+                            }
+                        }, 2000);
+                    }
+                }
+
+            Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { 'models': models, 'amount': finalAmountPayable, 'currency': '@(Model.Currency)', 'productUserParameters': selectParametersObject }, "Form - Add Item", "body", "json");
+
+            return false;
+        }
+    }
+
+    function cryptoCurrencySelectConfiguration() {
+        var value = this.value;
+        if (!value) value = $('#cryptoSelectPayCurrencySelectList').val();
+
+        cryptoSelectPayCurrencySelectListValue = null;
+        cryptoSelectPayCurrencySelectListValue = value;
+
+        var nextNetworkFee = parseFloat(0);
+        var htmlTextFinalPay = $("#totalPaySection").html();
+        var finalPay = parseFloat(htmlTextFinalPay);
+
+        if (value == 'USDC' || value == 'USDT.ERC20') {
+            nextNetworkFee = parseFloat('@(Model.EthereumFee)')
+        }
+        else if (value == 'USDC.TRC20' || value == 'USDT.TRC20') {
+            nextNetworkFee = parseFloat('@(Model.TeronFee)')
+        }
+        else {
+            nextNetworkFee = parseFloat(0);
+        }
+
+        finalPay = (finalPay - currentNetworkFee);
+        finalPay = (finalPay + nextNetworkFee);
+
+        var newFinalPay = parseFloat(0);
+
+        newFinalPay = parseFloat(finalPay).toFixed(2);
+
+        $("#totalPaySection").html(newFinalPay);
+
+        currentNetworkFee = nextNetworkFee;
+
+        if (value != '') {
+            $("#productUserParametersShowFillSection").show();
+        }
+        else {
+            $("#productUserParametersShowFillSection").hide();
+        }
+    }
+
+    function setFinalPay(fee, method) {
+        $("#processingFeeSection").html(fee + "%");
+        $("#processingFeeMethodSection").html("(" + method +")");
+
+        if (totalAmountPayable == 0) {
+            var processingFee = (fee * '@(Model.PaymentTotalPrice)') / 100;
+            var fixProcessingFee = parseFloat(processingFee).toFixed(2);
+
+            var final = '@(Model.PaymentTotalPrice)';
+            final = parseFloat(final).toFixed(2);
+
+            $("#processingFeeMethodFormula").html(fixProcessingFee + " " + final + " " + '@(Model.Currency)');
+
+            var finalTotalPay = @(Model.PaymentTotalPrice) + processingFee + currentNetworkFee;
+            finalTotalPay = parseFloat(finalTotalPay).toFixed(2);
+            $("#totalPaySection").html(finalTotalPay);
+            currentProcessingFee = fixProcessingFee;
+
+            totalAmountPayable = totalAmountPayable + processingFee;
+            totalAmountPayable = parseFloat(totalAmountPayable).toFixed(2);
+        }
+        else {
+            totalAmountPayable = totalAmountPayable - currentProcessingFee;
+
+            var processingFee = (fee * totalAmountPayable) / 100;
+
+            var fixProcessingFee = parseFloat(processingFee).toFixed(2);
+
+            var final = totalAmountPayable;
+            final = parseFloat(final).toFixed(2);
+
+            $("#processingFeeMethodFormula").html("(" + fixProcessingFee + " + " + final + " " + '@(Model.Currency)'+ ")");
+
+            var finalTotalPay = totalAmountPayable + processingFee + currentNetworkFee;
+            finalTotalPay = parseFloat(finalTotalPay).toFixed(2);
+            $("#totalPaySection").html(finalTotalPay);
+            currentProcessingFee = fixProcessingFee;
+            totalAmountPayable = totalAmountPayable + processingFee;
+            totalAmountPayable = parseFloat(totalAmountPayable).toFixed(2);
+        }
+
+        currentFee = fee;
+
+        var payDivSection = document.getElementById("payDivSection");
+
+        payDivSection.classList.remove("d-none");
+
+        payDivSection.style.cursor = "pointer";
+        payDivSection.style.display = "block";
+
+        completePaymentButton.style.cursor = "pointer";
+        completePaymentButton.disabled = false;
+    }
+
+    function resetFinalPay() {
+
+        $('#cryptoSelectPayCurrencySelectList').prop('selectedIndex', 0);
+
+        cryptoSelectPayCurrencySelectListValue = null;
+        var newFinalPay = parseFloat(0);
+        currentNetworkFee = parseFloat(0);
+        var final = parseFloat(0);
+
+        if (totalAmountPayable == 0) {
+            final = '@(Model.PaymentTotalPrice)';
+        }
+        else {
+            final = parseFloat(totalAmountPayable);
+        }
+
+        final = parseFloat(final).toFixed(2);
+
+        newFinalPay = parseFloat(final).toFixed(2);
+
+        $("#totalPaySection").html(newFinalPay);
+    }
+
+    function loadToUpModal() {
+        var url = `/Payment/ToUpCredit`;
+        Agrin2.View.LoadLoginModal(url, '@Html.Raw(DGS.Resource.Resource.BaseResource.TopUpCredit)', "toUpCreditModal");
+    }
+
+    function settingBeforCompletePayment() {
+        completePaymentButton.style.cursor = 'not-allowed';
+        completePaymentButton.disabled = true;
+        $("#completePaymentBtn").attr("disabled", "disabled");
+
+        jQuery("input[name='pay_method_id']").each(function (i) {
+            jQuery(this).attr('disabled', 'disabled');
+        });
+    }
+
+    function textInputKeyUp(e, id) {
+        for (var item in selectParametersObject) {
+            if (selectParametersObject[item].id == id) {
+                selectParametersObject[item].enteredValue = e.value;
+            }
+        }
+    }
+
+    function selectOnChange(e, id) {
+
+        var currentSelect = document.getElementById(id + "-select-id");
+        var optionId = currentSelect.options[currentSelect.selectedIndex].id;
+
+        var nextValue = parseFloat(0);
+        var currentSelectedValue = parseFloat(0);
+        var currentSelectedMinusPlusType = null;
+        var newSelectedMinusPlusType = null;
+
+        optionId = optionId.replace("-option", "");
+
+        for (var item in selectParametersObject) {
+            if (selectParametersObject[item].id == id) {
+                selectParametersObject[item].enteredValue = optionId;
+                for (var optionItem in selectParametersObject[item].items) {
+                    if (selectParametersObject[item].items[optionItem].isSelectedByUser && selectParametersObject[item].items[optionItem].id != optionId) {
+                        currentSelectedValue = parseFloat(selectParametersObject[item].items[optionItem].finalValue)
+                        selectParametersObject[item].items[optionItem].isSelectedByUser = false;
+                        currentSelectedMinusPlusType = selectParametersObject[item].items[optionItem].minusPlus
+                    }
+
+                    if (selectParametersObject[item].items[optionItem].id == optionId) {
+                        nextValue = parseFloat(selectParametersObject[item].items[optionItem].finalValue);
+                        selectParametersObject[item].items[optionItem].isSelectedByUser = true;
+                        newSelectedMinusPlusType = selectParametersObject[item].items[optionItem].minusPlus;
+                    }
+                }
+            }
+        }
+
+        var finalPay = parseFloat(0);
+        finalPay = parseFloat(totalAmountPayable);
+
+        var newFinalPay = parseFloat(0);
+
+        if (currentSelectedValue != 0 || nextValue != 0) {
+            if (currentSelectedValue != 0) {
+                if (currentSelectedMinusPlusType == '+') {
+                    finalPay = (finalPay - currentSelectedValue);
+                }
+                else {
+                    finalPay = (finalPay + currentSelectedValue);
+                }
+            }
+
+            if (nextValue != 0) {
+                if (newSelectedMinusPlusType == '+') {
+                    finalPay = (finalPay + nextValue);
+                }
+                else {
+                    finalPay = (finalPay - nextValue);
+                }
+            }
+
+            newFinalPay = parseFloat(finalPay).toFixed(2);
+
+            totalAmountPayable = newFinalPay;
+
+            $("#totalPaySection").html(newFinalPay);
+
+            if (method != null) {
+                setFinalPay(currentFee, modelDisplay);
+            }
+        }
+    }
+
+    function checkBoxOnChange(checkId, id) {
+
+        var finalPay = parseFloat(0);
+        finalPay = parseFloat(totalAmountPayable);
+
+        var newFinalPay = parseFloat(0);
+
+        var nextValue = parseFloat(0);
+        var newSelectedMinusPlusType = null;
+
+        if ($('#' + checkId + '-check-id').is(':checked')) {
+            for (var item in selectParametersObject) {
+                if (selectParametersObject[item].id == id) {
+                    if (selectParametersObject[item].enteredValue == null) {
+                        selectParametersObject[item].enteredValue = checkId + "|";
+                    }
+                    else {
+                        selectParametersObject[item].enteredValue = selectParametersObject[item].enteredValue + checkId + "|";
+                    }
+                    for (var optionItem in selectParametersObject[item].items) {
+                        if (selectParametersObject[item].items[optionItem].id == checkId) {
+                            nextValue = parseFloat(selectParametersObject[item].items[optionItem].finalValue);
+                            selectParametersObject[item].items[optionItem].isSelectedByUser = true;
+                            newSelectedMinusPlusType = selectParametersObject[item].items[optionItem].minusPlus;
+                        }
+                    }
+                }
+            }
+
+            if (newSelectedMinusPlusType == '+') {
+                finalPay = (finalPay + nextValue);
+            }
+            else {
+                finalPay = (finalPay - nextValue);
+            }
+
+            newFinalPay = parseFloat(finalPay).toFixed(2);
+
+            totalAmountPayable = newFinalPay;
+
+            $("#totalPaySection").html(newFinalPay);
+
+            if (method != null) {
+                setFinalPay(currentFee, modelDisplay);
+            }
+        }
+        else {
+            for (var item in selectParametersObject) {
+                if (selectParametersObject[item].id == id) {
+                    selectParametersObject[item].enteredValue = selectParametersObject[item].enteredValue.replace(checkId + "|", '');
+                    for (var optionItem in selectParametersObject[item].items) {
+                        if (selectParametersObject[item].items[optionItem].id == checkId) {
+                            nextValue = parseFloat(selectParametersObject[item].items[optionItem].finalValue);
+                            selectParametersObject[item].items[optionItem].isSelectedByUser = false;
+                            newSelectedMinusPlusType = selectParametersObject[item].items[optionItem].minusPlus;
+                        }
+                    }
+                }
+            }
+
+            if (newSelectedMinusPlusType == '+') {
+                finalPay = (finalPay - nextValue);
+            }
+            else {
+                finalPay = (finalPay + nextValue);
+            }
+
+            newFinalPay = parseFloat(finalPay).toFixed(2);
+
+            totalAmountPayable = newFinalPay;
+
+            $("#totalPaySection").html(newFinalPay);
+
+            if (method != null) {
+                setFinalPay(currentFee, modelDisplay);
+            }
+        }
+    }
+
+    function radioOnChange(radioId, id) {
+        var nextValue = parseFloat(0);
+        var currentSelectedValue = parseFloat(0);
+        var currentSelectedMinusPlusType = null;
+        var newSelectedMinusPlusType = null;
+
+        for (var item in selectParametersObject) {
+            if (selectParametersObject[item].id == id) {
+                for (var optionItem in selectParametersObject[item].items) {
+                    if (selectParametersObject[item].items[optionItem].isSelectedByUser && selectParametersObject[item].items[optionItem].id != radioId) {
+                        currentSelectedValue = parseFloat(selectParametersObject[item].items[optionItem].finalValue)
+                        selectParametersObject[item].items[optionItem].isSelectedByUser = false;
+                        currentSelectedMinusPlusType = selectParametersObject[item].items[optionItem].minusPlus;
+                        selectParametersObject[item].enteredValue = selectParametersObject[item].enteredValue.replace(selectParametersObject[item].items[optionItem].id + "|", '');
+                    }
+
+                    if (selectParametersObject[item].items[optionItem].id == radioId) {
+                        nextValue = parseFloat(selectParametersObject[item].items[optionItem].finalValue);
+                        selectParametersObject[item].items[optionItem].isSelectedByUser = true;
+                        newSelectedMinusPlusType = selectParametersObject[item].items[optionItem].minusPlus;
+                        if (selectParametersObject[item].enteredValue == null) {
+                            selectParametersObject[item].enteredValue = radioId + "|";
+                        }
+                        else {
+                            selectParametersObject[item].enteredValue = selectParametersObject[item].enteredValue + radioId + "|";
+                        }
+                    }
+                }
+            }
+        }
+
+        var finalPay = parseFloat(0);
+        finalPay = parseFloat(totalAmountPayable);
+
+        var newFinalPay = parseFloat(0);
+
+        if (currentSelectedValue != 0 || nextValue != 0) {
+            if (currentSelectedValue != 0) {
+                if (currentSelectedMinusPlusType == '+') {
+                    finalPay = (finalPay - currentSelectedValue);
+                }
+                else {
+                    finalPay = (finalPay + currentSelectedValue);
+                }
+            }
+
+            if (nextValue != 0) {
+                if (newSelectedMinusPlusType == '+') {
+                    finalPay = (finalPay + nextValue);
+                }
+                else {
+                    finalPay = (finalPay - nextValue);
+                }
+            }
+
+            newFinalPay = parseFloat(finalPay).toFixed(2);
+
+            totalAmountPayable = newFinalPay;
+
+            $("#totalPaySection").html(newFinalPay);
+
+            if (method != null) {
+                setFinalPay(currentFee, modelDisplay);
+            }
+        }
+    }
+
+    function formValidation() {
+        var isValidate = true;
+
+        for (var item in selectParametersObject) {
+            var currentGroupDiv = document.getElementById(selectParametersObject[item].id + "-filter__group");
+            if (selectParametersObject[item].isRequired == true && (selectParametersObject[item].enteredValue == null || selectParametersObject[item].enteredValue == "")) {
+                isValidate = false;
+
+                if (currentGroupDiv) {
+                    currentGroupDiv.classList.add("nalidParametrForm");
+                }
+            }
+            else {
+                if (currentGroupDiv) {
+                    currentGroupDiv.classList.remove("nalidParametrForm");
+                }
+            }
+        }
+
+        return isValidate;
+    }
+</script>

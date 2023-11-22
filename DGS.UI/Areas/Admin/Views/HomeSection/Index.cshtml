@@ -1,0 +1,51 @@
+﻿@{
+    ViewData["Title"] = "Index";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<HomeSectionViewModelList>("homeSectionGrid",gridTitle: BaseResource.HomeSectionSetting, initiateGrid: false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        bindAddHomeSectionDialog();
+        Agrin2.View.Search("#homeSectionGrid", "initiateHomeSectionGrid");
+    })
+
+    function bindAddHomeSectionDialog() {
+        $("#homeSectionGrid").find("[name='btnNewRecord']").click(function () {
+            Agrin2.View.LoadModal("/Admin/HomeSection/Create", '@Html.Raw(DGS.Resource.Resource.BaseResource.AddNewSection)', "updateHomeSectionModal");
+        });
+    }
+
+    function loadEditHomeSectionDialog(id) {
+        Agrin2.View.LoadModal("/Admin/HomeSection/Edit/" + id, '@Html.Raw(DGS.Resource.Resource.BaseResource.AddNewSection)', "updateHomeSectionModal");
+    }
+
+    function afterSaveHomeSection(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("updateHomeSectionModal");
+            homeSectionGrid.InitialAndGetCountTogether();
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    $(function () {
+        initiateHomeSectionGrid();
+    })
+
+    function initiateHomeSectionGrid(data) {
+        if (data) {
+            homeSectionGrid.filterParameters = data;
+        }
+        else {
+            homeSectionGrid.filterParameters = "";
+        }
+        homeSectionGrid.isGetAndInitiateTogether = true;
+        homeSectionGrid.PageNumber = 1;
+        homeSectionGrid.InitialAndGetCountTogether();
+    }
+</script>

@@ -1,0 +1,34 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<CustomerCouponViewModelList>("couponGrid",gridTitle:CouponResource.CouponTitle, initiateGrid: false,showAddButton:false, showDelete: false, showEdit:false, areaName: "Customer"))
+
+<script>
+    $(function () {
+        Agrin2.View.Search("#couponGrid", "initiateCouponGrid");
+    })
+
+    $(function () {
+        initiateCouponGrid();
+    })
+
+    function initiateCouponGrid(data) {
+        if (data) {
+            couponGrid.filterParameters = data;
+        }
+        else {
+            couponGrid.filterParameters = "";
+        }
+        couponGrid.isGetAndInitiateTogether = true;
+        couponGrid.PageNumber = 1;
+        couponGrid.InitialAndGetCountTogether();
+    }
+
+    function customerCouponDetail(id) {
+        Agrin2.View.LoadModal("/Customer/Coupon/Detail/" + id, '@Html.Raw(CouponResource.Detail)', "detailCouponModal");
+    }
+</script>

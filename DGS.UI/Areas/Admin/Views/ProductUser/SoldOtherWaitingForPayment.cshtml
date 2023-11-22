@@ -1,0 +1,105 @@
+﻿@model IEnumerable<WaitingForPaymentOthetProductViewModel>
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<style>
+    .jst-hours {
+        float: left;
+    }
+
+    .jst-minutes {
+        float: left;
+    }
+
+    .jst-seconds {
+        float: left;
+    }
+
+    .jst-clearDiv {
+        clear: both;
+    }
+
+    .bodyTimeoutBackground {
+        background: white;
+    }
+
+    .timeout {
+        color: red;
+        -webkit-animation-name: blinker;
+        -webkit-animation-iteration-count: infinite;
+        -webkit-animation-timing-function: cubic-bezier(1.0,0,0,1.0);
+        -webkit-animation-duration: 1s;
+    }
+
+    @@-webkit-keyframes blinker {
+        from {
+            opacity: 1.0;
+        }
+
+        to {
+            opacity: 0.0;
+        }
+    }
+
+    span.font-weight-bolder.font-size-md.text-primary {
+        color: #007bff !important;
+    }
+</style>
+
+<script src="~/js/jquery.simple.timer.js?@version"></script>
+
+<div class="table-responsive" style="overflow-y: scroll; max-height: 222px;">
+    <table style="text-align: center" class="table table-head-custom table-vertical-center" id="kt_advance_table_widget_1">
+        <thead>
+            <tr class="text-center">
+                <th>@DGS.Resource.Resource.Admin.BaseResource.Row</th>
+                <th>@DGS.Resource.Resource.Admin.BaseResource.CustomerEmail</th>
+                <th>@DGS.Resource.Resource.Admin.BaseResource.Quantity</th>
+                <th style="text-align: left">@DGS.Resource.Resource.Admin.BaseResource.ReleaseTime</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                int index = 0;
+                foreach (var item in Model)
+                {
+                    index++;
+                    <tr>
+                        <td>
+                            <span class="font-weight-bolder font-size-md text-dark">@index</span>
+                        </td>
+                        <td>
+                            <span class="font-weight-bolder font-size-md text-success">@item.Email</span>
+                        </td>
+                        <td>
+                            <span class="font-weight-bolder font-size-md text-info">@item.Quantity</span>
+                        </td>
+                        <td>
+                            @if (item.Time > 0)
+                            {
+                                <span data-minutes-left="@item.Time" class="font-weight-bolder font-size-md text-warning timer2"></span>
+                            }
+                            else
+                            {
+                                <span class="font-weight-bolder font-size-md text-success">@DGS.Resource.Resource.Admin.BaseResource.Releasing</span>
+                            }
+                        </td>
+                    </tr>
+                }
+
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    $('.timer2').startTimer({
+        onComplete: function () {
+            Agrin2.Notification.Success('@Html.Raw(DGS.Resource.Resource.Admin.BaseResource.ProductUserMessage27)');
+        }
+    });
+</script>

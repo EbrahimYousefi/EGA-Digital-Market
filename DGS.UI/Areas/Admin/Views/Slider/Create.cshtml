@@ -1,0 +1,148 @@
+﻿@model SliderViewModel
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<script src="~/js/select2/select2.js?@version"></script>
+
+<style>
+    .switch input:checked ~ span:after {
+        opacity: 1;
+        color: #ffffff;
+        background-color: #ff3547 !important;
+    }
+
+    .switch input:empty ~ span:after {
+        background-color: #00c851;
+        opacity: 0.7;
+    }
+</style>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id)
+    @Html.HiddenFor(model => model.Code)
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.EnglishTitle)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.EnglishTitle, new { @class = "form-control", @dir = "ltr", @placeholder = CompanyResource.EnglishTitle })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.KurdishTitle)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.KurdishTitle, new { @class = "form-control", @dir = "ltr", @placeholder = CompanyResource.KurdishTitle })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ArabicTitle)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.ArabicTitle, new { @class = "form-control", @dir = "ltr", @placeholder = CompanyResource.ArabicTitle })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.RussianTitle)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.RussianTitle, new { @class = "form-control", @dir = "ltr", @placeholder = CompanyResource.RussianTitle })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Link)</label>
+            <div class="col-md-12">
+                @Html.TextBoxFor(model => model.Link, new { @class = "form-control", @dir = "ltr", @placeholder = CompanyResource.Link })
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ProductId)</label>
+            <div class="col-md-12">
+                @Html.DropDownListFor(model => model.ProductId, Model.ProductList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_1", @style = "width:100%;" })
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.WebViewImage)</label>
+            <div class="col-md-12">
+                @Html.EditorFor(model => model.WebViewImage, new { @class = "form-control" })
+            </div>
+            <div class="col-md-12 mt-7">
+                <span class="text-danger font-weight-bolder">@CompanyResource.WebViewImageSizeMessage</span>
+            </div>
+            <label id="galleyUploadResultType" style="color:#FF5733;font-size:13px; margin-bottom: 20px;" class="text-danger"></label>
+            <label id="galleryUploadResultSize" style="color:#FF5733;font-size:13px; margin-bottom: 20px;" class="text-danger"></label>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.MobileViewImage)</label>
+            <div class="col-md-12">
+                @Html.EditorFor(model => model.MobileViewImage, new { @class = "form-control" })
+            </div>
+            <div class="col-md-12 mt-7">
+                <span class="text-danger font-weight-bolder">@CompanyResource.MobileViewImageSizeMessage</span>
+            </div>
+            <label id="galleySecondUploadResultType" style="color:#FF5733;font-size:13px; margin-bottom: 20px;" class="text-danger"></label>
+            <label id="gallerySecondUploadResultSize" style="color:#FF5733;font-size:13px; margin-bottom: 20px;" class="text-danger"></label>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="switch">
+            @if (Model.IsDeleted)
+            {
+                <label class="font-weight-bold mr-5">@DGS.Resource.Resource.Admin.BaseResource.ShowSlider</label>
+            }
+            else
+            {
+                <label class="font-weight-bold mr-5">@DGS.Resource.Resource.Admin.BaseResource.HideSlider</label>
+            }
+            <label class="font-weight-bolder mr-2" style="color:#00c851">@DGS.Resource.Resource.Admin.BaseResource.Show</label>
+            <label>
+                <input asp-for="IsDeleted" name="IsDeleted" id="IsDeleted" type="checkbox">
+                <span class="lever"></span>
+            </label>
+            <label class="font-weight-bolder mr-5" style="color:#ff3547">@DGS.Resource.Resource.Admin.BaseResource.Hide</label>
+        </div>
+
+        <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+        <button type="submit" data-submit="ajax" data-callback="afterSaveSlider" id="btnSubmit" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+    </div>
+}
+
+<script>
+    $(document).ready(function () {
+        $('#kt_select2_1').on('change', productConfiguration);
+
+        productConfiguration();
+
+        $("#Link").keyup(function (e) {
+            var val = this.value;
+            if (val != '') {
+                $("#kt_select2_1").val(null).trigger("change");
+            }
+        });
+    });
+
+    function productConfiguration() {
+        var value = this.value;
+        if (!value) value = $('#kt_select2_1').val();
+        if (value && value != '') {
+            $("#Link").val('');
+        }
+    }
+</script>

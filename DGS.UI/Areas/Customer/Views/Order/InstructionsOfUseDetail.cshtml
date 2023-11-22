@@ -1,0 +1,14 @@
+﻿@model string
+
+@{
+    Layout = null;
+}
+
+<div class="form-group row my-2">
+    <div class="col-12">
+        <span class="form-control-plaintext font-weight-bolder">@(Html.Raw(Model))</span>
+    </div>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+</div>

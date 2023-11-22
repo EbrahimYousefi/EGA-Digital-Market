@@ -1,0 +1,53 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<BlogViewModelList>("blogGrid",gridTitle:BlogResource.BlogTitle, initiateGrid: false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        bindAddBlogDialog();
+        Agrin2.View.Search("#blogGrid", "initiateBlogGrid");
+    })
+
+    function bindAddBlogDialog() {
+        $("#blogGrid").find("[name='btnNewRecord']").click(function () {
+            Agrin2.View.LoadModal("/Admin/Blog/Create", '@Html.Raw(BlogResource.NewBlog)', "updateBlogModal", "xl");
+        });
+    }
+
+    function loadEditBlogDialog(id) {
+        Agrin2.View.LoadModal("/Admin/Blog/Edit/" + id, '@Html.Raw(BlogResource.EditBlog)', "updateBlogModal", "xl");
+    }
+
+    function afterSaveBlog(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("updateBlogModal");
+            blogGrid.InitialAndGetCountTogether();
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    $(function () {
+        initiateBlogGrid();
+    })
+
+    function initiateBlogGrid(data) {
+        if (data) {
+            blogGrid.filterParameters = data;
+        }
+        else {
+            blogGrid.filterParameters = "";
+        }
+
+        blogGrid.isGetAndInitiateTogether = true;
+        blogGrid.PageNumber = 1;
+        blogGrid.InitialAndGetCountTogether();
+    }
+</script>

@@ -1,0 +1,87 @@
+﻿@model IPGeolocationViewModel
+
+@{
+    Layout = null;
+}
+
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ip)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder text-success" style="font-size: 14px;">@(!string.IsNullOrEmpty(Model.ip) ? Model.ip : "N/A")</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.continent_name)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder text-success" style="font-size: 14px;">@(!string.IsNullOrEmpty(Model.continent_name) ? Model.continent_name : "N/A")</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.country_name)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder text-info" style="font-size: 14px;">@(!string.IsNullOrEmpty(Model.country_name) ? Model.country_name : "N/A")</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.country_capital)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder text-warning" style="font-size: 14px;">@(!string.IsNullOrEmpty(Model.country_capital) ? Model.country_capital : "N/A")</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.district)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder text-dark" style="font-size: 14px;">@(!string.IsNullOrEmpty(Model.district) ? Model.district : "N/A")</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.state_prov)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder text-primary" style="font-size: 14px;">@(!string.IsNullOrEmpty(Model.state_prov) ? Model.state_prov : "N/A")</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.city)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder text-success" style="font-size: 14px;">@(!string.IsNullOrEmpty(Model.city) ? Model.city : "N/A")</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.zipcode)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder text-info" style="font-size: 14px;">@(!string.IsNullOrEmpty(Model.zipcode) ? Model.zipcode : "N/A")</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.languages)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder text-success" style="font-size: 14px;">@(!string.IsNullOrEmpty(Model.languages) ? Model.languages : "N/A")</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.asn)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder text-info" style="font-size: 14px;">@(!string.IsNullOrEmpty(Model.asn) ? Model.asn : "N/A")</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-12">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.isp)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder text-success" style="font-size: 14px;">@(!string.IsNullOrEmpty(Model.isp) ? Model.isp : "N/A")</span>
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+</div>

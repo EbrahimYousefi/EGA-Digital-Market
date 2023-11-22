@@ -1,0 +1,294 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+		<xsd:element name="root" msdata:IsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="metadata">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" />
+							</xsd:sequence>
+							<xsd:attribute name="name" use="required" type="xsd:string" />
+							<xsd:attribute name="type" type="xsd:string" />
+							<xsd:attribute name="mimetype" type="xsd:string" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="assembly">
+						<xsd:complexType>
+							<xsd:attribute name="alias" type="xsd:string" />
+							<xsd:attribute name="name" type="xsd:string" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="AddBlogDescription" xml:space="preserve">
+    <value>أضف وصف المدونة</value>
+  </data>
+	<data name="AddBlogFeature" xml:space="preserve">
+    <value>إضافة ميزة بلوق</value>
+  </data>
+	<data name="AddBlogImages" xml:space="preserve">
+    <value>أضف صور المدونة</value>
+  </data>
+	<data name="AddBlogShortDescription" xml:space="preserve">
+    <value>إضافة وصف قصير للمدونة - ما يصل إلى 70 حرفًا</value>
+  </data>
+	<data name="AddBlogTitle" xml:space="preserve">
+    <value>أضف عنوان المدونة</value>
+  </data>
+	<data name="AddBlogYoutubeLink" xml:space="preserve">
+    <value>إضافة رابط يوتيوب بلوق</value>
+  </data>
+	<data name="AddDefaultImageMessage" xml:space="preserve">
+    <value>الصورة الافتراضية مطلوبة للمدونة ، يرجى إدراجها</value>
+  </data>
+	<data name="AddYoutubeLinkButton" xml:space="preserve">
+    <value>أضف رابط يوتيوب</value>
+  </data>
+	<data name="ArabicDescription" xml:space="preserve">
+    <value>الوصف العربي</value>
+  </data>
+	<data name="ArabicShortDescription" xml:space="preserve">
+    <value>وصف قصير عربي</value>
+  </data>
+	<data name="ArabicTitle" xml:space="preserve">
+    <value>عنوان عربي</value>
+  </data>
+	<data name="Attachments" xml:space="preserve">
+    <value>معرض الصور</value>
+  </data>
+	<data name="BlogDeletedSuccessfully" xml:space="preserve">
+    <value>تم حذف المدونة بنجاح</value>
+  </data>
+	<data name="BlogEditedSuccessfully" xml:space="preserve">
+    <value>تم تحرير المدونة بنجاح</value>
+  </data>
+	<data name="BlogSavedSuccessfully" xml:space="preserve">
+    <value>تم حفظ المدونة بنجاح</value>
+  </data>
+	<data name="BlogTitle" xml:space="preserve">
+    <value>قائمة المدونة</value>
+  </data>
+	<data name="BlogType" xml:space="preserve">
+    <value>نوع</value>
+  </data>
+	<data name="CustomerEmails" xml:space="preserve">
+    <value>رسائل البريد الإلكتروني للعملاء</value>
+  </data>
+	<data name="DefaultImage" xml:space="preserve">
+    <value>الصورة الافتراضية</value>
+  </data>
+	<data name="Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+	<data name="Detail" xml:space="preserve">
+    <value>التفاصيل</value>
+  </data>
+	<data name="EditBlog" xml:space="preserve">
+    <value>تحرير المدونة</value>
+  </data>
+	<data name="EditNews" xml:space="preserve">
+    <value>تحرير الأخبار</value>
+  </data>
+	<data name="EmailAttachments" xml:space="preserve">
+    <value>مرفقات البريد الإلكتروني</value>
+  </data>
+	<data name="EmailBody" xml:space="preserve">
+    <value>هيئة البريد الإلكتروني</value>
+  </data>
+	<data name="EmailTitle" xml:space="preserve">
+    <value>تلقى الأخبار</value>
+  </data>
+	<data name="EmailTitles" xml:space="preserve">
+    <value>عنوان البريد الإلكتروني</value>
+  </data>
+	<data name="EnableStatus" xml:space="preserve">
+    <value>حالة</value>
+  </data>
+	<data name="EnglishDescription" xml:space="preserve">
+    <value>وصف اللغة الإنجليزية</value>
+  </data>
+	<data name="EnglishShortDescription" xml:space="preserve">
+    <value>وصف قصير باللغة الإنجليزية</value>
+  </data>
+	<data name="EnglishTitle" xml:space="preserve">
+    <value>العنوان باللغة الإنجليزية</value>
+  </data>
+	<data name="KurdishDescription" xml:space="preserve">
+    <value>الوصف الكردي</value>
+  </data>
+	<data name="KurdishShortDescription" xml:space="preserve">
+    <value>وصف قصير الكردي</value>
+  </data>
+	<data name="KurdishTitle" xml:space="preserve">
+    <value>العنوان الكردي</value>
+  </data>
+	<data name="Message" xml:space="preserve">
+    <value>رسالة الأخبار</value>
+  </data>
+	<data name="NewBlog" xml:space="preserve">
+    <value>مدونة جديدة</value>
+  </data>
+	<data name="NewNews" xml:space="preserve">
+    <value>اخبار جديدة</value>
+  </data>
+	<data name="NewsCreatedDate" xml:space="preserve">
+    <value>تاريخ إرسال</value>
+  </data>
+	<data name="NewsDeletedSuccessfully" xml:space="preserve">
+    <value>تم حذف الأخبار بنجاح</value>
+  </data>
+	<data name="NewsEditedSuccessfully" xml:space="preserve">
+    <value>تم تحرير الأخبار بنجاح</value>
+  </data>
+	<data name="NewsletterSentSuccessfully" xml:space="preserve">
+    <value>تم إرسال النشرة الإخبارية بنجاح</value>
+  </data>
+	<data name="NewsSavedSuccessfully" xml:space="preserve">
+    <value>تم حفظ الأخبار بنجاح</value>
+  </data>
+	<data name="NewsTitle" xml:space="preserve">
+    <value>قائمة الأخبار</value>
+  </data>
+	<data name="NewsUser" xml:space="preserve">
+    <value>ارسل إلى</value>
+  </data>
+	<data name="NewsUserUserName" xml:space="preserve">
+    <value>مرسل</value>
+  </data>
+	<data name="NoUsersSelected" xml:space="preserve">
+    <value>لم يتم تحديد مستخدمين</value>
+  </data>
+	<data name="RelatedProducts" xml:space="preserve">
+    <value>منتجات ذات صله</value>
+  </data>
+	<data name="RussianDescription" xml:space="preserve">
+    <value>الوصف الروسي</value>
+  </data>
+	<data name="RussianShortDescription" xml:space="preserve">
+    <value>وصف قصير الروسي</value>
+  </data>
+	<data name="RussianTitle" xml:space="preserve">
+    <value>العنوان الروسي</value>
+  </data>
+	<data name="SellerEmails" xml:space="preserve">
+    <value>رسائل البريد الإلكتروني للبائع</value>
+  </data>
+	<data name="SendFor" xml:space="preserve">
+    <value>ارسل ل</value>
+  </data>
+	<data name="ShortDescription" xml:space="preserve">
+    <value>وصف قصير</value>
+  </data>
+	<data name="Tags" xml:space="preserve">
+    <value>العلامات</value>
+  </data>
+	<data name="Title" xml:space="preserve">
+    <value>عنوان</value>
+  </data>
+	<data name="UpToCharacters" xml:space="preserve">
+    <value>ما يصل إلى 70 حرفًا</value>
+  </data>
+	<data name="UserUserName" xml:space="preserve">
+    <value>المنشئ</value>
+  </data>
+	<data name="YoutubeLink" xml:space="preserve">
+    <value>Youtube Video Link</value>
+  </data>
+</root>

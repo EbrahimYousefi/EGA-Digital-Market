@@ -1,0 +1,27 @@
+﻿@model Guid
+
+@{
+    Layout = null;
+}
+
+<div id="seeAllWallLogSection"></div>
+
+<script>
+    $(document).ready(function () {
+
+        @if (Model != null && Model != Guid.Empty)
+        {
+            <text>
+                loadAllWallLog();
+            </text>
+        }
+    });
+
+    function loadAllWallLog() {
+        var userId = '@(Model)'
+        var url = `/Admin/Wallet/WalletHistory?userId=${userId}`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#seeAllWallLogSection").html(data);
+        }, "#seeAllWallLogSection");
+    }
+</script>

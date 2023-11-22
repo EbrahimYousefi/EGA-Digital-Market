@@ -1,0 +1,81 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+@using Agrin2.Helper.UIHelper
+
+<style>
+    @@media (max-width: 553px) {
+        #kt_select2_1 {
+            width: auto !important;
+            margin-top: 5px !important;
+            margin-left: 50px !important;
+        }
+    }
+</style>
+
+<script src="~/js/select2/select2.js?@version"></script>
+
+@{ var topProductGridUrl = Url.Action("TopProductList", "Product");}
+@(Html.Agrin2().Grid<TopProductViewModelList>("topProductGrid", url: topProductGridUrl, gridTitle: DGS.Resource.Resource.Admin.BaseResource.TopProduct, initiateGrid: false,showAddButton:false,showDelete:false,showEdit:false, areaName: "Admin"))
+
+<script>
+    var currentTopValue = 5;
+
+    $(function () {
+        Agrin2.View.Search("#topProductGrid", "initiateTopProductGrid");
+        initiateTopProductGrid();
+        addSelectToGrid();
+        $('#kt_select2_1').on('change', toProductConfiguration);
+        toProductConfiguration();
+    });
+
+    function initiateTopProductGrid(data) {
+        if (data) {
+            topProductGrid.filterParameters = data;
+        }
+        else {
+            topProductGrid.filterParameters = "";
+        }
+        topProductGrid.isGetAndInitiateTogether = true;
+        topProductGrid.PageNumber = 1;
+        topProductGrid.InitialAndGetCountTogether();
+    }
+
+    function addSelectToGrid() {
+
+        var array = [5, 10, 20, 50, 100];
+
+        var selectList = document.createElement("select");
+        selectList.id = "kt_select2_1";
+        selectList.style.width = "auto";
+        selectList.className = "form-control js-example-basic-multiple";
+
+        for (var i = 0; i < array.length; i++) {
+            var option = document.createElement("option");
+            option.value = array[i];
+            option.text = array[i];
+            selectList.appendChild(option);
+        }
+
+        var topProductGrid = document.getElementsByClassName("card-toolbar")[0];
+        topProductGrid.appendChild(selectList);
+    }
+
+    function toProductConfiguration() {
+        var value = this.value;
+        if (!value) value = $('#kt_select2_1').val();
+        if (value && value != '') {
+            if (currentTopValue != value) {
+                currentTopValue = value;
+                topProductGrid.Url = `@(topProductGridUrl)?count=${value}`;
+                topProductGrid.isGetAndInitiateTogether = true;
+                topProductGrid.PageNumber = 1;
+                topProductGrid.InitialAndGetCountTogether();
+            }
+        }
+    }
+</script>

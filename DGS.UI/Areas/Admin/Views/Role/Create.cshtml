@@ -1,0 +1,26 @@
+﻿@model RolesViewModel
+
+@{
+    Layout = null;
+}
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id)
+    @Html.HiddenFor(model => model.Code)
+    @Html.HiddenFor(model => model.CurrentTitle)
+
+    <div class="form-group row">
+        <label class="col-form-label text-right col-lg-3 col-sm-12">@Html.LabelFor(model => model.Title)</label>
+        <div class="col-lg-7 col-sm-12">
+            <div class="typeahead">
+                @Html.TextBoxFor(model => model.Title, new { @class = "form-control", @dir = "ltr", @placeholder = RolesResource.Title })
+                <i class="icon-exclamation-circle"></i>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+        <button type="submit" data-submit="ajax" data-callback="afterSaveRole" id="btnSubmit" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+    </div>
+}

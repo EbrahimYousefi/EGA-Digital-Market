@@ -1,0 +1,333 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Affiliates" xml:space="preserve">
+    <value>Филиалы</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>Количество</value>
+  </data>
+  <data name="ApplyCouponcodeButton" xml:space="preserve">
+    <value>Применить код купона</value>
+  </data>
+  <data name="AsiaHawala" xml:space="preserve">
+    <value>Asia Hawala</value>
+  </data>
+  <data name="Browsedeals" xml:space="preserve">
+    <value>Просмотреть предложения</value>
+  </data>
+  <data name="ChoosePaymentMethod" xml:space="preserve">
+    <value>Выберите способ оплаты</value>
+  </data>
+  <data name="Couponcode" xml:space="preserve">
+    <value>Код купона</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Созданный</value>
+  </data>
+  <data name="CreditCard" xml:space="preserve">
+    <value>Credit Card</value>
+  </data>
+  <data name="CreditDebitCard" xml:space="preserve">
+    <value>Credit / Debit Card</value>
+  </data>
+  <data name="Credits" xml:space="preserve">
+    <value>Кредиты</value>
+  </data>
+  <data name="Crypto" xml:space="preserve">
+    <value>Crypto</value>
+  </data>
+  <data name="CryptoPayment" xml:space="preserve">
+    <value>Оплатить с Crypto</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>Валюта</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Дата</value>
+  </data>
+  <data name="DebitCard" xml:space="preserve">
+    <value>Debit Card</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Дефолт</value>
+  </data>
+  <data name="EGACreditBalance" xml:space="preserve">
+    <value>EGA Credit Balance</value>
+  </data>
+  <data name="EGACredits" xml:space="preserve">
+    <value>EGA Credits</value>
+  </data>
+  <data name="EWallets" xml:space="preserve">
+    <value>E-Wallets</value>
+  </data>
+  <data name="Expiry" xml:space="preserve">
+    <value>Срок действия</value>
+  </data>
+  <data name="FastPay" xml:space="preserve">
+    <value>FastPay</value>
+  </data>
+  <data name="HaveCouponcode" xml:space="preserve">
+    <value>У вас есть код купона? Введите сюда Затем нажмите клавишу Enter</value>
+  </data>
+  <data name="InsufficientCreditsBalance" xml:space="preserve">
+    <value>Недостаточный баланс кредитов EGA</value>
+  </data>
+  <data name="InvalidPaymentMethod" xml:space="preserve">
+    <value>Неверный способ оплаты</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>Предметы</value>
+  </data>
+  <data name="Mastercard" xml:space="preserve">
+    <value>Mastercard</value>
+  </data>
+  <data name="NotSelected" xml:space="preserve">
+    <value>Не выбран</value>
+  </data>
+  <data name="OnlinePayment" xml:space="preserve">
+    <value>Онлайн платеж</value>
+  </data>
+  <data name="Operation" xml:space="preserve">
+    <value>Операция</value>
+  </data>
+  <data name="OrderHistory" xml:space="preserve">
+    <value>История заказов</value>
+  </data>
+  <data name="OrderNo" xml:space="preserve">
+    <value>№ заказа.</value>
+  </data>
+  <data name="PaidAmount" xml:space="preserve">
+    <value>Выплаченная сумма</value>
+  </data>
+  <data name="Payment" xml:space="preserve">
+    <value>Оплата</value>
+  </data>
+  <data name="PaymentFailed" xml:space="preserve">
+    <value>Платеж не прошел. Повторите попытку или используйте другой способ оплаты.</value>
+  </data>
+  <data name="PaymentInformation" xml:space="preserve">
+    <value>Платежная информация</value>
+  </data>
+  <data name="PaymentMessageOne" xml:space="preserve">
+    <value>Продолжая, я подтверждаю, что прочитал и согласен с условиями EGADM.COM</value>
+  </data>
+  <data name="PaymentNotSuccessful" xml:space="preserve">
+    <value>Платеж не прошел</value>
+  </data>
+  <data name="PaymentSummary" xml:space="preserve">
+    <value>Сводка платежа</value>
+  </data>
+  <data name="PaymentType" xml:space="preserve">
+    <value>Способ оплаты</value>
+  </data>
+  <data name="PaymentWasSuccessful" xml:space="preserve">
+    <value>Оплата прошла успешно</value>
+  </data>
+  <data name="PayNow" xml:space="preserve">
+    <value>Заплатить сейчас</value>
+  </data>
+  <data name="PayPal" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="PayWith" xml:space="preserve">
+    <value>Оплатить с</value>
+  </data>
+  <data name="PayWithCredits" xml:space="preserve">
+    <value>Оплата кредитами EGA</value>
+  </data>
+  <data name="PleaseSelectCurrencyType" xml:space="preserve">
+    <value>Пожалуйста, выберите тип валюты</value>
+  </data>
+  <data name="PrepaidCardGiftCard" xml:space="preserve">
+    <value>Prepaid Card / Gift Card</value>
+  </data>
+  <data name="PrivacyPolicy" xml:space="preserve">
+    <value>Политика конфиденциальности</value>
+  </data>
+  <data name="ProcessingFee" xml:space="preserve">
+    <value>Разовая комиссия</value>
+  </data>
+  <data name="Productspurchased" xml:space="preserve">
+    <value>Сводка вашей покупки</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>См. Детали вашей покупки</value>
+  </data>
+  <data name="PurchaseSummary" xml:space="preserve">
+    <value>Сводка покупки</value>
+  </data>
+  <data name="SelectItem" xml:space="preserve">
+    <value>--Выбрать--</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Положение дел</value>
+  </data>
+  <data name="Stripe" xml:space="preserve">
+    <value>Stripe</value>
+  </data>
+  <data name="TermsOfUse" xml:space="preserve">
+    <value>Условия эксплуатации</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Общий</value>
+  </data>
+  <data name="TotalPay" xml:space="preserve">
+    <value>Общая оплата</value>
+  </data>
+  <data name="TransactionId" xml:space="preserve">
+    <value>ID транзакции</value>
+  </data>
+  <data name="USDTERC20" xml:space="preserve">
+    <value>USDT-ERC20</value>
+  </data>
+  <data name="USDTTRC20" xml:space="preserve">
+    <value>USDT-TRC20</value>
+  </data>
+  <data name="ViewAllDeals" xml:space="preserve">
+    <value>Посмотреть все предложения</value>
+  </data>
+  <data name="Visa" xml:space="preserve">
+    <value>Visa</value>
+  </data>
+  <data name="WaitingPaymentMessage" xml:space="preserve">
+    <value>Ждем вашего платежа. Как только мы получим ваш платеж, ваш заказ будет отмечен как оплаченный.</value>
+  </data>
+  <data name="WalletCode" xml:space="preserve">
+    <value>Код кошелька</value>
+  </data>
+  <data name="WebMoney" xml:space="preserve">
+    <value>Webmoney (USD)</value>
+  </data>
+  <data name="YanaPayment" xml:space="preserve">
+    <value>Яна Платежный Шлюз</value>
+  </data>
+  <data name="YourBalance" xml:space="preserve">
+    <value>Ваш текущий баланс EGA Credits {0}</value>
+  </data>
+  <data name="YourOrderCurrentlyEmpty" xml:space="preserve">
+    <value>Ваша покупка в настоящее время пуста</value>
+  </data>
+  <data name="YourPaymentSummary" xml:space="preserve">
+    <value>Сводка вашего платежа</value>
+  </data>
+  <data name="ZainCash" xml:space="preserve">
+    <value>Zain Cash</value>
+  </data>
+</root>

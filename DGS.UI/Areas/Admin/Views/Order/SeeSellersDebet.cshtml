@@ -1,0 +1,19 @@
+﻿
+@{
+    Layout = null;
+}
+
+<div id="seeSellersDebetSection"></div>
+
+<script>
+    $(document).ready(function () {
+        loadSellresDebetList();
+    });
+
+    function loadSellresDebetList() {
+        var url = `/Admin/Order/GetSellersDebet`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#seeSellersDebetSection").html(data);
+        }, "#seeSellersDebetSection");
+    }
+</script>

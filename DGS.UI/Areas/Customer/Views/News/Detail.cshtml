@@ -1,0 +1,35 @@
+﻿@model ShowNewestNewsViewModel
+
+@{
+    Layout = null;
+}
+
+<style>
+    #postBody p, span {
+        text-align: justify !important;
+        font-weight: normal;
+        line-height: 28px !important;
+        font-family: Poppins !important;
+        white-space: normal !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: none !important;
+    }
+</style>
+
+<div class="form-group row my-2" id="postBody">
+    <div class="col-md-12">
+        <label class="col-form-label text-muted text-left col-lg-12 col-sm-12">@Model.Title</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Html.Raw(Model.Message)</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-12">
+        <label class="col-form-label text-muted text-left col-lg-12 col-sm-12">At @Model.CreatedDate.ToShortDateString()</label>
+    </div>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@DGS.Resource.Resource.Admin.BaseResource.Close</button>
+</div>

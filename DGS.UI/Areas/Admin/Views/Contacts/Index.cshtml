@@ -1,0 +1,33 @@
+﻿@{
+    ViewData["Title"] = "Index";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<ContactsViewModelList>("contactsGrid",gridTitle:CompanyResource.ContactsTitle, initiateGrid: false,showAddButton:false, showDelete:true, showEdit:false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        Agrin2.View.Search("#contactsGrid", "initiateContactsGrid");
+    })
+
+    function contactsDetail(id) {
+        Agrin2.View.LoadModal("/Admin/Contacts/Detail/" + id, '@Html.Raw(CompanyResource.ContactsDetail)', "contactsDetailModal");
+    }
+
+    $(function () {
+        initiateContactsGrid();
+    })
+
+    function initiateContactsGrid(data) {
+        if (data) {
+            contactsGrid.filterParameters = data;
+        }
+        else {
+            contactsGrid.filterParameters = "";
+        }
+        contactsGrid.isGetAndInitiateTogether = true;
+        contactsGrid.PageNumber = 1;
+        contactsGrid.InitialAndGetCountTogether();
+    }
+</script>

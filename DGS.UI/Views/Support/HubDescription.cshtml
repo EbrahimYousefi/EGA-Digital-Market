@@ -1,0 +1,173 @@
+﻿@model HubDescriptionViewModel
+
+@{
+    var currentCulture = _entityHelper.GetCurrentCulture();
+    ViewData["Title"] = Model.EnglishTitle;
+        ViewData["Description"] = HttpUtility.HtmlDecode(_entityHelper.RemoveHTMLTags(Model.EnglishDescription)).Trim();
+}
+
+@if (currentCulture == "en" && !string.IsNullOrEmpty(Model.EnglishDescription))
+{
+    <div class="content">
+        <div class="new-checkout pt-5 container">
+            <h1 class="checkout-title">
+                @Model.EnglishTitle
+            </h1>
+            <div class="checkout-upsell-container"></div>
+            <div class="checkout-main-area-container">
+                <div class="side-container other-page-section">
+                    <div class="basket-summary new-basket">
+                        <h6 style="text-align:justify">
+                            @Html.Raw(Model.EnglishDescription)
+                        </h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+else if (currentCulture == "ar" && !string.IsNullOrEmpty(Model.ArabicDescription))
+{
+    <div class="content">
+        <div class="new-checkout pt-5 container">
+            <h1 class="checkout-title">
+                @Model.ArabicTitle
+            </h1>
+            <div class="checkout-upsell-container"></div>
+            <div class="checkout-main-area-container">
+                <div class="side-container other-page-section">
+                    <div class="basket-summary new-basket">
+                        <h6 style="text-align:justify">
+                            @Html.Raw(Model.ArabicDescription)
+                        </h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+else if (currentCulture == "ar" && string.IsNullOrEmpty(Model.ArabicDescription) && !string.IsNullOrEmpty(Model.EnglishDescription))
+{
+    <div class="content">
+        <div class="new-checkout pt-5 container">
+            <h1 class="checkout-title">
+                @Model.EnglishTitle
+            </h1>
+            <div class="checkout-upsell-container"></div>
+            <div class="checkout-main-area-container">
+                <div class="side-container other-page-section">
+                    <div class="basket-summary new-basket">
+                        <h6 style="text-align:justify">
+                            @Html.Raw(Model.EnglishDescription)
+                        </h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+else if (currentCulture == "ku" && !string.IsNullOrEmpty(Model.KurdishDescription))
+{
+    <div class="content">
+        <div class="new-checkout pt-5 container">
+            <h1 class="checkout-title">
+                @Model.KurdishTitle
+            </h1>
+            <div class="checkout-upsell-container"></div>
+            <div class="checkout-main-area-container">
+                <div class="side-container other-page-section">
+                    <div class="basket-summary new-basket">
+                        <h6 style="text-align:justify">
+                            @Html.Raw(Model.KurdishDescription)
+                        </h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+else if (currentCulture == "ku" && string.IsNullOrEmpty(Model.KurdishDescription) && !string.IsNullOrEmpty(Model.EnglishDescription))
+{
+    <div class="content">
+        <div class="new-checkout pt-5 container">
+            <h1 class="checkout-title">
+                @Model.EnglishTitle
+            </h1>
+            <div class="checkout-upsell-container"></div>
+            <div class="checkout-main-area-container">
+                <div class="side-container other-page-section">
+                    <div class="basket-summary new-basket">
+                        <h6 style="text-align:justify">
+                            @Html.Raw(Model.EnglishDescription)
+                        </h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+else if (currentCulture == "ru" && !string.IsNullOrEmpty(Model.RussianDescription))
+{
+    <div class="content">
+        <div class="new-checkout pt-5 container">
+            <h1 class="checkout-title">
+                @Model.RussianTitle
+            </h1>
+            <div class="checkout-upsell-container"></div>
+            <div class="checkout-main-area-container">
+                <div class="side-container other-page-section">
+                    <div class="basket-summary new-basket">
+                        <h6 style="text-align:justify">
+                            @Html.Raw(Model.RussianDescription)
+                        </h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+else if (currentCulture == "ru" && string.IsNullOrEmpty(Model.RussianDescription) && !string.IsNullOrEmpty(Model.EnglishDescription))
+{
+    <div class="content">
+        <div class="new-checkout pt-5 container">
+            <h1 class="checkout-title">
+                @Model.EnglishTitle
+            </h1>
+            <div class="checkout-upsell-container"></div>
+            <div class="checkout-main-area-container">
+                <div class="side-container other-page-section">
+                    <div class="basket-summary new-basket">
+                        <h6 style="text-align:justify">
+                            @Html.Raw(Model.EnglishDescription)
+                        </h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+else
+{
+    <div class="new-checkout pt-5  mb-5 container">
+        <h1 class="checkout-title">
+            @Model.EnglishTitle
+        </h1>
+        <div class="checkout-upsell-container"></div>
+        <div class="checkout-main-area-container">
+            <div class="side-container other-page-section">
+                <div class="basket-summary new-basket">
+                    <h6 style="text-align:center">
+                        @BaseResource.NoItemeToDisplay
+                    </h6>
+                </div>
+            </div>
+        </div>
+    </div>
+}

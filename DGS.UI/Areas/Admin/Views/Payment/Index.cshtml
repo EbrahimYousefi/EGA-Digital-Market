@@ -1,0 +1,105 @@
+﻿@{
+    ViewData["Title"] = "Index";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@{ var paymentGridUrl = Url.Action("List", "Payment");}
+@(Html.Agrin2().Grid<PaymentViewModelList>("paymentGrid", url: paymentGridUrl, gridTitle:PaymentResource.PaymentTitle, initiateGrid: false,showEdit:false,showDelete:false,showAddButton:false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        Agrin2.View.Search("#paymentGrid", "initiatePaymentGrid");
+        addSearchButton();
+        bindRelaodPaymentGrid();
+    })
+
+    function customerInformation(id) {
+        Agrin2.View.LoadModal("/Admin/Payment/CustomerInformation/" + id, '@Html.Raw(PaymentResource.CustomerInformation)', "customerInformationModal");
+    }
+
+    $(function () {
+        initiatePaymentGrid();
+    })
+
+    function initiatePaymentGrid(data) {
+        if (data) {
+            paymentGrid.Url = `@(paymentGridUrl)?textSearch=${data}`;
+        }
+        else {
+            paymentGrid.Url = '@(paymentGridUrl)';
+        }
+        paymentGrid.isGetAndInitiateTogether = true;
+        paymentGrid.PageNumber = 1;
+        paymentGrid.InitialAndGetCountTogether();
+    }
+
+    function addSearchButton() {
+        var button = document.createElement("button");
+        button.innerHTML = "<i class='fas fa-search'></i>";
+        button.className += 'btn btn-primary font-weight-bolder';
+        button.style.marginLeft = '10px';
+        var paymentGrid = document.getElementsByClassName("card-toolbar")[0];
+        paymentGrid.appendChild(button);
+        button.addEventListener("click", function () {
+            Agrin2.View.LoadModal("/Admin/Payment/Filter", '@Html.Raw(PaymentResource.AdvancedSearch)', "filterPaymentModal");
+        });
+    }
+
+    function afterPaymentFilter(data) {
+        if (data) {
+            Agrin2.View.CloseModal("filterPaymentModal");
+            paymentGrid.filterParameters = data.result;
+        }
+        else {
+            paymentGrid.filterParameters = "";
+        }
+        paymentGrid.isGetAndInitiateTogether = true;
+        paymentGrid.PageNumber = 1;
+        paymentGrid.InitialAndGetCountTogether();
+    }
+
+    function bindRelaodPaymentGrid() {
+        $(document).keypress(function (event) {
+            var keycode = (event.keyCode ? event.keyCode : event.which);
+            if (keycode == '13') {
+                paymentGrid.filterParameters = "";
+                paymentGrid.isGetAndInitiateTogether = true;
+                paymentGrid.PageNumber = 1;
+                paymentGrid.InitialAndGetCountTogether();
+            }
+        });
+    }
+
+    function changePaymentToPaid(id) {
+        var postUrl = `/Admin/Payment/GetPaymentOrderItem`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    var newPostUrl = `/Admin/Payment/ChangePaymentToPaid`;
+                    var callBack =
+                        function (newData) {
+                            if (newData.success) {
+                                Agrin2.Notification.Success(newData.message);
+                                paymentGrid.InitialAndGetCountTogether();
+                            }
+                            else {
+                                Agrin2.Notification.Error(newData.message);
+                            }
+                        }
+
+                    Agrin2.AjaxManager.GeneralRequestWithConfirm(
+                        newPostUrl, callBack, { 'paymentId': id },
+                        "Form - Add Item", "body", "json",
+                        `@(@DGS.Resource.Resource.Admin.BaseResource.MarkAsPaidConfirmMessage) ${data.result}?`,
+                        "#d33", '@DGS.Resource.Resource.Admin.BaseResource.Yes', "warning");
+
+                    return false;
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { 'paymentId': id }, "Form - Add Item", "body", "json");
+
+        return false;
+    }
+</script>

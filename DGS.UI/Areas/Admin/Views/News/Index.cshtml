@@ -1,0 +1,51 @@
+﻿@{
+    ViewData["Title"] = "Index";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<NewsViewModelList>("newsGrid",gridTitle:BlogResource.NewsTitle, initiateGrid: false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        bindAddNewsDialog();
+        Agrin2.View.Search("#newsGrid","initiateNewsGrid");
+    })
+
+    function bindAddNewsDialog() {
+        $("#newsGrid").find("[name='btnNewRecord']").click(function () {
+            Agrin2.View.LoadModal("/Admin/News/Create", '@Html.Raw(BlogResource.NewNews)', "updateNewsModal");
+        });
+    }
+
+    function loadEditNewsDialog(id) {
+        Agrin2.View.LoadModal("/Admin/News/Edit/" + id, '@Html.Raw(BlogResource.EditNews)', "updateNewsModal");
+    }
+
+    function afterSaveNews(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("updateNewsModal");
+            newsGrid.InitialAndGetCountTogether();
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    $(function () {
+        initiateNewsGrid();
+    })
+
+    function initiateNewsGrid(data) {
+        if (data) {
+            newsGrid.filterParameters = data;
+        }
+        else {
+            newsGrid.filterParameters = "";
+        }
+        newsGrid.isGetAndInitiateTogether = true;
+        newsGrid.PageNumber = 1;
+        newsGrid.InitialAndGetCountTogether();
+    }
+</script>

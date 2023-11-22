@@ -1,0 +1,320 @@
+﻿
+@{
+    var currentCulture = _entityHelper.GetCurrentCulture();
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NWJM8KHH0J"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-NWJM8KHH0J');
+    </script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <meta name="description" content="@ViewData["Description"]" />
+    <meta property="og:title" content="@ViewData["Title"]" />
+    <meta property="og:description" content="@ViewData["Description"]" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://egadm.com/" />
+    <meta property="og:site_name" content="EGA Digital Market" />
+    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="expires" content="0">
+
+    <title>@ViewData["Title"]</title>
+
+    <script src="~/lib/jquery/dist/jquery.min.js?@version"></script>
+    <script src="~/js/contentLayout.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="~/css/plugins.bundle.css?@version" />
+    <link rel="stylesheet" href="~/css/bootstrap-reboot.min.css?@version" />
+    <link rel="stylesheet" href="~/css/bootstrap-grid.min.css?@version" />
+    <link rel="stylesheet" href="~/css/owl.carousel.min.css?@version" />
+    <link rel="stylesheet" href="~/css/magnific-popup.css?@version" />
+    <link rel="stylesheet" href="~/css/nouislider.min.css?@version" />
+    <link rel="stylesheet" href="~/css/jquery.mCustomScrollbar.min.css?@version" />
+    <link rel="stylesheet" href="~/css/paymentfont.min.css?@version" />
+    <link rel="stylesheet" href="~/css/font-awesome.min.css?@version" />
+    <link rel="stylesheet" href="~/css/main.css?@version" />
+    <link rel="stylesheet" href="~/css/navigation.css?@version" />
+    <link rel="stylesheet" href="~/css/component.css?@version" />
+    <link rel="stylesheet" href="~/css/splide.min.css?@version" />
+    <link rel="stylesheet" href="~/css/style.css?@version" />
+    <link rel="stylesheet" href="~/css/custom/custom.css?@version" />
+
+    <link href="~/css/loading/preloader.css?@version" rel="stylesheet" />
+
+    <link rel="icon" type="image/png" href="~/icon/favicon-32x32.png" sizes="32x32">
+    <link rel="apple-touch-icon" href="~/icon/favicon-32x32.png">
+
+</head>
+
+<body id="body_Section" class="">
+
+    <nav class="navbar navbar-expand-md ts-main-menu">
+        <div class="w-100">
+            <div class="nav-container top-navbar container">
+                <div class="logo-container">
+                    <div class="navbar-brand bg-dark-logo-show" style="display:none">
+                        <a aria-label="dgs" class="nav-link" href="/" style="background-image: url(/image/brand/ega-logo-light.png); background-repeat: no-repeat; background-position: center; background-size: cover;"></a>
+                    </div>
+                    <div class="navbar-brand bg-dight-logo-show" style="display:block">
+                        <a aria-label="dgs" class="nav-link" href="/" style="background-image: url(/image/brand/ega-logo-dark.png); background-repeat: no-repeat; background-position: center; background-size: cover;"></a>
+                    </div>
+                    <div class="tablet-search">
+                        <div class="mobile-search-btn-container mobile-cart-items">
+                            <a class="d-flex align-items-center nav-link">
+                                <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16 fa-lg" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"> <path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"></path></svg>
+                            </a>
+                        </div>
+                        <div class="mobile-cart-items mobile-account-toggler">
+                            <a aria-haspopup="true" href="#" class="nav-cart-btn d-flex align-items-center" aria-expanded="false">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="mr-1 fa-w-16 fa-fw" viewBox="0 0 24 24" version="1.1"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><polygon points="0 0 24 0 24 24 0 24"></polygon><path fill="currentColor" d="M12,11 C9.790861,11 8,9.209139 8,7 C8,4.790861 9.790861,3 12,3 C14.209139,3 16,4.790861 16,7 C16,9.209139 14.209139,11 12,11 Z" fill-rule="nonzero" opacity="0.3"></path><path fill="currentColor" d="M3.00065168,20.1992055 C3.38825852,15.4265159 7.26191235,13 11.9833413,13 C16.7712164,13 20.7048837,15.2931929 20.9979143,20.2 C21.0095879,20.3954741 20.9979143,21 20.2466999,21 C16.541124,21 11.0347247,21 3.72750223,21 C3.47671215,21 2.97953825,20.45918 3.00065168,20.1992055 Z" fill-rule="nonzero"></path></g></svg>
+                            </a>
+                        </div>
+                        <div class="d-flex header__content">
+                            <button type="button" class="header__menu mobile-menu-toggler"></button>
+                            <a class="text-right mobile-nav-button d-flex align-items-center nav-link">
+                                <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="bars" class="svg-inline--fa fa-bars fa-w-14 fa-lg" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M16 132h416c8.837 0 16-7.163 16-16V76c0-8.837-7.163-16-16-16H16C7.163 60 0 67.163 0 76v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16z"></path></svg>
+                            </a>
+                            <div class="mobile-nav" id="navbar-side"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-none d-lg-block autosearch-nav navbar-nav">
+                    <div class="autosearch">
+                        <div class="input-group">
+                            <input type="text" class="form-control autosearch-form" autocomplete="off" id="basicAutoComplete" placeholder="@DGS.Resource.Resource.BaseResource.YourSearchHere" title="@DGS.Resource.Resource.BaseResource.YourSearchHere" />
+                            <div class="input-group-append">
+                                <button class="btn p-0 border-0">
+                                    <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" color="#ccc"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="userIsLoginedSection"></div>
+            </div>
+            <div class="nav-container top-navbar container mobile-search-div" id="tablet-search-section" style="display:none">
+                <div class="tablet-search">
+                    <div class="d-md-flex w-100">
+                        <div class="autosearch">
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="basicAutoCompleteMobile" placeholder="@DGS.Resource.Resource.BaseResource.YourSearchHere" autocomplete="off" title="@DGS.Resource.Resource.BaseResource.YourSearchHere" />
+                                <div class="input-group-append">
+                                    <button class="btn p-0 border-0">
+                                        <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" color="#ccc"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"></path></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="w-100 nav-line d-none d-lg-block"></div>
+            <div id="showMenuSection"></div>
+        </div>
+    </nav>
+
+    <div id="menuContent" style="overflow:visible;">
+        @RenderBody()
+    </div>
+
+    <div class="desktop-button-container">
+        <div class="d-flex w-100">
+            <button id="back-top-btn" type="button" class="back-to-top-btn w-100 btn btn-secondary">@DGS.Resource.Resource.BaseResource.BackToTop</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="footer__navs">
+                        <div class="footer__nav footer__nav--1">
+                            <div class="footer__title"><span>EGADM</span></div>
+
+                            <nav class="footer__list">
+                                <a href="/about">@DGS.Resource.Resource.EndUser.BaseResource.AboutUs</a>
+                                <a href="/our-community">@DGS.Resource.Resource.EndUser.BaseResource.OurCommunity</a>
+                                <a href="/news">@DGS.Resource.Resource.EndUser.BaseResource.News</a>
+                                <a href="/contacts">@DGS.Resource.Resource.EndUser.BaseResource.Contacts</a>
+                            </nav>
+                        </div>
+
+                        <div class="footer__nav footer__nav--1">
+                            <div class="footer__title"><span>@DGS.Resource.Resource.EndUser.BaseResource.Help</span></div>
+
+                            <nav class="footer__list">
+                                <a href="/support">@DGS.Resource.Resource.EndUser.BaseResource.SupportHub</a>
+                                <a href="/terms">@DGS.Resource.Resource.EndUser.BaseResource.TermsConditions</a>
+                                <a href="/privacy-and-Cookies">@DGS.Resource.Resource.EndUser.BaseResource.PrivacyCookies</a>
+                            </nav>
+
+                        </div>
+                        <div class="footer__nav footer__nav--2">
+                            <div class="footer__title"><span>@DGS.Resource.Resource.BaseResource.ConnectWithUs</span></div>
+                            <div class="footer__contacts" id="socialLinkSection">
+                            </div>
+                        </div>
+                        <div class="footer__nav footer__nav--2 mb-4">
+                            <div class="footer__title"><span>@DGS.Resource.Resource.EndUser.BaseResource.InstalltheDGSapp.ToUpper()</span></div>
+
+                            <div class="dgs-apps footer-apps">
+                                <p>@DGS.Resource.Resource.BaseResource.GetGreatDeals</p>
+
+                                <ul>
+                                    <li class="d-inline mr-2">
+                                        <img src="~/image/store/app-store-coming-soon.png" alt="EGADM.COM IOS App" style="width: 120px">
+                                    </li>
+                                    <li class="d-inline">
+                                        <img src="~/image/store/google-play-coming-soon.png" alt="EGADM.COM Android App" style="width: 120px">
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <section class="ways-to-pay">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="footer-ways-to-pay">
+                        <div class="links-title-container">
+                            <div class="title-container">@DGS.Resource.Resource.BaseResource.AcceptedPaymentMethods</div>
+                            <div class="payment-images-container">
+                                <div class="payment-img-column">
+                                    <div class="payment-img"><img loading="lazy" alt="visa" src="~/image/payments/fastpay.png" class="visa w-100 platform-icon-img" /></div>
+                                </div>
+                                <div class="payment-img-column">
+                                    <div class="payment-img"><img loading="lazy" alt="zaincash" src="~/image/payments/zaincash.png" class="paypal w-100 platform-icon-img" /></div>
+                                </div>
+                                <div class="payment-img-column">
+                                    <div class="payment-img"><img loading="lazy" alt="visa" src="~/image/payments/webmoney.png" class="visa w-100 platform-icon-img" /></div>
+                                </div>
+                                <div class="payment-img-column">
+                                    <div class="payment-img"><img loading="lazy" alt="mastercard" src="~/image/payments/mastercard.svg" class="mastercard w-100 platform-icon-img" /></div>
+                                </div>
+
+                                <div class="payment-img-column">
+                                    <div class="payment-img"><img loading="lazy" alt="visa" src="~/image/payments/visa.svg" class="visa w-100 platform-icon-img" /></div>
+                                </div>
+                                <div class="payment-img-column">
+                                    <div class="payment-img"><img loading="lazy" alt="visa" src="~/image/payments/bitcoin.jpg" class="visa w-100 platform-icon-img" /></div>
+                                </div>
+                                <div class="payment-img-column">
+                                    <div class="payment-img"><img loading="lazy" alt="visa" src="~/image/payments/tether.png" class="visa w-100 platform-icon-img" /></div>
+                                </div>
+                                <div class="pl-2">@DGS.Resource.Resource.EndUser.BaseResource.PaymentMuchMore</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="termsConditions text-center p-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <p class="mb-0" style="font-size:13px; font-weight: bold">
+                        <span style="color:#777">@DGS.Resource.Resource.BaseResource.UseOfThisWebSite</span>
+                        <a href="/terms" title="Terms and Conditions" style="color:inherit">
+                            <strong>@DGS.Resource.Resource.EndUser.BaseResource.TermsConditions</strong>
+                        </a>
+                        <span style="color:#777">@DGS.Resource.Resource.EndUser.BaseResource.And</span>
+                        <a href="/privacy-and-Cookies" title="Privacy policy" style="color:inherit">
+                            <strong>@DGS.Resource.Resource.EndUser.BaseResource.PrivacyCookies</strong>
+                        </a>
+                        <span style="color:#777">. @DGS.Resource.Resource.BaseResource.AllCopyrights</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="mobile-menu-overlay"></div>
+
+    <div class="mobile-menu-container mobile-nav">
+        <div class="mobile-menu-wrapper">
+            <div class="navbar-side-item first-item p-0 px-2">
+                <span class="mobile-cart-items">
+                    <a class="nav-cart-btn d-flex align-items-center" aria-label="Cart" href="@(Url.Action("Index", "Cart"))">
+                        <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="shopping-cart" class="svg-inline--fa fa-shopping-cart fa-w-18 fa-fw mr-1 shop-and-wish-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"> <path class="shop-and-wish-icon" fill="currentColor" d="M528.12 301.319l47.273-208C578.806 78.301 567.391 64 551.99 64H159.208l-9.166-44.81C147.758 8.021 137.93 0 126.529 0H24C10.745 0 0 10.745 0 24v16c0 13.255 10.745 24 24 24h69.883l70.248 343.435C147.325 417.1 136 435.222 136 456c0 30.928 25.072 56 56 56s56-25.072 56-56c0-15.674-6.447-29.835-16.824-40h209.647C430.447 426.165 424 440.326 424 456c0 30.928 25.072 56 56 56s56-25.072 56-56c0-22.172-12.888-41.332-31.579-50.405l5.517-24.276c3.413-15.018-8.002-29.319-23.403-29.319H218.117l-6.545-32h293.145c11.206 0 20.92-7.754 23.403-18.681z"></path></svg>
+                        <span class="nav-badge nav-badge-0 cartNotificationCount">0</span>
+                    </a>
+                </span>
+                <span class="mobile-cart-items">
+                    <a class="nav-wishlist-btn" aria-label="Wishlist" href="@(Url.Action("Index", "Favorite"))">
+                        <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="heart" class="svg-inline--fa fa-heart fa-w-16 fa-fw shop-and-wish-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"> <path class="shop-and-wish-icon" fill="currentColor" d="M462.3 62.6C407.5 15.9 326 24.3 275.7 76.2L256 96.5l-19.7-20.3C186.1 24.3 104.5 15.9 49.7 62.6c-62.8 53.6-66.1 149.8-9.9 207.9l193.5 199.8c12.5 12.9 32.8 12.9 45.3 0l193.5-199.8c56.3-58.1 53-154.3-9.8-207.9z"></path></svg>
+                        <span style="margin-left:5px;" class="nav-badge nav-badge-0 favoriteNotificationCount">0</span>
+                    </a>
+                </span>
+                <a class="text-right align-self-center nav-link mobile-menu-close">
+                    <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="bars" class="svg-inline--fa fa-bars fa-w-14 fa-lg" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M16 132h416c8.837 0 16-7.163 16-16V76c0-8.837-7.163-16-16-16H16C7.163 60 0 67.163 0 76v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16z"></path></svg>
+                </a>
+            </div>
+            <div class="tab-content">
+                <div class="tab-pane fade show active" id="mobile-menu-tab" role="tabpanel" aria-labelledby="mobile-menu-link">
+                    <nav class="mobile-nav">
+                        <div id="showMenuMobileSection"></div>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="userIsLoginedMobileSection"></div>
+
+    <!-- JS -->
+    <script src="~/js/plugins.bundle.js?@version" defer></script>
+    <script src="~/js/bootstrap.bundle.min.js?@version" defer></script>
+    <script src="~/js/owl.carousel.min.js?@version" defer></script>
+    <script src="~/js/jquery.magnific-popup.min.js?@version" defer></script>
+    <script src="~/js/wNumb.js?@version" defer></script>
+    <script src="~/js/splide.min.js?@version" defer></script>
+    <script src="~/js/nouislider.min.js?@version" defer></script>
+    <script src="~/js/jquery.mousewheel.min.js?@version" defer></script>
+    <script src="~/js/jquery.mCustomScrollbar.min.js?@version" defer></script>
+    <script src="~/js/main.js?@version" async></script>
+    <script src="~/js/lazyload.min.js?@version" defer></script>
+    <script src="~/js/rocket-loader.min.js?@version" data-cf-settings="4159891906efa0142024ef06-|49" defer></script>
+    <script src="~/js/app.js?@version" defer></script>
+    <script src="~/js/AjaxManager.js?@version" defer></script>
+    <script src="~/js/loading/jquery.preloader.js?@version" defer></script>
+    <script src="https://unpkg.com/@@aspnet/signalr@@1.0.2/dist/browser/signalr.js" integrity="sha384-gjN8HGdgW45EWYHOqrWrZ8XHLv1zKBralQ9UU94n//6MvoCdsF3NJrBt9FssrFK3" crossorigin="anonymous" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.22.2/moment.min.js" integrity="sha256-CutOzxCRucUsn6C6TcEYsauvvYilEniTXldPa6/wu0k=" crossorigin="anonymous" defer></script>
+    <script src="~/js/signalR/userHub.js?@version" defer></script>
+
+    <script async defer src="https://www.google.com/recaptcha/api.js?hl=en&render=explicit"></script>
+
+    @*@if (currentCulture == "en")
+        {
+            <script async src="https://www.google.com/recaptcha/api.js?hl=en"></script>
+        }
+        else if (currentCulture == "ru")
+        {
+            <script async src="https://www.google.com/recaptcha/api.js?hl=ru"></script>
+        }
+        else
+        {
+            <script async src="https://www.google.com/recaptcha/api.js?hl=en"></script>
+        }*@
+</body>
+
+</html>

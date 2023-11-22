@@ -1,0 +1,390 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+		<xsd:element name="root" msdata:IsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="metadata">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" />
+							</xsd:sequence>
+							<xsd:attribute name="name" use="required" type="xsd:string" />
+							<xsd:attribute name="type" type="xsd:string" />
+							<xsd:attribute name="mimetype" type="xsd:string" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="assembly">
+						<xsd:complexType>
+							<xsd:attribute name="alias" type="xsd:string" />
+							<xsd:attribute name="name" type="xsd:string" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="AcceptAlert" xml:space="preserve">
+    <value>تم طلب هذا المنتج من قبل البائع. هل تقبل به؟</value>
+  </data>
+	<data name="AcceptButton" xml:space="preserve">
+    <value>قبول</value>
+  </data>
+	<data name="AcceptConfirmYesButton" xml:space="preserve">
+    <value>نعم ، اقبلها!</value>
+  </data>
+	<data name="AcceptProductConfirmMessage" xml:space="preserve">
+    <value>هل ترغب في قبول هذا المنتج؟</value>
+  </data>
+	<data name="AddProductCategoryPreorder" xml:space="preserve">
+    <value>إضافة فئة المنتج - طلب مسبق</value>
+  </data>
+	<data name="AddProductDescription" xml:space="preserve">
+    <value>أضف وصف المنتج</value>
+  </data>
+	<data name="AddProductImages" xml:space="preserve">
+    <value>أضف صور المنتج</value>
+  </data>
+	<data name="AddProductTag" xml:space="preserve">
+    <value>أضف علامة المنتج</value>
+  </data>
+	<data name="AddProductTitle" xml:space="preserve">
+    <value>أضف عنوان المنتج</value>
+  </data>
+	<data name="AddSystemRequirement" xml:space="preserve">
+    <value>إضافة متطلبات النظام</value>
+  </data>
+	<data name="AddTextWarning" xml:space="preserve">
+    <value>رسالة تحذير</value>
+  </data>
+	<data name="AdvancedSearch" xml:space="preserve">
+    <value>البحث المتقدم</value>
+  </data>
+	<data name="ArabicDescription" xml:space="preserve">
+    <value>الوصف العربي</value>
+  </data>
+	<data name="ArabicTitle" xml:space="preserve">
+    <value>عنوان عربي</value>
+  </data>
+	<data name="Attachments" xml:space="preserve">
+    <value>معرض الصور</value>
+  </data>
+	<data name="AvailableOn" xml:space="preserve">
+    <value>متاح على</value>
+  </data>
+	<data name="Categories" xml:space="preserve">
+    <value>التصنيفات</value>
+  </data>
+	<data name="CategoriesRestrictions" xml:space="preserve">
+    <value>تعيين قيود الفئات</value>
+  </data>
+	<data name="CategoryEnglishTitle" xml:space="preserve">
+    <value>عنوان الفئة</value>
+  </data>
+	<data name="CategoryId" xml:space="preserve">
+    <value>اختر تصنيف</value>
+  </data>
+	<data name="Countries" xml:space="preserve">
+    <value>بلدان</value>
+  </data>
+	<data name="CountriesRestrictions" xml:space="preserve">
+    <value>تعيين قيود البلدان</value>
+  </data>
+	<data name="Date" xml:space="preserve">
+    <value>تاريخ الافراج عنه</value>
+  </data>
+	<data name="DefaultImage" xml:space="preserve">
+    <value>صورة الغلاف</value>
+  </data>
+	<data name="Detail" xml:space="preserve">
+    <value>رأي</value>
+  </data>
+	<data name="Developer" xml:space="preserve">
+    <value>مطور</value>
+  </data>
+	<data name="EditProduct" xml:space="preserve">
+    <value>تحرير المنتج</value>
+  </data>
+	<data name="EditShowProductCatgory" xml:space="preserve">
+    <value>تحرير عرض المنتج Catgory</value>
+  </data>
+	<data name="Enable" xml:space="preserve">
+    <value>مفعل وغير مفعل</value>
+  </data>
+	<data name="EnglishDescription" xml:space="preserve">
+    <value>وصف اللغة الإنجليزية</value>
+  </data>
+	<data name="EnglishTitle" xml:space="preserve">
+    <value>العنوان باللغة الإنجليزية</value>
+  </data>
+	<data name="EnglishTitleRequired" xml:space="preserve">
+    <value>مطلوب عنوان باللغة الإنجليزية</value>
+  </data>
+	<data name="EnterReleaseDate" xml:space="preserve">
+    <value>الرجاء إدخال تاريخ الإصدار</value>
+  </data>
+	<data name="FromCreateDate" xml:space="preserve">
+    <value>من تاريخ الإنشاء</value>
+  </data>
+	<data name="InvalidDate" xml:space="preserve">
+    <value>يجب أن يكون تاريخ الإصدار قبل اليوم</value>
+  </data>
+	<data name="IsPreorder" xml:space="preserve">
+    <value>هل هو طلب مسبق؟</value>
+  </data>
+	<data name="KurdishDescription" xml:space="preserve">
+    <value>الوصف الكردي</value>
+  </data>
+	<data name="KurdishTitle" xml:space="preserve">
+    <value>العنوان الكردي</value>
+  </data>
+	<data name="Languages" xml:space="preserve">
+    <value>اللغات</value>
+  </data>
+	<data name="LinuxSystemRequirement" xml:space="preserve">
+    <value>متطلبات نظام Linux</value>
+  </data>
+	<data name="MacSystemRequirement" xml:space="preserve">
+    <value>متطلبات نظام Mac</value>
+  </data>
+	<data name="NewProduct" xml:space="preserve">
+    <value>منتج جديد</value>
+  </data>
+	<data name="NewShowProductCatgory" xml:space="preserve">
+    <value>أضف عرض المنتج Catgory</value>
+  </data>
+	<data name="Platforms" xml:space="preserve">
+    <value>المنصات</value>
+  </data>
+	<data name="ProdcutWithdrawalTime" xml:space="preserve">
+    <value>وقت الانسحاب</value>
+  </data>
+	<data name="ProductDeletedSuccessfully" xml:space="preserve">
+    <value>تم حذف المنتج بنجاح</value>
+  </data>
+	<data name="ProductDeleteFailed" xml:space="preserve">
+    <value>لا يمكنك حذف هذا العنصر</value>
+  </data>
+	<data name="ProductEditedSuccessfully" xml:space="preserve">
+    <value>تم تحرير المنتج بنجاح</value>
+  </data>
+	<data name="ProductEnglishTitle" xml:space="preserve">
+    <value>عنوان المنتج</value>
+  </data>
+	<data name="ProductProfitRange" xml:space="preserve">
+    <value>انظر نطاق الربح</value>
+  </data>
+	<data name="ProductSavedSuccessfully" xml:space="preserve">
+    <value>تم حفظ المنتج بنجاح</value>
+  </data>
+	<data name="ProductSetting" xml:space="preserve">
+    <value>إعداد المنتج</value>
+  </data>
+	<data name="ProductTitle" xml:space="preserve">
+    <value>قائمة المنتجات</value>
+  </data>
+	<data name="ProductType" xml:space="preserve">
+    <value>نوع المنتج</value>
+  </data>
+	<data name="ProfitRangeValue" xml:space="preserve">
+    <value>قيمة نطاق الربح</value>
+  </data>
+	<data name="Publisher" xml:space="preserve">
+    <value>الناشر</value>
+  </data>
+	<data name="RejectButton" xml:space="preserve">
+    <value>يرفض</value>
+  </data>
+	<data name="RejectConfirmYesButton" xml:space="preserve">
+    <value>v</value>
+  </data>
+	<data name="RejectNotPermission" xml:space="preserve">
+    <value>ليس لديك إذن بتحرير هذا المنتج لأنه تم رفضه من قبل المسؤول. يمكنك فقط حذفه أو إعادة إنشاء منتج جديد</value>
+  </data>
+	<data name="RejectProductConfirmMessage" xml:space="preserve">
+    <value>هل ترغب في رفض هذا المنتج؟</value>
+  </data>
+	<data name="ReleaseDate" xml:space="preserve">
+    <value>تاريخ الافراج عنه</value>
+  </data>
+	<data name="RussianDescription" xml:space="preserve">
+    <value>الوصف الروسي</value>
+  </data>
+	<data name="RussianTitle" xml:space="preserve">
+    <value>العنوان الروسي</value>
+  </data>
+	<data name="SalesNumber" xml:space="preserve">
+    <value>عدد المبيعات</value>
+  </data>
+	<data name="SelectAvailableOn" xml:space="preserve">
+    <value>حدد متاح في</value>
+  </data>
+	<data name="SelectCategories" xml:space="preserve">
+    <value>حدد الفئات</value>
+  </data>
+	<data name="SelectDeveloper" xml:space="preserve">
+    <value>حدد المطور</value>
+  </data>
+	<data name="SelectItem" xml:space="preserve">
+    <value>--يختار--</value>
+  </data>
+	<data name="SelectLanguages" xml:space="preserve">
+    <value>حدد اللغات</value>
+  </data>
+	<data name="SelectPlatform" xml:space="preserve">
+    <value>حدد منصة</value>
+  </data>
+	<data name="SelectProductType" xml:space="preserve">
+    <value>حدد نوع المنتج</value>
+  </data>
+	<data name="SellerEmail" xml:space="preserve">
+    <value>البريد الإلكتروني للبائع</value>
+  </data>
+	<data name="ShowFirstColumn" xml:space="preserve">
+    <value>تظهر في العمود الأول</value>
+  </data>
+	<data name="ShowProductCategoryDiffrentSelectedCategory" xml:space="preserve">
+    <value>لقد حددت بالفعل {0} فئة مختلفة لعرضها</value>
+  </data>
+	<data name="ShowProductCategoryMessage" xml:space="preserve">
+    <value>يُسمح لك فقط بتحديد ثلاث فئات مختلفة. على سبيل المثال ، إذا حددت بالفعل ثلاث فئات مختلفة ، فسيؤدي تحديد الفئة الرابعة تلقائيًا إلى حذف الفئة التي أضفتها سابقًا عن الفئات الأخرى. نظرًا لأنه يتم عرض ثلاث فئات مختلفة فقط على الشاشة الرئيسية.</value>
+  </data>
+	<data name="ShowProductCategoryViewOrderMessage" xml:space="preserve">
+    <value>في هذا القسم ، يتم تحديد ترتيب عرض الفئات في ثلاثة أعمدة مختلفة في الصفحة الرئيسية</value>
+  </data>
+	<data name="ShowProductCatgoryTitle" xml:space="preserve">
+    <value>إظهار قائمة فئة المنتج</value>
+  </data>
+	<data name="ShowSecondColumn" xml:space="preserve">
+    <value>تظهر في العمود الثاني</value>
+  </data>
+	<data name="ShowThirdColumn" xml:space="preserve">
+    <value>تظهر في العمود الثالث</value>
+  </data>
+	<data name="Status" xml:space="preserve">
+    <value>حالة</value>
+  </data>
+	<data name="SystemRequirement" xml:space="preserve">
+    <value>متطلبات نظام ويندوز</value>
+  </data>
+	<data name="TextWarningMessage" xml:space="preserve">
+    <value>رسالة تحذير</value>
+  </data>
+	<data name="TextWarningTitle" xml:space="preserve">
+    <value>عنوان التحذير</value>
+  </data>
+	<data name="ToCreateDate" xml:space="preserve">
+    <value>لإنشاء التاريخ</value>
+  </data>
+	<data name="TopProductList" xml:space="preserve">
+    <value>أعلى قائمة المنتجات</value>
+  </data>
+	<data name="ViewOrder" xml:space="preserve">
+    <value>مشاهدة الطلب</value>
+  </data>
+	<data name="WithdrawalTime" xml:space="preserve">
+    <value>ضبط وقت الانسحاب</value>
+  </data>
+	<data name="WithdrawalTimeMessage" xml:space="preserve">
+    <value>إذا قمت ببيع هذا المنتج بعد {0} يوم ، يمكنك سحب أرباحه</value>
+  </data>
+	<data name="WithdrawalTimeRange" xml:space="preserve">
+    <value>وقت السحب غير صالح</value>
+  </data>
+	<data name="YoutubeLink" xml:space="preserve">
+    <value>روابط يوتيوب</value>
+  </data>
+</root>

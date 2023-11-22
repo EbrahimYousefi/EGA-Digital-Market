@@ -1,0 +1,34 @@
+﻿@{
+    ViewData["Title"] = "Index";
+
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<SellerViewModelList>("userGrid", url: Url.Action("GetSellerList", "User"), gridTitle:UserResource.SellerTitle,showDelete:false,showEdit:false,showAddButton:false, initiateGrid: false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        Agrin2.View.Search("#userGrid", "initiateUserGrid");
+    })
+
+    function loadSellerDetailDialog(id) {
+        Agrin2.View.LoadModal("/Admin/User/SellerDetail/" + id, '@Html.Raw(UserResource.UserDetail)', "sellerDetailModal");
+    }
+
+    $(function () {
+        initiateUserGrid();
+    })
+
+    function initiateUserGrid(data) {
+        if (data) {
+            userGrid.filterParameters = data;
+        }
+        else {
+            userGrid.filterParameters = "";
+        }
+        userGrid.isGetAndInitiateTogether = true;
+        userGrid.PageNumber = 1;
+        userGrid.InitialAndGetCountTogether();
+    }
+</script>

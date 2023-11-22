@@ -1,0 +1,32 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+
+    if (Model != null && Model != Guid.Empty)
+    {
+        Layout = null;
+    }
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<SellerCommentViewModelList>("commentGrid", url: Url.Action("SellerList", "Comment", new { @productUserId = Model}), gridTitle:CommentResource.CommentTitle, initiateGrid: false,showEdit:false,showAddButton:false,showDelete:false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        Agrin2.View.Search("#commentGrid", "initiateCommentGrid");
+        initiateCommentGrid();
+    })
+
+    function initiateCommentGrid(data) {
+        if (data) {
+            commentGrid.filterParameters = data;
+        }
+        else {
+            commentGrid.filterParameters = "";
+        }
+        commentGrid.isGetAndInitiateTogether = true;
+        commentGrid.PageNumber = 1;
+        commentGrid.InitialAndGetCountTogether();
+    }
+</script>

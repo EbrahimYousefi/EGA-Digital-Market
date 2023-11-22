@@ -1,0 +1,84 @@
+﻿@model SupportHubViewModel
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<script src="~/js/summernote/summernote-ext-rtl.js?@version"></script>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id)
+    @Html.HiddenFor(model => model.Code)
+    @Html.HiddenFor(model => model.ParentId)
+    @Html.HiddenFor(model => model.EnglishTitle)
+    @Html.HiddenFor(model => model.ArabicTitle)
+    @Html.HiddenFor(model => model.KurdishTitle)
+
+    <div class="form-group row">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.EnglishTitle)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.EnglishTitle</span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.EnglishDescription)</label>
+        <div class="col-md-12">
+            <div class="typeahead">
+                @Html.TextAreaFor(model => model.EnglishDescription, new { @class = "form-control summernote", @dir = "ltr" })
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.KurdishDescription)</label>
+        <div class="col-md-12">
+            <div class="typeahead">
+                @Html.TextAreaFor(model => model.KurdishDescription, new { @class = "form-control summernote", @dir = "ltr" })
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ArabicDescription)</label>
+        <div class="col-md-12">
+            <div class="typeahead">
+                @Html.TextAreaFor(model => model.ArabicDescription, new { @class = "form-control summernote", @dir = "ltr" })
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.RussianDescription)</label>
+        <div class="col-md-12">
+            <div class="typeahead">
+                @Html.TextAreaFor(model => model.RussianDescription, new { @class = "form-control summernote", @dir = "ltr" })
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+        <button type="submit" data-submit="ajax" data-callback="afterSaveAddPageContent" id="btnSubmit" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+    </div>
+}
+
+<script>
+    $(document).ready(function () {
+        setSummernoteAttributes();
+    });
+
+    function setSummernoteAttributes() {
+        $('.summernote').summernote({
+            height: 300,
+            disableResizeEditor: true,
+            lineHeights: ['1.6'],
+            toolbar: [
+                ['style', ['bold', 'italic', 'underline', 'clear', 'color', 'fontsize', 'fullscreen', 'codeview', 'undo', 'redo', 'help']],
+                ['font', ['Lato', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans TC', 'Open Sans', 'sans-serif']],
+                ['fontsize', ['14px']],
+                ['para', ['ul', 'ol', 'paragraph', 'height']],
+                ['insert', ['link', 'picture', 'video', 'table', 'hr', 'ltr', 'rtl']],
+            ]
+        });
+
+        $('.summernote').summernote('justifyFull');
+    }
+</script>

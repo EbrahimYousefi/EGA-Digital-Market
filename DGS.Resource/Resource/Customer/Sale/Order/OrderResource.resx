@@ -1,0 +1,276 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Chat" xml:space="preserve">
+    <value>Chat</value>
+  </data>
+  <data name="Complain" xml:space="preserve">
+    <value>Complain</value>
+  </data>
+  <data name="ContactPerson" xml:space="preserve">
+    <value>Contact Seller</value>
+  </data>
+  <data name="CreatedDate" xml:space="preserve">
+    <value>Order Date</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>Currency</value>
+  </data>
+  <data name="DeleteFeedbackButton" xml:space="preserve">
+    <value>Delete Feedback</value>
+  </data>
+  <data name="DeliveryAddress" xml:space="preserve">
+    <value>Delivery Address</value>
+  </data>
+  <data name="DeliveryTime" xml:space="preserve">
+    <value>DeliveryTime</value>
+  </data>
+  <data name="Detail" xml:space="preserve">
+    <value>Detail</value>
+  </data>
+  <data name="EditFeedbackButton" xml:space="preserve">
+    <value>Edit Feedback</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Seller Email</value>
+  </data>
+  <data name="EnglishDescription" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Feedback" xml:space="preserve">
+    <value>Feedback</value>
+  </data>
+  <data name="InProgress" xml:space="preserve">
+    <value>In Progress</value>
+  </data>
+  <data name="InstructionsOfUse" xml:space="preserve">
+    <value>Instructions Of Use</value>
+  </data>
+  <data name="OrderCreditCardMessage" xml:space="preserve">
+    <value>The refund of purchase has been set to your bank card, it usually take 2-3 busines days. Incase of any further delays please contact your seller or administrators.</value>
+  </data>
+  <data name="OrderDetail" xml:space="preserve">
+    <value>Order Detail</value>
+  </data>
+  <data name="OrderNo" xml:space="preserve">
+    <value>Order No.</value>
+  </data>
+  <data name="OrderOrderNo" xml:space="preserve">
+    <value>Order No.</value>
+  </data>
+  <data name="OrderRefundWalletMessage" xml:space="preserve">
+    <value>The refund of purchase has been back to your wallet balance, it usually take 24 hour. Incase of any further delays please contact your seller or administrators.</value>
+  </data>
+  <data name="OrderTitle" xml:space="preserve">
+    <value>Order List</value>
+  </data>
+  <data name="PaidAmount" xml:space="preserve">
+    <value>Paid Amount</value>
+  </data>
+  <data name="PaymentMethodNumber" xml:space="preserve">
+    <value>Enter here</value>
+  </data>
+  <data name="PaymentStatus" xml:space="preserve">
+    <value>Payment Status</value>
+  </data>
+  <data name="PaymentType" xml:space="preserve">
+    <value>PaymentType</value>
+  </data>
+  <data name="ProductKey" xml:space="preserve">
+    <value>Product Key</value>
+  </data>
+  <data name="ProductUserTitle" xml:space="preserve">
+    <value>Product Title</value>
+  </data>
+  <data name="Purchase" xml:space="preserve">
+    <value>Purchase</value>
+  </data>
+  <data name="Purchasedetails" xml:space="preserve">
+    <value>Purchase Details</value>
+  </data>
+  <data name="Purchasedetailstext" xml:space="preserve">
+    <value>You should receive your order within the delivery time mentioned. The order will be delivered to the exact address/street that you have provided. Please make sure your phone number and details were put correctly. If your order was not delivered on the exact time, delivered by wrong, or you have entered wrong details, please contact the seller as soon as possible. Incase of no respond from the seller, contact the administrators.</value>
+  </data>
+  <data name="PurchaseDownloadLink" xml:space="preserve">
+    <value>Purchase Download Link</value>
+  </data>
+  <data name="PurchaseRefundMessageAsiaHawala" xml:space="preserve">
+    <value>The seller has refunded you. Please enter your AsiaHawala number to get the refund, then please click on submit.</value>
+  </data>
+  <data name="PurchaseRefundMessageCrediCard" xml:space="preserve">
+    <value>The refund of purchase has been set to your bank card, it usually take 2-3 busines days. Incase of any further delays please contact your seller or administrators.</value>
+  </data>
+  <data name="PurchaseRefundMessageFastPay" xml:space="preserve">
+    <value>The seller has refunded you. Please enter your FastPay number to get the refund, then please click on submit.</value>
+  </data>
+  <data name="PurchaseRefundMessageQi" xml:space="preserve">
+    <value>Please enter your last 4 digits of your bank card that you have used it to pay for this purchase, then click submit.</value>
+  </data>
+  <data name="PurchaseRefundMessageTRC02" xml:space="preserve">
+    <value>The seller has refunded you. Please enter your TRC20 Address to get the refund, then please click on submit.</value>
+  </data>
+  <data name="PurchaseRefundMessageWebMoney" xml:space="preserve">
+    <value>The seller has refunded you. Please enter your WMZ ID to get the refund, then please click on submit.</value>
+  </data>
+  <data name="PurchaseRefundMessageZainCach" xml:space="preserve">
+    <value>The seller has refunded you. Please enter your ZainCash number to get the refund, then please click on submit.</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+  <data name="RefundDetail" xml:space="preserve">
+    <value>Refund Detail</value>
+  </data>
+  <data name="RefundList" xml:space="preserve">
+    <value>Refund List</value>
+  </data>
+  <data name="RefundStatus" xml:space="preserve">
+    <value>Refund Status</value>
+  </data>
+  <data name="RefunsSubmitSuccessfully" xml:space="preserve">
+    <value>The refund request was successfully submitted</value>
+  </data>
+  <data name="RemainingPrice" xml:space="preserve">
+    <value>Remaining Amount</value>
+  </data>
+  <data name="SaveFeedbackButton" xml:space="preserve">
+    <value>Save Feedback</value>
+  </data>
+  <data name="TheCopied" xml:space="preserve">
+    <value>The text was copied</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Product Title</value>
+  </data>
+  <data name="VerifyAccount" xml:space="preserve">
+    <value>Account Status</value>
+  </data>
+  <data name="ViewContactInformation" xml:space="preserve">
+    <value>View contact information</value>
+  </data>
+  <data name="WebSite" xml:space="preserve">
+    <value>Seller WebSite</value>
+  </data>
+  <data name="YourFeedback" xml:space="preserve">
+    <value>Your Feedback</value>
+  </data>
+  <data name="YourPurchase" xml:space="preserve">
+    <value>Your Purchase</value>
+  </data>
+</root>

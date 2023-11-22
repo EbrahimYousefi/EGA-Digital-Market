@@ -1,0 +1,391 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+		<xsd:element name="root" msdata:IsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="metadata">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" />
+							</xsd:sequence>
+							<xsd:attribute name="name" use="required" type="xsd:string" />
+							<xsd:attribute name="type" type="xsd:string" />
+							<xsd:attribute name="mimetype" type="xsd:string" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="assembly">
+						<xsd:complexType>
+							<xsd:attribute name="alias" type="xsd:string" />
+							<xsd:attribute name="name" type="xsd:string" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="AcceptAlert" xml:space="preserve">
+    <value>ئەم بەرهەمە لەلایەن فرۆشیارەوە داواکراوە. ئایا قبوڵی دەکەیت؟</value>
+  </data>
+	<data name="AcceptButton" xml:space="preserve">
+    <value>ڕازیبوون</value>
+  </data>
+	<data name="AcceptConfirmYesButton" xml:space="preserve">
+    <value>بەڵێ، قبوڵی بکە!</value>
+  </data>
+	<data name="AcceptProductConfirmMessage" xml:space="preserve">
+    <value>دەتەوێت ئەم بەرهەمە قبوڵ بکەیت؟</value>
+  </data>
+	<data name="AddProductCategoryPreorder" xml:space="preserve">
+    <value>جۆری بەرهەم زیادبکە - Preorder</value>
+  </data>
+	<data name="AddProductDescription" xml:space="preserve">
+    <value>زیادکردنی وەسفی بەرهەم</value>
+  </data>
+	<data name="AddProductImages" xml:space="preserve">
+    <value>زیادکردنی وێنەکانی بەرهەم</value>
+  </data>
+	<data name="AddProductTag" xml:space="preserve">
+    <value>زیادکردنی تاگی بەرهەم</value>
+  </data>
+	<data name="AddProductTitle" xml:space="preserve">
+    <value>ناونیشانی بەرهەم زیاد بکە</value>
+  </data>
+	<data name="AddSystemRequirement" xml:space="preserve">
+    <value>زیادکردنی پێویستی سیستەم</value>
+  </data>
+	<data name="AddTextWarning" xml:space="preserve">
+    <value>نامەی ئاگادارکردنەوە</value>
+  </data>
+	<data name="AdvancedSearch" xml:space="preserve">
+    <value>گەڕانی پێشکەوتوو</value>
+  </data>
+	<data name="ArabicDescription" xml:space="preserve">
+    <value>وەسفی عەرەبی</value>
+  </data>
+	<data name="ArabicTitle" xml:space="preserve">
+    <value>ناونیشانی عەرەبی</value>
+  </data>
+	<data name="Attachments" xml:space="preserve">
+    <value>وێنەکانی گەلەری</value>
+  </data>
+	<data name="AvailableOn" xml:space="preserve">
+    <value>بەردەستە لە</value>
+  </data>
+	<data name="Categories" xml:space="preserve">
+    <value>ڕیزبەندیەکان</value>
+  </data>
+	<data name="CategoriesRestrictions" xml:space="preserve">
+    <value>دانانی سنوور بۆ ڕیزبەندیەکان</value>
+  </data>
+	<data name="CategoryEnglishTitle" xml:space="preserve">
+    <value>ناونیشانی ڕیزبەندی</value>
+  </data>
+	<data name="CategoryId" xml:space="preserve">
+    <value>ڕیزبەندیەک دیاری بکە</value>
+  </data>
+	<data name="Countries" xml:space="preserve">
+    <value>وڵاتەکان</value>
+  </data>
+	<data name="CountriesRestrictions" xml:space="preserve">
+    <value>سنورێک دابنێ بۆ وڵاتەکان</value>
+  </data>
+	<data name="Date" xml:space="preserve">
+    <value>بەرواری دەرچوون</value>
+  </data>
+	<data name="DefaultImage" xml:space="preserve">
+    <value>ڕەسمی پشتەوە</value>
+  </data>
+	<data name="Detail" xml:space="preserve">
+    <value>بینین</value>
+  </data>
+	<data name="Developer" xml:space="preserve">
+    <value>گەشەپێدەر</value>
+  </data>
+	<data name="EditProduct" xml:space="preserve">
+    <value>دەسکاری کردنی بەرهەم</value>
+  </data>
+	<data name="EditShowProductCatgory" xml:space="preserve">
+    <value>دەسکاری کردنی پشاندانی بەرهەمەکان ڕیزبەندی</value>
+  </data>
+	<data name="Enable" xml:space="preserve">
+    <value>چالاککردن/ناچالاککردن</value>
+  </data>
+	<data name="EnglishDescription" xml:space="preserve">
+    <value>وەسفی ئینگلیزی</value>
+  </data>
+	<data name="EnglishTitle" xml:space="preserve">
+    <value>ناونیشانی ئینگلیزی</value>
+  </data>
+	<data name="EnglishTitleRequired" xml:space="preserve">
+    <value>ناونیشانی ئینگلیزی پێویستە</value>
+  </data>
+	<data name="EnterReleaseDate" xml:space="preserve">
+    <value>تکایە بەرواری بڵاوکردنەوە تێبنووسە</value>
+  </data>
+	<data name="FromCreateDate" xml:space="preserve">
+    <value>لە دروستکردنی بەروار</value>
+  </data>
+	<data name="InvalidDate" xml:space="preserve">
+    <value>بەرواری بڵاوکردنەوە پێویستە زووتر بێت لە ئەمڕۆ</value>
+  </data>
+	<data name="IsPreorder" xml:space="preserve">
+    <value>ئایا پرێۆردەرە؟</value>
+  </data>
+	<data name="KurdishDescription" xml:space="preserve">
+    <value>وەسفی کورد</value>
+  </data>
+	<data name="KurdishTitle" xml:space="preserve">
+    <value>ناونیشانی کوردی</value>
+  </data>
+	<data name="Languages" xml:space="preserve">
+    <value>زمانەکان</value>
+  </data>
+	<data name="LinuxSystemRequirement" xml:space="preserve">
+    <value>پێداویستی سیستمی لینوکس</value>
+  </data>
+	<data name="MacSystemRequirement" xml:space="preserve">
+    <value>پێویستی سیستمی ماک</value>
+  </data>
+	<data name="NewProduct" xml:space="preserve">
+    <value>بەرهەمی نوێ</value>
+  </data>
+	<data name="NewShowProductCatgory" xml:space="preserve">
+    <value>زیادکردنی پشاندانی بەرهەم کاتگۆری</value>
+  </data>
+	<data name="Platforms" xml:space="preserve">
+    <value>پلاتفۆرمەکان
+</value>
+  </data>
+	<data name="ProdcutWithdrawalTime" xml:space="preserve">
+    <value>کاتی کشانەوە</value>
+  </data>
+	<data name="ProductDeletedSuccessfully" xml:space="preserve">
+    <value>بەرهەم بە سەرکەوتوویی سڕایەوە</value>
+  </data>
+	<data name="ProductDeleteFailed" xml:space="preserve">
+    <value>ناتوانیت ئەم ئایتمە بسڕیتەوە</value>
+  </data>
+	<data name="ProductEditedSuccessfully" xml:space="preserve">
+    <value>بەرهەمەکە بە سەرکەوتوویی دەسکاری کرا</value>
+  </data>
+	<data name="ProductEnglishTitle" xml:space="preserve">
+    <value>ناونیشانی بەرهەم</value>
+  </data>
+	<data name="ProductProfitRange" xml:space="preserve">
+    <value>بینینی مەودای قازانج</value>
+  </data>
+	<data name="ProductSavedSuccessfully" xml:space="preserve">
+    <value>بەرهەم بەسەرکەوتوویی پاشەکەوت کرا</value>
+  </data>
+	<data name="ProductSetting" xml:space="preserve">
+    <value>سێتینگی بەرهەم</value>
+  </data>
+	<data name="ProductTitle" xml:space="preserve">
+    <value>بەرهەمی تیتل</value>
+  </data>
+	<data name="ProductType" xml:space="preserve">
+    <value>جۆری بەرهەم</value>
+  </data>
+	<data name="ProfitRangeValue" xml:space="preserve">
+    <value>بەهای مەودای قازانج</value>
+  </data>
+	<data name="Publisher" xml:space="preserve">
+    <value>بڵاوکەرەوە</value>
+  </data>
+	<data name="RejectButton" xml:space="preserve">
+    <value>ڕەتکردنەوە</value>
+  </data>
+	<data name="RejectConfirmYesButton" xml:space="preserve">
+    <value>بەڵێ، ڕەتی بکەرەوە!</value>
+  </data>
+	<data name="RejectNotPermission" xml:space="preserve">
+    <value>تۆ مۆڵەتت نیە بۆ دەسکاری کردنی ئەم بەرهەمە لەبەرئەوەی لەلایەن بەڕێوەبەرەوە ڕەتکرایەوە. دەتوانیت تەنها بسڕیتەوە یان بەرهەمێکی نوێ دروست بکەیتەوە</value>
+  </data>
+	<data name="RejectProductConfirmMessage" xml:space="preserve">
+    <value>دەتەوێت ئەم بەرهەمە ڕەت بکەیتەوە؟</value>
+  </data>
+	<data name="ReleaseDate" xml:space="preserve">
+    <value>بەرواری بڵاوکردنەوە</value>
+  </data>
+	<data name="RussianDescription" xml:space="preserve">
+    <value>وەسفی ڕووسی</value>
+  </data>
+	<data name="RussianTitle" xml:space="preserve">
+    <value>ناونیشانی ڕووسی</value>
+  </data>
+	<data name="SalesNumber" xml:space="preserve">
+    <value>ژمارەی فرۆشەکان</value>
+  </data>
+	<data name="SelectAvailableOn" xml:space="preserve">
+    <value>هەڵبژاردنی بەردەست لەسەر</value>
+  </data>
+	<data name="SelectCategories" xml:space="preserve">
+    <value>ڕیزبەندیەکان  دیاریبکە</value>
+  </data>
+	<data name="SelectDeveloper" xml:space="preserve">
+    <value>گەشەپێدەر دیاریبکە</value>
+  </data>
+	<data name="SelectItem" xml:space="preserve">
+    <value>--دیاریبکە--</value>
+  </data>
+	<data name="SelectLanguages" xml:space="preserve">
+    <value>زمانەکان دیاریبکە</value>
+  </data>
+	<data name="SelectPlatform" xml:space="preserve">
+    <value>پلاتفۆڕمێک دیاریبکە</value>
+  </data>
+	<data name="SelectProductType" xml:space="preserve">
+    <value>جۆری بەرهەم دیاریبکە</value>
+  </data>
+	<data name="SellerEmail" xml:space="preserve">
+    <value>ئیمەیڵی فرۆشیار</value>
+  </data>
+	<data name="ShowFirstColumn" xml:space="preserve">
+    <value>نیشاندان لە یەکەم ئەستوون</value>
+  </data>
+	<data name="ShowProductCategoryDiffrentSelectedCategory" xml:space="preserve">
+    <value>تۆ پێشتر {0} جۆری جیاواز دیاریت کردووە بۆ پیشاندان</value>
+  </data>
+	<data name="ShowProductCategoryMessage" xml:space="preserve">
+    <value>تۆ تەنها ڕێپێدراویت بۆ دیاریکردنی سێ جۆری جیاواز. بۆ نمونە، ئەگەر تۆ پێشتر سێ جۆری جیاوازت هەڵبژاردووە، هەڵبژاردنی جۆری چوارەم بە شێوەیەکی ئۆتۆماتیکی ئەو جۆرەی کە پێشتر زیادت کردووە لە ئەوانی تر دەسڕێتەوە. چونکە تەنها سێ جۆری جیاواز لەسەر شاشەی ماڵەوە پیشان دەدرێن.</value>
+  </data>
+	<data name="ShowProductCategoryViewOrderMessage" xml:space="preserve">
+    <value>لەم بەشەدا ڕیزبەندی پیشاندان لەسێ ستوونی جیاواز لەسەر پەڕەی سەرەکی دیاریکراوە</value>
+  </data>
+	<data name="ShowProductCatgoryTitle" xml:space="preserve">
+    <value>لیستی ریزبەندی بەرهەم پیشان بدە</value>
+  </data>
+	<data name="ShowSecondColumn" xml:space="preserve">
+    <value>لە ستوونی دووەم پیشان بدە</value>
+  </data>
+	<data name="ShowThirdColumn" xml:space="preserve">
+    <value>نیشاندان لە ستوونی سێیەم</value>
+  </data>
+	<data name="Status" xml:space="preserve">
+    <value>دۆخ</value>
+  </data>
+	<data name="SystemRequirement" xml:space="preserve">
+    <value>پێویستی سیستمی Windows</value>
+  </data>
+	<data name="TextWarningMessage" xml:space="preserve">
+    <value>نامەی ئاگادارکردنەوە</value>
+  </data>
+	<data name="TextWarningTitle" xml:space="preserve">
+    <value>ناونیشانی ئاگادارکردنەوە</value>
+  </data>
+	<data name="ToCreateDate" xml:space="preserve">
+    <value>بۆ دروستکردنی بەروار</value>
+  </data>
+	<data name="TopProductList" xml:space="preserve">
+    <value>لیستی بەرهەمەکانی سەرەوە</value>
+  </data>
+	<data name="ViewOrder" xml:space="preserve">
+    <value>پیشاندانی داواکاری</value>
+  </data>
+	<data name="WithdrawalTime" xml:space="preserve">
+    <value>کاتی کشانەوە دابنێ</value>
+  </data>
+	<data name="WithdrawalTimeMessage" xml:space="preserve">
+    <value>ئەگەر دوای {0} ڕۆژ ئەم بەرهەمە بفرۆشیت دەتوانیت قازانجەکەی بکشێنیتەوە</value>
+  </data>
+	<data name="WithdrawalTimeRange" xml:space="preserve">
+    <value>کاتی کشانەوەی نادروست</value>
+  </data>
+	<data name="YoutubeLink" xml:space="preserve">
+    <value>لینکەکانی یوتوب</value>
+  </data>
+</root>

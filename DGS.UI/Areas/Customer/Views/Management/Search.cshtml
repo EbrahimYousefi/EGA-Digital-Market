@@ -1,0 +1,162 @@
+﻿@using DGS.Core.DomainModels.Setting
+@model UserType
+
+@{ 
+    Layout = null;
+}
+
+@if (Model == UserType.Seller)
+{
+    <div class="topbar-item" data-toggle="dropdown" data-offset="10px,0px">
+        <div class="btn btn-icon btn-clean btn-lg btn-dropdown mr-1">
+            <span class="svg-icon svg-icon-xl svg-icon-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                        <rect x="0" y="0" width="24" height="24" />
+                        <path d="M14.2928932,16.7071068 C13.9023689,16.3165825 13.9023689,15.6834175 14.2928932,15.2928932 C14.6834175,14.9023689 15.3165825,14.9023689 15.7071068,15.2928932 L19.7071068,19.2928932 C20.0976311,19.6834175 20.0976311,20.3165825 19.7071068,20.7071068 C19.3165825,21.0976311 18.6834175,21.0976311 18.2928932,20.7071068 L14.2928932,16.7071068 Z" fill="#000000" fill-rule="nonzero" opacity="0.3" />
+                        <path d="M11,16 C13.7614237,16 16,13.7614237 16,11 C16,8.23857625 13.7614237,6 11,6 C8.23857625,6 6,8.23857625 6,11 C6,13.7614237 8.23857625,16 11,16 Z M11,18 C7.13400675,18 4,14.8659932 4,11 C4,7.13400675 7.13400675,4 11,4 C14.8659932,4 18,7.13400675 18,11 C18,14.8659932 14.8659932,18 11,18 Z" fill="#000000" fill-rule="nonzero" />
+                    </g>
+                </svg>
+            </span>
+        </div>
+    </div>
+    <div class="dropdown-menu p-0 m-0 dropdown-menu-right dropdown-menu-anim-up dropdown-menu-lg">
+        <div class="quick-search quick-search-dropdown" id="kt_quick_search_dropdown">
+            <form method="get" class="quick-search-form">
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">
+                            <span class="svg-icon svg-icon-lg">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                        <rect x="0" y="0" width="24" height="24" />
+                                        <path d="M14.2928932,16.7071068 C13.9023689,16.3165825 13.9023689,15.6834175 14.2928932,15.2928932 C14.6834175,14.9023689 15.3165825,14.9023689 15.7071068,15.2928932 L19.7071068,19.2928932 C20.0976311,19.6834175 20.0976311,20.3165825 19.7071068,20.7071068 C19.3165825,21.0976311 18.6834175,21.0976311 18.2928932,20.7071068 L14.2928932,16.7071068 Z" fill="#000000" fill-rule="nonzero" opacity="0.3" />
+                                        <path d="M11,16 C13.7614237,16 16,13.7614237 16,11 C16,8.23857625 13.7614237,6 11,6 C8.23857625,6 6,8.23857625 6,11 C6,13.7614237 8.23857625,16 11,16 Z M11,18 C7.13400675,18 4,14.8659932 4,11 C4,7.13400675 7.13400675,4 11,4 C14.8659932,4 18,7.13400675 18,11 C18,14.8659932 14.8659932,18 11,18 Z" fill="#000000" fill-rule="nonzero" />
+                                    </g>
+                                </svg>
+                            </span>
+                        </span>
+                    </div>
+                    <input type="text" class="form-control" placeholder="@DGS.Resource.Resource.Admin.BaseResource.YourSearchHere" autocomplete="off" title="@DGS.Resource.Resource.Admin.BaseResource.YourSearchHere" id="basicAutoComplete" />
+                </div>
+            </form>
+            <div class="quick-search-wrapper scroll" data-scroll="true" data-height="325" data-mobile-height="200"></div>
+        </div>
+    </div>
+}
+
+<script>
+    $(document).ready(function () {
+        @if (Model == UserType.Seller)
+        {
+            <Text>
+                loadSerachList();
+            </Text>
+        }
+    });
+
+    function loadSerachList() {
+        var postUrl = `/Admin/Management/GetSearchList`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    autocomplete(document.getElementById("basicAutoComplete"), data.result);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, {}, "Form - Add Item", "none", "json");
+
+        return false;
+    }
+
+    function autocomplete(inp, arr) {
+        var currentFocus;
+        inp.addEventListener("input", function (e) {
+            var a, b, i, val = this.value;
+            closeAllLists();
+            if (!val) { return false; }
+            currentFocus = -1;
+            a = document.createElement("div");
+            a.setAttribute("id", this.id + "autocomplete-list");
+            a.setAttribute("class", "autocomplete-items");
+            this.parentNode.appendChild(a);
+            for (i = 0; i < arr.length; i++) {
+                if (arr[i].englishTitle.substr(0, val.length).toUpperCase() == val.toUpperCase()) {
+                    noRes = false;
+                    b = document.createElement("div");
+                    b.innerHTML = "<strong>" + arr[i].englishTitle.substr(0, val.length) + "</strong>";
+                    b.innerHTML += arr[i].englishTitle.substr(val.length);
+                    b.id = i;
+                    b.innerHTML += "<input type='hidden' value='" + arr[i].englishTitle + "' id='" + i + "'>";
+
+                    b.addEventListener("click", function (e) {
+                        inp.value = this.getElementsByTagName("input")[0].value;
+
+                        var url = arr[this.getElementsByTagName("input")[0].id].url;
+                        var modalSize = arr[this.getElementsByTagName("input")[0].id].modalSize;
+                        var modalId = arr[this.getElementsByTagName("input")[0].id].modalId;
+                        var modalTitle = arr[this.getElementsByTagName("input")[0].id].modalTitle;
+                        Agrin2.View.LoadModal(url, modalTitle, modalId, modalSize);
+
+                        closeAllLists();
+                    });
+                    a.appendChild(b);
+                }
+            }
+        });
+
+        inp.addEventListener("keydown", function (e) {
+            var x = document.getElementById(this.id + "autocomplete-list");
+            if (x) x = x.getElementsByTagName("div");
+
+            if (e.keyCode == 40) {
+                currentFocus++;
+                addActive(x);
+            } else if (e.keyCode == 38) {
+                currentFocus--;
+                addActive(x);
+            } else if (e.keyCode == 13) {
+                e.preventDefault();
+                if (currentFocus > -1) {
+                    if (x) x[currentFocus].click();
+                }
+            }
+        });
+
+        function addActive(x) {
+            if (!x) return false;
+            removeActive(x);
+            if (currentFocus >= x.length) currentFocus = 0;
+            if (currentFocus < 0) currentFocus = (x.length - 1);
+            x[currentFocus].classList.add("autocomplete-active");
+            x[currentFocus].onclick = function () {
+                var url = arr[x[currentFocus].id].url;
+                var modalSize = arr[x[currentFocus].id].modalSize;
+                var modalId = arr[x[currentFocus].id].modalId;
+                var modalTitle = arr[x[currentFocus].id].modalTitle;
+
+                Agrin2.View.LoadModal(url, modalTitle, modalId, modalSize);
+            };
+        }
+
+        function removeActive(x) {
+            for (var i = 0; i < x.length; i++) {
+                x[i].classList.remove("autocomplete-active");
+            }
+        }
+
+        function closeAllLists(elmnt) {
+            var x = document.getElementsByClassName("autocomplete-items");
+            for (var i = 0; i < x.length; i++) {
+                if (elmnt != x[i] && elmnt != inp) {
+                    x[i].parentNode.removeChild(x[i]);
+                }
+            }
+        }
+
+        document.addEventListener("click", function (e) {
+            closeAllLists(e.target);
+        });
+    }
+</script>
+

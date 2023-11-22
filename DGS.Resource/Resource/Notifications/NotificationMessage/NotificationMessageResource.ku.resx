@@ -1,0 +1,273 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AcceptProductProductMessage" xml:space="preserve">
+    <value>Your product has been accepted. See its details by referring to the products section. You can now add products for sale on this product.</value>
+  </data>
+  <data name="AcceptProductTitle" xml:space="preserve">
+    <value>Your product - {0} - has been accepted</value>
+  </data>
+  <data name="AcceptProductUserMessage" xml:space="preserve">
+    <value>Your product has been accepted. See its details by referring to the your products section.</value>
+  </data>
+  <data name="AcceptProductUserTitle" xml:space="preserve">
+    <value>Your product - {0} - has been accepted</value>
+  </data>
+  <data name="AccountHasBeenRejectMessage" xml:space="preserve">
+    <value>Dear user, Sorry, your account verification request has been declined. Check your requirements again and reapply</value>
+  </data>
+  <data name="AccountHasBeenRejectTitle" xml:space="preserve">
+    <value>YOUR ACCOUNT VERIFICATION REQUEST HAS BEEN DECLINED</value>
+  </data>
+  <data name="AccountHasBeenVerifiedMessage" xml:space="preserve">
+    <value>Dear customer, your purchase (s) on hold. Please verify your identity to complete your purchase.</value>
+  </data>
+  <data name="AccountHasBeenVerifiedTitle" xml:space="preserve">
+    <value>CONGRATULATIONS YOUR ACCOUNT HAS BEEN VERIFIED</value>
+  </data>
+  <data name="AddEditTimeProductUserMessage" xml:space="preserve">
+    <value>Your product editing time has changed. Now you can edit this product by referring to the section related to your products</value>
+  </data>
+  <data name="AddEditTimeProductUserTitle" xml:space="preserve">
+    <value>Change the product - {0} - content editing time</value>
+  </data>
+  <data name="AdminAcceptWithdrawalMessage" xml:space="preserve">
+    <value>YOUR WITHDRAWAL BY WITHDRAWAL NUMBER {0}  HAS BEEN APPROVED</value>
+  </data>
+  <data name="AdminAcceptWithdrawalTitle" xml:space="preserve">
+    <value>YOUR WITHDRAWAL HAS BEEN APPROVED</value>
+  </data>
+  <data name="AdminConfitmRefundMessage" xml:space="preserve">
+    <value>Order by number {0} confirmed by the customer for refund.</value>
+  </data>
+  <data name="AdminConfitmRefundTitle" xml:space="preserve">
+    <value>Confirmation of refund request by order number: {0}</value>
+  </data>
+  <data name="AdminRejectWithdrawalTitle" xml:space="preserve">
+    <value>YOUR REQUEST HAS BEEN DECLINED</value>
+  </data>
+  <data name="BecomeSellerAcceptMessage" xml:space="preserve">
+    <value>Congratulations, your request has been approved. You are now able to start selling.</value>
+  </data>
+  <data name="BecomeSellerRejectMessage" xml:space="preserve">
+    <value>Your request to become a seller has been rejected. Please edit your information and resubmit your request</value>
+  </data>
+  <data name="BecomeSellerRejectTitle" xml:space="preserve">
+    <value>Rejecting the request to become a seller</value>
+  </data>
+  <data name="BecomSellerAcceptTitle" xml:space="preserve">
+    <value>Accepting the request to become a seller</value>
+  </data>
+  <data name="BecomSellerMesseage" xml:space="preserve">
+    <value>A request to become a seller has been received. Check, confirm or reject the request by going to the requests section</value>
+  </data>
+  <data name="ContactTitle" xml:space="preserve">
+    <value>New contact has been received</value>
+  </data>
+  <data name="CustomerAcceptReturnRequestMessage" xml:space="preserve">
+    <value>The refund of purchase by {0} order number has been set to your bank card, it usually take 2-3 business days. Incase of any further delays please contact your seller or administrators</value>
+  </data>
+  <data name="CustomerAcceptReturnRequestTitle" xml:space="preserve">
+    <value>Accept the refund request by order number: {0}</value>
+  </data>
+  <data name="CustomerRefundOrderMessage" xml:space="preserve">
+    <value>Purchase refund with order number {0} sent to you. Complete your payment information and submit your request by visiting the purchase section.</value>
+  </data>
+  <data name="CustomerRefundOrderTitle" xml:space="preserve">
+    <value>Refund to your order ({0}) has been placed, please enter details and wait until your order been confirmed.</value>
+  </data>
+  <data name="EditCommentsNotificationTitle" xml:space="preserve">
+    <value>Edit comment for product {0}</value>
+  </data>
+  <data name="Newmessage" xml:space="preserve">
+    <value>New message from {0}</value>
+  </data>
+  <data name="RefundRequestNotVerifiedUserMessage" xml:space="preserve">
+    <value>A refund request has been sent by an no verified user, with email "{0}". Approve this user's request for a refund by clicking the accept button or decline the request by clicking the reject button</value>
+  </data>
+  <data name="RefundRequestNotVerifiedUserTitle" xml:space="preserve">
+    <value>REFUND REQUEST BY NOT VERIFIED USER.</value>
+  </data>
+  <data name="RejectProductProductMessage" xml:space="preserve">
+    <value>Your product has been rejected. By referring to the products section, you can delete it and send a new request to create the product</value>
+  </data>
+  <data name="RejectProductTitle" xml:space="preserve">
+    <value>Your product - {0} - has been rejected.</value>
+  </data>
+  <data name="ReplyComment" xml:space="preserve">
+    <value>Reply Your Comment for product {0}</value>
+  </data>
+  <data name="RequestBecomeSellerTitle" xml:space="preserve">
+    <value>Request to become a seller</value>
+  </data>
+  <data name="RequestToAddEditTimeProductUserMessage" xml:space="preserve">
+    <value>A request to add content editing time of 24 hours has been sent to the product. To confirm this request, change the editing time for the seller by referring to the sellers products section</value>
+  </data>
+  <data name="RequestToAddEditTimeProductUserTitle" xml:space="preserve">
+    <value>Request to add product - {0} - editing time</value>
+  </data>
+  <data name="RequestToCreateaProductMessage" xml:space="preserve">
+    <value>A request has been made by the seller to create a new product. Confirm or reject it by referring to the section related to products</value>
+  </data>
+  <data name="RequestToCreateaProductUserMessage" xml:space="preserve">
+    <value>A request has been made by the seller to create a new product for sale. accept, reject or suspend it by referring to the section related to seller products</value>
+  </data>
+  <data name="RequestToCreateaProductUserTitle" xml:space="preserve">
+    <value>Request to create a product - {0} - for sale</value>
+  </data>
+  <data name="RequestToCreateProductTitle" xml:space="preserve">
+    <value>Request to create a product {0}</value>
+  </data>
+  <data name="RequestToEditProductUserMessage" xml:space="preserve">
+    <value>The request to accept the suspended goods for sale was sent by the seller. Accept or reject it by referring to the products section of the sellers.</value>
+  </data>
+  <data name="RequestToEditProductUserTitle" xml:space="preserve">
+    <value>Request for acceptance of suspended product - {0} - for sale</value>
+  </data>
+  <data name="RequestToVerificationAccountMessage" xml:space="preserve">
+    <value>A request for account verification was sent by user {0}</value>
+  </data>
+  <data name="RequestToVerificationAccountTitle" xml:space="preserve">
+    <value>Request to account verification</value>
+  </data>
+  <data name="SellerRefundProductMessage" xml:space="preserve">
+    <value>The product purchased from you was refunded with the order number {0}, refund fee cost : {1} {2}</value>
+  </data>
+  <data name="SellerRefundProductTitle" xml:space="preserve">
+    <value>Refund your product by order number: {0}</value>
+  </data>
+  <data name="SellerRequestWithdrawalMessage" xml:space="preserve">
+    <value>The request for withdrawal was registered with the number {0} with the amount {1}</value>
+  </data>
+  <data name="SellerRequestWithdrawalTitle" xml:space="preserve">
+    <value>Request for withdrawal by withdrawal number {0}</value>
+  </data>
+  <data name="SendCommentsNotificationTitle" xml:space="preserve">
+    <value>Comment for product {0}</value>
+  </data>
+  <data name="SuspendProductTitle" xml:space="preserve">
+    <value>Your product - {0} - has been suspend</value>
+  </data>
+  <data name="UserReceivedCoupnMessage" xml:space="preserve">
+    <value>You have been assigned a coupon. You can use it in the next purchase. See the details by referring to the coupons section. Coupon code {0} : Number of uses: {1} Expiry date: {2}</value>
+  </data>
+  <data name="UserReceivedCoupnTitle" xml:space="preserve">
+    <value>You have received a discount coupon</value>
+  </data>
+</root>

@@ -1,0 +1,182 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+}
+
+<style>
+    img.jsxverification {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .example .example-preview {
+        border: 2px solid #F3F6F9 !important;
+    }
+</style>
+
+<div class="content d-flex flex-column flex-column-fluid">
+    <div class="d-flex flex-column-fluid">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="flex-row-fluid col-xxl-12">
+                    <div class="card card-custom card-stretch">
+                        <div class="card-header py-3">
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="col-1">
+                                        <h3 class="card-title align-items-start flex-column">
+                                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="2.5em" height="2.5em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1024 1024"><path d="M896 1024H128q-53 0-90.5-37.5T0 896t37.5-90.5T128 768h320v-38q-84-16-138-68t-54-118q0-26 18.5-45t45-19t45.5 19t19 45t17.5 48t46.5 35V442q-84-16-138-68t-54-118t54-118t138-68v-6q0-26 18.5-45t45-19T557 19t19 45v6q84 16 138 68t54 118q0 27-19 45.5T703.5 320t-45-19t-18.5-45t-17.5-48t-46.5-35v185q84 16 138 68t54 118t-54 118t-138 68v38h320q53 0 90.5 37.5T1024 896t-37.5 90.5T896 1024zM448 173q-29 13-46.5 35T384 256t17.5 48t46.5 35V173zM191.5 832q-26.5 0-45 19T128 896.5t18.5 45t45 18.5t45.5-18.5t19-45t-19-45.5t-45.5-19zM640 544q0-26-17.5-48T576 461v166q29-13 46.5-35t17.5-48zm192 288H448q-27 0-45.5 19T384 896.5t18.5 45T448 960h384q26 0 45-18.5t19-45t-19-45.5t-45-19z" fill="#3699FF" /><rect x="0" y="0" width="1024" height="1024" fill="rgba(0, 0, 0, 0)" /></svg>
+                                        </h3>
+                                    </div>
+                                    <div class="col-11">
+                                        <div class="col-12">
+                                            <h3 class="card-title align-items-start flex-column">
+                                                <span class="card-label font-weight-bolder text-dark">
+                                                    @DGS.Resource.Resource.BaseResource.StartSelling
+                                                </span>
+                                            </h3>
+
+                                        </div>
+                                        <div class="col-12">
+                                            <span style="font-size:13px;" class="text-muted">
+                                                @DGS.Resource.Resource.BaseResource.StartSellingMesseage
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 mt-5">
+                                    <div class="example">
+                                        <div class="example-preview">
+                                            <div class="row">
+                                                <div style="text-align:center;" class="col-md-6">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="15em" height="15em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 448 512"><path d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0S96 57.3 96 128s57.3 128 128 128zm89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-74.2-60.2-134.4-134.4-134.4z" fill="#FFA500" /><rect x="0" y="0" width="448" height="512" fill="rgba(0, 0, 0, 0)" /></svg>
+                                                </div>
+                                                <div style="margin-top:55px;text-align:center" class="col-md-6">
+                                                    <strong class="card-label font-weight-bolder text-dark" style="font-size:20px;">
+                                                        @DGS.Resource.Resource.BaseResource.IndividualSeller
+                                                    </strong>
+                                                    <p class="card-label text-dark" style="text-align:center;">
+                                                        @DGS.Resource.Resource.BaseResource.ChooseNoCompany
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <p class="card-label font-weight-bolder text-dark" style="text-align:center">
+                                                <hr />
+                                            </p>
+                                            <p class="card-label text-dark mt-10" style="text-align:center;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="2em" height="2em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M10 15.586l-3.293-3.293l-1.414 1.414L10 18.414l9.707-9.707l-1.414-1.414z" fill="green" /><rect x="0" y="0" width="24" height="24" fill="rgba(0, 0, 0, 0)" /></svg>
+                                                @DGS.Resource.Resource.BaseResource.SellDigitalItem
+                                            </p>
+                                            <p class="card-label font-weight-bolder text-dark mt-23" style="text-align:center">
+                                                <button onclick="startIndividualVerification()" id="startIndividualVerificationButton" type="button" class="font-weight-bolder btn btn-outline-primary">
+                                                    @DGS.Resource.Resource.BaseResource.StartVerification
+                                                </button>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mt-5">
+                                    <div class="example">
+                                        <div class="example-preview">
+                                            <div class="row">
+                                                <div style="text-align:center" class="col-md-6">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="15em" height="15em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 448 512"><path d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0S96 57.3 96 128s57.3 128 128 128zm95.8 32.6L272 480l-32-136l32-56h-96l32 56l-32 136l-47.8-191.4C56.9 292 0 350.3 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-72.1-56.9-130.4-128.2-133.8z" fill="#3699FF" /><rect x="0" y="0" width="448" height="512" fill="rgba(0, 0, 0, 0)" /></svg>
+                                                </div>
+                                                <div style="margin-top:55px;text-align:center" class="col-md-6">
+                                                    <strong class="card-label font-weight-bolder text-dark" style="font-size:20px;">
+                                                        @DGS.Resource.Resource.BaseResource.BusinessSeller
+                                                    </strong>
+                                                    <p class="card-label text-dark" style="text-align:center;">
+                                                        @DGS.Resource.Resource.BaseResource.ChooseCompany
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <p class="card-label font-weight-bolder text-dark" style="text-align:center">
+                                                <hr />
+                                            </p>
+                                            <p class="card-label text-dark mt-10" style="text-align:center;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="2em" height="2em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M10 15.586l-3.293-3.293l-1.414 1.414L10 18.414l9.707-9.707l-1.414-1.414z" fill="green" /><rect x="0" y="0" width="24" height="24" fill="rgba(0, 0, 0, 0)" /></svg>
+                                                @DGS.Resource.Resource.BaseResource.SellDigitalItem
+                                            </p>
+                                            <p class="card-label text-dark mt-5" style="text-align:center;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="2em" height="2em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M10 15.586l-3.293-3.293l-1.414 1.414L10 18.414l9.707-9.707l-1.414-1.414z" fill="green" /><rect x="0" y="0" width="24" height="24" fill="rgba(0, 0, 0, 0)" /></svg>
+                                                @DGS.Resource.Resource.BaseResource.SellPhysicalItem
+                                            </p>
+                                            <p class="card-label font-weight-bolder text-dark mt-10" style="text-align:center">
+                                                <button onclick="startBusinessVerification()" type="button" id="startBusinessVerificationButton" class="font-weight-bolder btn btn-outline-primary">
+                                                    @DGS.Resource.Resource.BaseResource.StartVerification
+                                                </button>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function startIndividualVerification() {
+        Agrin2.View.LoadModal("/Customer/Management/IndividualSellerVerification", '@Html.Raw(DGS.Resource.Resource.BaseResource.IndividualSellerVerification)', "IndividualSellerVerificationnModal");
+    }
+
+    function startBusinessVerification() {
+        Agrin2.View.LoadModal("/Customer/Management/BusinessSellerVerification", '@Html.Raw(DGS.Resource.Resource.BaseResource.BusinessSellerVerification)', "businessSellerVerificationModal");
+    }
+
+    function afterIndividualSellerVerification(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("IndividualSellerVerificationnModal");
+            var buttonSubmit = document.getElementById("startBusinessVerificationButton");
+            buttonSubmit.disabled = true;
+            buttonSubmit.style.cursor = "not-allowed";
+            var buttonSubmit = document.getElementById("startIndividualVerificationButton");
+            buttonSubmit.disabled = true;
+            buttonSubmit.style.cursor = "not-allowed";
+            setTimeout(function () {
+                if (!data.error) {
+                    location.href = "/customer/dashboard";
+                }
+            }, 5000);
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function afterBusinssSellerVerification(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("businessSellerVerificationModal");
+            var buttonSubmit = document.getElementById("startBusinessVerificationButton");
+            buttonSubmit.disabled = true;
+            buttonSubmit.style.cursor = "not-allowed";
+            var buttonSubmit = document.getElementById("startIndividualVerificationButton");
+            buttonSubmit.disabled = true;
+            buttonSubmit.style.cursor = "not-allowed";
+            setTimeout(function () {
+                if (!data.error) {
+                    location.href = "/customer/dashboard";
+                }
+            }, 5000);
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function reloadSelleingPage() {
+        location.reload();
+    }
+</script>

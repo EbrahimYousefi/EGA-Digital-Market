@@ -1,0 +1,198 @@
+﻿@model IEnumerable<CustomerOrderItemViewModelList>
+@using DGS.Core.DomainModels.Sale
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+@if (Model.Any())
+{
+    foreach (var orderItem in Model)
+    {
+        string productTitle = Regex.Replace(orderItem.ProductUserProductEnglishTitle, @"[^\w\d]", "-").ToUpper();
+        productTitle = Regex.Replace(productTitle, @"\-+", "-");
+
+        <div class="order-item">
+            <div class="order-num">
+                <div class="ant-row-flex ant-row-flex-space-between ant-row-flex-middle">
+                    <div class="ant-col">
+                        <div class="order-num-detail">
+                            <div class="default"><span>@DGS.Resource.Resource.Admin.BaseResource.OrderNumber:</span></div>
+                            <div><strong>@orderItem.OrderItemNo</strong></div>
+                        </div>
+                        <div class="ant-divider ant-divider-vertical" role="separator"></div>
+                        <div class="order-num-detail">
+                            <div class="default"><span>@DGS.Resource.Resource.Admin.BaseResource.SellerName:</span></div>
+                            <a class="order-tit" style="cursor:pointer" href='@Url.Action("Store", "Products",new {Area = "" ,userName = orderItem.SellerUserName.ToLower()})'>
+                                <div>
+                                    <strong class="text-success">@orderItem.SellerUserName</strong>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="ant-col">
+                        <div class="order-status-wrap flex-container">
+                            <div class="order-status">
+                                <span class="ord-lab">@DGS.Resource.Resource.Admin.BaseResource.OrderStatus:</span>
+                                @if (orderItem.OrderStatus == OrderStatus.Paid)
+                                {
+                                    <div class="order-st success-st">
+                                        <span class="ord-st">@DGS.Resource.Resource.Admin.BaseResource.Success</span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width: 20px; height: 20px; margin-right: 5px; ">
+                                            <path fill="currentColor" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"></path>
+                                        </svg>
+                                    </div>
+                                }
+                                else if (orderItem.OrderStatus == OrderStatus.InPerson)
+                                {
+                                    <div class="order-st success-st">
+                                        <span class="ord-st">@DGS.Resource.Resource.Admin.BaseResource.CashDelivery</span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width: 20px; height: 20px; margin-right: 5px; ">
+                                            <path fill="currentColor" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"></path>
+                                        </svg>
+                                    </div>
+                                }
+                                else if (orderItem.OrderStatus == OrderStatus.Waiting)
+                                {
+                                    <div class="order-st waiting-st">
+                                        <span class="ord-st">@DGS.Resource.Resource.Admin.BaseResource.WaitingForPayment</span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width: 20px; height: 20px; margin-right: 5px; ">
+                                            <path fill="currentColor" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"></path>
+                                        </svg>
+                                    </div>
+                                }
+                                else if (orderItem.OrderStatus == OrderStatus.Refunded)
+                                {
+                                    <div class="order-st" style="color: #ffc107">
+                                        <span class="ord-st">@DGS.Resource.Resource.Admin.BaseResource.Refunded</span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width: 20px; height: 20px; margin-right: 5px; ">
+                                            <path fill="#ffc107" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"></path>
+                                        </svg>
+                                    </div>
+                                }
+                                else if (orderItem.OrderStatus == OrderStatus.Failed)
+                                {
+                                    <div class="order-st" style="color:#dc3545">
+                                        <span class="ord-st">@DGS.Resource.Resource.Admin.BaseResource.Failed</span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width: 20px; height: 20px; margin-right: 5px; ">
+                                            <path fill="#dc3545" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"></path>
+                                        </svg>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="order-detail">
+                <div class="ant-row-flex-wrap ant-row-flex ant-row-flex-top">
+                    <div class="ant-col ant-col-xs-12 ant-col-sm-12 ant-col-md-12 ant-col-lg-6">
+                        <div class="ant-row-flex">
+                            <div class="ant-col ant-col-xs-5 ant-col-sm-3">
+                                <div class="order-cover cover">
+                                    <div class="order-img image">
+                                        @if (orderItem.DefaultDocument != null)
+                                        {
+                                            <img height="140" width="104" alt="@orderItem.ProductUserProductEnglishTitle" src="@Context.Request.PathBase/File/Images/Product/@orderItem.ProductUserProductCode/Cover/@orderItem.DefaultDocument.FileName?@version" />
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ant-col ant-col-xs-7 ant-col-sm-9">
+                                <a class="order-tit" href='@Url.Action("Details", "Products",new {Area = "" , productCode = orderItem.ProductUserProductCode, productTitle = productTitle, store = "product"})' style="">
+                                    <div class="order-title">
+                                        <h3>@orderItem.ProductUserProductEnglishTitle</h3>
+                                        <div class="jsx-3672752175 platform">@orderItem.ProductPlatform</div>
+                                    </div>
+                                </a>
+                                @if ((orderItem.OrderStatus == OrderStatus.Paid || orderItem.OrderStatus == OrderStatus.InPerson) && (orderItem.IsVerified || orderItem.NeedToVerification == false))
+                                {
+                                    <div class="ord-detail-btn actions">
+                                        <button onclick="orderDetail('@(orderItem.Id)')" type="button" class="ant-btn ant-btn-primary ant-btn-background-ghost" style="margin-right: 12px; font-size: 12px; font-weight: 500;">@DGS.Resource.Resource.Admin.BaseResource.ViewDetails</button>
+                                    </div>
+                                    if (orderItem.IsNotSatisfy)
+                                    {
+                                        <div class="ord-detail-btn actions" id="@orderItem.Id-satisfyOrderItemBtn">
+                                            <button onclick="satisfyOrderItem('@(orderItem.Id)')" type="button" class="ant-btn ant-btn-danger ant-btn-background-ghost" style="margin-right: 12px; font-size: 12px; font-weight: 500;">@DGS.Resource.Resource.Admin.BaseResource.IReceivedThisOrder</button>
+                                        </div>
+                                    }
+                                }
+                                else if ((orderItem.OrderStatus == OrderStatus.Paid || orderItem.OrderStatus == OrderStatus.InPerson) && (orderItem.IsVerified == false && orderItem.NeedToVerification == true))
+                                {
+                                    <div class="ord-detail-btn actions">
+                                        <button onclick="verifyAccount()" type="button" class="btn btn-dark" style="margin-right: 12px; font-size: 12px; font-weight: 500;">@DGS.Resource.Resource.Admin.BaseResource.VerifyNow</button>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ant-col ant-col-xs-12 ant-col-sm-12 ant-col-md-12 ant-col-lg-6">
+                        <div class="more-detail">
+                            <div class="sell-details flex-container">
+                                <div class="sold-items undefined flex-item">
+                                    <div class="column">
+                                        <div class="default"><span>@DGS.Resource.Resource.Admin.BaseResource.Item:</span></div>
+                                        <div><span>@orderItem.Quantity</span></div>
+                                    </div>
+                                </div>
+                                <div class="purchase-date undefined flex-item">
+                                    <div class="column">
+                                        <div class="default"><span>@DGS.Resource.Resource.Admin.BaseResource.PurchaseDate:</span></div>
+                                        <div><span class="bold">@Convert.ToDateTime(orderItem.CreatedDate).ToString("dd MMMM yyyy")</span></div>
+                                    </div>
+                                </div>
+                                <div class="itemprice undefined flex-item">
+                                    <div class="price">
+                                        <div class="totalPayment" style="font-weight: 700;">
+                                            <div class="totalpay-wrap">
+                                                <div class="priceWithLabel">
+                                                    <div class="jsx-170025548 medium">
+                                                        <span><strong>@orderItem.ProductPrice</strong></span>
+                                                        <sup><strong>@orderItem.ProductCurrency</strong></sup>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="total" style="align-self: flex-end; margin: auto 0px 0px; text-align: right;">
+                                <div class="ant-divider ant-divider-horizontal" role="separator" style="margin: 4px 0px;"></div>
+                                <div class="totalPayment">
+                                    <div class="totalpay-wrap">
+                                        <div class="priceWithLabel">
+                                            <div class="priceLabel">@DGS.Resource.Resource.Admin.BaseResource.TotalPayment:</div>
+                                            <div class="large">
+                                                <span><strong>@orderItem.PaidAmount</strong></span>
+                                                <sup><strong>@orderItem.Currency</strong></sup>
+                                            </div>
+                                        </div>
+                                        <div class="priceWithLabel">
+                                            <div class="priceLabel">@DGS.Resource.Resource.Admin.BaseResource.RemainingAmount:</div>
+                                            <div class="large">
+                                                <span><strong>@orderItem.RemainingPrice</strong></span>
+                                                <sup><strong>@orderItem.Currency</strong></sup>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="jsx-2015808516 vat">@DGS.Resource.Resource.Admin.BaseResource.PriceIncludesApplicable</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}
+
+else
+{
+    <div class="orderItemList">
+        <div class="order-num" style=" padding: 25px;background: #FFF;">
+            <h5 class="text-muted mt-5 mb-5 text-center">@DGS.Resource.Resource.Admin.BaseResource.NoOrderList.ToUpper()</h5>
+        </div>
+    </div>
+}

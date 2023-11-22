@@ -1,0 +1,184 @@
+﻿@model RoomViewModel
+
+@{
+    ViewData["Title"] = "Index";
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<script src="https://unpkg.com/@@aspnet/signalr@@1.0.2/dist/browser/signalr.js" integrity="sha384-gjN8HGdgW45EWYHOqrWrZ8XHLv1zKBralQ9UU94n//6MvoCdsF3NJrBt9FssrFK3" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.22.2/moment.min.js" integrity="sha256-CutOzxCRucUsn6C6TcEYsauvvYilEniTXldPa6/wu0k=" crossorigin="anonymous"></script>
+<script src="~/js/signalR/sellerChat.js?@version"></script>
+<script src="~/js/signalR/sellerAdministrationChat.js?@version"></script>
+
+<div class="content d-flex flex-column flex-column-fluid">
+    <div class="d-flex flex-column-fluid">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="flex-row-fluid col-xxl-12">
+                    <div class="card card-custom card-stretch">
+                        <div class="card-header py-3">
+                            <div class="card-toolbar">
+                                <ul class="nav nav-tabs nav-bold nav-tabs-line">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" data-toggle="tab" href="#tab_pane_12">
+                                            <span class="nav-text">@DGS.Resource.Resource.Admin.BaseResource.Buyers</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item disabled" style="margin-right: 10px;">
+                                        <a class="nav-link" data-toggle="tab" href="#tab_pane_11">
+                                            <span class="nav-text">@DGS.Resource.Resource.Admin.BaseResource.Administration</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-body-container">
+                                <div class="tab-content">
+                                    <div class="tab-pane fade show active" id="tab_pane_12" role="tabpanel" aria-labelledby="tab_pane_12">
+                                        <div id="buyersChatListSection"></div>
+                                    </div>
+
+                                    <div class="tab-pane fade" id="tab_pane_11" role="tabpanel" aria-labelledby="tab_pane_11">
+                                        <div id="sellerAdministratorChatListSection"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        loadBuyersChatList();
+        loadSellerAdministrationChatList();
+
+        @if (Model.Id != null && Model.Id != Guid.Empty && Model.OrderItemId != null && Model.OrderItemId != Guid.Empty && Model.IsAdministration == false)
+        {
+            <Text>
+                window.history.pushState(null, "", "/Admin/Conversation/Index");
+                messageDetails('@(Model.OrderItemId)', '@(Model.Id)');
+            </Text>
+        }
+        else if (Model.Id != null && Model.Id != Guid.Empty && Model.OrderItemId != null && Model.OrderItemId != Guid.Empty && Model.IsAdministration == true)
+        {
+            <Text>
+                window.history.pushState(null, "", "/Admin/Conversation/Index");
+                sellerAdministratorMessageDetails('@(Model.Id)', '@(Model.Title)');
+            </Text>
+        }
+    });
+
+    function messageDetails(id, activeConversationId) {
+        updateMessageNew(activeConversationId);
+        setReadMessage(id, activeConversationId, false);
+        Agrin2.View.LoadModal("/Admin/Conversation/BuyerMessageDetails/" + id, '@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.ConversationMessages)', "buyerMessageDetailsModal", "xl");
+    }
+
+    function sellerAdministratorMessageDetails(id, title) {
+        updateMessageNew(id);
+        sellerAdministrationSetReadMessage(id, id, false);
+        Agrin2.View.LoadModal("/Admin/Conversation/SellerAdministratorMessageDetails/" + id, title, "sellerAdministratorMessageDetailsModal", "xl");
+    }
+
+    function loadBuyersChatList() {
+        var url = `/Admin/Conversation/BuyersChatList`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#buyersChatListSection").html(data);
+        }, "#buyersChatListSection");
+    }
+
+    function loadSellerAdministrationChatList() {
+        var url = `/Admin/Conversation/SellerAdministrationChatList`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#sellerAdministratorChatListSection").html(data);
+        }, "#sellerAdministratorChatListSection");
+    }
+
+    function refundCustmerOrder(id, e) {
+        var postUrl = "/Admin/Order/Refund";
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    e.disabled = true;
+                    e.style.cursor = "not-allowed";
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { id },
+            "Form - Add Item", "body", "json",
+            '@(OrderResource.RefundMessage)',
+            "#d33", '@(OrderResource.YesRefundButton)', "warning");
+
+        return false;
+    }
+
+    function updateMessageNew(activeConversationId) {
+        var messegaeCountSection = document.getElementById(activeConversationId);
+        if (messegaeCountSection != null) {
+            var countArr = null;
+
+            if (messegaeCountSection.childNodes.length <= 4) {
+                countArr = messegaeCountSection.childNodes[2].textContent.split("/");
+            }
+            else {
+                countArr = messegaeCountSection.childNodes[5].innerText.split("/");
+            }
+
+            var messageTotal = parseInt(countArr[0]);
+
+            var newMessageTotal = messageTotal;
+            var newMessageNew = 0;
+
+            var newInnerText = newMessageTotal + "/" + newMessageNew;
+
+            if (messegaeCountSection.childNodes.length <= 4) {
+                messegaeCountSection.childNodes[2].textContent = newInnerText;
+            }
+            else {
+                messegaeCountSection.childNodes[5].innerText = newInnerText;
+            }
+        }
+    }
+
+    function setReadMessage(roomId, activeConversationId, isUpdate) {
+        var postUrl = `/Admin/Conversation/UpdateReadMessage`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    if (isUpdate) {
+                        updateMessageNew(activeConversationId);
+                    }
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { 'id': roomId }, "Form - Add Item", "body", "json");
+
+        return false;
+    }
+
+    function sellerAdministrationSetReadMessage(roomId, activeConversationId, isUpdate) {
+        var postUrl = `/Admin/Conversation/SellerAdministrationUpdateReadMessage`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    if (isUpdate) {
+                        updateMessageNew(activeConversationId);
+                    }
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { 'id': roomId }, "Form - Add Item", "body", "json");
+
+        return false;
+    }
+</script>

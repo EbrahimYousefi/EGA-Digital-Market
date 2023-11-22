@@ -1,0 +1,21 @@
+﻿@model SetWithdrawalTimeViewModel
+
+@{
+    Layout = null;
+}
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id)
+
+    <div class="form-group row">
+        <label class="col-xl-3 col-lg-3">@Html.LabelFor(model => model.WithdrawalTime)</label>
+        <div class="col-lg-9 col-xl-9">
+            @Html.TextBoxFor(model => model.WithdrawalTime, new { @class = "form-control", @dir = "ltr", @placeholder = ProductResource.WithdrawalTime })
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+        <button type="submit" data-submit="ajax" data-callback="afterSetWithdrawalTime" id="btnSubmit" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+    </div>
+}

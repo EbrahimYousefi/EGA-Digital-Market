@@ -1,0 +1,23 @@
+﻿
+@{
+    Layout = null;
+}
+
+<div id="walletHistoryListSection"></div>
+
+<div class="modal-footer">
+    <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+</div>
+
+<script>
+    $(document).ready(function () {
+        loadWalletHistoryList();
+    });
+
+    function loadWalletHistoryList() {
+        var url = `/Customer/WalletUser/WalletHistory`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#walletHistoryListSection").html(data);
+        }, "#walletHistoryListSection");
+    }
+</script>

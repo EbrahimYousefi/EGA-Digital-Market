@@ -1,0 +1,27 @@
+﻿@model Guid
+
+@{
+    Layout = null;
+}
+
+<div id="sellerWithdrawalHistorySection"></div>
+
+<script>
+    $(document).ready(function () {
+
+        @if (Model != null && Model != Guid.Empty)
+        {
+            <text>
+                loadWithdrawalHistory();
+            </text>
+        }
+    });
+
+    function loadWithdrawalHistory() {
+        var sellerId = '@(Model)'
+        var url = `/Admin/WithdrawalHistory/Index?sellerId=${sellerId}`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#sellerWithdrawalHistorySection").html(data);
+        }, "#sellerWithdrawalHistorySection");
+    }
+</script>

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DGS.Core\DGS.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Agrin2">
+      <HintPath>..\..\..\..\1 - Files\3- Game Store File\Agrin2.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

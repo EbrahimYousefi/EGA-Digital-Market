@@ -1,0 +1,459 @@
+﻿@model ProductUserDetailViewModel
+@using DGS.Core.DomainModels.Setting
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<script src="~/js/app.js?@version"></script>
+<script src="~/js/AjaxManager.js?@version"></script>
+<script src="~/js/agrin2Grid.js?@version"></script>
+
+<style>
+    .historyscroll {
+        max-height: 300px;
+        overflow-y: auto;
+    }
+
+    .descriptionscroll {
+        max-height: 100px;
+        overflow-y: auto;
+    }
+
+    .keyscroll {
+        max-height: 150px;
+        overflow-y: auto;
+    }
+</style>
+
+@Html.HiddenFor(model => model.SellerProductUser.Id, new { @name = "ProductUserId" })
+
+<div class="row">
+    <div class="col-12">
+        <div class="card card-custom">
+            <div class="card-header card-header-tabs-line">
+                <div class="card-toolbar">
+                    <ul class="nav nav-tabs nav-bold nav-tabs-line">
+                        <li class="nav-item">
+                            <a class="nav-link active" data-toggle="tab" href="#tab_pane_11">
+                                <span class="nav-icon">
+                                    <i class="fas fa-bell"></i>
+                                </span>
+                                <span class="nav-text">@ProductUserDetailResource.ConfirmationStatus</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-toggle="tab" href="#tab_pane_12">
+                                <span class="nav-icon">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </span>
+                                <span class="nav-text">@ProductUserDetailResource.SalesStatus</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-toggle="tab" href="#tab_pane_13">
+                                <span class="nav-icon">
+                                    <i class="fa fa-comments" aria-hidden="true"></i>
+                                </span>
+                                <span class="nav-text">@ProductUserDetailResource.CommentStatus</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="tab_pane_11" role="tabpanel" aria-labelledby="tab_pane_11">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card card-custom gutter-b">
+                                    <div class="card-header">
+                                        <div class="card-title">
+                                            <h3 class="card-label">
+                                                <b>@Model.SellerProductUser.EnglishTitle</b> @ProductUserDetailResource.ConfirmationStatus
+                                            </h3>
+                                        </div>
+                                        <div class="mt-5">
+                                            <h6>
+                                                <span>@DGS.Resource.Resource.Admin.BaseResource.From </span> <b class="text-info">@Model.SellerEmail</b>
+                                            </h6>
+                                        </div>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="col-md-12">
+                                            <div class="form-group row">
+                                                <label class="col-form-label text-left col-lg-12 col-sm-12"><b style="font-size:15px;">@ProductUserDetailResource.CurrentStatus</b></label>
+                                                <div class="col-md-4">
+                                                    <label class="col-form-label text-left col-lg-12 col-sm-12">@ProductUserDetailResource.Status</label>
+                                                    <div class="col-md-12">
+                                                        <div class="typeahead">
+                                                            @if (Model.ProductUserHistories.Last().Status == DGS.Core.DomainModels.Commudity.Status.Waiting)
+                                                            {
+                                                                <b style="font-size:13px;" class="badge badge-light">@ProductUserDetailResource.Waiting</b>
+                                                                <i style="color:#3699FF" class="fas fa-spinner fa-pulse"></i>
+                                                            }
+                                                            else if (Model.ProductUserHistories.Last().Status == DGS.Core.DomainModels.Commudity.Status.Accepted)
+                                                            {
+                                                                <b style="font-size:13px;" class="badge badge-success">@ProductUserDetailResource.Accepted</b>
+                                                                <i style="color:green" class="fa fa-check-circle" aria-hidden="true"></i>
+                                                            }
+                                                            else if (Model.ProductUserHistories.Last().Status == DGS.Core.DomainModels.Commudity.Status.Rejected)
+                                                            {
+                                                                <b style="font-size:13px;" class="badge badge-danger">@ProductUserDetailResource.Rejected</b>
+                                                                <i style="color:red" class="fa fa-ban" aria-hidden="true"></i>
+                                                            }
+                                                            else if (Model.ProductUserHistories.Last().Status == DGS.Core.DomainModels.Commudity.Status.Suspended)
+                                                            {
+                                                                <b style="font-size:13px;" class="badge badge-warning">@ProductUserDetailResource.Suspended</b>
+                                                                <i style="color:orange" class="fas fa-pause" aria-hidden="true"></i>
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    @if (Model.ProductUserHistories.Last().Status == DGS.Core.DomainModels.Commudity.Status.Accepted)
+                                                    {
+                                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@ProductUserDetailResource.ConfirmDate</label>
+                                                        <div class="col-md-12">
+                                                            <div class="typeahead">
+                                                                <b style="font-size:13px;" class="badge badge-light">@Model.ProductUserHistories.Last().ConfirmDate</b>
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                    else if (Model.ProductUserHistories.Last().Status == DGS.Core.DomainModels.Commudity.Status.Rejected)
+                                                    {
+                                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@ProductUserDetailResource.RejectedDate</label>
+                                                        <div class="col-md-12">
+                                                            <div class="typeahead">
+                                                                <b style="font-size:13px;" class="badge badge-light">@Model.ProductUserHistories.Last().ConfirmDate</b>
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                    else if (Model.ProductUserHistories.Last().Status == DGS.Core.DomainModels.Commudity.Status.Suspended)
+                                                    {
+                                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@ProductUserDetailResource.SuspendedDate</label>
+                                                        <div class="col-md-12">
+                                                            <div class="typeahead">
+                                                                <b style="font-size:13px;" class="badge badge-light">@Model.ProductUserHistories.Last().ConfirmDate</b>
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                    else if (Model.ProductUserHistories.Last().Status == DGS.Core.DomainModels.Commudity.Status.Waiting)
+                                                    {
+                                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@ProductUserDetailResource.CreatedDate</label>
+                                                        <div class="col-md-12">
+                                                            <div class="typeahead">
+                                                                <b style="font-size:13px;" class="badge badge-light">@Model.ProductUserHistories.Last().CreatedDate</b>
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="col-form-label text-left col-lg-12 col-sm-12">@ProductUserDetailResource.Message</label>
+                                                    <div class="col-md-12">
+                                                        <div class="typeahead">
+                                                            <b>@Html.Raw(Model.ProductUserHistories.Last().Message)</b>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <div class="example mt-5">
+                                                        @if (Model.ProductUserHistories.Last().Status != DGS.Core.DomainModels.Commudity.Status.Rejected)
+                                                        {
+                                                            <label class="col-form-label text-left col-lg-12 col-sm-12">@ProductUserDetailResource.MessageForSeller</label>
+                                                        }
+                                                        <div class="form-group row">
+                                                            <div class="col-md-12">
+                                                                @if (Model.ProductUserHistories.Last().Status != DGS.Core.DomainModels.Commudity.Status.Rejected)
+                                                                {
+                                                                    <div class="col-md-12">
+                                                                        <div class="typeahead">
+                                                                            <textarea class="form-control summernote" name="Message"></textarea>
+                                                                        </div>
+                                                                    </div>
+                                                                }
+                                                                <div class="col-md-12 mt-5">
+                                                                    <div class="float-right">
+                                                                        @if (Model.ProductUserHistories.Last().Status == DGS.Core.DomainModels.Commudity.Status.Waiting)
+                                                                        {
+                                                                            <button onclick="acceptProdutUserHistory()" style="color:white" type="button" class="btn btn-bg-success font-weight-bold">@ProductUserDetailResource.AcceptButton</button>
+                                                                            <button onclick="rejectProdutUserHistory()" style="color:white" type="button" class="btn btn-danger font-weight-bold">@ProductUserDetailResource.RejectButton</button>
+                                                                            <button onclick="suspendProdutUserHistory()" style="color:white" type="button" class="btn btn-bg-warning font-weight-bold">@ProductUserDetailResource.SuspendButton</button>
+                                                                        }
+                                                                        else if (Model.ProductUserHistories.Last().Status == DGS.Core.DomainModels.Commudity.Status.Accepted)
+                                                                        {
+                                                                            <button onclick="suspendProdutUserHistory()" style="color:white" type="button" class="btn btn-bg-warning font-weight-bold">@ProductUserDetailResource.SuspendButton</button>
+                                                                            <button onclick="rejectProdutUserHistory()" style="color:white" type="button" class="btn btn-danger font-weight-bold">@ProductUserDetailResource.RejectButton</button>
+                                                                        }
+                                                                        else if (Model.ProductUserHistories.Last().Status == DGS.Core.DomainModels.Commudity.Status.Suspended)
+                                                                        {
+                                                                            <button onclick="acceptProdutUserHistory()" style="color:white" type="button" class="btn btn-bg-success font-weight-bold">@ProductUserDetailResource.AcceptButton</button>
+                                                                            <button onclick="rejectProdutUserHistory()" style="color:white" type="button" class="btn btn-danger font-weight-bold">@ProductUserDetailResource.RejectButton</button>
+                                                                        }
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card card-custom gutter-b historyscroll">
+                                    <div class="card-header">
+                                        <div class="card-title">
+                                            <h3 class="card-label">
+                                                <b>@Model.SellerProductUser.EnglishTitle</b> @ProductUserDetailResource.HistoryStatus
+                                            </h3>
+                                        </div>
+                                    </div>
+                                    <div class="card-body">
+                                        @{ int ii = 0;}
+                                        @foreach (var historyItem in Model.ProductUserHistories)
+                                        {
+                                            ii++;
+
+                                            <div class="form-group row">
+                                                <label class="col-form-label text-left col-lg-12 col-sm-12"><b style="font-size:15px;">@ProductUserDetailResource.HistoryStatus #@ii</b></label>
+                                                <div class="col-md-4">
+                                                    <label class="col-form-label text-left col-lg-12 col-sm-12">@ProductUserDetailResource.Status</label>
+                                                    <div class="col-md-12">
+                                                        <div class="typeahead">
+                                                            @if (historyItem.Status == DGS.Core.DomainModels.Commudity.Status.Waiting)
+                                                            {
+                                                                <b style="font-size:13px;" class="badge badge-light">@ProductUserDetailResource.Waiting</b>
+                                                                <i style="color:#3699FF" class="fas fa-spinner fa-pulse"></i>
+                                                            }
+                                                            else if (historyItem.Status == DGS.Core.DomainModels.Commudity.Status.Accepted)
+                                                            {
+                                                                <b style="font-size:13px;" class="badge badge-success">@ProductUserDetailResource.Accepted</b>
+                                                                <i style="color:green" class="fa fa-check-circle" aria-hidden="true"></i>
+                                                            }
+                                                            else if (historyItem.Status == DGS.Core.DomainModels.Commudity.Status.Rejected)
+                                                            {
+                                                                <b style="font-size:13px;" class="badge badge-danger">@ProductUserDetailResource.Rejected</b>
+                                                                <i style="color:red" class="fa fa-ban" aria-hidden="true"></i>
+                                                            }
+                                                            else if (historyItem.Status == DGS.Core.DomainModels.Commudity.Status.Suspended)
+                                                            {
+                                                                <b style="font-size:13px;" class="badge badge-warning">@ProductUserDetailResource.Suspended</b>
+                                                                <i style="color:orange" class="fas fa-pause" aria-hidden="true"></i>
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    @if (historyItem.Status == DGS.Core.DomainModels.Commudity.Status.Accepted)
+                                                    {
+                                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@ProductUserDetailResource.ConfirmDate</label>
+                                                        <div class="col-md-12">
+                                                            <div class="typeahead">
+                                                                <b style="font-size:13px;" class="badge badge-light">@historyItem.ConfirmDate</b>
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                    else if (historyItem.Status == DGS.Core.DomainModels.Commudity.Status.Rejected)
+                                                    {
+                                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@ProductUserDetailResource.RejectedDate</label>
+                                                        <div class="col-md-12">
+                                                            <div class="typeahead">
+                                                                <b style="font-size:13px;" class="badge badge-light">@historyItem.ConfirmDate</b>
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                    else if (historyItem.Status == DGS.Core.DomainModels.Commudity.Status.Suspended)
+                                                    {
+                                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@ProductUserDetailResource.SuspendedDate</label>
+                                                        <div class="col-md-12">
+                                                            <div class="typeahead">
+                                                                <b style="font-size:13px;" class="badge badge-light">@historyItem.ConfirmDate</b>
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                    else if (historyItem.Status == DGS.Core.DomainModels.Commudity.Status.Waiting)
+                                                    {
+                                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@ProductUserDetailResource.CreatedDate</label>
+                                                        <div class="col-md-12">
+                                                            <div class="typeahead">
+                                                                <b style="font-size:13px;" class="badge badge-light">@historyItem.CreatedDate</b>
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="col-form-label text-left col-lg-12 col-sm-12">@ProductUserDetailResource.Message</label>
+                                                    <div class="col-md-12">
+                                                        <div class="typeahead">
+                                                            <b>@Html.Raw(historyItem.Message)</b>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <hr />
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="tab_pane_12" role="tabpanel" aria-labelledby="tab_pane_12">
+                        <div id="productUserOrdersSection">
+
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="tab_pane_13" role="tabpanel" aria-labelledby="tab_pane_13">
+                        <div id="commentResult">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+</div>
+
+<script>
+    $(document).ready(function () {
+        summernoteConfiguration();
+
+        @if (Model.UserType == UserType.Admin)
+        {
+            <Text>
+                getOrderList();
+                loadSubComment();
+            </Text>
+        }
+
+        @if (Model.UserType == UserType.SubAdmin && Model.UserRoles.Contains("/Admin/Order/Index"))
+        {
+            <Text>
+                getOrderList();
+            </Text>
+        }
+
+        @if (Model.UserType == UserType.SubAdmin && Model.UserRoles.Contains("/Admin/Comment/Index"))
+        {
+            <Text>
+                loadSubComment();
+            </Text>
+        }
+    });
+
+    function summernoteConfiguration() {
+        $('.summernote').summernote({
+            height: 100,
+            disableResizeEditor: true
+        });
+    }
+
+    function acceptProdutUserHistory() {
+        var model = {
+            ProductUserId: '@(Model.SellerProductUser.Id)',
+            Message: $("#adminProductUserDetailModal").find("[name='Message']").val(),
+        }
+        var postUrl = `/Admin/ProductUser/AcceptProdutUserHistory`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    Agrin2.View.CloseModal("adminProductUserDetailModal");
+                    setTimeout(function () {
+                        if (!data.error) {
+                            location.reload();
+                        }
+                    }, 2000);
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { model },
+            "Form - Edit Item", "body", "json",
+            '@(AdminProductUserResource.AdminAcceptProductUserConfirmMessage)',
+            "#3699FF", '@(AdminProductUserResource.AdminAcceptProductUserYesConfirmButton)', "info");
+
+        return false;
+    }
+
+    function suspendProdutUserHistory() {
+        var model = {
+            ProductUserId: '@(Model.SellerProductUser.Id)',
+            Message: $("#adminProductUserDetailModal").find("[name='Message']").val(),
+        }
+        var postUrl = `/Admin/ProductUser/SuspendProdutUserHistory`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    Agrin2.View.CloseModal("adminProductUserDetailModal");
+                    setTimeout(function () {
+                        if (!data.error) {
+                            location.reload();
+                        }
+                    }, 2000);
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { model },
+            "Form - Edit Item", "body", "json",
+            '@(AdminProductUserResource.AdminSuspendProductUserConfirmMessage)',
+            "#3699FF", '@(AdminProductUserResource.AdminSuspendProductUserYesConfirmButton)', "info");
+
+        return false;
+    }
+
+    function rejectProdutUserHistory() {
+        var model = {
+            ProductUserId: '@(Model.SellerProductUser.Id)',
+            Message: $("#adminProductUserDetailModal").find("[name='Message']").val(),
+        }
+        var postUrl = "/Admin/ProductUser/RejectProdutUserHistory";
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    Agrin2.View.CloseModal("adminProductUserDetailModal");
+                    setTimeout(function () {
+                        if (!data.error) {
+                            location.reload();
+                        }
+                    }, 2000);
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { model },
+            "Form - Edit Item", "body", "json",
+            '@(AdminProductUserResource.AdminRejectProductUserConfirmMessage)',
+            "#3699FF", '@(AdminProductUserResource.AdminRejectProductUserYesConfirmButton)', "info");
+
+        return false;
+    }
+
+    function getOrderList() {
+        var url = `/Admin/Order/Index?productUserId=@(Model.SellerProductUser.Id)`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#productUserOrdersSection").html(data);
+        }, "#productUserOrdersSection");
+    }
+
+    function loadSubComment() {
+        var url = `/Admin/Comment/Index?productUserId=@(Model.SellerProductUser.Id)`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#commentResult").html(data);
+        }, "#commentResult");
+    }
+</script>

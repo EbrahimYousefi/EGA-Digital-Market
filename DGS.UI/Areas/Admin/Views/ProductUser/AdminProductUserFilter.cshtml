@@ -1,0 +1,131 @@
+﻿@model ProductUserFilterViewModel
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<script src="~/js/select2/select2.js?@version"></script>
+<script src="~/js/bootstrap-datepicker.js?@version"></script>
+
+@using (Html.BeginForm())
+{
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Title)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    <div class="input-group mb-3">
+                        @Html.TextBoxFor(model => model.Title, new { @class = "form-control", @dir = "ltr", @placeholder = ProductUserFilterResource.Title })
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Email)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    <div class="input-group mb-3">
+                        @Html.TextBoxFor(model => model.Email, new { @class = "form-control", @dir = "ltr", @placeholder = ProductUserFilterResource.Email })
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-4">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Status)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.DropDownListFor(m => m.Status, Model.StatusList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_9", @style = "width:100%;" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Currency)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.DropDownListFor(m => m.Currency, Model.CurrencyList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_10", @style = "width:100%;" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.CategoryId)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.DropDownListFor(m => m.CategoryId, Model.CategoryList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_11", @style = "width:100%;" })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.FromCreateDate)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    <div class="input-group date">
+                        <input asp-for="FromCreateDate" name="FromCreateDate" type="text" class="form-control" id="kt_datepicker_3_modal" />
+                        <div class="input-group-append">
+                            <span class="input-group-text">
+                                <i class="la la-calendar"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ToCreateDate)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    <div class="input-group date">
+                        <input asp-for="ToCreateDate" name="ToCreateDate" type="text" class="form-control" id="kt_datepicker_3_modal_1" />
+                        <div class="input-group-append">
+                            <span class="input-group-text">
+                                <i class="la la-calendar"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.FromPrice)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    <div class="input-group mb-3">
+                        @Html.TextBoxFor(model => model.FromPrice, new { @class = "form-control", @dir = "ltr", @placeholder = ProductUserFilterResource.FromPrice })
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ToPrice)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    <div class="input-group mb-3">
+                        @Html.TextBoxFor(model => model.ToPrice, new { @class = "form-control", @dir = "ltr", @placeholder = ProductUserFilterResource.ToPrice })
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+        <button type="submit" data-submit="ajax" data-callback="afterProductUserFilter" id="btnSearch" class="btn btn-primary font-weight-bold">@BaseResource.SearchPlaceholder</button>
+    </div>
+}
+
+<script>
+    $(document).ready(function () {
+        select2Configuration();
+    });
+
+    function select2Configuration() {
+        $("#kt_select2_1").select2({
+            placeholder: '@(ProductResource.SelectCategories)'
+        });
+    }
+</script>

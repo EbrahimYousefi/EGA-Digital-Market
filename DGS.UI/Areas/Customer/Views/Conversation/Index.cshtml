@@ -1,0 +1,105 @@
+﻿@model RoomViewModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<style>
+    .scroll.scroll-pull {
+        max-height: 400px !important;
+        overflow-y: auto !important;
+    }
+</style>
+
+<div class="content d-flex flex-column flex-column-fluid">
+    <div class="d-flex flex-column-fluid">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="flex-row-fluid col-xxl-12">
+                    <div class="card card-custom card-stretch">
+                        <div class="card-header py-3">
+                            <div class="card-toolbar">
+                                <ul class="nav nav-tabs nav-bold nav-tabs-line">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" data-toggle="tab" href="#tab_pane_12">
+                                            <span class="nav-text">@DGS.Resource.Resource.Admin.BaseResource.ChatList</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-body-container">
+                                <div class="tab-content">
+                                    <div class="tab-pane fade show active" id="tab_pane_12" role="tabpanel" aria-labelledby="tab_pane_12">
+                                        <div id="buyersChatListSection">
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        loadBuyersChatList();
+
+        @if (Model.Id != null && Model.Id != Guid.Empty && Model.OrderItemId != null && Model.OrderItemId != Guid.Empty)
+        {
+            <Text>
+                window.history.pushState(null, "", "/Customer/Conversation/Index");
+                messageDetails('@(Model.OrderItemId)', '@(Model.Id)');
+            </Text>
+        }
+    });
+
+    function messageDetails(id, activeConversationId) {
+        updateNewMessage(activeConversationId);
+        setReadMessage(id, activeConversationId, false);
+        Agrin2.View.LoadModal("/Customer/Conversation/BuyerMessageDetails/" + id, '@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.ConversationMessages)', "buyerMessageDetailsModal", "xl");
+    }
+
+    function loadBuyersChatList() {
+        var url = `/Customer/Conversation/BuyersChatList`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#buyersChatListSection").html(data);
+        }, "#buyersChatListSection");
+    }
+
+    function updateNewMessage(activeConversationId) {
+        var messegaeCountSection = document.getElementById(activeConversationId);
+
+        if (messegaeCountSection != null) {
+            var countArr = messegaeCountSection.childNodes[5].innerText.split("/");
+            var messageTotal = parseInt(countArr[0]);
+
+            var newMessageTotal = messageTotal;
+            var newMessageNew = 0;
+
+            var newInnerText = newMessageTotal + "/" + newMessageNew;
+            messegaeCountSection.childNodes[5].innerText = newInnerText;
+        }
+    }
+
+    function setReadMessage(roomId, activeConversationId, isUpdate) {
+        var postUrl = `/Customer/Conversation/UpdateReadMessage`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    if (isUpdate) {
+                        updateMessageNew(activeConversationId);
+                    }
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { 'id': roomId }, "Form - Add Item", "body", "json");
+
+        return false;
+    }
+</script>

@@ -1,0 +1,24 @@
+﻿@model RejectUserRequestViewModel
+
+@{
+    Layout = null;
+}
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id)
+    <div class="form-group row">
+        <div class="col-md-12">
+            <p class="text-dark-75 font-weight-bolder">@String.Format(UserResource.RejectUserRequestMessage, Model.Email)</p>
+        </div>
+        <div class="col-md-12">
+            <div class="typeahead">
+                @Html.TextAreaFor(model => model.Message, new { @class = "form-control", @dir = "ltr", @placeholder = UserResource.Message })
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+        <button type="submit" data-submit="ajax" data-callback="afterRejectVerificationRequest" id="btnSubmit" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+    </div>
+}

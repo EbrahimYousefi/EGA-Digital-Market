@@ -1,0 +1,170 @@
+﻿@model bool
+
+@{
+    ViewData["Title"] = "Index";
+
+    @if (Model)
+    {
+        Layout = null;
+    }
+
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<div class="content d-flex flex-column flex-column-fluid">
+    <div class="">
+        <div class="col-xxl-12 order-2 order-xxl-1">
+            <div class="card card-custom card-stretch gutter-b">
+                <div class="card card-custom">
+                    <div class="card-header h-auto py-4">
+                        <div class="card-title">
+                            @if (Model)
+                            {
+                                <h3 class="card-label">@DGS.Resource.Resource.Admin.BaseResource.LatestPurchases</h3>
+                            }
+                            else
+                            {
+                                <h3 class="card-label">@DGS.Resource.Resource.Admin.BaseResource.OrderHistory</h3>
+                            }
+                        </div>
+                    </div>
+                    <div class="card-body py-4">
+                        <div class="card-body-container">
+                            <div tabindex="0" role="presentation" style="width: 0px; height: 0px; overflow: hidden; position: absolute;"></div>
+                            <div class="mb-7 mt-7">
+                                <div class="row align-items-center">
+                                    <div class="col-lg-12">
+                                        <div class="row align-items-center">
+                                            <div class="col-md-4 my-2 my-md-0">
+                                                <div class="input-icon">
+                                                    <input type="text" class="form-control" placeholder="@DGS.Resource.Resource.Admin.BaseResource.SearchProductOrderNo" id="kt_datatable_search_query">
+                                                    <span>
+                                                        <i class="flaticon2-search-1 text-muted"></i>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4 my-2 my-md-0">
+                                                <div class="d-flex align-items-center">
+                                                    <label class="mr-3 mb-0 d-none d-md-block">@DGS.Resource.Resource.Admin.BaseResource.Date:</label>
+                                                    <div class='input-group' id='kt_daterangepicker_2'>
+                                                        <input type='text' class="form-control" readonly="readonly" id="kt_datatable_search_date" placeholder="@DGS.Resource.Resource.Admin.BaseResource.SelectDateRange" />
+                                                        <div class="input-group-append">
+                                                            <span class="input-group-text">
+                                                                <i class="la la-calendar-check-o"></i>
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4 my-2 my-md-0">
+                                                <div class="d-flex align-items-center">
+                                                    <label class="mr-3 mb-0 d-none d-md-block" style="white-space: nowrap;">@DGS.Resource.Resource.Admin.BaseResource.SortBy:</label>
+                                                    <select class="form-control" id="kt_datatable_search_status">
+                                                        <option value="Newest">@DGS.Resource.Resource.Admin.BaseResource.Newest</option>
+                                                        <option value="Latest">@DGS.Resource.Resource.Admin.BaseResource.Latest</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="allorders">
+                                <div id="orderItemList"></div>
+                            </div>
+                            <div tabindex="0" role="presentation" style="width: 0px; height: 0px; overflow: hidden; position: absolute;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var keywordValue = null;
+    var sortByValue = null;
+    var dateRangeValue = null;
+
+    $(function () {
+        loadOrderItmList();
+
+        $("#kt_datatable_search_query").keyup(function (e) {
+            keywordValue = this.value;
+            serializeFilterModel(keywordValue, sortByValue, dateRangeValue);
+        });
+
+        $("#kt_datatable_search_date").keyup(function (e) {
+            dateRangeValue = this.value;
+            serializeFilterModel(keywordValue, sortByValue, dateRangeValue);
+        });
+
+        $('#kt_datatable_search_status').on('change', sortByConfiguration);
+
+        sortByConfiguration();
+    });
+
+    function sortByConfiguration() {
+        var value = this.value;
+        if (!value) value = $('#kt_datatable_search_status').val();
+        if (value && value != '') {
+            sortByValue = value;
+            serializeFilterModel(keywordValue, sortByValue, dateRangeValue);
+        }
+    }
+
+    function serializeFilterModel(keywordValue, sortByValue, dateRangeValue) {
+        if (keywordValue != null || sortByValue != null || dateRangeValue != null) {
+
+            var object = {
+                KeywordValue: keywordValue,
+                SortByValue: sortByValue,
+                DateRangeValue: dateRangeValue,
+            }
+
+            var model = JSON.stringify(object)
+            loadOrderItmList(model);
+        }
+    }
+
+    function loadOrderItmList(model) {
+        var inHome = '@(Model)';
+        var url = `/Customer/Order/List?inHome=${inHome}&parameter=${model}`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#orderItemList").html(data);
+        }, "#orderItemList");
+    }
+
+    function verifyAccount() {
+        window.location.href = "/Customer/Account/Verify"
+    }
+
+    function orderDetail(id) {
+        Agrin2.View.LoadModal("/Customer/Order/Detail/" + id, '@Html.Raw(OrderResource.OrderDetail)', "orderDetailModal", "xl");
+    }
+
+    function satisfyOrderItem(id) {
+        var postUrl = "/Customer/Order/SatisfyOrderItem";
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    $("#" + id + "-satisfyOrderItemBtn").hide();
+                    $("#" + id + "-satisfyOrderItemBtnDetails").hide();
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { id },
+            "Form - Add Item", "body", "json",
+            '@DGS.Resource.Resource.Admin.BaseResource.SatisfyConfirmMessage',
+            "#3699FF", '@DGS.Resource.Resource.Admin.BaseResource.Yes', "info");
+
+        return false;
+    }
+</script>
+
+<script src="~/js/bootstrap-daterangepickerc3e8.js?@version"></script>

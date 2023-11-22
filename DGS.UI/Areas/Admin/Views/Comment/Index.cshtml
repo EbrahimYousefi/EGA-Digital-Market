@@ -1,0 +1,89 @@
+﻿@model Guid
+
+@{
+    ViewData["Title"] = "Index";
+
+    if (Model != null && Model != Guid.Empty)
+    {
+        Layout = null;
+    }
+}
+
+@using Agrin2.Helper.UIHelper
+
+@{ var commentGridUrl = Url.Action("List", "Comment", new { @productUserId = Model });}
+@(Html.Agrin2().Grid<CommentViewModelList>("commentGrid", url: commentGridUrl, gridTitle: CommentResource.CommentTitle, initiateGrid: false, showEdit: false, showAddButton: false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        Agrin2.View.Search("#commentGrid", "initiateCommentGrid");
+        initiateCommentGrid();
+        bindRelaodOrderGrid();
+        @if (Model == null || Model == Guid.Empty)
+        {
+            <text>
+                addSearchButton();
+            </text>
+        }
+    })
+
+    function commentDetail(id) {
+        Agrin2.View.LoadModal("/Admin/Comment/Detail/" + id, '@Html.Raw(CommentResource.Detail)', "detailCommentModal");
+    }
+
+    function initiateCommentGrid(data) {
+        if (data) {
+            @if (Model != null && Model != Guid.Empty)
+            {
+                @: commentGrid.Url = `@(commentGridUrl)&textSearch=${data}`;
+            }
+            else
+            {
+                @: commentGrid.Url = `@(commentGridUrl)&textSearch=${data}`;
+            }
+        }
+        else {
+            commentGrid.Url = '@(commentGridUrl)';
+        }
+        commentGrid.isGetAndInitiateTogether = true;
+        commentGrid.PageNumber = 1;
+        commentGrid.InitialAndGetCountTogether();
+    }
+
+    function addSearchButton() {
+        var button = document.createElement("button");
+        button.innerHTML = "<i class='fas fa-search'></i>";
+        button.className += 'btn btn-primary font-weight-bolder';
+        button.style.marginLeft = '10px';
+        var commentGrid = document.getElementsByClassName("card-toolbar")[0];
+        commentGrid.appendChild(button);
+        button.addEventListener("click", function () {
+            Agrin2.View.LoadModal("/Admin/Comment/Filter", '@Html.Raw(CommentResource.AdvancedSearch)', "filterCommentModal");
+        });
+    }
+
+    function afterCommentFilter(data) {
+        if (data) {
+            Agrin2.View.CloseModal("filterCommentModal");
+            commentGrid.filterParameters = data.result;
+        }
+        else {
+            commentGrid.filterParameters = "";
+        }
+        commentGrid.isGetAndInitiateTogether = true;
+        commentGrid.PageNumber = 1;
+        commentGrid.InitialAndGetCountTogether();
+    }
+
+    function bindRelaodOrderGrid() {
+        $(document).keypress(function (event) {
+            var keycode = (event.keyCode ? event.keyCode : event.which);
+            if (keycode == '13') {
+                commentGrid.filterParameters = "";
+                commentGrid.isGetAndInitiateTogether = true;
+                commentGrid.PageNumber = 1;
+                commentGrid.InitialAndGetCountTogether();
+            }
+        });
+    }
+</script>

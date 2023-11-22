@@ -1,0 +1,76 @@
+﻿@model IEnumerable<BuyersChatListViewModel>
+
+@{
+    Layout = null;
+}
+
+<style>
+    table td, table th {
+        white-space: nowrap;
+    }
+</style>
+
+<div class="table-responsive">
+    <table class="table table-head-custom table-vertical-center" id="kt_advance_table_widget_1">
+        <thead>
+            <tr class="text-left">
+                <th>@DGS.Resource.Resource.Admin.BaseResource.Correspondent</th>
+                <th></th>
+                <th>@DGS.Resource.Resource.Admin.BaseResource.MessageTotalNew</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr id='@item.Id'>
+                        <td>
+                            <a data-type="button" data-id="@item.Id" data-title="@item.Buyer" class="text-highlight text-hover-primary mb-1 font-size-md" style="cursor:pointer">@item.Buyer</a>
+                        </td>
+                        <td>
+                            <span></span>
+                        </td>
+                        <td>
+                            <span class="text-dark-75 d-block font-size-md">@item.MessageTotal/@item.MessageNew</span>
+                        </td>
+                        <td>
+                            <span class="text-dark-75 d-block font-size-md">@item.Date.ToShortDateString()</span>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function updateSllerAdministrationTotalMessage(activeConversationId) {
+        var messegaeCountSection = document.getElementById(activeConversationId);
+
+        if (messegaeCountSection != null) {
+
+            if (messegaeCountSection.childNodes.length <= 4) {
+                countArr = messegaeCountSection.childNodes[2].textContent.split("/");
+            }
+            else {
+                countArr = messegaeCountSection.childNodes[5].innerText.split("/");
+            }
+
+            var messageTotal = parseInt(countArr[0]);
+            var messageNew = parseInt(countArr[1]);
+
+            var newMessageTotal = messageTotal + 1;
+
+            var newInnerText = newMessageTotal + "/" + messageNew;
+
+            if (messegaeCountSection.childNodes.length <= 4) {
+                messegaeCountSection.childNodes[2].textContent = newInnerText;
+            }
+            else {
+                messegaeCountSection.childNodes[5].innerText = newInnerText;
+            }
+        }
+    }
+</script>

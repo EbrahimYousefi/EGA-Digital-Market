@@ -1,0 +1,30 @@
+﻿
+@{
+    ViewData["Title"] = "EGADM | Admin Sign In";
+}
+
+<section class="seller-store-info">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center" style=" margin: 100px 0 100px 0;">
+                <div class="prod-offer-page">
+                    <h2 class="section__title">
+                        @DGS.Resource.Resource.BaseResource.EGADMAdminSignIn
+                    </h2>
+                    <button style="margin-top:30px;" onclick="loadAdminLoginModal()" class="btn btn-primary sign-in-button">@LoginPageResource.SignIn</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    $(document).ready(function () {
+        loadAdminLoginModal();
+    });
+
+    function loadAdminLoginModal() {
+        var url = `/Account/LoginAdmin`;
+        Agrin2.View.LoadLoginModal(url, '@Html.Raw(DGS.Resource.Resource.BaseResource.EGADMAdminSignIn)', "adminSignInModal");
+    }
+</script>

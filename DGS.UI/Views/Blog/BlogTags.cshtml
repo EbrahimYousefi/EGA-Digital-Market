@@ -1,0 +1,56 @@
+﻿@model IEnumerable<BlogTagsListViewModel>
+
+@{
+    var currentCulture = _entityHelper.GetCurrentCulture();
+    Layout = null;
+}
+
+<div class="blog-page-related p-3 mb-4">
+    <h3 class="pb-3">@BlogPageResource.Tags</h3>
+    @if (Model.Any())
+    {
+        <div class="d-flex h-100 justify-content">
+            @foreach (var tagsItem in Model)
+            {
+                <div>
+                    <a class="blog-tag d-inline-block" href="@(Url.Action("Index", "Blog" , new { tag = tagsItem.EnglishTitle}))">
+                        @if (currentCulture == "en")
+                        {
+                            @tagsItem.EnglishTitle
+                        }
+                        else if (currentCulture == "ru" && !string.IsNullOrEmpty(tagsItem.RussianTitle))
+                        {
+                            @tagsItem.RussianTitle
+                        }
+                        else if (currentCulture == "ru" && string.IsNullOrEmpty(tagsItem.RussianTitle))
+                        {
+                            @tagsItem.EnglishTitle
+                        }
+                        else if (currentCulture == "ar" && !string.IsNullOrEmpty(tagsItem.ArabicTitle))
+                        {
+                            @tagsItem.ArabicTitle
+                        }
+                        else if (currentCulture == "ar" && string.IsNullOrEmpty(tagsItem.ArabicTitle))
+                        {
+                            @tagsItem.EnglishTitle
+                        }
+                        else if (currentCulture == "ku" && !string.IsNullOrEmpty(tagsItem.KurdishTitle))
+                        {
+                            @tagsItem.KurdishTitle
+                        }
+                        else if (currentCulture == "ku" && string.IsNullOrEmpty(tagsItem.KurdishTitle))
+                        {
+                            @tagsItem.EnglishTitle
+                        }
+                    </a>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div style="text-align:center">
+            <div class="no-blog-related-item" style="text-align:center">@BlogPageResource.NoItemsToDisplay</div>
+        </div>
+    }
+</div>

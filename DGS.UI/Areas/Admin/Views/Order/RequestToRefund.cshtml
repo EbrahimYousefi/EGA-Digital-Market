@@ -1,0 +1,81 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@{ var requestToRefundGridUrl = Url.Action("RequestToRefundList", "Order");}
+@(Html.Agrin2().Grid<RequestToRefundViewModelList>("requestToRefundGrid", url: requestToRefundGridUrl, gridTitle: @DGS.Resource.Resource.Admin.BaseResource.RequestRefundListNotVerifiedAccount, initiateGrid: false,showEdit:false,showDelete:false,showAddButton:false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        Agrin2.View.Search("#requestToRefundGrid", "initiateRequestToRefundGrid");
+    })
+
+    $(function () {
+        initiateRequestToRefundGrid();
+    })
+
+    function initiateRequestToRefundGrid(data) {
+        if (data) {
+            requestToRefundGrid.filterParameters = data;
+        }
+        else {
+            requestToRefundGrid.filterParameters = "";
+        }
+        requestToRefundGrid.isGetAndInitiateTogether = true;
+        requestToRefundGrid.PageNumber = 1;
+        requestToRefundGrid.InitialAndGetCountTogether();
+    }
+
+    function requestToRefundDetail(id) {
+        Agrin2.View.LoadModal("/Admin/Order/RequestToRefundDetail/" + id, '@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.RequestRefundListNotVerifiedAccount)', "requestToRefundDetailModal");
+    }
+
+    function acceptUserVerificationRefundRequest(id) {
+        var postUrl = "/Admin/Order/AcceptVerificationRefundRequest";
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    Agrin2.View.CloseModal("requestToRefundDetailModal");
+                    requestToRefundGrid.InitialAndGetCountTogether();
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { id },
+            "Form - Add Item", "body", "json",
+            '@DGS.Resource.Resource.Admin.BaseResource.RefundAllOrderConfirmMessage',
+            "#3699FF", '@DGS.Resource.Resource.Admin.BaseResource.Yesterday', "info");
+
+        return false;
+    }
+
+    function rejectUserVerificationRefundRequest(id) {
+        var postUrl = "/Admin/Order/RejectVerificationRefundRequest";
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    Agrin2.View.CloseModal("requestToRefundDetailModal");
+                    requestToRefundGrid.InitialAndGetCountTogether();
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { id },
+            "Form - Add Item", "body", "json",
+            '@DGS.Resource.Resource.Admin.BaseResource.RejectRequestConfirmMessage',
+            "#d33", '@DGS.Resource.Resource.Admin.BaseResource.Yes', "warning");
+
+        return false;
+    }
+</script>

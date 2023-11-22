@@ -1,0 +1,78 @@
+﻿@model WithdrawalHistoryIndexViewModel
+
+@{
+    ViewData["Title"] = "Index";
+
+    var gridId = string.Empty;
+
+    if ((Model.SellerId != null && Model.SellerId != Guid.Empty) || Model.WithdrawalStatus != null)
+    {
+        gridId = "otherWithdrawalHistoryGrid";
+        Layout = null;
+    }
+    else
+    {
+        gridId = "withdrawalHistoryGrid";
+    }
+}
+
+@using Agrin2.Helper.UIHelper
+
+@{ var withdrawalHistoryGridUrl = Url.Action("List", "WithdrawalHistory", new { @sellerId = Model.SellerId, @withdrawalStatus = Model.WithdrawalStatus });}
+@(Html.Agrin2().Grid<WithdrawalHistoryViewModelList>(gridId, url: withdrawalHistoryGridUrl, gridTitle:OrderResource.WithdrawalHistoryTitle, initiateGrid: false,showAddButton:false,showDelete:false,showEdit:false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        Agrin2.View.Search("#@gridId", "initiateWithdrawalHistoryGrid");
+        initiateWithdrawalHistoryGrid();
+    })
+
+    function withdrawalHistoryDetail(id) {
+        var url = `/Admin/WithdrawalHistory/Detail?id=${id}`;
+        Agrin2.View.LoadModal(url, '@Html.Raw(OrderResource.Detail)', "withdrawalDetailModal");
+    }
+
+    function acceptWithdrawalRequest(id) {
+        Agrin2.View.CloseModal("withdrawalDetailModal");
+        Agrin2.View.LoadModal("/Admin/WithdrawalHistory/AcceptWithdrawal/" + id, '@Html.Raw(OrderResource.AcceptWithdrawalHistory)', "acceptWithdrawalModal");
+    }
+
+    function rejectWithdrawalRequest(id) {
+        Agrin2.View.CloseModal("withdrawalDetailModal");
+        Agrin2.View.LoadModal("/Admin/WithdrawalHistory/RejectWithdrawal/" + id, '@Html.Raw(OrderResource.RejectWithdrawalHistory)', "rejectWithdrawalModal");    }
+
+    function afterAcceptWithdrawal(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("acceptWithdrawalModal");
+            withdrawalHistoryGrid.InitialAndGetCountTogether();
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function afterRejectWithdrawal(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("rejectWithdrawalModal");
+            withdrawalHistoryGrid.InitialAndGetCountTogether();
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function initiateWithdrawalHistoryGrid(data) {
+        if (data) {
+            @(gridId).filterParameters = data;
+        }
+        else {
+            @(gridId).filterParameters = "";
+        }
+
+        @(gridId).isGetAndInitiateTogether = true;
+        @(gridId).PageNumber = 1;
+        @(gridId).InitialAndGetCountTogether();
+    }
+</script>

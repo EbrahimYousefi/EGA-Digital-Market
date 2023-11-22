@@ -1,0 +1,109 @@
+﻿@model EditUserAddressViewModel
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<script src="~/js/select2/select2.js?@version"></script>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id)
+    @Html.HiddenFor(model => model.CurrentMobile)
+    @if (Model.Address != null)
+    {
+        @Html.HiddenFor(model => model.Address.Id)
+    }
+
+    <div class="row">
+        <label class="col-xl-3"></label>
+        <div class="col-lg-9 col-xl-6">
+            <h5 class="font-weight-bold mb-6">@DGS.Resource.Resource.Admin.BaseResource.YourDefaultAddress</h5>
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <label class="col-xl-3 col-lg-3">@Html.LabelFor(model => model.CountryList)</label>
+        <div class="col-lg-9 col-xl-6">
+            @Html.DropDownListFor(m => m.Address.CountryId, Model.CountryList, htmlAttributes: new { @class = "form-control js-example-basic-single", @name = "Address.CountryId", @id = "kt_select2_1", @style = "width:100%;" })
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-xl-3 col-lg-3">@Html.LabelFor(model => model.Mobile)</label>
+        <div class="col-xl-1 col-lg-1">
+            @Html.TextBoxFor(model => model.MobileCode, new { @class = "form-control", @dir = "ltr", @disabled = "disabled", @placeholder = "+00", @id = "mobileCodeValue" })
+        </div>
+        <div class=" col-xl-5 col-lg-5">
+            @Html.TextBoxFor(model => model.Mobile, new { @class = "form-control", @dir = "ltr", @placeholder = UserResource.Mobile })
+            <i class="icon-exclamation-circle"></i>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-xl-3 col-lg-3">@Html.LabelFor(model => model.Address.State)</label>
+        <div class="col-lg-9 col-xl-6">
+            @Html.TextBoxFor(model => model.Address.State, new { @class = "form-control", @dir = "ltr", @placeholder = UserResource.State })
+            <i class="icon-exclamation-circle"></i>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-xl-3 col-lg-3">@Html.LabelFor(model => model.Address.City)</label>
+        <div class="col-lg-9 col-xl-6">
+            @Html.TextBoxFor(model => model.Address.City, new { @class = "form-control", @dir = "ltr", @placeholder = UserResource.City })
+            <i class="icon-exclamation-circle"></i>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-xl-3 col-lg-3">Postal/Zip Code</label>
+        <div class="col-lg-9 col-xl-6">
+            @Html.TextBoxFor(model => model.Address.ZipCode, new { @class = "form-control", @dir = "ltr", @placeholder = UserResource.ZipCode })
+            <i class="icon-exclamation-circle"></i>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-xl-3 col-lg-3">@Html.LabelFor(model => model.Address.Street)</label>
+        <div class="col-lg-9 col-xl-6">
+            @Html.TextBoxFor(model => model.Address.Street, new { @class = "form-control", @dir = "ltr", @placeholder = UserResource.Street })
+            <i class="icon-exclamation-circle"></i>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-xl-3 col-lg-3">@Html.LabelFor(model => model.Address.HouseNumber)</label>
+        <div class="col-lg-9 col-xl-6">
+            @Html.TextBoxFor(model => model.Address.HouseNumber, new { @class = "form-control", @dir = "ltr", @placeholder = UserResource.HouseNumber })
+            <i class="icon-exclamation-circle"></i>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" data-submit="ajax" data-callback="afterEditUserAddress" id="btnSubmit" class="btn btn-primary font-weight-bold">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="2em" height="1.75em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 32 32"><defs /><path d="M16 2A11.013 11.013 0 0 0 5 13a10.889 10.889 0 0 0 2.216 6.6s.3.395.349.452L16 30l8.439-9.953c.044-.053.345-.447.345-.447l.001-.003A10.885 10.885 0 0 0 27 13A11.013 11.013 0 0 0 16 2zm0 15a4 4 0 1 1 4-4a4.005 4.005 0 0 1-4 4z" fill="#FFF" /><circle id="_Inner-Path_" cx="16" cy="13" r="4" fill="none" /></svg>
+            @DGS.Resource.Resource.Admin.BaseResource.AddUpdateAddress
+        </button>
+    </div>
+}
+
+<script>
+    $(document).ready(function () {
+        $('#kt_select2_1').on('change', mobileCodeConfiguration);
+
+        mobileCodeConfiguration();
+    });
+
+    function mobileCodeConfiguration() {
+        var value = this.value;
+        if (!value) value = $('#kt_select2_1').val();
+        if (value && value != '') {
+            var postUrl = `/Customer/Account/GetMobileCode`;
+            var callBack =
+                function (data) {
+                    if (data.success) {
+                        $("#mobileCodeValue").val("+" + data.code);
+                    }
+                }
+
+            Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { 'id': value }, "Form - Add Item", "body", "json");
+
+            return false;
+        }
+    }
+</script>

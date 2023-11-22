@@ -1,0 +1,46 @@
+﻿
+@{
+    Layout = null;
+}
+
+@using Agrin2.Helper.UIHelper
+
+@{ var outOfStockGridUrl = Url.Action("OutOfStockList", "ProductUser");}
+@(Html.Agrin2().Grid<OutOfStockProductUserViewModelList>("outOfStockGrid", url: outOfStockGridUrl, gridTitle: @DGS.Resource.Resource.Admin.BaseResource.OutOfStock, initiateGrid: false,showAddButton:false, showDelete:false, showEdit:false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        Agrin2.View.Search("#outOfStockGrid", "initiateOutOfStockGrid");
+        initiateOutOfStockGrid();
+        fixGrid();
+    })
+
+    function initiateOutOfStockGrid(data) {
+        if (data) {
+            outOfStockGrid.filterParameters = data;
+        }
+        else {
+            outOfStockGrid.filterParameters = "";
+        }
+        outOfStockGrid.isGetAndInitiateTogether = true;
+        outOfStockGrid.PageNumber = 1;
+        outOfStockGrid.InitialAndGetCountTogether();
+    }
+
+    function fixGrid() {
+        var printSection = document.getElementsByClassName("d-flex flex-wrap py-2 mr-3");
+        if (printSection.length > 0) {
+            for (var i = 0; i < printSection.length; i++) {
+                printSection[i].classList.remove("flex-wrap");
+            }
+        }
+
+        var warpSection = document.getElementsByClassName("d-flex justify-content-between align-items-center flex-wrap pt-4 pb-3");
+
+        if (warpSection.length > 0) {
+            for (var i = 0; i < warpSection.length; i++) {
+                warpSection[i].classList.add("px-8");
+            }
+        }
+    }
+</script>

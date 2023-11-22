@@ -1,0 +1,105 @@
+﻿@model AdminOrderItemRefundDetailViewModel
+@using DGS.Core.DomainModels.Sale
+@using DGS.Core.DomainModels.Setting
+
+@{
+    Layout = null;
+}
+
+<div class="form-group row">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.OrderItemOrderItemNo)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.OrderItemOrderItemNo</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.EnglishTitle)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.EnglishTitle</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row">
+    @if (Model.UserType == DGS.Core.DomainModels.Setting.UserType.Admin)
+    {
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.SellerEmail)</label>
+            <div class="col-md-12">
+                <span class="form-control-plaintext font-weight-bolder">@Model.SellerEmail</span>
+            </div>
+        </div>
+    }
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserEmail)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.UserEmail</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Price)</label>
+        <div class="col-md-12">
+            <span style="font-size:15px;" class="form-control-plaintext font-weight-bolder text-success">@Model.Price</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Currency)</label>
+        <div class="col-md-12">
+            <span style="font-size:15px;" class="form-control-plaintext font-weight-bolder text-info">@Model.Currency</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.PaymentType)</label>
+        <div class="col-md-12">
+            <span style="font-size:15px;" class="form-control-plaintext font-weight-bolder text-info">@Model.PaymentType</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.RefundStatus)</label>
+        <div class="col-md-12">
+            @if (Model.RefundStatus == DGS.Core.DomainModels.Sale.RefundStatus.Waiting)
+            {
+                <div class="text-muted">
+                    <b style="font-size:13px;" class="badge badge-light">@Model.RefundStatus</b>
+                    <i style="color:#3699FF" class="fas fa-spinner fa-pulse"></i>
+                </div>
+            }
+            else if (Model.RefundStatus == DGS.Core.DomainModels.Sale.RefundStatus.InProgress)
+            {
+                <div class="text-muted">
+                    <b style="font-size:13px;" class="badge badge-light">@Model.RefundStatus</b>
+                    <i style="color:#3699FF" class="fas fa-spinner fa-pulse"></i>
+                </div>
+            }
+            else if (Model.RefundStatus == DGS.Core.DomainModels.Sale.RefundStatus.Refunded)
+            {
+                <div class="text-muted">
+                    <b style="font-size:13px;" class="badge badge-warning">@Model.RefundStatus</b>
+                    <i style="color:green" class="fa fa-check-circle" aria-hidden="true"></i>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+@if (Model.RefundStatus != RefundStatus.Waiting && (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin))
+{
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.PaymentMethodNumber)</label>
+            <div class="col-md-12">
+                <span style="font-size:15px;" class="form-control-plaintext font-weight-bolder text-success">@Model.PaymentMethodNumber</span>
+            </div>
+        </div>
+    </div>
+}
+<div class="modal-footer">
+    <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+    @if (Model.RefundStatus == RefundStatus.InProgress && (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin))
+    {
+        <button onclick="acceptRefundCustmer('@(Model.Id)')" style="color:white" type="button" class="btn btn-primary font-weight-bold">@ProductResource.AcceptButton</button>
+    }
+</div>

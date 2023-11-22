@@ -1,0 +1,197 @@
+﻿@model IEnumerable<BlogListViewModel>
+
+@{
+    var currentCulture = _entityHelper.GetCurrentCulture();
+    var version = _entityHelper.GetStaticFileVersion();
+    Layout = null;
+}
+
+@if (Model.Any())
+{
+    @if (Model.Count() < 2)
+    {
+        string blogTitle = Regex.Replace(Model.FirstOrDefault().EnglishTitle, @"[^\w\d]", "-").ToUpper();
+        blogTitle = Regex.Replace(blogTitle, @"\-+", "-");
+
+        <div class="blog-post-card pinned-card">
+            <a class="w-100" href='@Url.Action("Details", "Blog",new {blogCode = Model.FirstOrDefault().Code, blogTitle = blogTitle})'>
+                <div class="blog-img-container">
+                    @if (Model.FirstOrDefault().Document != null)
+                    {
+                        <img alt="@Model.FirstOrDefault().EnglishTitle" class="img-fluid blog-card-img" src="@Context.Request.PathBase/File/Images/Blog/@Model.FirstOrDefault().Code/Cover/@Model.FirstOrDefault().Document.FileName?@version" />
+                    }
+                </div>
+                <div class="p-3">
+                    @if (currentCulture == "en")
+                    {
+                        <h5 class="blog-card-title">@Model.FirstOrDefault().EnglishTitle</h5>
+                        <p class="blog-card-intro-text">@Model.FirstOrDefault().EnglishShortDescription!</p>
+                    }
+                    else if (currentCulture == "ru" && !string.IsNullOrEmpty(Model.FirstOrDefault().RussianTitle))
+                    {
+                        <h5 class="blog-card-title">@Model.FirstOrDefault().RussianTitle</h5>
+                        <p class="blog-card-intro-text">@Model.FirstOrDefault().RussianShortDescription!</p>
+                    }
+                    else if (currentCulture == "ru" && string.IsNullOrEmpty(Model.FirstOrDefault().RussianTitle))
+                    {
+                        <h5 class="blog-card-title">@Model.FirstOrDefault().EnglishTitle</h5>
+                        <p class="blog-card-intro-text">@Model.FirstOrDefault().EnglishShortDescription!</p>
+                    }
+                    else if (currentCulture == "ar" && !string.IsNullOrEmpty(Model.FirstOrDefault().ArabicTitle))
+                    {
+                        <h5 class="blog-card-title">@Model.FirstOrDefault().ArabicTitle</h5>
+                        <p class="blog-card-intro-text">@Model.FirstOrDefault().ArabicShortDescription!</p>
+                    }
+                    else if (currentCulture == "ar" && string.IsNullOrEmpty(Model.FirstOrDefault().ArabicTitle))
+                    {
+                        <h5 class="blog-card-title">@Model.FirstOrDefault().EnglishTitle</h5>
+                        <p class="blog-card-intro-text">@Model.FirstOrDefault().EnglishShortDescription!</p>
+                    }
+                    else if (currentCulture == "ku" && !string.IsNullOrEmpty(Model.FirstOrDefault().KurdishTitle))
+                    {
+                        <h5 class="blog-card-title">@Model.FirstOrDefault().KurdishTitle</h5>
+                        <p class="blog-card-intro-text">@Model.FirstOrDefault().KurdishShortDescription!</p>
+                    }
+                    else if (currentCulture == "ku" && string.IsNullOrEmpty(Model.FirstOrDefault().KurdishTitle))
+                    {
+                        <h5 class="blog-card-title">@Model.FirstOrDefault().EnglishTitle</h5>
+                        <p class="blog-card-intro-text">@Model.FirstOrDefault().EnglishShortDescription!</p>
+                    }
+                </div>
+            </a>
+        </div>
+    }
+    else
+    {
+        string firstBlogTitle = Regex.Replace(Model.FirstOrDefault().EnglishTitle, @"[^\w\d]", "-").ToUpper();
+        firstBlogTitle = Regex.Replace(firstBlogTitle, @"\-+", "-");
+
+        <div class="blog-post-card pinned-card">
+            <a class="w-100" href='@Url.Action("Details", "Blog",new {blogCode = Model.FirstOrDefault().Code, blogTitle = firstBlogTitle})'>
+                <div class="blog-img-container">
+                    @if (Model.FirstOrDefault().Document != null)
+                    {
+                        <img alt="@Model.FirstOrDefault().EnglishTitle" class="img-fluid blog-card-img" src="@Context.Request.PathBase/File/Images/Blog/@Model.FirstOrDefault().Code/Cover/@Model.FirstOrDefault().Document.FileName?@version" />
+                    }
+                </div>
+                <div class="p-3">
+                    @if (currentCulture == "en")
+                    {
+                        <h5 class="blog-card-title">@Model.FirstOrDefault().EnglishTitle</h5>
+                        <p class="blog-card-intro-text">@Model.FirstOrDefault().EnglishShortDescription!</p>
+                    }
+                    else if (currentCulture == "ru" && !string.IsNullOrEmpty(Model.FirstOrDefault().RussianTitle))
+                    {
+                        <h5 class="blog-card-title">@Model.FirstOrDefault().RussianTitle</h5>
+                        <p class="blog-card-intro-text">@Model.FirstOrDefault().RussianShortDescription!</p>
+                    }
+                    else if (currentCulture == "ru" && string.IsNullOrEmpty(Model.FirstOrDefault().RussianTitle))
+                    {
+                        <h5 class="blog-card-title">@Model.FirstOrDefault().EnglishTitle</h5>
+                        <p class="blog-card-intro-text">@Model.FirstOrDefault().EnglishShortDescription!</p>
+                    }
+                    else if (currentCulture == "ar" && !string.IsNullOrEmpty(Model.FirstOrDefault().ArabicTitle))
+                    {
+                        <h5 class="blog-card-title">@Model.FirstOrDefault().ArabicTitle</h5>
+                        <p class="blog-card-intro-text">@Model.FirstOrDefault().ArabicShortDescription!</p>
+                    }
+                    else if (currentCulture == "ar" && string.IsNullOrEmpty(Model.FirstOrDefault().ArabicTitle))
+                    {
+                        <h5 class="blog-card-title">@Model.FirstOrDefault().EnglishTitle</h5>
+                        <p class="blog-card-intro-text">@Model.FirstOrDefault().EnglishShortDescription!</p>
+                    }
+                    else if (currentCulture == "ku" && !string.IsNullOrEmpty(Model.FirstOrDefault().KurdishTitle))
+                    {
+                        <h5 class="blog-card-title">@Model.FirstOrDefault().KurdishTitle</h5>
+                        <p class="blog-card-intro-text">@Model.FirstOrDefault().KurdishShortDescription!</p>
+                    }
+                    else if (currentCulture == "ku" && string.IsNullOrEmpty(Model.FirstOrDefault().KurdishTitle))
+                    {
+                        <h5 class="blog-card-title">@Model.FirstOrDefault().EnglishTitle</h5>
+                        <p class="blog-card-intro-text">@Model.FirstOrDefault().EnglishShortDescription!</p>
+                    }
+                </div>
+            </a>
+        </div>
+        <div>
+            <div class="row">
+                @foreach (var blogItem in Model.Skip(1))
+                {
+                    string blogTitle = Regex.Replace(blogItem.EnglishTitle, @"[^\w\d]", "-").ToUpper();
+                    blogTitle = Regex.Replace(blogTitle, @"\-+", "-");
+
+                    <div class="col-12 col-md-6">
+                        <div class="blog-post-card">
+                            <a class="w-100" href='@Url.Action("Details", "Blog",new {blogCode = blogItem.Code, blogTitle = blogTitle})'>
+                                <div class="blog-card-label-container-news">
+                                    <div class="d-flex">
+                                        <div class="label-slash"></div>
+                                        <div class="blog-card-label">@blogItem.BlogType</div>
+                                    </div>
+                                    <div class="label-triangle"></div>
+                                </div>
+                                <div class="responsive-image responsive-image--16by9 blog-img-container">
+                                    @if (blogItem.Document != null)
+                                    {
+                                        <img alt="@blogItem.EnglishTitle" class="img-fluid blog-card-img" src="@Context.Request.PathBase/File/Images/Blog/@blogItem.Code/Cover/@blogItem.Document.FileName?@version" />
+                                    }
+                                </div>
+                                <div class="blog-post-card-container p-3">
+                                    @if (currentCulture == "en")
+                                    {
+                                        <div><h5 class="blog-card-title">@blogItem.EnglishTitle</h5></div>
+                                        <div><p class="blog-card-intro-text">@blogItem.EnglishShortDescription!</p></div>
+                                    }
+                                    else if (currentCulture == "ru" && !string.IsNullOrEmpty(blogItem.RussianTitle))
+                                    {
+                                        <div><h5 class="blog-card-title">@blogItem.RussianTitle</h5></div>
+                                        <div><p class="blog-card-intro-text">@blogItem.RussianShortDescription!</p></div>
+                                    }
+                                    else if (currentCulture == "ru" && string.IsNullOrEmpty(blogItem.RussianTitle))
+                                    {
+                                        <div><h5 class="blog-card-title">@blogItem.EnglishTitle</h5></div>
+                                        <div><p class="blog-card-intro-text">@blogItem.EnglishShortDescription!</p></div>
+                                    }
+                                    else if (currentCulture == "ar" && !string.IsNullOrEmpty(blogItem.ArabicTitle))
+                                    {
+                                        <div><h5 class="blog-card-title">@blogItem.ArabicTitle</h5></div>
+                                        <div><p class="blog-card-intro-text">@blogItem.ArabicShortDescription!</p></div>
+                                    }
+                                    else if (currentCulture == "ar" && string.IsNullOrEmpty(blogItem.ArabicTitle))
+                                    {
+                                        <div><h5 class="blog-card-title">@blogItem.EnglishTitle</h5></div>
+                                        <div><p class="blog-card-intro-text">@blogItem.EnglishShortDescription!</p></div>
+                                    }
+                                    else if (currentCulture == "ku" && !string.IsNullOrEmpty(blogItem.KurdishTitle))
+                                    {
+                                        <div><h5 class="blog-card-title">@blogItem.KurdishTitle</h5></div>
+                                        <div><p class="blog-card-intro-text">@blogItem.KurdishShortDescription!</p></div>
+                                    }
+                                    else if (currentCulture == "ku" && string.IsNullOrEmpty(blogItem.KurdishTitle))
+                                    {
+                                        <div><h5 class="blog-card-title">@blogItem.EnglishTitle</h5></div>
+                                        <div><p class="blog-card-intro-text">@blogItem.EnglishShortDescription!</p></div>
+                                    }
+                                </div>
+                                <hr class="blog-card-hr mx-3 my-0" />
+                                <div class="blog-card-date">
+                                    <svg aria-hidden="true" focusable="false" data-prefix="far" data-icon="clock" class="svg-inline--fa fa-clock fa-w-16 mr-1" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"> <path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm0 448c-110.5 0-200-89.5-200-200S145.5 56 256 56s200 89.5 200 200-89.5 200-200 200zm61.8-104.4l-84.9-61.7c-3.1-2.3-4.9-5.9-4.9-9.7V116c0-6.6 5.4-12 12-12h32c6.6 0 12 5.4 12 12v141.7l66.8 48.6c5.4 3.9 6.5 11.4 2.6 16.8L334.6 349c-3.9 5.3-11.4 6.5-16.8 2.6z"></path></svg>
+                                    @DGS.Resource.Resource.BaseResource.PostedAt @Convert.ToDateTime(blogItem.CreatedDate).ToString("MMMM dd")
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+}
+
+else
+{
+    <div class="new-checkout pt-5 container">
+        <div class="empty-cart">
+            <h3 style=" font-weight: bold;" class="pb-3">@BlogPageResource.NoItemsToDisplay</h3>
+        </div>
+    </div>
+}

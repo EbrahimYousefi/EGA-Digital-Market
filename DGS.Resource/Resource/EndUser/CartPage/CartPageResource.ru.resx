@@ -1,0 +1,300 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AddInformation" xml:space="preserve">
+    <value>Добавить информацию</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Введите ваш адрес</value>
+  </data>
+  <data name="AddYourAddress" xml:space="preserve">
+    <value>Добавьте свой адрес</value>
+  </data>
+  <data name="AddYourPhone" xml:space="preserve">
+    <value>Добавьте свой номер телефона</value>
+  </data>
+  <data name="Browsedeals" xml:space="preserve">
+    <value>Просмотреть предложения</value>
+  </data>
+  <data name="CartMessageOne" xml:space="preserve">
+    <value>Выбранные продукты по-прежнему можно изменить, вы можете добавить больше количества, применить купоны, удалить или даже удалить выбранные продукты. После того, как вы нажмете «Перейти к оформлению», вы забронируете выбранные вами товары. У вас будет 15 минут на оплату забронированного контента, в противном случае ваша карта будет аннулирована.</value>
+  </data>
+  <data name="CartMessageTwo" xml:space="preserve">
+    <value>* Обратите внимание, что перед оплатой вы ознакомились со всеми условиями и описанием продавца. Если вы новичок в нашей платформе, может потребоваться проверка сторонней стороной.</value>
+  </data>
+  <data name="CartSummary" xml:space="preserve">
+    <value>Сводка корзины</value>
+  </data>
+  <data name="CashDelivery" xml:space="preserve">
+    <value>Купон на доставку наличных</value>
+  </data>
+  <data name="Checkout" xml:space="preserve">
+    <value>Проверить</value>
+  </data>
+  <data name="CheckoutTo" xml:space="preserve">
+    <value>Оформить заказ на</value>
+  </data>
+  <data name="ClearAll" xml:space="preserve">
+    <value>Очистить все</value>
+  </data>
+  <data name="CompletePayment" xml:space="preserve">
+    <value>Завершите платеж - выберите способ оплаты для завершения платежа</value>
+  </data>
+  <data name="Completetheorder" xml:space="preserve">
+    <value>Завершите заказ - добавление продуктов в корзину не означает бронирование - Добавьте или отредактируйте информацию (требуется ввод информации) - Нажмите «Продолжить оплату», чтобы завершить заказ.</value>
+  </data>
+  <data name="ContinueCheckoutButton" xml:space="preserve">
+    <value>Продолжить оплату</value>
+  </data>
+  <data name="CouponApplied" xml:space="preserve">
+    <value>Купон применен</value>
+  </data>
+  <data name="Donthaveanaccount" xml:space="preserve">
+    <value>Нет учетной записи?</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Введите адрес электронной почты</value>
+  </data>
+  <data name="EnterCouponCode" xml:space="preserve">
+    <value>Введите код купона</value>
+  </data>
+  <data name="Fromseller" xml:space="preserve">
+    <value>От продавца</value>
+  </data>
+  <data name="FullPrice" xml:space="preserve">
+    <value>Полная цена</value>
+  </data>
+  <data name="Goaheadandaddsomecoolstufftoit" xml:space="preserve">
+    <value>Давай, добавь к нему немного крутых вещей!</value>
+  </data>
+  <data name="HavePhysicalProduct" xml:space="preserve">
+    <value>В вашем заказе есть физические товары, которые будут отправлены по указанному вами адресу. Перед обработкой платежа убедитесь, что он указан правильно.</value>
+  </data>
+  <data name="Informationform" xml:space="preserve">
+    <value>Информационная форма</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>Предметы</value>
+  </data>
+  <data name="Mobile" xml:space="preserve">
+    <value>Введите свой мобильный</value>
+  </data>
+  <data name="MoneyBack" xml:space="preserve">
+    <value>ГАРАНТИЯ ВОЗВРАТА ДЕНЕГ</value>
+  </data>
+  <data name="MoneyBackGuarantee" xml:space="preserve">
+    <value>Гарантия возврата денег</value>
+  </data>
+  <data name="MoneyBackGuaranteeMessage" xml:space="preserve">
+    <value>Любой продукт, приобретенный на EGADM, подлежит возмещению в случае повреждения содержимого или недействительного / использованного ключа продукта.</value>
+  </data>
+  <data name="OFF" xml:space="preserve">
+    <value>ВЫКЛЮЧЕННЫЙ</value>
+  </data>
+  <data name="Or" xml:space="preserve">
+    <value>Или</value>
+  </data>
+  <data name="OrEnterthefollowingdetailsforsignin" xml:space="preserve">
+    <value>Или введите следующие данные для входа</value>
+  </data>
+  <data name="Outofstock" xml:space="preserve">
+    <value>РАСПРОДАНО</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Пароль</value>
+  </data>
+  <data name="PayInCash" xml:space="preserve">
+    <value>Заплатить наличными</value>
+  </data>
+  <data name="Platform" xml:space="preserve">
+    <value>Платформа</value>
+  </data>
+  <data name="Pleasecompleteyourinformation" xml:space="preserve">
+    <value>Пожалуйста, заполните вашу информацию</value>
+  </data>
+  <data name="Price" xml:space="preserve">
+    <value>Цена</value>
+  </data>
+  <data name="PricesDisplayed" xml:space="preserve">
+    <value>Цены указаны в</value>
+  </data>
+  <data name="ProceedToCheckout" xml:space="preserve">
+    <value>Перейти к оформлению заказа</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Продукт</value>
+  </data>
+  <data name="Productnotfound" xml:space="preserve">
+    <value>Товар не найден</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>Количество</value>
+  </data>
+  <data name="SelectPaymentMethod" xml:space="preserve">
+    <value>Выберите метод оплаты</value>
+  </data>
+  <data name="SignIn" xml:space="preserve">
+    <value>Войти</value>
+  </data>
+  <data name="SignInToCheckout" xml:space="preserve">
+    <value>Проверить</value>
+  </data>
+  <data name="Signup" xml:space="preserve">
+    <value>Подписаться!</value>
+  </data>
+  <data name="Subtotal" xml:space="preserve">
+    <value>Промежуточный итог</value>
+  </data>
+  <data name="Theinformationenteredisincorrect" xml:space="preserve">
+    <value>Введена неверная информация.</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Заголовок</value>
+  </data>
+  <data name="Tocheckiftheresomethinginitalready" xml:space="preserve">
+    <value>чтобы проверить, есть ли там что-то уже!</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Общий</value>
+  </data>
+  <data name="TotalPrice" xml:space="preserve">
+    <value>Итоговая цена</value>
+  </data>
+  <data name="UpdateCart" xml:space="preserve">
+    <value>Обновить корзину</value>
+  </data>
+  <data name="UserIsBlock" xml:space="preserve">
+    <value>Этот продавец заблокировал вам возможность покупки его товаров. Выберите другого продавца.</value>
+  </data>
+  <data name="ViewAllDeals" xml:space="preserve">
+    <value>Посмотреть все предложения</value>
+  </data>
+  <data name="Yourcart" xml:space="preserve">
+    <value>Ваша корзина</value>
+  </data>
+  <data name="YourCartEmpty" xml:space="preserve">
+    <value>Ваша корзина на данный момент пуста</value>
+  </data>
+  <data name="YourSaving" xml:space="preserve">
+    <value>Ваша экономия</value>
+  </data>
+  <data name="YourSecureCart" xml:space="preserve">
+    <value>Ваша безопасная корзина</value>
+  </data>
+</root>

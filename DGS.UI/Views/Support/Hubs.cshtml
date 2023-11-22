@@ -1,0 +1,77 @@
+﻿@model int
+
+@{
+    ViewData["Title"] = "Buy & Sell PC Games, Softwares, Hardwares, Digital Products and More on EGA Digital Market";
+    ViewData["Description"] = "Find articles that answered most of questions.";
+}
+
+<div class="content">
+    <div class="new-checkout pt-5 container">
+        <h1 id="supportHubCuerrntTitle" class="checkout-title"></h1>
+        <div class="checkout-upsell-container"></div>
+        <div class="checkout-main-area-container">
+            <div class="side-container other-page-section">
+                <div class="basket-summary new-basket">
+                    <div class="row catalog">
+                        <div class="col-12 col-lg-20" id="navigationHubSection">
+                        </div>
+                        <div class="col-12 col-lg-80" id="subNavigationHubSection">
+                        </div>
+                    </div>
+                </div>
+                <div class="guarantee-safe-secure-container">
+                    <div class="money-back-guarantee">
+                        <div class="icon-title-container">
+                            <div class="title-container">@SupportPageResource.NeedContactUs</div>
+                        </div>
+                        <div class="icon-title-container">
+                            <div class="title-container">@SupportPageResource.IfStillNeedContactMessage</div>
+                        </div>
+                        <div class="message-container">
+                            <a href="/contacts" class="form__btn">@SupportPageResource.OpenSupportTicketButton</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        getSupportTitle('@Model');
+    });
+
+    function getSupportTitle(supportCode) {
+        var postUrl = `/Support/GetSupportTitle`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    setPageCurrentTitle(data.supportTitle)
+                    getNavigationHub(data.supportCode, data.supportTitle);
+                    getSubNavigationHubSection(data.supportCode);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { 'supportCode': supportCode }, "Form - Add Item", "none", "json");
+        return false;
+    }
+
+    function setPageCurrentTitle(supportTitle) {
+        $('#supportHubCuerrntTitle').text(supportTitle);
+    }
+
+    function getNavigationHub(supportCode, supportTitle) {
+        var url = `/Support/GetNavigationHub?supportCode=${supportCode}&supportTitle=${supportTitle}`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $('#navigationHubSection').html(data);
+        }, "#none");
+    }
+
+    function getSubNavigationHubSection(supportCode) {
+        var url = `/Support/GetSubNavigationHub?supportCode=${supportCode}`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $('#subNavigationHubSection').html(data);
+        }, "#none");
+    }
+</script>

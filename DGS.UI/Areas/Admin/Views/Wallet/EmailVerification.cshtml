@@ -1,0 +1,269 @@
+﻿@model WalletConfirmViewModel
+
+@{
+    Layout = null;
+}
+
+<style>
+    .base-timer {
+        position: relative;
+        width: 100px;
+        height: 100px;
+        margin: 0 auto;
+    }
+
+    .base-timer__svg {
+        transform: scaleX(-1);
+    }
+
+    .base-timer__circle {
+        fill: none;
+        stroke: none;
+    }
+
+    .base-timer__path-elapsed {
+        stroke-width: 7px;
+        stroke: grey;
+    }
+
+    .base-timer__path-remaining {
+        stroke-width: 7px;
+        stroke-linecap: round;
+        transform: rotate(90deg);
+        transform-origin: center;
+        transition: 1s linear all;
+        fill-rule: nonzero;
+        stroke: currentColor;
+    }
+
+        .base-timer__path-remaining.green {
+            color: rgb(65, 184, 131);
+        }
+
+        .base-timer__path-remaining.orange {
+            color: orange;
+        }
+
+        .base-timer__path-remaining.red {
+            color: red;
+        }
+
+    .base-timer__label {
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        top: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+    }
+</style>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.WalletId)
+    @Html.HiddenFor(model => model.UserId)
+    @Html.HiddenFor(model => model.Price)
+    @Html.HiddenFor(model => model.NumbersOfGenerate)
+    @Html.HiddenFor(model => model.Code)
+
+    <div class="form-group row">
+        <div class="col-md-12" id="app">
+
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-12">
+            <div style="text-align:justify" class="col-md-12">
+                <span class="text-danger font-weight-bolder text-left mb-10">@BalanceResource.ConfirmYourEmail.ToUpper()</span>
+            </div>
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.VerificationCode)</label>
+            <div class="col-md-6">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.VerificationCode, new { @class = "form-control", @dir = "ltr", @placeholder = BalanceResource.VerificationCode })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-12" id="resendCodeButtonSection">
+            <div class="col-md-12">
+                <button id="resendCodeButton" disabled="disabled" onclick="resendVerificationCode()" style="color:white; cursor: not-allowed" type="button" class="btn btn-primary font-weight-bold">@DGS.Resource.Resource.Admin.BaseResource.ResendCode</button>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+        <button type="submit" data-submit="ajax" data-callback="afterWalletEmailVerification" id="btnSubmit" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+    </div>
+}
+
+<script>
+    var FULL_DASH_ARRAY = 283;
+    var WARNING_THRESHOLD = 10;
+    var ALERT_THRESHOLD = 5;
+
+    var COLOR_CODES = {
+        info: {
+            color: "green"
+        },
+        warning: {
+            color: "orange",
+            threshold: WARNING_THRESHOLD
+        },
+        alert: {
+            color: "red",
+            threshold: ALERT_THRESHOLD
+        }
+    };
+
+    var TIME_LIMIT = 120;
+    var timePassed = 0;
+    var timeLeft = TIME_LIMIT;
+    var timerInterval = null;
+    var remainingPathColor = COLOR_CODES.info.color;
+    var resendButton = document.getElementById("resendCodeButton");
+
+    setHtmlCode();
+
+    startTimer();
+
+    function setHtmlCode() {
+        document.getElementById("app").innerHTML = `
+            <div class="base-timer">
+              <svg class="base-timer__svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <g class="base-timer__circle">
+                  <circle class="base-timer__path-elapsed" cx="50" cy="50" r="45"></circle>
+                  <path
+                    id="base-timer-path-remaining"
+                    stroke-dasharray="283"
+                    class="base-timer__path-remaining ${remainingPathColor}"
+                    d="
+                      M 50, 50
+                      m -45, 0
+                      a 45,45 0 1,0 90,0
+                      a 45,45 0 1,0 -90,0
+                    "
+                  ></path>
+                </g>
+              </svg>
+              <span id="base-timer-label" class="base-timer__label">
+                ${formatTime(timeLeft)}
+              </span>
+            </div>`;
+    }
+
+    function onTimesUp() {
+        clearInterval(timerInterval);
+    }
+
+    function startTimer() {
+        timerInterval = setInterval(() => {
+            timePassed = timePassed += 1;
+            timeLeft = TIME_LIMIT - timePassed;
+            document.getElementById("base-timer-label").innerHTML = formatTime(
+                timeLeft
+            );
+            setCircleDasharray();
+            setRemainingPathColor(timeLeft);
+
+            if (timeLeft === 0) {
+                onTimesUp();
+                document.getElementById("VerificationCode").disabled = true;
+                resendButton.disabled = false;
+                resendButton.style.cursor = "pointer";
+            }
+        }, 1000);
+    }
+
+    function formatTime(time) {
+        const minutes = Math.floor(time / 60);
+        let seconds = time % 60;
+
+        if (seconds < 10) {
+            seconds = `0${seconds}`;
+        }
+
+        return `${minutes}:${seconds}`;
+    }
+
+    function setRemainingPathColor(timeLeft) {
+        const { alert, warning, info } = COLOR_CODES;
+        if (timeLeft <= alert.threshold) {
+            document
+                .getElementById("base-timer-path-remaining")
+                .classList.remove(warning.color);
+            document
+                .getElementById("base-timer-path-remaining")
+                .classList.add(alert.color);
+        } else if (timeLeft <= warning.threshold) {
+            document
+                .getElementById("base-timer-path-remaining")
+                .classList.remove(info.color);
+            document
+                .getElementById("base-timer-path-remaining")
+                .classList.add(warning.color);
+        }
+    }
+
+    function calculateTimeFraction() {
+        const rawTimeFraction = timeLeft / TIME_LIMIT;
+        return rawTimeFraction - (1 / TIME_LIMIT) * (1 - rawTimeFraction);
+    }
+
+    function setCircleDasharray() {
+        const circleDasharray = `${(
+            calculateTimeFraction() * FULL_DASH_ARRAY
+        ).toFixed(0)} 283`;
+        document
+            .getElementById("base-timer-path-remaining")
+            .setAttribute("stroke-dasharray", circleDasharray);
+    }
+
+    function resendVerificationCode() {
+        resendButton.disabled = true;
+        resendButton.style.cursor = "not-allowed";
+
+        var postUrl = '/Admin/Wallet/ResendVerificationCode';
+        var callBack =
+            function (result) {
+                Agrin2.Notification.Success(result.message);
+                document.getElementById("VerificationCode").disabled = false;
+                FULL_DASH_ARRAY = 283;
+                WARNING_THRESHOLD = 10;
+                ALERT_THRESHOLD = 5;
+
+                COLOR_CODES = {
+                    info: {
+                        color: "green"
+                    },
+                    warning: {
+                        color: "orange",
+                        threshold: WARNING_THRESHOLD
+                    },
+                    alert: {
+                        color: "red",
+                        threshold: ALERT_THRESHOLD
+                    }
+                };
+
+                TIME_LIMIT = 120;
+                timePassed = 0;
+                timeLeft = TIME_LIMIT;
+                timerInterval = null;
+                remainingPathColor = COLOR_CODES.info.color;
+
+                setHtmlCode();
+
+                startTimer();
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack,
+            { 'userId': '@(Model.UserId)', 'numbersOfGenerate': '@(Model.NumbersOfGenerate)', 'price': '@(Model.Price)', 'code': '@(Model.Code)' },
+            "Form - Add Item", "body", "json");
+
+        return false;
+    }
+</script>

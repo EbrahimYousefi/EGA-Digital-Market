@@ -1,0 +1,52 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<RolesViewModelList>("roleGrid",gridTitle:RolesResource.RoleTitle,showAddButton:false, showDelete:false, showEdit:false,  showPaging:false, showSearchPanel:false, initiateGrid: false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        bindAddRoleDialog();
+        Agrin2.View.Search("#roleGrid", "initiateRoleGrid");
+    })
+
+    function bindAddRoleDialog() {
+        $("#roleGrid").find("[name='btnNewRecord']").click(function () {
+            Agrin2.View.LoadModal("/Admin/Role/Create", '@(RolesResource.NewRole)', "updateRoleModal");
+        });
+    }
+
+    function loadEditRoleDialog(id) {
+        Agrin2.View.LoadModal("/Admin/Role/Edit/" + id, '@(RolesResource.EditRole)', "updateRoleModal");
+    }
+
+    function afterSaveRole(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("updateRoleModal");
+            roleGrid.InitialAndGetCountTogether();
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    $(function () {
+        initiateRoleGrid();
+    })
+
+    function initiateRoleGrid(data) {
+        if (data) {
+            roleGrid.filterParameters = data;
+        }
+        else {
+            roleGrid.filterParameters = "";
+        }
+        roleGrid.isGetAndInitiateTogether = true;
+        roleGrid.PageNumber = 1;
+        roleGrid.InitialAndGetCountTogether();
+    }
+</script>

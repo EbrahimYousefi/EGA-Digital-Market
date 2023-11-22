@@ -1,0 +1,108 @@
+﻿@model TagViewModel
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<script src="~/js/singleFileUploader.js?@version"></script>
+<script src="~/js/select2/select2.js?@version"></script>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id)
+    @Html.HiddenFor(model => model.Code)
+
+    <div class="form-group row">
+        <label class="col-form-label text-left col-lg-3 col-sm-12">@Html.LabelFor(model => model.TagType, new { @id = "TagTypeLable" })</label>
+        <div class="col-lg-7 col-sm-12">
+            <div class="typeahead">
+                @Html.DropDownListFor(model => model.TagType, Model.TagTypeList, htmlAttributes: new { @id = "kt_select2_1", @style = "width:100%;" })
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-form-label text-left col-lg-3 col-sm-12">@Html.LabelFor(model => model.EnglishTitle)</label>
+        <div class="col-lg-7 col-sm-12">
+            <div class="typeahead">
+                @Html.TextBoxFor(model => model.EnglishTitle, new { @class = "form-control", @dir = "ltr", @placeholder = TagResource.EnglishTitle })
+                <i class="icon-exclamation-circle"></i>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-form-label text-left col-lg-3 col-sm-12">@Html.LabelFor(model => model.KurdishTitle)</label>
+        <div class="col-lg-7 col-sm-12">
+            <div class="typeahead">
+                @Html.TextBoxFor(model => model.KurdishTitle, new { @class = "form-control", @dir = "ltr", @placeholder = TagResource.KurdishTitle })
+                <i class="icon-exclamation-circle"></i>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-form-label text-left col-lg-3 col-sm-12">@Html.LabelFor(model => model.ArabicTitle)</label>
+        <div class="col-lg-7 col-sm-12">
+            <div class="typeahead">
+                @Html.TextBoxFor(model => model.ArabicTitle, new { @class = "form-control", @dir = "ltr", @placeholder = TagResource.ArabicTitle })
+                <i class="icon-exclamation-circle"></i>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-form-label text-left col-lg-3 col-sm-12">@Html.LabelFor(model => model.RussianTitle)</label>
+        <div class="col-lg-7 col-sm-12">
+            <div class="typeahead">
+                @Html.TextBoxFor(model => model.RussianTitle, new { @class = "form-control", @dir = "ltr", @placeholder = TagResource.RussianTitle })
+                <i class="icon-exclamation-circle"></i>
+            </div>
+        </div>
+    </div>
+    <div id="hideSingleFileUplaoder">
+        <div id="singleFileUploader" class="form-group row mt-20">
+            <label class="col-form-label text-left col-lg-3 col-sm-12 mt-20">@Html.LabelFor(model => model.PlatformIcon)</label>
+            <div class="col-lg-7 col-sm-12">
+                <div class="typeahead">
+                    @Html.EditorFor(model => model.PlatformIcon, new { @class = "form-control" })
+                </div>
+                <label id="fileUploadResultType" style="color:#FF5733;font-size:13px; margin-bottom: 20px;" class="text-danger"></label>
+                <label id="fileUploadResultSize" style="color:#FF5733;font-size:13px; margin-bottom: 20px;" class="text-danger"></label>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal"> @BaseResource.CancelButton</button>
+        <button type="submit" data-submit="ajax" data-callback="afterSaveTag" id="btnSubmit" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+    </div>
+}
+
+<script>
+    $(document).ready(function () {
+        $("#singleFileUploader").find("*").prop("disabled", true);
+        $('#kt_select2_1').on('change', tagTypeConfiguration);
+        tagTypeConfiguration();
+    });
+
+    function tagTypeConfiguration() {
+        var value = this.value;
+        if (!value) value = $('#kt_select2_1').val();
+        if (value && value != '') {
+            switch (value) {
+                case 'Platform':
+                case 'AvailableOn':
+                    $("#hideSingleFileUplaoder").show();
+                    $("#singleFileUploader").find("*").prop("disabled", false);
+                    document.getElementById("noFile").style.color = "black";
+                    break;
+                default:
+                    $("#singleFileUploader").find("*").prop("disabled", true);
+                    $("#hideSingleFileUplaoder").hide();
+                    break;
+            }
+        }
+        else {
+            $("#singleFileUploader").find("*").prop("disabled", true);
+            $("#hideSingleFileUplaoder").hide();
+        }
+    }
+</script>
+

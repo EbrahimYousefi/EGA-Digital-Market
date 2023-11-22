@@ -1,0 +1,42 @@
+﻿@model IEnumerable<CategoryJsTreeViewModel>
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<ul class="mobile-menu">
+    <cache expires-after="TimeSpan.FromDays(7)">
+        @foreach (var menuItem in Model)
+        {
+            string menuItemText = Regex.Replace(menuItem.text, @"[^\w\d]", "-");
+            menuItemText = Regex.Replace(menuItemText, @"\-+", "-");
+
+            <li class="">
+                <a>@menuItem.text</a>
+                <ul>
+                    @foreach (var categoryItem in menuItem.children)
+                    {
+                        string categoryItemText = Regex.Replace(categoryItem.text, @"[^\w\d]", "-");
+                        categoryItemText = Regex.Replace(categoryItemText, @"\-+", "-");
+
+                        <li><a href='@Url.Action("Index", "Products",new {categoryCode = categoryItem.code, categoryTitle = categoryItemText.ToLower()})'>@categoryItem.text</a></li>
+                    }
+                </ul>
+            </li>
+
+        }
+    </cache>
+
+    <li>
+        <a href='@Url.Action("Index", "Products",new {categoryCode = 0, categoryTitle = "all-categories"})'>@DGS.Resource.Resource.BaseResource.BrowseAll</a>
+    </li>
+    <li>
+        <a href="@(Url.Action("Index", "Support"))">@DGS.Resource.Resource.BaseResource.Support</a>
+    </li>
+    <li>
+        <a href="@(Url.Action("Index", "Blog" , new { tag = string.Empty}))">@DGS.Resource.Resource.BaseResource.Blog</a>
+    </li>
+</ul>
+
+<script src="~/js/custom/mobile-menu-slide.js?@version"></script>

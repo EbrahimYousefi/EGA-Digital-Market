@@ -1,0 +1,165 @@
+﻿@model VerificationRequestDetailsViewModel
+@using DGS.Core.DomainModels.Setting
+
+@{
+    Layout = null;
+}
+
+<div class="separator"><b>@DGS.Resource.Resource.BaseResource.UserInformation</b></div>
+<div class="form-group row">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserInformation.UserName)</label>
+        <div class="col-md-12">
+            <div class="typeahead">
+                <span class="form-control-plaintext font-weight-bolder">@Model.UserInformation.UserName</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserInformation.EnglishName)</label>
+        <div class="col-md-12">
+            <div class="typeahead">
+                <span class="form-control-plaintext font-weight-bolder">@Model.UserInformation.EnglishName</span>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="form-group row">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserInformation.FamilyName)</label>
+        <div class="col-md-12">
+            <div class="typeahead">
+                <span class="form-control-plaintext font-weight-bolder">@Model.UserInformation.FamilyName</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserInformation.UserType)</label>
+        <div class="col-md-12">
+            <div class="typeahead">
+                <span class="form-control-plaintext font-weight-bolder">@Model.UserInformation.UserType</span>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="form-group row">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserInformation.Email)</label>
+        <div class="col-md-12">
+            <div class="typeahead">
+                <span class="form-control-plaintext font-weight-bolder">@Model.UserInformation.Email</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserInformation.Mobile)</label>
+        <div class="col-md-12">
+            <div class="typeahead">
+                <span class="form-control-plaintext font-weight-bolder">@Model.UserInformation.MobileCode @Model.UserInformation.Mobile</span>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="form-group row">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserInformation.BirthDate)</label>
+        <div class="col-md-12">
+            <div class="typeahead">
+                <span class="form-control-plaintext font-weight-bolder">@Model.UserInformation.BirthDate.ToShortDateString()</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserInformation.Nationality)</label>
+        <div class="col-md-12">
+            <div class="typeahead">
+                <span class="form-control-plaintext font-weight-bolder">@Model.UserInformation.Nationality</span>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="separator"><b>@DGS.Resource.Resource.BaseResource.UserFile</b></div>
+<div class="form-group row">
+    <div class="col-md-12">
+        @if (Model.UserPassportImage != null)
+        {
+            <label class="col-form-label text-left col-lg-12 col-sm-12">User National ID, Passport Or Driver License</label>
+            <div class="col-md-12">
+                <a onclick="downloadFile('@(Model.UserInformation.Code)', '@(Model.UserPassportImage.EntityName)', '@(Model.UserPassportImage.FileName)')" style="cursor:pointer; color:#3699FF" class="font-weight-bold text-dark-60 text-hover-primary font-size-lg mb-1">@DGS.Resource.Resource.BaseResource.DownloadLink</a>
+                <br />
+            </div>
+        }
+    </div>
+    <div class="col-md-12">
+        @if (Model.UserSelfiePhoto != null)
+        {
+            <label class="col-form-label text-left col-lg-12 col-sm-12">User Selfie Photo</label>
+            <div class="col-md-12">
+                <a onclick="downloadFile('@(Model.UserInformation.Code)', '@(Model.UserSelfiePhoto.EntityName)', '@(Model.UserSelfiePhoto.FileName)')" style="cursor:pointer; color:#3699FF" class="font-weight-bold text-dark-60 text-hover-primary font-size-lg mb-1">@DGS.Resource.Resource.BaseResource.DownloadLink</a>
+            </div>
+        }
+    </div>
+</div>
+<div class="separator"><b>@DGS.Resource.Resource.BaseResource.Operations</b></div>
+@if (Model.UserInformation.VerificationStatus == VerificationStatus.Requested)
+{
+    <div class="form-group row">
+        <div class="col-md-12 mb-5">
+            <p class="text-muted">@DGS.Resource.Resource.BaseResource.Status: </p>
+            <b style="font-size:13px;" class="badge badge-light">@Model.UserInformation.VerificationStatus</b>
+            <i style="color:#3699FF" class="fas fa-spinner fa-pulse"></i>
+        </div>
+        <div class="col-md-12">
+            <button onclick="acceptUserVerificationRequest('@(Model.UserInformation.Id)')" style="color:white" type="button" class="btn btn-bg-success font-weight-bold">@DGS.Resource.Resource.BaseResource.AcceptButton</button>
+            <button onclick="rejectUserVerificationRequest('@(Model.UserInformation.Id)')" style="color:white" type="button" class="btn btn-danger font-weight-bold">@DGS.Resource.Resource.BaseResource.RejectButton</button>
+        </div>
+    </div>
+}
+
+else if (Model.UserInformation.VerificationStatus == VerificationStatus.Rejected)
+{
+    <div class="form-group row">
+        <div class="col-md-12 mb-5">
+            <p class="text-muted">@DGS.Resource.Resource.BaseResource.Status: </p>
+            <b style="font-size:13px;" class="badge badge-warning">@Model.UserInformation.VerificationStatus</b>
+            <i style="color:red" class="fas fa-ban"></i>
+        </div>
+        <div class="col-md-12">
+            <button onclick="acceptUserVerificationRequest('@(Model.UserInformation.Id)')" style="color:white" type="button" class="btn btn-bg-success font-weight-bold">@DGS.Resource.Resource.BaseResource.AcceptButton</button>
+        </div>
+    </div>
+}
+
+else if (Model.UserInformation.VerificationStatus == VerificationStatus.Accepted)
+{
+    <div class="form-group row">
+        <div class="col-md-12 mb-5">
+            <p class="text-muted">@DGS.Resource.Resource.BaseResource.Status: </p>
+            <b style="font-size:13px;" class="badge badge-success">@Model.UserInformation.VerificationStatus</b>
+            <i style="color:forestgreen" class="fa fa-check-circle" aria-hidden="true"></i>
+        </div>
+        <div class="col-md-6">
+        </div>
+    </div>
+}
+
+<div class="modal-footer">
+    <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+</div>
+
+<script>
+    function downloadFile(folderCode, entityName, fileName) {
+        var postUrl = '@Url.Action("DownloadFile", "Documents", new { Area = ""})';
+        var callBack =
+            function (data) {
+                var url = `/Documents/ShowFile?fileName=${data.fileName}`;
+                window.location = url;
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack,
+            { 'folderCode': folderCode, 'entityName': entityName, 'fileName': fileName},
+            "Form - Add Item", "body", "json");
+
+        return false;
+    }
+</script>

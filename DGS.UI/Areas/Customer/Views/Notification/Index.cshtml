@@ -1,0 +1,34 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<NotificationViewModelList>("notificationGrid",gridTitle:NotificationViewModelResource.NotificationTitle, initiateGrid: false,showAddButton:false, showDelete:false, showEdit:false, areaName: "Customer"))
+
+<script>
+    $(function () {
+        Agrin2.View.Search("#notificationGrid", "initiateNotificationGrid");
+    })
+
+    function notificationDetail(id) {
+        Agrin2.View.LoadModal("/Customer/Notification/Detail/" + id, '@Html.Raw(BaseResource.NotificationDetail)', "notificationDetailModal");
+    }
+
+    $(function () {
+        initiateNotificationGrid();
+    })
+
+    function initiateNotificationGrid(data) {
+        if (data) {
+            notificationGrid.filterParameters = data;
+        }
+        else {
+            notificationGrid.filterParameters = "";
+        }
+        notificationGrid.isGetAndInitiateTogether = true;
+        notificationGrid.PageNumber = 1;
+        notificationGrid.InitialAndGetCountTogether();
+    }
+</script>

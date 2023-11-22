@@ -1,0 +1,51 @@
+﻿@model TopUpUserWalletViewModel
+
+@{
+    Layout = null;
+}
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.UserId)
+
+    <label for="WalletCode" class="form-field">
+        @DGS.Resource.Resource.BaseResource.WalletCode
+        @Html.TextBoxFor(model => model.WalletCode, new { @class = "", @dir = "ltr", @placeholder = DGS.Resource.Resource.BaseResource.WalletCode })
+        <i class="icon-exclamation-circle"></i>
+    </label>
+    <div class="form-field">
+        <div id="toUpCreditcaptcha"></div>
+    </div>
+    <button type="submit" data-submit="ajax" data-callback="afterToUpCredit" id="btnSearch" class="btn btn-primary sign-in-button">@DGS.Resource.Resource.BaseResource.TopUpCredit</button>
+}
+
+<script>
+    var widgetIdLogin;
+
+    $(function () {
+        createRecaptcha();
+    });
+
+    function createRecaptcha() {
+        widgetIdLogin = grecaptcha.render("toUpCreditcaptcha", { sitekey: '@(Model.GoogleRecaptchaResponse)', theme: "light" });
+    }
+
+    function afterToUpCredit(data) {
+        if (data.success) {
+            var button = document.getElementById("btnSearch");
+            button.disabled = true;
+            button.style.cursor = "not-allowed";
+            Agrin2.View.CloseModal("toUpCreditModal");
+            Agrin2.Notification.Success(data.message);
+            setTimeout(function () {
+                if (!data.error) {
+                    location.reload();
+                }
+            }, 2000);
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+            grecaptcha.reset(widgetIdLogin);
+        }
+    }
+</script>

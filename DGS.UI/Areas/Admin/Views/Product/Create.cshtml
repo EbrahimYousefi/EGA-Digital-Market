@@ -1,0 +1,838 @@
+﻿@model ProductViewModel
+
+@using DGS.Core.DomainModels.Commudity
+@using DGS.Core.DomainModels.Setting
+
+@{
+    ViewData["Title"] = "EGADM | Add/Edit Product";
+}
+
+<style>
+    .switch input:checked ~ span:after {
+        opacity: 1;
+        color: #ffffff;
+        background-color: #ff3547 !important;
+    }
+
+    .switch input:empty ~ span:after {
+        background-color: #00c851;
+        opacity: 0.7;
+    }
+
+    .note-editable.card-block {
+        background-color: transparent !important;
+        color: black !important;
+    }
+</style>
+
+<div class="content d-flex flex-column flex-column-fluid">
+    <div class="d-flex flex-column-fluid">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="flex-row-fluid col-xxl-12">
+                    <div class="card card-custom card-stretch">
+                        <div class="card-header py-3">
+                            <div class="card-title align-items-start flex-column">
+                                <h3 class="card-label font-weight-bolder text-dark">
+                                    @DGS.Resource.Resource.Admin.BaseResource.AddEditProduct
+                                </h3>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="form">
+                                <div class="card-body">
+                                    <div id="rejected">
+                                        @using (Html.BeginForm())
+                                        {
+                                            @Html.HiddenFor(model => model.Id, new { @name = "Id" })
+                                            @Html.HiddenFor(model => model.Code)
+                                            @Html.HiddenFor(model => model.CurrentCode)
+                                            @Html.HiddenFor(model => model.CreatedDate)
+                                            @Html.HiddenFor(model => model.UserType)
+                                            @Html.HiddenFor(model => model.CurrentIsPrivate)
+
+                                            @if (Model.IsEdit && Model.UserType == UserType.Seller)
+                                            {
+                                                @Html.HiddenFor(model => model.IsPublic)
+                                                @Html.HiddenFor(model => model.IsPrivate)
+                                            }
+
+                                            <div class="alert alert-danger font-weight-bold" id="rejectAlert" style="text-align:center;" role="alert">
+                                                @ProductResource.RejectNotPermission
+                                            </div>
+                                            @if (Model.UserType == UserType.Seller && Model.IsEdit == false)
+                                            {
+                                                <div class="switch mb-3 mt-3">
+                                                    <label class="font-weight-bold mr-5">@DGS.Resource.Resource.Admin.BaseResource.PrivateProductMessae1</label>
+                                                    <label class="font-weight-bolder mr-2" style="color:#00c851">@DGS.Resource.Resource.Admin.BaseResource.Public</label>
+                                                    <label>
+                                                        <input asp-for="IsPrivate" name="IsPrivate" id="IsPrivate" type="checkbox">
+                                                        <span class="lever"></span>
+                                                    </label>
+                                                    <label class="font-weight-bolder mr-5" style="color:#ff3547">@DGS.Resource.Resource.Admin.BaseResource.Private</label>
+                                                </div>
+                                            }
+                                            @if ((Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin) && Model.IsEdit && Model.BySeller)
+                                            {
+                                                <div class="switch mb-3 mt-3">
+                                                    @if (!Model.IsPrivate)
+                                                    {
+                                                        <label class="font-weight-bold mr-5">@String.Format(DGS.Resource.Resource.Admin.BaseResource.PrivateProductMessae3, Model.CreatorEmail.ToUpper())</label>
+                                                    }
+                                                    else
+                                                    {
+                                                        <label class="font-weight-bold mr-5">@DGS.Resource.Resource.Admin.BaseResource.PrivateProductMessae2</label>
+                                                    }
+
+                                                    <label class="font-weight-bolder mr-2" style="color:#00c851">@DGS.Resource.Resource.Admin.BaseResource.Public</label>
+                                                    <label>
+                                                        <input asp-for="IsPrivate" name="IsPrivate" id="IsPrivate" type="checkbox">
+                                                        <span class="lever"></span>
+                                                    </label>
+                                                    <label class="font-weight-bolder mr-5" style="color:#ff3547">@DGS.Resource.Resource.Admin.BaseResource.Private</label>
+                                                </div>
+                                            }
+
+                                            else if (Model.UserType == UserType.Seller && Model.IsEdit && Model.IsPrivate == true)
+                                            {
+                                                <div class="alert alert-success font-weight-bold" style="text-align:center;" role="alert">
+                                                    @DGS.Resource.Resource.Admin.BaseResource.PrivateProductMessae4
+                                                </div>
+                                            }
+                                            <div class="form-group row" id="acceptSellerProduct">
+                                                <div class="col-md-12">
+                                                    @if (Model.IsPrivate)
+                                                    {
+                                                        <div class="alert alert-secondary font-weight-bold mr-10" style="text-align:center;" role="alert">
+                                                            <i class="fas fa-info-circle"></i>
+                                                            @DGS.Resource.Resource.Admin.BaseResource.ThisProductIs <span class="text-danger font-weight-bold">@DGS.Resource.Resource.Admin.BaseResource.Private.ToUpper()</span> @DGS.Resource.Resource.Admin.BaseResource.PrivateProductMessae5 <span class="text-info font-weight-bold">@Model.CreatorEmail.ToLower()</span>. @DGS.Resource.Resource.Admin.BaseResource.DoYouAcceptIt
+                                                        </div>
+                                                    }
+                                                    else
+                                                    {
+                                                        <div class="alert alert-secondary font-weight-bold mr-10" style="text-align:center;" role="alert">
+                                                            <i class="fas fa-info-circle"></i>
+                                                            @DGS.Resource.Resource.Admin.BaseResource.PrivateProductMessae6 <span class="text-info font-weight-bold">@Model.CreatorEmail.ToLower()</span>. @DGS.Resource.Resource.Admin.BaseResource.DoYouAcceptIt
+                                                        </div>
+                                                    }
+                                                    <div class="text-center">
+                                                        <button onclick="acceptProdut()" style="color:white" type="button" class="btn btn-bg-success font-weight-bold">@ProductResource.AcceptButton</button>
+                                                        <button onclick="rejectProdut()" style="color:white" type="button" class="btn btn-danger font-weight-bold">@ProductResource.RejectButton</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            @if ((Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin) && Model.IsEdit && Model.IsPrivate)
+                                            {
+                                                <div class="form-group row mb-2 mt-3">
+                                                    <div class="col-md-12">
+                                                        @if (Model.IsPublic)
+                                                        {
+                                                            <div class="alert alert-secondary font-weight-bold mr-10" style="text-align:center;" role="alert">
+                                                                <i class="fas fa-info-circle"></i>
+                                                                @DGS.Resource.Resource.Admin.BaseResource.PrivateProductMessae7 <span class="text-info font-weight-bold">@Model.CreatorEmail.ToLower()</span> @DGS.Resource.Resource.Admin.BaseResource.Store?
+                                                            </div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <div class="alert alert-secondary font-weight-bold mr-10" style="text-align:center;" role="alert">
+                                                                <i class="fas fa-info-circle"></i>
+                                                                @DGS.Resource.Resource.Admin.BaseResource.PrivateProductMessae8 <span class="text-info font-weight-bold">@Model.CreatorEmail.ToLower()</span> @DGS.Resource.Resource.Admin.BaseResource.Store. @DGS.Resource.Resource.Admin.BaseResource.PrivateProductMessae9
+                                                            </div>
+                                                        }
+                                                        <div class="text-center">
+                                                            <div class="switch mb-10 mt-3">
+                                                                <label class="font-weight-bolder mr-2" style="color:#00c851">@DGS.Resource.Resource.Admin.BaseResource.PrivateShow</label>
+                                                                <label>
+                                                                    <input asp-for="IsPublic" name="IsPublic" id="IsPublic" type="checkbox">
+                                                                    <span class="lever"></span>
+                                                                </label>
+                                                                <label class="font-weight-bolder mr-5" style="color:#ff3547">@DGS.Resource.Resource.Admin.BaseResource.PublicShow</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+                                            <div class="separator"><b>@ProductResource.AddProductTitle</b></div>
+                                            <div class="form-group row">
+                                                <div class="col-md-6">
+                                                    <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.EnglishTitle)</label>
+                                                    <div class="col-md-12">
+                                                        <div class="typeahead">
+                                                            @Html.TextBoxFor(model => model.EnglishTitle, new { @class = "form-control", @dir = "ltr", @placeholder = ProductResource.EnglishTitle })
+                                                            <i class="icon-exclamation-circle"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.KurdishTitle)</label>
+                                                    <div class="col-md-12">
+                                                        <div class="typeahead">
+                                                            @Html.TextBoxFor(model => model.KurdishTitle, new { @class = "form-control", @dir = "ltr", @placeholder = ProductResource.KurdishTitle })
+                                                            <i class="icon-exclamation-circle"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group row">
+                                                <div class="col-md-6">
+                                                    <label class="col-form-label text-left col-lg-3 col-sm-12">@Html.LabelFor(model => model.ArabicTitle)</label>
+                                                    <div class="col-md-12">
+                                                        <div class="typeahead">
+                                                            @Html.TextBoxFor(model => model.ArabicTitle, new { @class = "form-control", @dir = "ltr", @placeholder = ProductResource.ArabicTitle })
+                                                            <i class="icon-exclamation-circle"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.RussianTitle)</label>
+                                                    <div class="col-md-12">
+                                                        <div class="typeahead">
+                                                            @Html.TextBoxFor(model => model.RussianTitle, new { @class = "form-control", @dir = "ltr", @placeholder = ProductResource.RussianTitle })
+                                                            <i class="icon-exclamation-circle"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="separator"><b>@ProductResource.AddProductDescription</b></div>
+                                            <div class="form-group row">
+                                                <div class="col-md-12">
+                                                    <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.EnglishDescription)</label>
+                                                    <div class="col-md-12">
+                                                        <div class="typeahead">
+                                                            @Html.TextAreaFor(model => model.EnglishDescription, new { @class = "form-control summernote", @id = "English", @dir = "ltr" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group row">
+                                                <div class="col-md-12">
+                                                    <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.KurdishDescription)</label>
+                                                    <div class="col-md-12">
+                                                        <div class="typeahead">
+                                                            @Html.TextAreaFor(model => model.KurdishDescription, new { @class = "form-control summernote", @id = "kurdish", @dir = "ltr" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group row">
+                                                <div class="col-md-12">
+                                                    <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ArabicDescription)</label>
+                                                    <div class="col-md-12">
+                                                        <div class="typeahead">
+                                                            @Html.TextAreaFor(model => model.ArabicDescription, new { @class = "form-control summernote", @id = "Arabic", @dir = "ltr" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group row">
+                                                <div class="col-md-12">
+                                                    <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.RussianDescription)</label>
+                                                    <div class="col-md-12">
+                                                        <div class="typeahead">
+                                                            @Html.TextAreaFor(model => model.RussianDescription, new { @class = "form-control summernote", @id = "Russian", @dir = "ltr" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="separator"><b>@ProductResource.AddProductTag</b></div>
+                                            <div class="form-group row">
+                                                <div class="col-md-4">
+                                                    <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Developer)</label>
+                                                    <div class="col-md-12">
+                                                        @Html.TextBoxFor(model => model.Developer, new { @class = "form-control", @dir = "ltr", @placeholder = ProductResource.Developer })
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Publisher)</label>
+                                                    <div class="col-md-12">
+                                                        @Html.TextBoxFor(model => model.Publisher, new { @class = "form-control", @dir = "ltr", @placeholder = ProductResource.Publisher })
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Date)</label>
+                                                    <div class="typeahead">
+                                                        <div class="col-md-12">
+                                                            <div class="input-group date">
+                                                                <input asp-for="Date" name="Date" type="text" class="form-control" id="kt_datepicker_3_modal_1" />
+                                                                <div class="input-group-append">
+                                                                    <span class="input-group-text">
+                                                                        <i class="la la-calendar"></i>
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group row">
+                                                <div class="col-md-4">
+                                                    <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.PlatformTagList)</label>
+                                                    <div class="col-md-12">
+                                                        @Html.DropDownListFor(model => model.PlatformTagId, Model.PlatformTagList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_4", @style = "width:100%;" })
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.LanguageTagList)</label>
+                                                    <div class="col-md-12">
+                                                        <select asp-for="LanguageTagIdList" asp-items="Model.LanguageTagList" name="LanguageTagIdList" class="form-control js-example-basic-multiple" multiple="multiple" id="kt_select2_3" style="width:100%;"></select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.AvailableOnTagList)</label>
+                                                    <div class="col-md-12">
+                                                        <select asp-for="AvailableOnTagIdList" asp-items="Model.AvailableOnTagList" name="AvailableOnTagIdList" class="form-control js-example-basic-multiple" multiple="multiple" id="kt_select2_2" style="width:100%;"></select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="separator"><b>@ProductResource.AddTextWarning</b></div>
+                                            <div class="form-group">
+                                                <div class="col-md-12 mt-3">
+                                                    <div class="form-check form-check-inline">
+                                                        @if (!string.IsNullOrEmpty(Model.TextWarningMessage))
+                                                        {
+                                                            <input style="margin-left:13px;margin-top:-5px;" class="form-check-input" type="checkbox" id="textWarningCheckbox" value="option1" checked>
+                                                        }
+                                                        else
+                                                        {
+                                                            <input style="margin-left:13px;margin-top:-5px;" class="form-check-input" type="checkbox" id="textWarningCheckbox" value="option1">
+                                                        }
+                                                        <label class="col-form-label text-left col-lg-12 col-sm-12 middleline" for="textWarningCheckbox">@DGS.Resource.Resource.Admin.BaseResource.WarningText</label>
+                                                    </div>
+                                                    <div id="textWarningSection">
+                                                        <div class="row">
+                                                            <div class="col-md-4">
+                                                                <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.TextWarningTitle)</label>
+                                                                <div class="col-md-12">
+                                                                    <div class="typeahead">
+                                                                        @Html.TextBoxFor(model => model.TextWarningTitle, new { @class = "form-control", @dir = "ltr", @id = "textWarningTitleText", @placeholder = ProductResource.TextWarningTitle })
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.TextWarningMessage)</label>
+                                                                <div class="col-md-12">
+                                                                    <div class="typeahead">
+                                                                        @Html.TextAreaFor(model => model.TextWarningMessage, new { @class = "form-control", @id = "textWarningMessageText", @dir = "ltr" })
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="separator"><b>@ProductResource.AddSystemRequirement</b></div>
+                                            <div class="form-group row">
+                                                <div class="col-md-12 mt-3">
+                                                    <div class="form-check form-check-inline">
+                                                        @if (!string.IsNullOrEmpty(Model.SystemRequirement))
+                                                        {
+                                                            <input style="margin-left:13px;margin-top:-5px;" class="form-check-input" type="checkbox" id="systemRequirementCheckbox" value="option1" checked>
+                                                        }
+                                                        else
+                                                        {
+                                                            <input style="margin-left:13px;margin-top:-5px;" class="form-check-input" type="checkbox" id="systemRequirementCheckbox" value="option1">
+                                                        }
+                                                        <label class="col-form-label text-left col-lg-12 col-sm-12 middleline" for="systemRequirementCheckbox">@Html.LabelFor(model => model.SystemRequirement)</label>
+                                                    </div>
+                                                    <div id="systemRequirementSection">
+                                                        <div class="col-md-12">
+                                                            <div class="typeahead">
+                                                                @Html.TextAreaFor(model => model.SystemRequirement, new { @class = "form-control summernoteSystemRequirement", @id = "systemRequirementText", @dir = "ltr" })
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 mt-3">
+                                                    <div class="form-check form-check-inline">
+                                                        @if (!string.IsNullOrEmpty(Model.MacSystemRequirement))
+                                                        {
+                                                            <input style="margin-left:13px;margin-top:-5px;" class="form-check-input" type="checkbox" id="macSystemRequirementCheckbox" value="option2" checked>
+                                                        }
+                                                        else
+                                                        {
+                                                            <input style="margin-left:13px;margin-top:-5px;" class="form-check-input" type="checkbox" id="macSystemRequirementCheckbox" value="option2">
+                                                        }
+                                                        <label class="col-form-label text-left col-lg-12 col-sm-12 middleline" for="macSystemRequirementCheckbox">@Html.LabelFor(model => model.MacSystemRequirement)</label>
+                                                    </div>
+                                                    <div id="macSystemRequirementSection">
+                                                        <div class="col-md-12">
+                                                            <div class="typeahead">
+                                                                @Html.TextAreaFor(model => model.MacSystemRequirement, new { @class = "form-control summernoteMacSystemRequirement", @id = "macSystemRequirementText", @dir = "ltr" })
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 mt-3">
+                                                    <div class="form-check form-check-inline">
+                                                        @if (!string.IsNullOrEmpty(Model.LinuxSystemRequirement))
+                                                        {
+                                                            <input style="margin-left:13px;margin-top:-5px;" class="form-check-input" type="checkbox" id="linuxSystemRequirementCheckbox" value="option3" checked>
+                                                        }
+                                                        else
+                                                        {
+                                                            <input style="margin-left:13px;margin-top:-5px;" class="form-check-input" type="checkbox" id="linuxSystemRequirementCheckbox" value="option3">
+                                                        }
+                                                        <label class="col-form-label text-left col-lg-12 col-sm-12 middleline" for="linuxSystemRequirementCheckbox">@Html.LabelFor(model => model.LinuxSystemRequirement)</label>
+                                                    </div>
+                                                    <div id="linuxSystemRequirementSection">
+                                                        <div class="col-md-12">
+                                                            <div class="typeahead">
+                                                                @Html.TextAreaFor(model => model.LinuxSystemRequirement, new { @class = "form-control summernoteLinuxSystemRequirement", @id = "linuxSystemRequirementText", @dir = "ltr" })
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="separator"><b>@ProductResource.AddProductCategoryPreorder</b></div>
+                                            <div class="form-group row">
+                                                <div class="col-md-4">
+                                                    <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.CategoryList)</label>
+                                                    <div class="col-md-12">
+                                                        <select asp-for="CategoryIdList" asp-items="Model.CategoryList" name="CategoryIdList" class="form-control js-example-basic-multiple" multiple="multiple" id="kt_select2_1" style="width:100%;"></select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ProductType)</label>
+                                                    <div class="col-md-12">
+                                                        <div class="typeahead">
+                                                            @Html.DropDownListFor(m => m.ProductType, Model.ProductTypeList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_7", @style = "width:100%;" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                @if (Model.UserType == DGS.Core.DomainModels.Setting.UserType.Admin)
+                                                {
+                                                    <div class="col-md-4">
+                                                        <div class="form-check form-check-inline">
+                                                            <input asp-for="IsPreorder" name="IsPreorder" style="margin-left:26px;margin-top:-5px;" class="form-check-input" type="checkbox" id="releaseDateCheckbox">
+                                                            <label class="col-form-label text-left col-lg-12 col-sm-12 middleline" for="releaseDateCheckbox">@Html.LabelFor(model => model.IsPreorder)</label>
+                                                        </div>
+                                                        <div id="ReleaseDateSection" class="col-md-12">
+                                                            <div class="typeahead">
+                                                                <div class="col-md-12">
+                                                                    <div class="input-group date">
+                                                                        <input asp-for="ReleaseDate" name="ReleaseDate" type="text" class="form-control" id="kt_datepicker_3_modal" />
+                                                                        <div class="input-group-append">
+                                                                            <span class="input-group-text">
+                                                                                <i class="la la-calendar"></i>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                }
+                                            </div>
+                                            <div class="separator"><b>@ProductResource.ProductSetting</b></div>
+                                            <div class="form-group row">
+                                                @if (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin)
+                                                {
+                                                    <div class="col-md-4">
+                                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.WithdrawalTime)</label>
+                                                        <div class="col-md-12">
+                                                            <div class="typeahead">
+                                                                <div class="input-group mb-3">
+                                                                    @Html.TextBoxFor(model => model.WithdrawalTime, new { @class = "form-control", @type = "number", @dir = "ltr", @placeholder = ProductResource.WithdrawalTime })
+                                                                    <div class="input-group-prepend">
+                                                                        <span class="input-group-text font-weight-bold">@DGS.Resource.Resource.Admin.BaseResource.Day</span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                }
+                                                <div class="col-md-8" id="countryListSection">
+                                                    <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.CountryList)</label>
+                                                    <div class="col-md-12">
+                                                        <select asp-for="CountryIdList" asp-items="Model.CountryList" name="CountryIdList" class="form-control js-example-basic-multiple" multiple="multiple" id="kt_select2_5" style="width:100%;"></select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group row">
+                                                <div class="col-md-12">
+                                                    <div class="col-md-12" style="margin-top: 20px; text-align: justify; border-radius: 0.42rem; background-color: #1BC5BD;padding: 10px;">
+                                                        <span class="text-white font-weight-bolder">
+                                                            @DGS.Resource.Resource.Admin.BaseResource.BlogYoutubeLinkMessageOne
+                                                            <br />
+                                                            @DGS.Resource.Resource.Admin.BaseResource.BlogYoutubeLinkMessageTwo
+                                                            <br />
+                                                            @DGS.Resource.Resource.Admin.BaseResource.Sample.ToUpper():
+                                                            <br />
+                                                            https://www.youtube.com/watch?v=0d-U2QL2Qvc
+                                                            <br />
+                                                            https://www.youtube.com/watch?v=GsCPiP9y8kg
+                                                            <br />
+                                                            https://www.youtube.com/watch?v=pBXTHVDC9O8
+                                                        </span>
+                                                    </div>
+                                                    <label style="height:50px;" class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.YoutubeLink)</label>
+                                                    <div class="col-md-12">
+                                                        <div class="typeahead">
+                                                            @Html.TextAreaFor(model => model.YoutubeLink, new { @class = "form-control", @style = "height:200px !important;", @id = "YoutubeLink", @name = "YoutubeLink", @dir = "ltr" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="separator"><b>@ProductResource.AddProductImages</b></div>
+                                            <div class="form-group row">
+                                                <div class="col-md-5">
+                                                    <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.DefaultImage)</label>
+                                                    <div class="col-md-12">
+                                                        @Html.EditorFor(model => model.DefaultImage, new { @class = "form-control" })
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <span class="text-danger font-weight-bolder">@DGS.Resource.Resource.BaseResource.ProductCoverSizeMessage</span>
+                                                    </div>
+                                                    <label id="fileUploadResultType" style="color:#FF5733;font-size:13px; margin-bottom: 20px;" class="text-danger"></label>
+                                                    <label id="fileUploadResultSize" style="color:#FF5733;font-size:13px; margin-bottom: 20px;" class="text-danger"></label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Attachments)</label>
+                                                    <div class="col-md-12">
+                                                        @Html.EditorFor(model => model.Attachments, new { @class = "form-control" })
+                                                    </div>
+                                                    <div class="col-md-12 mt-7">
+                                                        <span class="text-danger font-weight-bolder">@DGS.Resource.Resource.BaseResource.ProductGallerySizeMessage</span>
+                                                    </div>
+                                                    <label id="galleyUploadResultType" style="color:#FF5733;font-size:13px; margin-bottom: 20px;" class="text-danger"></label>
+                                                    <label id="galleryUploadResultSize" style="color:#FF5733;font-size:13px; margin-bottom: 20px;" class="text-danger"></label>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                @if (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin)
+                                                {
+                                                    <div class="switch">
+                                                        @if (Model.IsDeleted)
+                                                        {
+                                                            <label class="font-weight-bold mr-5">@DGS.Resource.Resource.Admin.BaseResource.EnableProduct</label>
+                                                        }
+                                                        else
+                                                        {
+                                                            <label class="font-weight-bold mr-5">@DGS.Resource.Resource.Admin.BaseResource.DisableProduct</label>
+                                                        }
+                                                        <label class="font-weight-bolder mr-2" style="color:#00c851">@DGS.Resource.Resource.Admin.BaseResource.Enable</label>
+                                                        <label>
+                                                            <input asp-for="IsDeleted" name="IsDeleted" id="IsDeleted" type="checkbox">
+                                                            <span class="lever"></span>
+                                                        </label>
+                                                        <label class="font-weight-bolder mr-5" style="color:#ff3547">@DGS.Resource.Resource.Admin.BaseResource.Disable</label>
+                                                    </div>
+                                                }
+
+                                                @if (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin)
+                                                {
+                                                    <button type="button" class="btn btn-light-primary font-weight-bold" onclick="location.href = '/Admin/Product/Index'">@BaseResource.CancelButton</button>
+                                                }
+                                                else if (Model.UserType == UserType.Seller)
+                                                {
+                                                    <button type="button" class="btn btn-light-primary font-weight-bold" onclick="location.href = '/Admin/Product/SellerIndex'">@BaseResource.CancelButton</button>
+                                                }
+                                                <button type="submit" data-submit="ajax" data-callback="afterSaveProduct" id="btnSubmit" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var systemRequirementValue = null;
+    var macSystemRequirementValue = null;
+    var linuxSystemRequirementValue = null;
+    var textWarningValue = null;
+
+    var releaseDateValue = null;
+
+    systemRequirementValue = '@(Model.SystemRequirement == null ? "isNull" : "notNull")';
+    macSystemRequirementValue = '@(Model.MacSystemRequirement == null ? "isNull" : "notNull")';
+    linuxSystemRequirementValue = '@(Model.LinuxSystemRequirement == null ? "isNull" : "notNull")';
+    textWarningValue = '@(Model.TextWarningMessage == null ? "isNull" : "notNull")';
+
+    releaseDateValue = '@(Model.ReleaseDate == null ? "isNull" : "notNull")';
+    $("#rejectAlert").hide();
+    $("#systemRequirementSection").hide();
+    $("#macSystemRequirementSection").hide();
+    $("#linuxSystemRequirementSection").hide();
+    $("#ReleaseDateSection").hide();
+    $("#acceptSellerProduct").hide();
+    $("#textWarningSection").hide();
+    $("#countryListSection").hide();
+
+    @if (Model.CurrentStatus == Status.Rejected)
+     {
+        <Text>
+            $("#rejected *").prop('disabled', true);
+            $('#English').summernote('disable');
+            $('#kurdish').summernote('disable');
+            $('#Arabic').summernote('disable');
+            $('#systemRequirementText').summernote('disable');
+            $('#macSystemRequirementText').summernote('disable');
+            $('#linuxSystemRequirementText').summernote('disable');
+            $("#rejectAlert").show();
+        </Text>
+     }
+
+    @if (Model.IsEdit && Model.CurrentStatus == Status.Waiting && (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin))
+    {
+        @: $("#acceptSellerProduct").show();
+    }
+
+    $(document).ready(function () {
+        setRelatedValue();
+        setSummernoteAttributes()
+        checkAcceptedProduct();
+        checkRejectedProduct();
+        $('#kt_select2_7').on('change', productTypeConfiguration);
+        $('#systemRequirementCheckbox').on('change', systemRequirementConfiguration);
+        $('#macSystemRequirementCheckbox').on('change', macSystemRequirementConfiguration);
+        $('#linuxSystemRequirementCheckbox').on('change', linuxSystemRequirementConfiguration);
+        $('#textWarningCheckbox').on('change', textWarningConfiguration);
+        $('#releaseDateCheckbox').on('change', releaseDateConfiguration);
+
+        productTypeConfiguration();
+        systemRequirementConfiguration();
+        macSystemRequirementConfiguration();
+        linuxSystemRequirementConfiguration();
+        textWarningConfiguration();
+        releaseDateConfiguration();
+    });
+
+    function checkRejectedProduct() {
+    }
+
+    function checkAcceptedProduct() {
+    }
+
+    function setSummernoteAttributes() {
+        $('.summernote').summernote({
+            height: 100,
+            disableResizeEditor: true,
+            lineHeights: ['1.6'],
+            toolbar: [
+                ['style', ['bold', 'italic', 'underline', 'clear', 'color', 'fontsize', 'fullscreen', 'codeview', 'undo', 'redo', 'help']],
+                ['font', ['Lato', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans TC', 'Open Sans', 'sans-serif']],
+                ['fontsize', ['14px']],
+                ['para', ['ul', 'ol', 'paragraph', 'height']],
+                ['insert', ['link', 'picture', 'video', 'table', 'hr', 'ltr', 'rtl']],
+            ]
+        });
+        $('.summernoteSystemRequirement').summernote({
+            height: 230,
+            disableResizeEditor: true,
+            lineHeights: ['1.6'],
+            toolbar: [
+                ['style', ['bold', 'italic', 'underline', 'clear', 'color', 'fontsize', 'fullscreen', 'codeview', 'undo', 'redo', 'help']],
+                ['font', ['Lato', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans TC', 'Open Sans', 'sans-serif']],
+                ['fontsize', ['14px']],
+                ['para', ['ul', 'ol', 'paragraph', 'height']],
+                ['insert', ['link', 'picture', 'video', 'table', 'hr', 'ltr', 'rtl']],
+            ]
+        });
+        $('.summernoteLinuxSystemRequirement').summernote({
+            height: 230,
+            disableResizeEditor: true,
+            lineHeights: ['1.6'],
+            toolbar: [
+                ['style', ['bold', 'italic', 'underline', 'clear', 'color', 'fontsize', 'fullscreen', 'codeview', 'undo', 'redo', 'help']],
+                ['font', ['Lato', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans TC', 'Open Sans', 'sans-serif']],
+                ['fontsize', ['14px']],
+                ['para', ['ul', 'ol', 'paragraph', 'height']],
+                ['insert', ['link', 'picture', 'video', 'table', 'hr', 'ltr', 'rtl']],
+            ]
+        });
+        $('.summernoteMacSystemRequirement').summernote({
+            height: 230,
+            disableResizeEditor: true,
+            lineHeights: ['1.6'],
+            toolbar: [
+                ['style', ['bold', 'italic', 'underline', 'clear', 'color', 'fontsize', 'fullscreen', 'codeview', 'undo', 'redo', 'help']],
+                ['font', ['Lato', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans TC', 'Open Sans', 'sans-serif']],
+                ['fontsize', ['14px']],
+                ['para', ['ul', 'ol', 'paragraph', 'height']],
+                ['insert', ['link', 'picture', 'video', 'table', 'hr', 'ltr', 'rtl']],
+            ]
+        });
+
+        $('.summernote').summernote('justifyFull');
+        $('.summernoteSystemRequirement').summernote('justifyFull');
+        $('.summernoteLinuxSystemRequirement').summernote('justifyFull');
+        $('.summernoteMacSystemRequirement').summernote('justifyFull');
+    }
+
+    function setRelatedValue() {
+    }
+
+    function productTypeConfiguration() {
+        var value = this.value;
+        if (!value) value = $('#kt_select2_7').val();
+        if (value && value != '') {
+            if (value == 'Digital') {
+                $("#countryListSection").show();
+            }
+            else {
+                $("#countryListSection").hide();
+            }
+        }
+    }
+
+    function systemRequirementConfiguration() {
+        if ($('#systemRequirementCheckbox').is(':checked') && systemRequirementValue == "isNull") {
+            $("#systemRequirementSection").show();
+            $(".summernoteSystemRequirement").summernote("code", "<div class='col-12'><div class='requirements'><div class='row'><div class='col-lg-6'><span class='requirements__title'>Minimum requirements:</span><ul class='requirements__list'><li><span>OS:</span> Windows 7,Windows 8.1,Windows 10</li><li><span>Processor:</span> Intel Core i5-2400s 2.5 GHz or AMD FX-6350 3.9 GHz</li><li><span>Memory:</span> 6 GB RAM</li><li><span>Graphics:</span> NVIDIA GeForce GTX 660 or AMD R9 270 (2048 MB VRAM with Shader Model 5.0)</li><li><span>Disk Space:</span> 42 GB available space</li><li>Architecture: Requires a 64-bit processor and OS</li><li><span>API:</span> DirectX 11</li><li><span>Miscellaneous:</span> Video Preset: Lowest (720p)</li></ul></div><div class='col-lg-6'><span class='requirements__title'>Recommended requirements:</span><ul class='requirements__list'><li><span>OS:</span> Windows 7,Windows 8.1,Windows 10</li><li><span>Processor:</span> Intel Core i5-2400s 2.5 GHz or AMD FX-6350 3.9 GHz</li><li><span>Memory:</span> 6 GB RAM</li><li><span>Graphics:</span> NVIDIA GeForce GTX 660 or AMD R9 270 (2048 MB VRAM with Shader Model 5.0)</li><li><span>Disk Space:</span> 42 GB available space</li><li>Architecture: Requires a 64-bit processor and OS</li><li><span>API:</span> DirectX 11</li><li><span>Miscellaneous:</span> Video Preset: Lowest (720p)</li></ul></div></div></div></div>");
+        }
+        else if ($('#systemRequirementCheckbox').is(':checked') && systemRequirementValue == "notNull") {
+            $("#systemRequirementSection").show();
+            $(".summernoteSystemRequirement").summernote("code", '@(Html.Raw(Model.SystemRequirement))');
+        }
+        else {
+            $("#systemRequirementSection").hide();
+            $(".summernoteSystemRequirement").summernote("code", null);
+        }
+    }
+
+    function macSystemRequirementConfiguration() {
+        if ($('#macSystemRequirementCheckbox').is(':checked') && macSystemRequirementValue == "isNull") {
+            $("#macSystemRequirementSection").show();
+            $(".summernoteMacSystemRequirement").summernote("code", "<div class='col-12'><div class='requirements'><div class='row'><div class='col-lg-6'><span class='requirements__title'>Minimum requirements:</span><ul class='requirements__list'><li><span>OS:</span> macOS Sierra 10.12.1</li><li><span>Processor:</span> Intel Core i5-2400s 2.5 GHz or AMD FX-6350 3.9 GHz</li><li><span>Memory:</span> 6 GB RAM</li><li><span>Graphics:</span> NVIDIA GeForce GTX 660 or AMD R9 270 (2048 MB VRAM with Shader Model 5.0)</li><li><span>Disk Space:</span> 42 GB available space</li><li>Architecture: Requires a 64-bit processor and OS</li><li><span>API:</span> DirectX 11</li><li><span>Miscellaneous:</span> Video Preset: Lowest (720p)</li></ul></div><div class='col-lg-6'><span class='requirements__title'>Recommended requirements:</span><ul class='requirements__list'><li><span>OS:</span> macOS Sierra 10.12.1</li><li><span>Processor:</span> Intel Core i5-2400s 2.5 GHz or AMD FX-6350 3.9 GHz</li><li><span>Memory:</span> 6 GB RAM</li><li><span>Graphics:</span> NVIDIA GeForce GTX 660 or AMD R9 270 (2048 MB VRAM with Shader Model 5.0)</li><li><span>Disk Space:</span> 42 GB available space</li><li>Architecture: Requires a 64-bit processor and OS</li><li><span>API:</span> DirectX 11</li><li><span>Miscellaneous:</span> Video Preset: Lowest (720p)</li></ul></div></div></div></div>");
+        }
+        else if ($('#macSystemRequirementCheckbox').is(':checked') && macSystemRequirementValue == "notNull") {
+            $("#macSystemRequirementSection").show();
+            $(".summernoteMacSystemRequirement").summernote("code", '@(Html.Raw(Model.MacSystemRequirement))');
+        }
+        else {
+            $("#macSystemRequirementSection").hide();
+            $(".summernoteMacSystemRequirement").summernote("code", null);
+        }
+    }
+
+    function linuxSystemRequirementConfiguration() {
+        if ($('#linuxSystemRequirementCheckbox').is(':checked') && linuxSystemRequirementValue == "isNull") {
+            $("#linuxSystemRequirementSection").show();
+            $(".summernoteLinuxSystemRequirement").summernote("code", "<div class='col-12'><div class='requirements'><div class='row'><div class='col-lg-6'><span class='requirements__title'>Minimum requirements:</span><ul class='requirements__list'><li><span>OS:</span> Ubuntu 14.04 64-bit and newer</li><li><span>Processor:</span> Intel Core i5-2400s 2.5 GHz or AMD FX-6350 3.9 GHz</li><li><span>Memory:</span> 6 GB RAM</li><li><span>Graphics:</span> NVIDIA GeForce GTX 660 or AMD R9 270 (2048 MB VRAM with Shader Model 5.0)</li><li><span>Disk Space:</span> 42 GB available space</li><li>Architecture: Requires a 64-bit processor and OS</li><li><span>API:</span> DirectX 11</li><li><span>Miscellaneous:</span> Video Preset: Lowest (720p)</li></ul></div><div class='col-lg-6'><span class='requirements__title'>Recommended requirements:</span><ul class='requirements__list'><li><span>OS:</span> Ubuntu 14.04 64-bit and newer</li><li><span>Processor:</span> Intel Core i5-2400s 2.5 GHz or AMD FX-6350 3.9 GHz</li><li><span>Memory:</span> 6 GB RAM</li><li><span>Graphics:</span> NVIDIA GeForce GTX 660 or AMD R9 270 (2048 MB VRAM with Shader Model 5.0)</li><li><span>Disk Space:</span> 42 GB available space</li><li>Architecture: Requires a 64-bit processor and OS</li><li><span>API:</span> DirectX 11</li><li><span>Miscellaneous:</span> Video Preset: Lowest (720p)</li></ul></div></div></div></div>");
+        }
+        else if ($('#linuxSystemRequirementCheckbox').is(':checked') && linuxSystemRequirementValue == "notNull") {
+            $("#linuxSystemRequirementSection").show();
+            $(".summernoteLinuxSystemRequirement").summernote("code", '@(Html.Raw(Model.LinuxSystemRequirement))');
+        }
+        else {
+            $("#linuxSystemRequirementSection").hide();
+            $(".summernoteLinuxSystemRequirement").summernote("code", null);
+        }
+    }
+
+    function textWarningConfiguration() {
+        if ($('#textWarningCheckbox').is(':checked')) {
+            $("#textWarningSection").show();
+        }
+        else {
+            $("#textWarningSection").hide();
+            $("#textWarningMessageText").val("");
+            $("#textWarningTitleText").val("");
+        }
+    }
+
+    function releaseDateConfiguration() {
+        if ($('#releaseDateCheckbox').is(':checked') && releaseDateValue == "isNull") {
+            $("#ReleaseDateSection").show();
+            $("#kt_datepicker_3_modal").val("@Convert.ToDateTime(DateTime.Now).ToShortDateString()");
+        }
+        else if ($('#releaseDateCheckbox').is(':checked') && releaseDateValue == "notNull") {
+            $("#ReleaseDateSection").show();
+            $("#kt_datepicker_3_modal").val("@Model.ReleaseDate");
+        }
+        else {
+            $("#ReleaseDateSection").hide();
+            $("#kt_datepicker_3_modal").val("");
+        }
+    }
+
+    function acceptProdut() {
+        var productId = '@(Model.Id)';
+        var postUrl = `/Admin/Product/AcceptProdut`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    location.reload();
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { productId },
+            "Form - Edit Item", "body", "json",
+            '@(ProductResource.AcceptProductConfirmMessage)',
+            "#3699FF", '@(ProductResource.AcceptConfirmYesButton)', "info");
+
+        return false;
+    }
+
+    function rejectProdut() {
+        var productId = '@(Model.Id)';
+        var postUrl = "/Admin/Product/RejectProdut";
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    location.reload();
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { productId },
+            "Form - Edit Item", "body", "json",
+            '@(ProductResource.RejectProductConfirmMessage)',
+            "#3699FF", '@(ProductResource.RejectConfirmYesButton)', "info");
+
+        return false;
+    }
+
+    function afterSaveProduct(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+
+            var submitButton = document.getElementById("btnSubmit");
+            submitButton.disabled = true;
+            submitButton.style.cursor = "not-allowed";
+
+            @if (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin)
+            {
+                <Text>
+                    setTimeout(function () {
+                        if (!data.error) {
+                            location.href = "/Admin/Product/Index"
+                        }
+                    }, 2000);
+                </Text>
+            }
+            else if (Model.UserType == UserType.Seller)
+            {
+                <Text>
+                     setTimeout(function () {
+                         if (!data.error) {
+                             location.href = "/Admin/Product/SellerIndex"
+                         }
+                     }, 2000);
+
+                </Text>
+            }
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+
+            if (data.zeroCode == true) {
+                location.href = "/dashboard"
+            }
+        }
+    }
+</script>

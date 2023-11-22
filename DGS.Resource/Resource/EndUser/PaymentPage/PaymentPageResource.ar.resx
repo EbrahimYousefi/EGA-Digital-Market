@@ -1,0 +1,333 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Affiliates" xml:space="preserve">
+    <value>الشركات التابعة</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>الكمية</value>
+  </data>
+  <data name="ApplyCouponcodeButton" xml:space="preserve">
+    <value>قم بتطبيق رمز القسيمة</value>
+  </data>
+  <data name="AsiaHawala" xml:space="preserve">
+    <value>اسيا حوالة</value>
+  </data>
+  <data name="Browsedeals" xml:space="preserve">
+    <value>تصفح الصفقات</value>
+  </data>
+  <data name="ChoosePaymentMethod" xml:space="preserve">
+    <value>قم باختيار طريقة الدفع</value>
+  </data>
+  <data name="Couponcode" xml:space="preserve">
+    <value>رمز القسيمة</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>تم الانشاء</value>
+  </data>
+  <data name="CreditCard" xml:space="preserve">
+    <value>بطاقة الائتمان</value>
+  </data>
+  <data name="CreditDebitCard" xml:space="preserve">
+    <value>بطاقة الائتمان / الخصم</value>
+  </data>
+  <data name="Credits" xml:space="preserve">
+    <value>الاعتمادات</value>
+  </data>
+  <data name="Crypto" xml:space="preserve">
+    <value>عملات رقمية</value>
+  </data>
+  <data name="CryptoPayment" xml:space="preserve">
+    <value>ادفع بواسطة العملات الرقمية</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>العملة</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>التاريخ</value>
+  </data>
+  <data name="DebitCard" xml:space="preserve">
+    <value>بطاقة ائتمان</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>تقصير</value>
+  </data>
+  <data name="EGACreditBalance" xml:space="preserve">
+    <value>رصيد EGA</value>
+  </data>
+  <data name="EGACredits" xml:space="preserve">
+    <value>رصيد EGA</value>
+  </data>
+  <data name="EWallets" xml:space="preserve">
+    <value>المحفظات الالكترونية</value>
+  </data>
+  <data name="Expiry" xml:space="preserve">
+    <value>تاريخ الانتهاء</value>
+  </data>
+  <data name="FastPay" xml:space="preserve">
+    <value>فاست باي</value>
+  </data>
+  <data name="HaveCouponcode" xml:space="preserve">
+    <value>هل لديك رمز قسيمة؟ أدخل هنا ثم اضغط على مفتاح Enter</value>
+  </data>
+  <data name="InsufficientCreditsBalance" xml:space="preserve">
+    <value>رصيد  EGA غير كافٍ</value>
+  </data>
+  <data name="InvalidPaymentMethod" xml:space="preserve">
+    <value>طريقة الدفع غير صالحة</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>العناصر</value>
+  </data>
+  <data name="Mastercard" xml:space="preserve">
+    <value>ماستر كارد</value>
+  </data>
+  <data name="NotSelected" xml:space="preserve">
+    <value>لم يتم اختياره</value>
+  </data>
+  <data name="OnlinePayment" xml:space="preserve">
+    <value>الدفع الالكتروني</value>
+  </data>
+  <data name="Operation" xml:space="preserve">
+    <value>العملية</value>
+  </data>
+  <data name="OrderHistory" xml:space="preserve">
+    <value>تاريخ الطلب</value>
+  </data>
+  <data name="OrderNo" xml:space="preserve">
+    <value>رقم الطلب</value>
+  </data>
+  <data name="PaidAmount" xml:space="preserve">
+    <value>المبلغ المدفوع</value>
+  </data>
+  <data name="Payment" xml:space="preserve">
+    <value>الدفع</value>
+  </data>
+  <data name="PaymentFailed" xml:space="preserve">
+    <value>فشل عملية الدفع ، يرجى المحاولة مرة أخرى أو استخدام طريقة دفع أخرى.</value>
+  </data>
+  <data name="PaymentInformation" xml:space="preserve">
+    <value>معلومات الدفع</value>
+  </data>
+  <data name="PaymentMessageOne" xml:space="preserve">
+    <value>بالمتابعة ، أقر بأنني قد قرأت ووافقت على شروط وأحكام EGADM.COM</value>
+  </data>
+  <data name="PaymentNotSuccessful" xml:space="preserve">
+    <value>فشلت عملية الدفع</value>
+  </data>
+  <data name="PaymentSummary" xml:space="preserve">
+    <value>ملخص عملية الدفع</value>
+  </data>
+  <data name="PaymentType" xml:space="preserve">
+    <value>طريقة الدفع</value>
+  </data>
+  <data name="PaymentWasSuccessful" xml:space="preserve">
+    <value>تم الدفع بنجاح</value>
+  </data>
+  <data name="PayNow" xml:space="preserve">
+    <value>ادفع الان</value>
+  </data>
+  <data name="PayPal" xml:space="preserve">
+    <value>باي بال</value>
+  </data>
+  <data name="PayWith" xml:space="preserve">
+    <value>ادفع من خلال</value>
+  </data>
+  <data name="PayWithCredits" xml:space="preserve">
+    <value>ادفع باستخدام رصيد EGA</value>
+  </data>
+  <data name="PleaseSelectCurrencyType" xml:space="preserve">
+    <value>الرجاء تحديد نوع العملة</value>
+  </data>
+  <data name="PrepaidCardGiftCard" xml:space="preserve">
+    <value>بطاقة مسبقة الدفع / بطاقة هدايا</value>
+  </data>
+  <data name="PrivacyPolicy" xml:space="preserve">
+    <value>سياسة الخصوصية</value>
+  </data>
+  <data name="ProcessingFee" xml:space="preserve">
+    <value>رسوم المعالجة</value>
+  </data>
+  <data name="Productspurchased" xml:space="preserve">
+    <value>ملخص شرائك</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>انظر تفاصيل الشراء الخاصة بك</value>
+  </data>
+  <data name="PurchaseSummary" xml:space="preserve">
+    <value>مخلص عملية الشراء</value>
+  </data>
+  <data name="SelectItem" xml:space="preserve">
+    <value>--تحديد--</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="Stripe" xml:space="preserve">
+    <value>Stripe</value>
+  </data>
+  <data name="TermsOfUse" xml:space="preserve">
+    <value>شروط الاستخدام</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>المجموع الكلي</value>
+  </data>
+  <data name="TotalPay" xml:space="preserve">
+    <value>اجمالي الدفع</value>
+  </data>
+  <data name="TransactionId" xml:space="preserve">
+    <value>رقم المعاملة</value>
+  </data>
+  <data name="USDTERC20" xml:space="preserve">
+    <value>USDT-ERC20</value>
+  </data>
+  <data name="USDTTRC20" xml:space="preserve">
+    <value>USDT-TRC20</value>
+  </data>
+  <data name="ViewAllDeals" xml:space="preserve">
+    <value>عرض جميع الصفقات</value>
+  </data>
+  <data name="Visa" xml:space="preserve">
+    <value>فيزا</value>
+  </data>
+  <data name="WaitingPaymentMessage" xml:space="preserve">
+    <value>نحن في انتظار الدفع الخاص بك. بمجرد أن نتسلم دفعتك ، سيتم تمييز طلبك على أنه مدفوع.</value>
+  </data>
+  <data name="WalletCode" xml:space="preserve">
+    <value>رمز المحفظة</value>
+  </data>
+  <data name="WebMoney" xml:space="preserve">
+    <value>ويب موني (USD)</value>
+  </data>
+  <data name="YanaPayment" xml:space="preserve">
+    <value>بطاقة اتمئنانیة</value>
+  </data>
+  <data name="YourBalance" xml:space="preserve">
+    <value>رصيدك الحالي في  EGA {0}</value>
+  </data>
+  <data name="YourOrderCurrentlyEmpty" xml:space="preserve">
+    <value>مشترياتك فارغة حاليا</value>
+  </data>
+  <data name="YourPaymentSummary" xml:space="preserve">
+    <value>ملخص الدفع الخاص بك</value>
+  </data>
+  <data name="ZainCash" xml:space="preserve">
+    <value>زين كاش</value>
+  </data>
+</root>

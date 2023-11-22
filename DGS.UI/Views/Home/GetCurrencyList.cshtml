@@ -1,0 +1,49 @@
+﻿@model CurrencyViewModel
+
+@{
+    Layout = null;
+}
+
+<label class="cpt-select">
+    <span icon="local_atm"></span>
+    <select name="currency" class="currency_selector currencyDropDownSec" ga-data="2005" ga-data-playload="Currency">
+        @foreach (var item in Model.CurrencyList)
+        {
+            if (Model.CurrentCurrency == item.Value)
+            {
+                <option selected="selected" value="@item.Value">@item.Text</option>
+            }
+            else
+            {
+                <option value="@item.Value">@item.Text</option>
+            }
+        }
+    </select>
+</label>
+
+<script>
+    var current = '@(Model.CurrentCurrency)';
+
+    $(document).ready(function () {
+        $('.currencyDropDownSec').on('change', currencyConfiguration);
+        currencyConfiguration();
+    });
+
+    function currencyConfiguration() {
+        var value = this.value;
+        if (!value) value = $('.currencyDropDownSec').val();
+        if (value && value != '' && value != current) {
+            var postUrl = `/Home/UpdateCurrencyCookieValue`;
+            var callBack =
+                function (data) {
+                    if (data.success) {
+                        location.reload(true);
+                    }
+                }
+
+            Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { 'currencyValue': value }, "Form - Add Item", "body", "json");
+
+            return false;
+        }
+    }
+</script>

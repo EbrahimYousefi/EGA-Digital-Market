@@ -1,0 +1,1022 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AboutSeller" xml:space="preserve">
+    <value>О Продавце</value>
+  </data>
+  <data name="AcceptableDocuments" xml:space="preserve">
+    <value>Приемлемые документы:</value>
+  </data>
+  <data name="AcceptButton" xml:space="preserve">
+    <value>Принять запрос</value>
+  </data>
+  <data name="AcceptedPaymentMethods" xml:space="preserve">
+    <value>Принимаемые способы оплаты:</value>
+  </data>
+  <data name="AccountVerification" xml:space="preserve">
+    <value>Верификация учетной записи</value>
+  </data>
+  <data name="ActivatesIn" xml:space="preserve">
+    <value>Активируется в</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Добавлять</value>
+  </data>
+  <data name="AddNewSection" xml:space="preserve">
+    <value>Добавить новый раздел</value>
+  </data>
+  <data name="AddressAttachmentsMessage" xml:space="preserve">
+    <value>Документ должен быть датирован и быть не старше 3 месяцев. Он должен подтверждать имя и адрес человека. Мы не принимаем скриншоты. Предоставьте нам PDF-документ, скан, ксерокопию. TXT, PDF, JPG, JPEG, PNG (максимальный размер файла 2 МБ)</value>
+  </data>
+  <data name="AddToWishlist" xml:space="preserve">
+    <value>Добавить в список желаний</value>
+  </data>
+  <data name="AddUserToBlackList" xml:space="preserve">
+    <value>Пользователь добавлен в черный список</value>
+  </data>
+  <data name="AddYourProduct" xml:space="preserve">
+    <value>Добавьте свой продукт</value>
+  </data>
+  <data name="AddYourWishlist" xml:space="preserve">
+    <value>Добавить в список желаний</value>
+  </data>
+  <data name="AllCopyrights" xml:space="preserve">
+    <value>Все авторские права, товарные знаки, знаки обслуживания принадлежат соответствующим владельцам.</value>
+  </data>
+  <data name="AllWalletCodesSuccessfullyExported" xml:space="preserve">
+    <value>Все коды кошельков успешно экспортированы</value>
+  </data>
+  <data name="And" xml:space="preserve">
+    <value>а также</value>
+  </data>
+  <data name="AnErrorOccurred" xml:space="preserve">
+    <value>произошла ошибка</value>
+  </data>
+  <data name="AnnualProfit" xml:space="preserve">
+    <value>Годовая прибыль</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Подать заявление</value>
+  </data>
+  <data name="Arabic" xml:space="preserve">
+    <value>арабский</value>
+  </data>
+  <data name="Attachments" xml:space="preserve">
+    <value>Вложения</value>
+  </data>
+  <data name="AttachmentsTitleMessage" xml:space="preserve">
+    <value>С нами ваши данные в безопасности! Мы собираем эту информацию строго для целей аутентификации.</value>
+  </data>
+  <data name="AUniqueIdentificationNumber" xml:space="preserve">
+    <value>Уникальный идентификационный номер, присвоенный вашему бизнесу регистрирующим учреждением (т. Е. Номер официального реестра предприятий).</value>
+  </data>
+  <data name="AUniqueTaxNumberMessage" xml:space="preserve">
+    <value>Уникальный номер, присваиваемый налоговыми органами вашей страны, обычно требуется на всех счетах-фактурах или других финансовых документах, выдаваемых вашей компанией.</value>
+  </data>
+  <data name="AvailableProducts" xml:space="preserve">
+    <value>Доступные продукты</value>
+  </data>
+  <data name="BackToTop" xml:space="preserve">
+    <value>Вернуться наверх</value>
+  </data>
+  <data name="BankStatement" xml:space="preserve">
+    <value>Выписка из банка или любая корреспонденция из банка</value>
+  </data>
+  <data name="BecomeSeller" xml:space="preserve">
+    <value>Начать продавать</value>
+  </data>
+  <data name="BillForService" xml:space="preserve">
+    <value>Счет за следующие услуги: телефон, мобильная связь, интернет, телевидение.</value>
+  </data>
+  <data name="BillForWater" xml:space="preserve">
+    <value>Счет за воду, газ, электричество, отопление, канализацию и вывоз мусора</value>
+  </data>
+  <data name="Blog" xml:space="preserve">
+    <value>Блог</value>
+  </data>
+  <data name="BrowseAll" xml:space="preserve">
+    <value>Просмотреть все</value>
+  </data>
+  <data name="BusinessAttachmentsMessage" xml:space="preserve">
+    <value>Документ, подтверждающий регистрацию бизнеса в соответствующих государственных органах. Документ должен включать: зарегистрированное (юридическое) наименование, дополнительное торговое наименование (при наличии), регистрационный номер, наименование органа, выдавшего документ, дату регистрации (необязательно). TXT, PDF, JPG, JPEG, PNG (максимальный размер файла 2 МБ)</value>
+  </data>
+  <data name="BusinessDetails" xml:space="preserve">
+    <value>Детали бизнеса</value>
+  </data>
+  <data name="BusinessPersonalAttachmentsMessage" xml:space="preserve">
+    <value>Действительный и непросроченный паспорт или национальное удостоверение личности. Документ должен включать: полное имя, дату рождения, дату истечения срока действия (если применимо), национальность, код МСЗ (если применимо). Если документ двусторонний, требуются обе стороны. TXT, PDF, JPG, JPEG, PNG (максимальный размер файла 2 МБ)</value>
+  </data>
+  <data name="BusinessSeller" xml:space="preserve">
+    <value>Бизнес-продавец</value>
+  </data>
+  <data name="BusinessSellerVerification" xml:space="preserve">
+    <value>Проверка продавца бизнеса</value>
+  </data>
+  <data name="CannotBePrivateProduct" xml:space="preserve">
+    <value>Акции были добавлены к этому продукту другими продавцами и не могут быть частными.</value>
+  </data>
+  <data name="CertificateAttachmentsMessage" xml:space="preserve">
+    <value>Документ, выданный государственным налоговым органом, подтверждающий регистрацию НДС / налогового номера бизнеса. Документ должен включать в себя: юридическое наименование, торговое наименование (если имеется), налоговый / НДС номер, название органа, выдавшего документ, дату регистрации (необязательно). TXT, PDF, JPG, JPEGF, PNG (максимальный размер файла 2 МБ)</value>
+  </data>
+  <data name="ChangePassword" xml:space="preserve">
+    <value>Измени пароль</value>
+  </data>
+  <data name="Chat" xml:space="preserve">
+    <value>Чат</value>
+  </data>
+  <data name="ChatHistory" xml:space="preserve">
+    <value>История чата</value>
+  </data>
+  <data name="CheckAcceptTerms" xml:space="preserve">
+    <value>Пожалуйста, ознакомьтесь с условиями</value>
+  </data>
+  <data name="CheckCountryRestrictions" xml:space="preserve">
+    <value>Проверьте ограничения страны</value>
+  </data>
+  <data name="ChooseCompany" xml:space="preserve">
+    <value>Выберите, являетесь ли вы владельцем компании / или хотите начать продавать физические товары</value>
+  </data>
+  <data name="ChooseNoCompany" xml:space="preserve">
+    <value>Выберите, если вы не являетесь владельцем компании / или хотите продавать только цифровые товары</value>
+  </data>
+  <data name="ChooseYourCountry" xml:space="preserve">
+    <value>Выберите вашу страну:</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>Прозрачный</value>
+  </data>
+  <data name="ClearWishlist" xml:space="preserve">
+    <value>Очистить список желаний</value>
+  </data>
+  <data name="ClickSellerButtonMessage" xml:space="preserve">
+    <value>Нажмите кнопку ниже, чтобы стать продавцом!</value>
+  </data>
+  <data name="Comments" xml:space="preserve">
+    <value>Комментарии</value>
+  </data>
+  <data name="CompanyInformation" xml:space="preserve">
+    <value>Информация о компании</value>
+  </data>
+  <data name="ConfirmYourEmail" xml:space="preserve">
+    <value>На вашу электронную почту был отправлен проверочный код, введите его</value>
+  </data>
+  <data name="ConnectWithUs" xml:space="preserve">
+    <value>связаться с нами</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>Контактная информация</value>
+  </data>
+  <data name="ContactInformation" xml:space="preserve">
+    <value>Контактная информация</value>
+  </data>
+  <data name="ContactMessageOne" xml:space="preserve">
+    <value>Не стесняйтесь обращаться в нашу службу поддержки клиентов через этот портал.
+                 При необходимости укажите свою проблему с отправкой снимков экрана.
+                 Пожалуйста, не обращайте на это внимания, вы получите наш ответ на свой электронный адрес. Иногда вам нужно проверить папку со спамом или нежелательной почтой.</value>
+  </data>
+  <data name="ContentUs" xml:space="preserve">
+    <value>Контент нас</value>
+  </data>
+  <data name="Coupon" xml:space="preserve">
+    <value>Купон</value>
+  </data>
+  <data name="CouponInvalid" xml:space="preserve">
+    <value>Купон введен неверно</value>
+  </data>
+  <data name="CouponList" xml:space="preserve">
+    <value>Список купонов</value>
+  </data>
+  <data name="Coupons" xml:space="preserve">
+    <value>купоны</value>
+  </data>
+  <data name="CouponSuccessfullyAplly" xml:space="preserve">
+    <value>Купон успешно применен</value>
+  </data>
+  <data name="CreateAccount" xml:space="preserve">
+    <value>Создать аккаунт</value>
+  </data>
+  <data name="CurrencyNotFound" xml:space="preserve">
+    <value>ВАЛЮТА НЕ НАЙДЕНА</value>
+  </data>
+  <data name="CustomerPart" xml:space="preserve">
+    <value>Клиентская часть</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>ЩИТОК ПРИБОРОВ</value>
+  </data>
+  <data name="DataAnalysis" xml:space="preserve">
+    <value>Анализ данных</value>
+  </data>
+  <data name="Discord" xml:space="preserve">
+    <value>Discord</value>
+  </data>
+  <data name="DocumentsOfCorrespondence" xml:space="preserve">
+    <value>Документы переписки из государственных органов или местного самоуправления</value>
+  </data>
+  <data name="DoHaveCouponCode" xml:space="preserve">
+    <value>У вас есть код купона?</value>
+  </data>
+  <data name="DoHaveQuestion" xml:space="preserve">
+    <value>У вас есть какие-либо вопросы?</value>
+  </data>
+  <data name="DownloadLink" xml:space="preserve">
+    <value>Ссылка для скачивания</value>
+  </data>
+  <data name="DoYouHaveAcount" xml:space="preserve">
+    <value>У вас есть учетная запись EGADM?</value>
+  </data>
+  <data name="DoYouWantSeller" xml:space="preserve">
+    <value>Вы хотите быть продавцом?</value>
+  </data>
+  <data name="EditingInformation" xml:space="preserve">
+    <value>Редактирование информации</value>
+  </data>
+  <data name="EditRequestButton" xml:space="preserve">
+    <value>Редактировать запрос</value>
+  </data>
+  <data name="EditWithdrawalTime" xml:space="preserve">
+    <value>Изменить время вывода</value>
+  </data>
+  <data name="EGADMAccessDenied" xml:space="preserve">
+    <value>Доступ к EGADM запрещен</value>
+  </data>
+  <data name="EGADMAdminSignIn" xml:space="preserve">
+    <value>Вход администратора EGADM</value>
+  </data>
+  <data name="EGADMResetPassword" xml:space="preserve">
+    <value>EGADM Сбросить пароль</value>
+  </data>
+  <data name="EmailList" xml:space="preserve">
+    <value>Список рассылки</value>
+  </data>
+  <data name="English" xml:space="preserve">
+    <value>английский</value>
+  </data>
+  <data name="EnterCouponCode" xml:space="preserve">
+    <value>Введите код купона</value>
+  </data>
+  <data name="EnterVerificationCodeErrorMessage" xml:space="preserve">
+    <value>Введен неверный код или срок его действия истек.</value>
+  </data>
+  <data name="ErrorMessage" xml:space="preserve">
+    <value>Сообщение об ошибке:</value>
+  </data>
+  <data name="ExportCodesButton" xml:space="preserve">
+    <value>Экспорт кодов</value>
+  </data>
+  <data name="Facebook" xml:space="preserve">
+    <value>Facebook</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>Не смогли</value>
+  </data>
+  <data name="Favorite" xml:space="preserve">
+    <value>Любимый</value>
+  </data>
+  <data name="FinancialInfo" xml:space="preserve">
+    <value>Финансовая информация</value>
+  </data>
+  <data name="ForceUploadKeyMessage" xml:space="preserve">
+    <value>Вы должны загрузить не менее {0} ключей</value>
+  </data>
+  <data name="ForgotPassword" xml:space="preserve">
+    <value>Забыл пароль</value>
+  </data>
+  <data name="From" xml:space="preserve">
+    <value>Из</value>
+  </data>
+  <data name="GenerateLink" xml:space="preserve">
+    <value>Создать ссылку</value>
+  </data>
+  <data name="GetGreatDeals" xml:space="preserve">
+    <value>Получайте отличные предложения на игры, куда бы вы ни пошли!</value>
+  </data>
+  <data name="HappyCustomers" xml:space="preserve">
+    <value>Довольные клиенты</value>
+  </data>
+  <data name="HideFilter" xml:space="preserve">
+    <value>Скрыть фильтр</value>
+  </data>
+  <data name="HomePage" xml:space="preserve">
+    <value>Домашняя страница</value>
+  </data>
+  <data name="HomeSectionSetting" xml:space="preserve">
+    <value>Настройка домашнего раздела</value>
+  </data>
+  <data name="IndividualSeller" xml:space="preserve">
+    <value>Цифровой продавец</value>
+  </data>
+  <data name="IndividualSellerVerification" xml:space="preserve">
+    <value>Индивидуальная проверка продавца</value>
+  </data>
+  <data name="Instagram" xml:space="preserve">
+    <value>Instagram</value>
+  </data>
+  <data name="InvalidDiscountPercentage" xml:space="preserve">
+    <value>Неверный процент скидки</value>
+  </data>
+  <data name="Invoices" xml:space="preserve">
+    <value>Счета</value>
+  </data>
+  <data name="ItemDeletedSuccessfully" xml:space="preserve">
+    <value>Элемент успешно удален</value>
+  </data>
+  <data name="ItemEditedSuccessfully" xml:space="preserve">
+    <value>Элемент успешно изменен</value>
+  </data>
+  <data name="ItemSavedSuccessfully" xml:space="preserve">
+    <value>Элемент успешно сохранен</value>
+  </data>
+  <data name="JustWait" xml:space="preserve">
+    <value>Просто подожди</value>
+  </data>
+  <data name="KeepSignIn" xml:space="preserve">
+    <value>Держать меня в системе</value>
+  </data>
+  <data name="Kurdish" xml:space="preserve">
+    <value>Курдский</value>
+  </data>
+  <data name="LightTheme" xml:space="preserve">
+    <value>Светлая тема</value>
+  </data>
+  <data name="List of products for sale" xml:space="preserve">
+    <value>Список продаваемых товаров</value>
+  </data>
+  <data name="ListOfSellers" xml:space="preserve">
+    <value>Список продавцов</value>
+  </data>
+  <data name="LocationNotDetectedCorrectly" xml:space="preserve">
+    <value>Местоположение не определено правильно</value>
+  </data>
+  <data name="LoggedInAs" xml:space="preserve">
+    <value>Вы вошли как</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Сообщение</value>
+  </data>
+  <data name="MonthlyAdded" xml:space="preserve">
+    <value>Ежемесячно добавляется</value>
+  </data>
+  <data name="MyAccount" xml:space="preserve">
+    <value>МОЙ АККАУНТ</value>
+  </data>
+  <data name="MyCart" xml:space="preserve">
+    <value>Моя тележка</value>
+  </data>
+  <data name="MyWishlist" xml:space="preserve">
+    <value>Список моих желаний</value>
+  </data>
+  <data name="NeverMissDeal" xml:space="preserve">
+    <value>Никогда не упускайте сделку</value>
+  </data>
+  <data name="NewMessage" xml:space="preserve">
+    <value>Новое сообщение</value>
+  </data>
+  <data name="Newsletter" xml:space="preserve">
+    <value>Новостная рассылка</value>
+  </data>
+  <data name="NewsRelatedProduct" xml:space="preserve">
+    <value>Новости Связанный продукт</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Следующий</value>
+  </data>
+  <data name="NoCommentYet" xml:space="preserve">
+    <value>ПОКА БЕЗ КОМЕНТАРИЕВ</value>
+  </data>
+  <data name="NoFile" xml:space="preserve">
+    <value>НЕТ ФАЙЛА</value>
+  </data>
+  <data name="NoPaymentMethodSelected" xml:space="preserve">
+    <value>No payment method selected</value>
+  </data>
+  <data name="NotActivatesIn" xml:space="preserve">
+    <value>Не активируется в</value>
+  </data>
+  <data name="Notification" xml:space="preserve">
+    <value>Уведомление</value>
+  </data>
+  <data name="NotificationsList" xml:space="preserve">
+    <value>Список уведомлений</value>
+  </data>
+  <data name="NotLoggedIn" xml:space="preserve">
+    <value>Не вошел</value>
+  </data>
+  <data name="NotSet" xml:space="preserve">
+    <value>НЕ ЗАДАНО</value>
+  </data>
+  <data name="NumberOfComplaint" xml:space="preserve">
+    <value>Номер жалобы</value>
+  </data>
+  <data name="NumberOfCustomers" xml:space="preserve">
+    <value>Количество клиентов</value>
+  </data>
+  <data name="NumberOfSales" xml:space="preserve">
+    <value>Количество продаж</value>
+  </data>
+  <data name="NumberOfSeller" xml:space="preserve">
+    <value>Количество продавцов</value>
+  </data>
+  <data name="Offered" xml:space="preserve">
+    <value>Предложил</value>
+  </data>
+  <data name="Operations" xml:space="preserve">
+    <value>Операции</value>
+  </data>
+  <data name="Order History" xml:space="preserve">
+    <value>История заказов</value>
+  </data>
+  <data name="OrderHistory" xml:space="preserve">
+    <value>История заказов</value>
+  </data>
+  <data name="Orders" xml:space="preserve">
+    <value>Заказы</value>
+  </data>
+  <data name="OutOfStockList" xml:space="preserve">
+    <value>Список товаров, отсутствующих на складе</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>Оплаченный</value>
+  </data>
+  <data name="PaidBy" xml:space="preserve">
+    <value>Оплачивается</value>
+  </data>
+  <data name="PaymentList" xml:space="preserve">
+    <value>Список платежей</value>
+  </data>
+  <data name="PaymentMethod" xml:space="preserve">
+    <value>Способ оплаты</value>
+  </data>
+  <data name="PaymentMethodAlreadyExists" xml:space="preserve">
+    <value>Способ оплаты для этого продукта уже существует</value>
+  </data>
+  <data name="PerOrderOrderKeyMessage" xml:space="preserve">
+    <value>Это товар по предварительному заказу. Вы получите свой ключ на {0}.</value>
+  </data>
+  <data name="PersonalAttachmentsMessage" xml:space="preserve">
+    <value>Четкая копия действующего и просроченного удостоверения личности, паспорта или водительских прав с фотографией. В случае двусторонних документов нам требуется копия с обеих сторон. Никакие данные не могут быть размытыми, закрытыми, обрезанными или иметь низкое качество. TXT, PDF, JPG, JPEG, PNG (максимальный размер файла 2 МБ)</value>
+  </data>
+  <data name="PersonalInformation" xml:space="preserve">
+    <value>Персональные данные</value>
+  </data>
+  <data name="PleaseCheckNotRobot" xml:space="preserve">
+    <value>Пожалуйста, проверьте, что я не робот.</value>
+  </data>
+  <data name="PostedAt" xml:space="preserve">
+    <value>Размещено в</value>
+  </data>
+  <data name="PreOrderProductMessage1" xml:space="preserve">
+    <value>Этот товар доступен по предварительному заказу. Пожалуйста, введите свой запас и, когда продукт будет выпущен, и вы получите свои ключи, загрузите их.</value>
+  </data>
+  <data name="PreOrderProductMessage2" xml:space="preserve">
+    <value>Вы не можете вывести прибыль от ваших продаж, пока не загрузите свои ключи</value>
+  </data>
+  <data name="PreOrderProductMessage3" xml:space="preserve">
+    <value>Товар предварительно заказан. Ключ еще не загружен</value>
+  </data>
+  <data name="PreOrderProductTitle" xml:space="preserve">
+    <value>Предзаказ продукта</value>
+  </data>
+  <data name="PreorderReleased" xml:space="preserve">
+    <value>Предзаказ | Выпущенный</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>предыдущий</value>
+  </data>
+  <data name="PrivatePublic" xml:space="preserve">
+    <value>Частное/Общественное</value>
+  </data>
+  <data name="ProductAnalysis" xml:space="preserve">
+    <value>Анализ продукции</value>
+  </data>
+  <data name="ProductCharts" xml:space="preserve">
+    <value>Таблицы продуктов</value>
+  </data>
+  <data name="ProductCoverSizeMessage" xml:space="preserve">
+    <value>ОБЛОЖКА ДОЛЖНА БЫТЬ PNG, JPG ИЛИ JPEG, И ЕЕ РАЗМЕР ДОЛЖЕН БЫТЬ 740 X 416 ПИКСЕЛЕЙ.</value>
+  </data>
+  <data name="ProductForSale" xml:space="preserve">
+    <value>Товар для продажи</value>
+  </data>
+  <data name="ProductGallerySizeMessage" xml:space="preserve">
+    <value>ИЗОБРАЖЕНИЯ В ГАЛЕРЕЕ ДОЛЖНЫ БЫТЬ PNG, JPG ИЛИ JPEG, И ЕГО РАЗМЕР ДОЛЖЕН БЫТЬ 740 X 416 ПИКСЕЛЕЙ.</value>
+  </data>
+  <data name="Products" xml:space="preserve">
+    <value>Продукты</value>
+  </data>
+  <data name="ProductSetting" xml:space="preserve">
+    <value>Настройка продукта</value>
+  </data>
+  <data name="ProductUserCheckKeyErrorMessage" xml:space="preserve">
+    <value>Произошла ошибка. Пожалуйста, проверьте свои ключи, ключи не добавлены</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Профиль</value>
+  </data>
+  <data name="Purchase" xml:space="preserve">
+    <value>Покупка</value>
+  </data>
+  <data name="RefundAnalysis" xml:space="preserve">
+    <value>Анализ возврата</value>
+  </data>
+  <data name="RefundCharts" xml:space="preserve">
+    <value>Графики возврата</value>
+  </data>
+  <data name="RefundList" xml:space="preserve">
+    <value>Список возврата</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>регистр</value>
+  </data>
+  <data name="RejectButton" xml:space="preserve">
+    <value>Отклонить запрос</value>
+  </data>
+  <data name="RelatedGames" xml:space="preserve">
+    <value>Сопутствующие товары</value>
+  </data>
+  <data name="Released" xml:space="preserve">
+    <value>Выпущенный</value>
+  </data>
+  <data name="RemoveFromWishlist" xml:space="preserve">
+    <value>Удалить из списка желаний</value>
+  </data>
+  <data name="RemoveUserToBlackList" xml:space="preserve">
+    <value>Пользователь удален из черного списка</value>
+  </data>
+  <data name="Representatives" xml:space="preserve">
+    <value>Представители</value>
+  </data>
+  <data name="RepresentativeTitleMessage" xml:space="preserve">
+    <value>Предоставьте информацию действительного представителя, который может выступать от имени вашей организации.</value>
+  </data>
+  <data name="RequestToBecomeSeller" xml:space="preserve">
+    <value>Просьба стать продавцом</value>
+  </data>
+  <data name="RequestToRefund" xml:space="preserve">
+    <value>Запрос на возврат средств</value>
+  </data>
+  <data name="RequestType" xml:space="preserve">
+    <value>тип запроса</value>
+  </data>
+  <data name="RequirementsUploadSuccess" xml:space="preserve">
+    <value>Вы успешно загрузили требования, подождите 1-24 часа, пока мы не проверим ваш идентификатор.</value>
+  </data>
+  <data name="ResendCode" xml:space="preserve">
+    <value>Отправить код еще раз</value>
+  </data>
+  <data name="Reviews" xml:space="preserve">
+    <value>Отзывы</value>
+  </data>
+  <data name="ReviewsOnSeller" xml:space="preserve">
+    <value>Отзывы о продавце</value>
+  </data>
+  <data name="RowIndex" xml:space="preserve">
+    <value>Ряд</value>
+  </data>
+  <data name="Russian" xml:space="preserve">
+    <value>русский</value>
+  </data>
+  <data name="SaleHistory" xml:space="preserve">
+    <value>История продаж</value>
+  </data>
+  <data name="Sales" xml:space="preserve">
+    <value>продажи</value>
+  </data>
+  <data name="SalesAnalysis" xml:space="preserve">
+    <value>Анализ продаж</value>
+  </data>
+  <data name="SalesCharts" xml:space="preserve">
+    <value>Графики продаж</value>
+  </data>
+  <data name="SalesHistory" xml:space="preserve">
+    <value>История продаж</value>
+  </data>
+  <data name="SalesList" xml:space="preserve">
+    <value>Список продаж</value>
+  </data>
+  <data name="SaveSettings" xml:space="preserve">
+    <value>Сохранить настройки</value>
+  </data>
+  <data name="See" xml:space="preserve">
+    <value>Видеть</value>
+  </data>
+  <data name="SelectAItem" xml:space="preserve">
+    <value>Выберите элемент</value>
+  </data>
+  <data name="SelectCountry" xml:space="preserve">
+    <value>Выберите страну</value>
+  </data>
+  <data name="SelectCountryVerifyActivation" xml:space="preserve">
+    <value>Выберите страну для подтверждения активации:</value>
+  </data>
+  <data name="SellDigitalItem" xml:space="preserve">
+    <value>Продавайте цифровые товары (игры, подарочные карты и т. Д.) Без ограничений.</value>
+  </data>
+  <data name="SellerDetails" xml:space="preserve">
+    <value>Реквизиты продавца</value>
+  </data>
+  <data name="SellerList" xml:space="preserve">
+    <value>Список Продавца</value>
+  </data>
+  <data name="SellerPart" xml:space="preserve">
+    <value>Часть продавца</value>
+  </data>
+  <data name="SellerRating" xml:space="preserve">
+    <value>Рейтинг продавца</value>
+  </data>
+  <data name="SellPhysicalItem" xml:space="preserve">
+    <value>Продавайте физические предметы (электроника, товары и т. Д.)</value>
+  </data>
+  <data name="Setting" xml:space="preserve">
+    <value>ПАРАМЕТР</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="Share" xml:space="preserve">
+    <value>Делиться</value>
+  </data>
+  <data name="ShowFilter" xml:space="preserve">
+    <value>Показать фильтр</value>
+  </data>
+  <data name="Shutdown" xml:space="preserve">
+    <value>Выключите сайт</value>
+  </data>
+  <data name="SignIn" xml:space="preserve">
+    <value>Войти</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>Выход</value>
+  </data>
+  <data name="SiteLogoSizeMessage" xml:space="preserve">
+    <value>ЛОГОТИП САЙТА ДОЛЖЕН БЫТЬ В формате PNG ИЛИ JPG, И ЕГО РАЗМЕР ДОЛЖЕН БЫТЬ 817 X 408 ПИКСЕЛЕЙ.</value>
+  </data>
+  <data name="SiteProfit" xml:space="preserve">
+    <value>Прибыль сайта</value>
+  </data>
+  <data name="StartSelling" xml:space="preserve">
+    <value>Начать продавать</value>
+  </data>
+  <data name="StartSellingMesseage" xml:space="preserve">
+    <value>Охватите миллионы клиентов сегодня! Начните продавать на нашей платформе прямо сейчас!</value>
+  </data>
+  <data name="StartVerification" xml:space="preserve">
+    <value>Начать проверку</value>
+  </data>
+  <data name="Statistics" xml:space="preserve">
+    <value>Статистика</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Положение дел</value>
+  </data>
+  <data name="Steam" xml:space="preserve">
+    <value>Steam</value>
+  </data>
+  <data name="SteamWishlistSync" xml:space="preserve">
+    <value>Steam синхронизация списка желаний</value>
+  </data>
+  <data name="Store" xml:space="preserve">
+    <value>хранить</value>
+  </data>
+  <data name="StoreBlackList" xml:space="preserve">
+    <value>Черный список магазина</value>
+  </data>
+  <data name="Submit" xml:space="preserve">
+    <value>Представлять на рассмотрение</value>
+  </data>
+  <data name="SubmitVerificationSuccessfullyMessage" xml:space="preserve">
+    <value>Спасибо за отправку, мы проверяем предоставленные вами документы в течение 24 часов.</value>
+  </data>
+  <data name="Support" xml:space="preserve">
+    <value>Служба поддержки</value>
+  </data>
+  <data name="ThisMonth" xml:space="preserve">
+    <value>Этот месяц</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>Сегодня</value>
+  </data>
+  <data name="TodayAdded" xml:space="preserve">
+    <value>Сегодня добавлено</value>
+  </data>
+  <data name="TopCustomers" xml:space="preserve">
+    <value>Лучшие клиенты</value>
+  </data>
+  <data name="TopProducts" xml:space="preserve">
+    <value>Лучшие продукты</value>
+  </data>
+  <data name="TopSellers" xml:space="preserve">
+    <value>Лучшие продавцы</value>
+  </data>
+  <data name="TopUpCredit" xml:space="preserve">
+    <value>Пополнить счет</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Общий</value>
+  </data>
+  <data name="TurnOn" xml:space="preserve">
+    <value>Включите сайт</value>
+  </data>
+  <data name="Twitter" xml:space="preserve">
+    <value>Twitter</value>
+  </data>
+  <data name="TwoFactorAuthentication" xml:space="preserve">
+    <value>Двухфакторная аутентификация</value>
+  </data>
+  <data name="TwoFactorEnabledEmailMessage" xml:space="preserve">
+    <value>Мы отправим код на</value>
+  </data>
+  <data name="TypeYourMessage" xml:space="preserve">
+    <value>Напишите ваше сообщение</value>
+  </data>
+  <data name="UniqueTextProduct" xml:space="preserve">
+    <value>Уникальный текстовый продукт</value>
+  </data>
+  <data name="UploadCoverImageIsRequiredMessage" xml:space="preserve">
+    <value>Загрузка изображения обложки необходима для создания продукта. Пожалуйста, загрузите его</value>
+  </data>
+  <data name="UseOfThisWebSite" xml:space="preserve">
+    <value>Использование этого веб-сайта означает принятие</value>
+  </data>
+  <data name="UserAddress" xml:space="preserve">
+    <value>Адреса пользователей</value>
+  </data>
+  <data name="UserBusinessAddress" xml:space="preserve">
+    <value>Рабочий адрес пользователя</value>
+  </data>
+  <data name="UserFile" xml:space="preserve">
+    <value>Загруженные файлы</value>
+  </data>
+  <data name="UserInformation" xml:space="preserve">
+    <value>Информация о пользователе</value>
+  </data>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>Пользователь не найден</value>
+  </data>
+  <data name="UserRegisteredAddress" xml:space="preserve">
+    <value>Зарегистрированный адрес пользователя</value>
+  </data>
+  <data name="UserRequestToSellerList" xml:space="preserve">
+    <value>Список пользователей, желающих стать продавцом</value>
+  </data>
+  <data name="UserResidentialAddress" xml:space="preserve">
+    <value>Местный адрес пользователя</value>
+  </data>
+  <data name="UserSetting" xml:space="preserve">
+    <value>Пользовательские настройки</value>
+  </data>
+  <data name="UsersList" xml:space="preserve">
+    <value>Список пользователей</value>
+  </data>
+  <data name="Verification" xml:space="preserve">
+    <value>Проверка</value>
+  </data>
+  <data name="VerificationAmount" xml:space="preserve">
+    <value>Сумма проверки</value>
+  </data>
+  <data name="VerificationCode" xml:space="preserve">
+    <value>Код подтверждения</value>
+  </data>
+  <data name="VerificationRequestList" xml:space="preserve">
+    <value>Список запросов на подтверждение</value>
+  </data>
+  <data name="VerifyAccount" xml:space="preserve">
+    <value>подтвердить учетную запись</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>Вид</value>
+  </data>
+  <data name="ViewSellerDescription" xml:space="preserve">
+    <value>Посмотреть описание продавца</value>
+  </data>
+  <data name="Waiting" xml:space="preserve">
+    <value>Ожидающий</value>
+  </data>
+  <data name="Wallet" xml:space="preserve">
+    <value>Кошелек</value>
+  </data>
+  <data name="WalletBalance" xml:space="preserve">
+    <value>Баланс Кошелька</value>
+  </data>
+  <data name="WalletCode" xml:space="preserve">
+    <value>Код кошелька</value>
+  </data>
+  <data name="WalletHistory" xml:space="preserve">
+    <value>История погашения кошелька</value>
+  </data>
+  <data name="WalletList" xml:space="preserve">
+    <value>Список кошельков</value>
+  </data>
+  <data name="WeeklyAdded" xml:space="preserve">
+    <value>Еженедельно добавлено</value>
+  </data>
+  <data name="WeeklyRefund" xml:space="preserve">
+    <value>Еженедельный возврат</value>
+  </data>
+  <data name="WeeklySale" xml:space="preserve">
+    <value>Еженедельная распродажа</value>
+  </data>
+  <data name="WeeklySales" xml:space="preserve">
+    <value>Еженедельные распродажи</value>
+  </data>
+  <data name="WeHaveDetectedIn" xml:space="preserve">
+    <value>Мы обнаружили, что вы находитесь в</value>
+  </data>
+  <data name="WillActivateIn" xml:space="preserve">
+    <value>Активируется через</value>
+  </data>
+  <data name="WishListMessageFive" xml:space="preserve">
+    <value>Получайте уведомления по электронной почте, когда товары из вашего списка желаний поступают в продажу или собираются вместе</value>
+  </data>
+  <data name="WishListMessageFour" xml:space="preserve">
+    <value>Импортируйте свой список желаний из Steam с помощью EGAA Assistant</value>
+  </data>
+  <data name="WishListMessageOne" xml:space="preserve">
+    <value>Список желаний - отличный способ отслеживать игры, которые вам нужны. Создайте свой собственный список желаний прямо сейчас, нажав на значок «Добавить в список желаний».</value>
+  </data>
+  <data name="WishListMessageThree" xml:space="preserve">
+    <value>Открывайте для себя новые игры и наборы и следите за всеми любимыми</value>
+  </data>
+  <data name="WishListMessageTwo" xml:space="preserve">
+    <value>со страницы продукта или при наведении указателя мыши на продукт на главной странице (только для ПК).</value>
+  </data>
+  <data name="WithdrawalCost" xml:space="preserve">
+    <value>Стоимость вывода</value>
+  </data>
+  <data name="WithdrawalHistory" xml:space="preserve">
+    <value>История вывода средств</value>
+  </data>
+  <data name="WithdrawalPaymentType" xml:space="preserve">
+    <value>Тип платежа при выводе средств</value>
+  </data>
+  <data name="Year" xml:space="preserve">
+    <value>Год</value>
+  </data>
+  <data name="YearlyAdded" xml:space="preserve">
+    <value>Ежегодно добавлено</value>
+  </data>
+  <data name="YearlyRefund" xml:space="preserve">
+    <value>Ежегодный возврат</value>
+  </data>
+  <data name="YearlySale" xml:space="preserve">
+    <value>Годовая распродажа</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>да</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>Ты</value>
+  </data>
+  <data name="YouDontHaveAccount" xml:space="preserve">
+    <value>У вас нет учетной записи EGADM?</value>
+  </data>
+  <data name="YouHaveReceivedNewFile" xml:space="preserve">
+    <value>You have received a new file</value>
+  </data>
+  <data name="YourAccount" xml:space="preserve">
+    <value>Ваш счет</value>
+  </data>
+  <data name="YourDefaultAddress" xml:space="preserve">
+    <value>Ваш адрес по умолчанию</value>
+  </data>
+  <data name="YourFavorite" xml:space="preserve">
+    <value>Ваш любимый</value>
+  </data>
+  <data name="YourInformation" xml:space="preserve">
+    <value>Ваша информация</value>
+  </data>
+  <data name="YourRequestSent" xml:space="preserve">
+    <value>Ваш запрос стать продавцом отправлен.</value>
+  </data>
+  <data name="YourRequestSuccessfullySentMessage" xml:space="preserve">
+    <value>Ваш запрос успешно отправлен, чтобы стать продавцом</value>
+  </data>
+  <data name="YourSearchHere" xml:space="preserve">
+    <value>Ваш поиск здесь</value>
+  </data>
+  <data name="YourWallet" xml:space="preserve">
+    <value>Ваш кошелек</value>
+  </data>
+  <data name="YouTube" xml:space="preserve">
+    <value>YouTube</value>
+  </data>
+  <data name="YouTubeVideos" xml:space="preserve">
+    <value>YouTube Видео</value>
+  </data>
+</root>

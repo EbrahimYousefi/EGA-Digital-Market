@@ -1,0 +1,62 @@
+﻿@model SupportHubViewModel
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<script src="~/js/select2/select2.js?@version"></script>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id)
+    @Html.HiddenFor(model => model.Code)
+    <div class="form-group row">
+        <label class="col-form-label text-right col-lg-3 col-sm-12">@Html.LabelFor(model => model.EnglishTitle)</label>
+        <div class="col-lg-7 col-sm-12">
+            <div class="typeahead">
+                @Html.TextBoxFor(model => model.EnglishTitle, new { @class = "form-control", @dir = "ltr", @placeholder = CompanyResource.EnglishTitle })
+                <i class="icon-exclamation-circle"></i>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-form-label text-right col-lg-3 col-sm-12">@Html.LabelFor(model => model.KurdishTitle)</label>
+        <div class="col-lg-7 col-sm-12">
+            <div class="typeahead">
+                @Html.TextBoxFor(model => model.KurdishTitle, new { @class = "form-control", @dir = "ltr", @placeholder = CompanyResource.KurdishTitle })
+                <i class="icon-exclamation-circle"></i>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-form-label text-right col-lg-3 col-sm-12">@Html.LabelFor(model => model.ArabicTitle)</label>
+        <div class="col-lg-7 col-sm-12">
+            <div class="typeahead">
+                @Html.TextBoxFor(model => model.ArabicTitle, new { @class = "form-control", @dir = "ltr", @placeholder = CompanyResource.ArabicTitle })
+                <i class="icon-exclamation-circle"></i>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-form-label text-right col-lg-3 col-sm-12">@Html.LabelFor(model => model.RussianTitle)</label>
+        <div class="col-lg-7 col-sm-12">
+            <div class="typeahead">
+                @Html.TextBoxFor(model => model.RussianTitle, new { @class = "form-control", @dir = "ltr", @placeholder = CompanyResource.RussianTitle })
+                <i class="icon-exclamation-circle"></i>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-form-label text-right col-lg-3 col-sm-12">@Html.LabelFor(model => model.SupportHubType)</label>
+        <div class="col-lg-7 col-sm-12">
+            <div class="typeahead">
+                @Html.DropDownListFor(model => model.SupportHubType, Model.SupportHubTypeList, htmlAttributes: new { @id = "kt_select2_1", @style = "width:100%;" })
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+        <button type="submit" data-submit="ajax" data-callback="afterSaveSupportHub" id="btnSubmit" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+    </div>
+}

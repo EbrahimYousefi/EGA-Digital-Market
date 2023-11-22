@@ -1,0 +1,83 @@
+﻿@model CompanyPageViewModel
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<link href="~/css/summernote/summernote-bs4.css?@version" rel="stylesheet" />
+<script src="~/js/summernote/summernote-bs4.min.js?@version"></script>
+<script src="~/js/summernote/summernote-ext-rtl.js?@version"></script>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id)
+
+    <div class="form-group row">
+        <div class="col-md-12">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.PrivacyCookies)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextAreaFor(model => model.PrivacyCookies, new { @class = "form-control summernote", @dir = "ltr" })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-12">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.PrivacyCookiesKurdish)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextAreaFor(model => model.PrivacyCookiesKurdish, new { @class = "form-control summernote", @dir = "ltr" })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-12">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.PrivacyCookiesArabic)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextAreaFor(model => model.PrivacyCookiesArabic, new { @class = "form-control summernote", @dir = "ltr" })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-12">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.PrivacyCookiesRussian)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextAreaFor(model => model.PrivacyCookiesRussian, new { @class = "form-control summernote", @dir = "ltr" })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+        <button type="submit" data-submit="ajax" data-callback="afterCompanyPages" id="btnSubmit" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+    </div>
+}
+
+<script>
+    $(document).ready(function () {
+        setSummernoteAttributes();
+    });
+
+    function setSummernoteAttributes() {
+        $('.summernote').summernote({
+            height: 300,
+            disableResizeEditor: true,
+            lineHeights: ['1.6'],
+            toolbar: [
+                ['style', ['bold', 'italic', 'underline', 'clear', 'color', 'fontsize', 'fullscreen', 'codeview', 'undo', 'redo', 'help']],
+                ['font', ['Lato', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans TC', 'Open Sans', 'sans-serif']],
+                ['fontsize', ['14px']],
+                ['para', ['ul', 'ol', 'paragraph', 'height']],
+                ['insert', ['link', 'picture', 'video', 'table', 'hr', 'ltr', 'rtl']],
+            ]
+        });
+
+        $('.summernote').summernote('justifyFull');
+    }
+</script>

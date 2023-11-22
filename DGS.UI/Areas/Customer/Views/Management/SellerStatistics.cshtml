@@ -1,0 +1,195 @@
+﻿@model SellerStatisticsViewModel
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<script src="~/js/bootstrap-switchc3e8.js?@version"></script>
+<script src="~/js/widgetsc3e8.js?@version"></script>
+<script src="~/js/apexchartsc3e8.js?@version"></script>
+
+<div class="row">
+    <div class="col-xl-3">
+        <div class="card card-custom bg-secondary bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 30% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-1.svg)">
+            <div class="card-body">
+                <div class="card-body-container">
+                    <span>
+                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 32 32"><path d="M16 3C8.832 3 3 8.832 3 16s5.832 13 13 13s13-5.832 13-13S23.168 3 16 3zm0 2c6.065 0 11 4.935 11 11s-4.935 11-11 11S5 22.065 5 16S9.935 5 16 5zm-3 6v11h2v-4h2.5c1.931 0 3.5-1.569 3.5-3.5S19.431 11 17.5 11H13zm2 2h2.5c.827 0 1.5.673 1.5 1.5s-.673 1.5-1.5 1.5H15v-3z" fill="#8950FC" /></svg>
+                    </span>
+                    <span class="card-title font-weight-bolder box-span-text font-size-h2 mb-0 mt-6 d-block">@Model.AvailableProducts</span>
+                    <span style=" font-size: 15px;" class="font-weight-bold box-span-text font-size-sm">@DGS.Resource.Resource.Admin.BaseResource.Product</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3">
+        <div class="card card-custom bg-custom-green bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 30% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-1.svg)">
+            <div class="card-body">
+                <div class="card-body-container">
+                    <span>
+                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 32 32"><circle cx="10" cy="28" r="2" fill="#8950FC" /><circle cx="24" cy="28" r="2" fill="#8950FC" /><path d="M4.98 2.804A1 1 0 0 0 4 2H0v2h3.18l3.84 19.196A1 1 0 0 0 8 24h18v-2H8.82l-.8-4H26a1 1 0 0 0 .976-.783L29.244 7h-2.047l-1.999 9H7.62z" fill="#8950FC" /><path d="M21.586 6.586L18 10.172V2h-2v8.172l-3.586-3.586L11 8l6 6l6-6l-1.414-1.414z" fill="#8950FC" /></svg>
+                    </span>
+                    <span class="card-title font-weight-bolder box-span-text font-size-h2 mb-0 mt-6 d-block">@Model.NumberOfSales</span>
+                    <span style=" font-size: 15px;" class="font-weight-bold box-span-text font-size-sm">@DGS.Resource.Resource.Admin.BaseResource.TotalSales</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3">
+        <div class="card card-custom bg-custom-green-2 bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 30% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-1.svg)">
+            <div class="card-body">
+                <div class="card-body-container">
+                    <span>
+                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M20 8h-5.612l1.123-3.367c.202-.608.1-1.282-.275-1.802S14.253 2 13.612 2H12c-.297 0-.578.132-.769.36L6.531 8H4c-1.103 0-2 .897-2 2v9c0 1.103.897 2 2 2h13.307a2.01 2.01 0 0 0 1.873-1.298l2.757-7.351A1 1 0 0 0 22 12v-2c0-1.103-.897-2-2-2zM4 10h2v9H4v-9zm16 1.819L17.307 19H8V9.362L12.468 4h1.146l-1.562 4.683A.998.998 0 0 0 13 10h7v1.819z" fill="#8950FC" /></svg>
+                    </span>
+                    <span class="card-title font-weight-bolder box-span-text font-size-h2 mb-0 mt-6 d-block">@Model.HappyCustomers</span>
+                    <span style=" font-size: 15px;" class="font-weight-bold box-span-text font-size-sm">@DGS.Resource.Resource.Admin.BaseResource.HappyCustomers</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3">
+        <div class="card card-custom bg-custom-green-1 bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 30% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-1.svg)">
+            <div class="card-body">
+                <div class="card-body-container">
+                    <span>
+                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><g transform="rotate(180 12 12)"><path d="M20 8h-5.612l1.123-3.367c.202-.608.1-1.282-.275-1.802S14.253 2 13.612 2H12c-.297 0-.578.132-.769.36L6.531 8H4c-1.103 0-2 .897-2 2v9c0 1.103.897 2 2 2h13.307a2.01 2.01 0 0 0 1.873-1.298l2.757-7.351A1 1 0 0 0 22 12v-2c0-1.103-.897-2-2-2zM4 10h2v9H4v-9zm16 1.819L17.307 19H8V9.362L12.468 4h1.146l-1.562 4.683A.998.998 0 0 0 13 10h7v1.819z" fill="#8950FC" /></g></svg>
+                    </span>
+                    <span class="card-title font-weight-bolder box-span-text font-size-h2 mb-0 mt-6 d-block">@Model.NumberOfComplaint</span>
+                    <span style=" font-size: 15px;" class="font-weight-bold box-span-text font-size-sm">@DGS.Resource.Resource.Admin.BaseResource.Complaint</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 small-box-custom">
+        <div class="row">
+            <div class="col-xl-6">
+                <div class="card card-custom bg-custom-green-3 bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 40% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-2.svg)">
+                    <div class="card-body">
+                        <div class="card-body-container">
+                            <span>
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M19 4h-3V2h-2v2h-4V2H8v2H5c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2h14c1.103 0 2-.897 2-2V6c0-1.103-.897-2-2-2zM5 20V7h14V6l.002 14H5z" fill="#8950FC" /><path d="M7 10v2h10V9H7z" fill="#8950FC" /></svg>
+                            </span>
+                            <span class="card-title font-weight-bolder box-span-text font-size-h2 mb-0 mt-6 d-block">@Model.WeekSales</span>
+                            <span style=" font-size: 15px;" class="font-weight-bold box-span-text font-size-sm">@DGS.Resource.Resource.Admin.BaseResource.WeeklySale</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-6">
+                <div class="card card-custom bg-custom-green-4 bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 40% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-2.svg)">
+                    <div class="card-body">
+                        <div class="card-body-container">
+                            <span>
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 640 512"><path d="M433.46 165.94l101.2-111.87C554.61 34.12 540.48 0 512.26 0H31.74C3.52 0-10.61 34.12 9.34 54.07L192 256v155.92c0 12.59 5.93 24.44 16 32l79.99 60c20.86 15.64 48.47 6.97 59.22-13.57C310.8 455.38 288 406.35 288 352c0-89.79 62.05-165.17 145.46-186.06zM480 192c-88.37 0-160 71.63-160 160s71.63 160 160 160s160-71.63 160-160s-71.63-160-160-160zm16 239.88V448c0 4.42-3.58 8-8 8h-16c-4.42 0-8-3.58-8-8v-16.29c-11.29-.58-22.27-4.52-31.37-11.35c-3.9-2.93-4.1-8.77-.57-12.14l11.75-11.21c2.77-2.64 6.89-2.76 10.13-.73c3.87 2.42 8.26 3.72 12.82 3.72h28.11c6.5 0 11.8-5.92 11.8-13.19c0-5.95-3.61-11.19-8.77-12.73l-45-13.5c-18.59-5.58-31.58-23.42-31.58-43.39c0-24.52 19.05-44.44 42.67-45.07V256c0-4.42 3.58-8 8-8h16c4.42 0 8 3.58 8 8v16.29c11.29.58 22.27 4.51 31.37 11.35c3.9 2.93 4.1 8.77.57 12.14l-11.75 11.21c-2.77 2.64-6.89 2.76-10.13.73c-3.87-2.43-8.26-3.72-12.82-3.72h-28.11c-6.5 0-11.8 5.92-11.8 13.19c0 5.95 3.61 11.19 8.77 12.73l45 13.5c18.59 5.58 31.58 23.42 31.58 43.39c0 24.53-19.04 44.44-42.67 45.07z" fill="#8950FC" /></svg>
+                            </span>
+                            <span class="card-title font-weight-bolder box-span-text font-size-h2 mb-0 mt-6 d-block">@Model.WeekIncome USD</span>
+                            <span style=" font-size: 15px;" class="font-weight-bold box-span-text font-size-sm">@DGS.Resource.Resource.Admin.BaseResource.WeeklyIncome</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xl-6">
+                <div class="card card-custom bg-custom-green-5 bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 40% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-2.svg)">
+                    <div class="card-body">
+                        <div class="card-body-container">
+                            <span>
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><g fill="#8950FC"><path d="M21 6.25A3.25 3.25 0 0 0 17.75 3H6.25A3.25 3.25 0 0 0 3 6.25v11.5A3.25 3.25 0 0 0 6.25 21h4v-1.5h-4a1.75 1.75 0 0 1-1.75-1.75V8.5h15v9.25a1.75 1.75 0 0 1-1.75 1.75h-4V21h4A3.25 3.25 0 0 0 21 17.75V6.25zM6.25 4.5h11.5c.966 0 1.75.784 1.75 1.75V7h-15v-.75c0-.966.784-1.75 1.75-1.75z" fill="#8950FC" /><path d="M13.25 11.75a1.25 1.25 0 1 1-2.5 0a1.25 1.25 0 0 1 2.5 0z" fill="#8950FC" /><path d="M13.752 18.31a.75.75 0 0 0 .996-1.12l-2.25-2a.75.75 0 0 0-.996 0l-2.25 2a.75.75 0 0 0 .996 1.12l1.002-.89v3.83a.75.75 0 1 0 1.5 0v-3.83l1.002.89z" fill="#8950FC" /></g></svg>
+                            </span>
+                            <span class="card-title font-weight-bolder box-span-text font-size-h2 mb-0 mt-6 d-block">@Model.DaySales</span>
+                            <span style=" font-size: 15px;" class="font-weight-bold box-span-text font-size-sm">@DGS.Resource.Resource.Admin.BaseResource.TodaySale</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-6">
+                <div class="card card-custom bg-custom-green-6 bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 40% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-2.svg)">
+                    <div class="card-body">
+                        <div class="card-body-container">
+                            <span>
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 640 512"><path d="M433.46 165.94l101.2-111.87C554.61 34.12 540.48 0 512.26 0H31.74C3.52 0-10.61 34.12 9.34 54.07L192 256v155.92c0 12.59 5.93 24.44 16 32l79.99 60c20.86 15.64 48.47 6.97 59.22-13.57C310.8 455.38 288 406.35 288 352c0-89.79 62.05-165.17 145.46-186.06zM480 192c-88.37 0-160 71.63-160 160s71.63 160 160 160s160-71.63 160-160s-71.63-160-160-160zm16 239.88V448c0 4.42-3.58 8-8 8h-16c-4.42 0-8-3.58-8-8v-16.29c-11.29-.58-22.27-4.52-31.37-11.35c-3.9-2.93-4.1-8.77-.57-12.14l11.75-11.21c2.77-2.64 6.89-2.76 10.13-.73c3.87 2.42 8.26 3.72 12.82 3.72h28.11c6.5 0 11.8-5.92 11.8-13.19c0-5.95-3.61-11.19-8.77-12.73l-45-13.5c-18.59-5.58-31.58-23.42-31.58-43.39c0-24.52 19.05-44.44 42.67-45.07V256c0-4.42 3.58-8 8-8h16c4.42 0 8 3.58 8 8v16.29c11.29.58 22.27 4.51 31.37 11.35c3.9 2.93 4.1 8.77.57 12.14l-11.75 11.21c-2.77 2.64-6.89 2.76-10.13.73c-3.87-2.43-8.26-3.72-12.82-3.72h-28.11c-6.5 0-11.8 5.92-11.8 13.19c0 5.95 3.61 11.19 8.77 12.73l45 13.5c18.59 5.58 31.58 23.42 31.58 43.39c0 24.53-19.04 44.44-42.67 45.07z" fill="#8950FC" /></svg>
+                            </span>
+                            <span class="card-title font-weight-bolder box-span-text font-size-h2 mb-0 mt-6 d-block">@Model.DayIncome USD</span>
+                            <span style=" font-size: 15px;" class="font-weight-bold box-span-text font-size-sm">@DGS.Resource.Resource.Admin.BaseResource.TodayIncome</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="col-lg-12" style="padding:0;">
+            <div class="card card-custom gutter-b">
+                <div class="card-header h-auto">
+                    <div class="card-title py-5">
+                        <h3 class="card-label">@DGS.Resource.Resource.Admin.BaseResource.WeeklySaleChart</h3>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="weekly_chart_1"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var primary = '#6993FF';
+
+    var dayOfWeekArrays = '@Html.Raw(Json.Serialize(Model.DayOfWeek))';
+    var dayOfWeekArraysData = JSON.parse(dayOfWeekArrays);
+
+    var dayOfWeekSaleArrays = '@Html.Raw(Json.Serialize(Model.DayOfWeekSale))';
+    var dayOfWeekSaleArraysData = JSON.parse(dayOfWeekSaleArrays);
+
+    jQuery(document).ready(function () {
+        WeeklySalesCharts.init();
+    });
+
+    var WeeklySalesCharts = function () {
+        var _weeklySale = function () {
+            const apexChart = "#weekly_chart_1";
+            var options = {
+                series: [{
+                    name: "@DGS.Resource.Resource.Admin.BaseResource.DaySale",
+                    data: dayOfWeekSaleArraysData
+                }],
+                chart: {
+                    height: 350,
+                    type: 'line',
+                    zoom: {
+                        enabled: false
+                    }
+                },
+                dataLabels: {
+                    enabled: false
+                },
+                stroke: {
+                    curve: 'straight'
+                },
+                grid: {
+                    row: {
+                        colors: ['#f3f3f3', 'transparent'],
+                        opacity: 0.5
+                    },
+                },
+                xaxis: {
+                    categories: dayOfWeekArraysData,
+                },
+                colors: [primary]
+            };
+
+            var chart = new ApexCharts(document.querySelector(apexChart), options);
+            chart.render();
+        }
+
+        return {
+            init: function () {
+                _weeklySale();
+            }
+        };
+    }();
+</script>

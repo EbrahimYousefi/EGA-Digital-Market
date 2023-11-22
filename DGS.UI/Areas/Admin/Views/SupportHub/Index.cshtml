@@ -1,0 +1,77 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<style>
+    .jstree-rtl .jstree-anchor {
+        direction: ltr !important;
+    }
+</style>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="content d-flex flex-column flex-column-fluid">
+            <div class="d-flex flex-column-fluid">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xxl-8 order-2 order-xxl-1">
+                            <div class="card card-custom card-stretch gutter-b">
+                                <div class="card-header border-0 pt-5">
+                                    <h3 class="card-title align-items-start flex-column">
+                                        <span class="card-label font-weight-bolder text-dark">@CompanyResource.SupportHubList</span>
+                                    </h3>
+                                </div>
+                                <div class="card-body pt-3 pb-0 col-md-12">
+                                    <div id="supportHubGrid">
+                                        <button type="button" class="btn btn-primary font-weight-bolder ml-3" onclick="bindAddSupportHubDialog()">@CompanyResource.NewNavigation</button>
+                                    </div>
+                                    <div id="supportHubTreeView" class="ml-5">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function bindAddSupportHubDialog() {
+        Agrin2.View.LoadModal("/Admin/SupportHub/Create", '@Html.Raw(CompanyResource.NewSupportHub)', "updateSupportHubModal");
+    }
+
+    function afterSaveSupportHub(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            $('#supportHubTreeView').jstree(true).refresh(true);
+            Agrin2.View.CloseModal("updateSupportHubModal");
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function addPageContent(node) {
+        if (node) {
+            Agrin2.View.LoadModal("/Admin/SupportHub/AddPageContent/" + node.id, '@Html.Raw(CompanyResource.AddPageContent)', "addPageContentSupportHubModal", "xl");
+        }
+    }
+
+    function afterSaveAddPageContent(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            $('#supportHubTreeView').jstree(true).refresh(true);
+            Agrin2.View.CloseModal("addPageContentSupportHubModal");
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+</script>
+
+<script src="~/js/jstree/jstree.js?@version"></script>
+<script src="~/js/jstree/supporthubjstreeconfig.js?@version"></script>

@@ -1,0 +1,52 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<PaymentMethodViewModelList>("paymentMethodGrid",gridTitle:PaymentResource.PaymentMethodList, initiateGrid: false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        bindAddPaymentMethodDialog();
+        Agrin2.View.Search("#paymentMethodGrid","initiatePaymentMethodGrid");
+    })
+
+    function bindAddPaymentMethodDialog() {
+        $("#paymentMethodGrid").find("[name='btnNewRecord']").click(function () {
+            Agrin2.View.LoadModal("/Admin/PaymentMethod/Create", '@Html.Raw(PaymentResource.NewPaymentMethod)', "updatePaymentMethodModal");
+        });
+    }
+
+    function loadEditPaymentMethodDialog(id) {
+        Agrin2.View.LoadModal("/Admin/PaymentMethod/Edit/" + id, '@Html.Raw(PaymentResource.EditPaymentMethod)', "updatePaymentMethodModal");
+    }
+
+    function afterSavePaymentMethod(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("updatePaymentMethodModal");
+            paymentMethodGrid.InitialAndGetCountTogether();
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    $(function () {
+        initiatePaymentMethodGrid();
+    })
+
+    function initiatePaymentMethodGrid(data) {
+        if (data) {
+            paymentMethodGrid.filterParameters = data;
+        }
+        else {
+            paymentMethodGrid.filterParameters = "";
+        }
+        paymentMethodGrid.isGetAndInitiateTogether = true;
+        paymentMethodGrid.PageNumber = 1;
+        paymentMethodGrid.InitialAndGetCountTogether();
+    }
+</script>

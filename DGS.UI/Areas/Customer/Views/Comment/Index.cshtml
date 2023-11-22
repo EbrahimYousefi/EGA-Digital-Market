@@ -1,0 +1,46 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+}
+
+@using Agrin2.Helper.UIHelper
+
+
+@(Html.Agrin2().Grid<DGS.UI.Areas.Customer.ViewModels.Review.CustomerCommentViewModelList>("commentGrid", gridTitle:CommentResource.SpecificCommentTitle, initiateGrid: false,showAddButton:false, areaName: "Customer"))
+
+<script>
+    $(function () {
+        Agrin2.View.Search("#commentGrid", "initiateCommentGrid");
+    })
+
+    function loadEditCommentDialog(id) {
+        Agrin2.View.LoadModal("/Customer/Comment/Edit/" + id, '@Html.Raw(CommentResource.EditComment)', "updateCommentModal");
+    }
+
+    function afterSaveComment(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("updateCommentModal");
+            commentGrid.InitialAndGetCountTogether();
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    $(function () {
+        initiateCommentGrid();
+    })
+
+    function initiateCommentGrid(data) {
+        if (data) {
+            commentGrid.filterParameters = data;
+        }
+        else {
+            commentGrid.filterParameters = "";
+        }
+        commentGrid.isGetAndInitiateTogether = true;
+        commentGrid.PageNumber = 1;
+        commentGrid.InitialAndGetCountTogether();
+    }
+</script>

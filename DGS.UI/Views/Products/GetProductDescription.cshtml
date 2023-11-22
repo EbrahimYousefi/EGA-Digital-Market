@@ -1,0 +1,56 @@
+﻿@model ProductOffersViewModel
+
+@{
+    var currentCulture = _entityHelper.GetCurrentCulture();
+    Layout = null;
+}
+
+@if (Model != null)
+{
+    <div>
+        @if (currentCulture == "en")
+        {
+            <div>
+                <p>@Html.Raw(Model.EnglishDescription)</p>
+            </div>
+        }
+        else if (currentCulture == "ru" && !string.IsNullOrEmpty(Html.Raw(Model.RussianDescription).ToString()))
+        {
+            <p>@Html.Raw(Model.RussianDescription)</p>
+        }
+        else if (currentCulture == "ru" && string.IsNullOrEmpty(Html.Raw(Model.RussianDescription).ToString()))
+        {
+            <p>@Html.Raw(Model.EnglishDescription)</p>
+        }
+        else if (currentCulture == "ar" && !string.IsNullOrEmpty(Html.Raw(Model.ArabicDescription).ToString()))
+        {
+            <p>@Html.Raw(Model.ArabicDescription)</p>
+        }
+        else if (currentCulture == "ar" && string.IsNullOrEmpty(Html.Raw(Model.ArabicDescription).ToString()))
+        {
+            <div style="direction:ltr;text-align: left;">
+                <p>@Html.Raw(Model.EnglishDescription)</p>
+            </div>
+        }
+        else if (currentCulture == "ku" && !string.IsNullOrEmpty(Html.Raw(Model.KurdishDescription).ToString()))
+        {
+            <p>@Html.Raw(Model.KurdishDescription)</p>
+        }
+        else if (currentCulture == "ku" && string.IsNullOrEmpty(Html.Raw(Model.KurdishDescription).ToString()))
+        {
+            <div style="direction:ltr;text-align: left;">
+                <p>@Html.Raw(Model.EnglishDescription)</p>
+            </div>
+        }
+    </div>
+}
+
+else
+{
+    <div style="text-align:center">
+        <p>
+            <h3 style="color:#626262"><b>@ProductDetailsPageResource.NoOffer</b></h3>
+        </p>
+    </div>
+}
+

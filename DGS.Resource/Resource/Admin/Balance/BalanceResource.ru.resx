@@ -1,0 +1,258 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+		<xsd:element name="root" msdata:IsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="metadata">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" />
+							</xsd:sequence>
+							<xsd:attribute name="name" use="required" type="xsd:string" />
+							<xsd:attribute name="type" type="xsd:string" />
+							<xsd:attribute name="mimetype" type="xsd:string" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="assembly">
+						<xsd:complexType>
+							<xsd:attribute name="alias" type="xsd:string" />
+							<xsd:attribute name="name" type="xsd:string" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="AfterBalance" xml:space="preserve">
+    <value>Баланс пользователя после погашения</value>
+  </data>
+	<data name="ApproveWalletEmail" xml:space="preserve">
+    <value>Создан новый кошелек</value>
+  </data>
+	<data name="BeforeBalance" xml:space="preserve">
+    <value>Баланс пользователя перед погашением</value>
+  </data>
+	<data name="Code" xml:space="preserve">
+    <value>Номер кошелька</value>
+  </data>
+	<data name="ConfirmWalletEmil" xml:space="preserve">
+    <value>Ваш проверочный код для создания кошелька</value>
+  </data>
+	<data name="ConfirmYourEmail" xml:space="preserve">
+    <value>Код подтверждения был отправлен на вашу электронную почту, пожалуйста, введите его</value>
+  </data>
+	<data name="Countries" xml:space="preserve">
+    <value>Выберите страну</value>
+  </data>
+	<data name="CountriesList" xml:space="preserve">
+    <value>Список стран, где можно использовать коды кошелька</value>
+  </data>
+	<data name="CountrySelectMessage" xml:space="preserve">
+    <value>КОДЫ ДОЛЖНЫ АКТИВИРОВАТЬСЯ, ТОЛЬКО ЕСЛИ Я ВЫБЕРУ ОПРЕДЕЛЕННУЮ СТРАНУ ДЛЯ КЛИЕНТА, ЕСЛИ ВЫ НЕ ВЫБЕРИТЕ СТРАНУ, ЭТО ДОЛЖНО РАБОТАТЬ НА ВСЕХ</value>
+  </data>
+	<data name="CreateDate" xml:space="preserve">
+    <value>Дата создания</value>
+  </data>
+	<data name="Creator" xml:space="preserve">
+    <value>Создатель</value>
+  </data>
+	<data name="CreatorEmail" xml:space="preserve">
+    <value>Электронная почта создателя или имя пользователя</value>
+  </data>
+	<data name="Currency" xml:space="preserve">
+    <value>Валюта</value>
+  </data>
+	<data name="CurrentBalance" xml:space="preserve">
+    <value>Текущий баланс пользователя</value>
+  </data>
+	<data name="Details" xml:space="preserve">
+    <value>Подробности</value>
+  </data>
+	<data name="DisableCodesRequest" xml:space="preserve">
+    <value>Ваш запрос на отключение кодов отправлен администратору</value>
+  </data>
+	<data name="DisableWalletCodeEmail" xml:space="preserve">
+    <value>Запрос на отключение кода кошелька</value>
+  </data>
+	<data name="EditWallet" xml:space="preserve">
+    <value>Изменить кошелек</value>
+  </data>
+	<data name="Email" xml:space="preserve">
+    <value>Электронная почта пользователя</value>
+  </data>
+	<data name="EmailVerification" xml:space="preserve">
+    <value>Подтверждение по элетронной почте</value>
+  </data>
+	<data name="EnableStatus" xml:space="preserve">
+    <value>Статус</value>
+  </data>
+	<data name="EnterVerificationCodeErrorMessage" xml:space="preserve">
+    <value>Введенный код неверен или срок его действия истек</value>
+  </data>
+	<data name="Logs" xml:space="preserve">
+    <value>Журналы</value>
+  </data>
+	<data name="NewWallet" xml:space="preserve">
+    <value>Новый кошелек</value>
+  </data>
+	<data name="NoCodeToDisable" xml:space="preserve">
+    <value>Нет кода для отключения</value>
+  </data>
+	<data name="NoRequestToBlock" xml:space="preserve">
+    <value>Нет запросов на блокировку</value>
+  </data>
+	<data name="NumbersOfGenerate" xml:space="preserve">
+    <value>Числа генерировать</value>
+  </data>
+	<data name="NumbersOfGenerateRange" xml:space="preserve">
+    <value>Числа генерации должны быть от 1 до 100</value>
+  </data>
+	<data name="NumbersOfGenerateRangePlace" xml:space="preserve">
+    <value>Числа генерации (от 1 до 100)</value>
+  </data>
+	<data name="Operations" xml:space="preserve">
+    <value>Операции</value>
+  </data>
+	<data name="Price" xml:space="preserve">
+    <value>Цена</value>
+  </data>
+	<data name="PriceRange" xml:space="preserve">
+    <value>Цена должна быть от 5$ до 1000$</value>
+  </data>
+	<data name="RedeemHistory" xml:space="preserve">
+    <value>Выкупить журнал</value>
+  </data>
+	<data name="RedeemingDate" xml:space="preserve">
+    <value>Дата погашения</value>
+  </data>
+	<data name="RedeemSingleStatus" xml:space="preserve">
+    <value>Погасить статус</value>
+  </data>
+	<data name="RedeemStatus" xml:space="preserve">
+    <value>искуплен</value>
+  </data>
+	<data name="ResendCodeErrorMessage" xml:space="preserve">
+    <value>произошла ошибка</value>
+  </data>
+	<data name="UserEmail" xml:space="preserve">
+    <value>Погашение по электронной почте</value>
+  </data>
+	<data name="UserName" xml:space="preserve">
+    <value>Имя пользователя</value>
+  </data>
+	<data name="VerificationCode" xml:space="preserve">
+    <value>Код верификации</value>
+  </data>
+	<data name="WaletSavedSuccessfully" xml:space="preserve">
+    <value>Валет успешно сохранен</value>
+  </data>
+	<data name="WalletCode" xml:space="preserve">
+    <value>Коды кошельков</value>
+  </data>
+	<data name="WalletCodeList" xml:space="preserve">
+    <value>Список кодов кошелька</value>
+  </data>
+	<data name="WalletCodeLog" xml:space="preserve">
+    <value>Журнал кода кошелька</value>
+  </data>
+	<data name="WalletSingleCode" xml:space="preserve">
+    <value>Код кошелька</value>
+  </data>
+	<data name="WalletTitle" xml:space="preserve">
+    <value>Список кошельков</value>
+  </data>
+</root>

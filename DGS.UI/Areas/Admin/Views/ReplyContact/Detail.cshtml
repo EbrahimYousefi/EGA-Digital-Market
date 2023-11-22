@@ -1,0 +1,39 @@
+﻿@model ReplyContactViewModel
+
+@{
+    Layout = null;
+}
+
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ContactsUsCode)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.ContactsUsCode</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ContactsUsEmail)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.ContactsUsEmail</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ReplyDate)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.ReplyDate.ToShortDateString()</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-12">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Message)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Html.Raw(Model.Message)</span>
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+</div>

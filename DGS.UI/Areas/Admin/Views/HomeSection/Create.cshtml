@@ -1,0 +1,249 @@
+﻿@model HomeSectionViewModel
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<script src="~/js/select2/select2.js?@version"></script>
+
+<style>
+    .switch input:checked ~ span:after {
+        opacity: 1;
+        color: #ffffff;
+        background-color: #ff3547 !important;
+    }
+
+    .switch input:empty ~ span:after {
+        background-color: #00c851;
+        opacity: 0.7;
+    }
+</style>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id)
+
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Title)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.Title, new { @class = "form-control", @dir = "ltr", @placeholder = CompanyResource.EnglishTitle })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.KurdishTitle)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.KurdishTitle, new { @class = "form-control", @dir = "ltr", @placeholder = CompanyResource.KurdishTitle })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ArabicTitle)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.ArabicTitle, new { @class = "form-control", @dir = "ltr", @placeholder = CompanyResource.ArabicTitle })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.RussianTitle)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.RussianTitle, new { @class = "form-control", @dir = "ltr", @placeholder = CompanyResource.RussianTitle })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.SectionDesign)</label>
+            <div class="col-md-12">
+                @Html.DropDownListFor(model => model.SectionDesign, Model.SectionDesignList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_1", @style = "width:100%;" })
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ViewOrder)</label>
+            <div class="col-md-12">
+                @Html.DropDownListFor(model => model.ViewOrder, Model.ViewOrderList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_2", @style = "width:100%;" })
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.CategoryLevelOneList)</label>
+            <div class="col-md-12">
+                <select asp-for="CategoryIdLevelOneList" asp-items="Model.CategoryLevelOneList" name="CategoryIdLevelOneList" class="form-control js-example-basic-multiple" multiple="multiple" id="kt_select2_3" style="width:100%;"></select>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-6" id="categoryLevelTwoSection">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@DGS.Resource.Resource.Admin.BaseResource.SelectSubMenu</label>
+            <div class="col-md-12">
+                <select asp-for="CategoryIdLevelTwoList" asp-items="Model.CategoryLevelTwoList" name="CategoryIdLevelTwoList" class="form-control js-example-basic-multiple" multiple="multiple" id="kt_select2_4" style="width:100%;"></select>
+            </div>
+        </div>
+        <div class="col-md-6" id="categoryLevelThreeSection">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@DGS.Resource.Resource.Admin.BaseResource.SelectSubCategoryOptional</label>
+            <div class="col-md-12">
+                <select asp-for="CategoryIdLevelThresList" asp-items="Model.CategoryLevelThreeList" name="CategoryIdLevelThresList" class="form-control js-example-basic-multiple" multiple="multiple" id="kt_select2_7" style="width:100%;"></select>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="switch">
+            @if (Model.IsDeleted)
+            {
+            <label class="font-weight-bold mr-5">@DGS.Resource.Resource.Admin.BaseResource.ShowSectionMessage</label>
+            }
+            else
+            {
+        <label class="font-weight-bold mr-5">@DGS.Resource.Resource.Admin.BaseResource.HideSectionMessage</label>
+            }
+        <label class="font-weight-bolder mr-2" style="color:#00c851">@DGS.Resource.Resource.Admin.BaseResource.Show</label>
+            <label>
+                <input asp-for="IsDeleted" name="IsDeleted" id="IsDeleted" type="checkbox">
+                <span class="lever"></span>
+            </label>
+            <label class="font-weight-bolder mr-5" style="color:#ff3547">@DGS.Resource.Resource.Admin.BaseResource.Hide</label>
+        </div>
+
+        <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+        <button type="submit" data-submit="ajax" data-callback="afterSaveHomeSection" id="btnSubmit" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+    </div>
+}
+
+<script>
+    var categoryLevelOneIdList = [];
+    var categoryLevelTwoIdList = [];
+
+    var existCategoryLevelTwo = [];
+    var existCategoryLevelThree = [];
+
+    $(document).ready(function () {
+
+        @if (!Model.IsEdit)
+        {
+            <Text>
+                $("#categoryLevelTwoSection").hide();
+                $("#categoryLevelThreeSection").hide();
+            </Text>
+        }
+        else
+        {
+            <Text>
+                categoryLevelOneIdList = '@Html.Raw(Json.Serialize(Model.CategoryIdLevelOneList))';
+                categoryLevelTwoIdList = '@Html.Raw(Json.Serialize(Model.CategoryIdLevelTwoList))';
+                existCategoryLevelTwo = '@Html.Raw(Json.Serialize(Model.CategoryIdLevelTwoList))';
+                existCategoryLevelThree = '@Html.Raw(Json.Serialize(Model.CategoryIdLevelThresList))';
+            </Text>
+        }
+
+        $('#kt_select2_3').on('change', categoryLevelOneConfiguration);
+        $('#kt_select2_4').on('change', categoryLevelTwoConfiguration);
+        categoryLevelOneConfiguration();
+        categoryLevelTwoConfiguration();
+    });
+
+    function categoryLevelOneConfiguration() {
+
+        categoryLevelOneIdList = $("#kt_select2_3").val()
+
+        if (categoryLevelOneIdList.length) {
+            $("#categoryLevelTwoSection").show();
+
+            $('#kt_select2_4').select2({
+                placeholder: '--Select--'
+            });
+
+            var postUrl = `/Admin/HomeSection/GetCategory`;
+            var callBack =
+                function (data) {
+                    if (data.success) {
+
+                        $('#kt_select2_4').find('option').remove().end()
+
+                        $.each(data.categories, function (i, item) {
+                            if (item.value != "") {
+                                var option = new Option(item.text, item.value);
+                                if (existCategoryLevelTwo.includes(item.value) ) {
+                                    option.selected = true;
+                                }
+                                $("#kt_select2_4").append(option);
+                            }
+                        });
+
+                        categoryLevelTwoConfiguration();
+
+                    }
+                    else {
+                        $("#categoryLevelTwoSection").hide();
+                        $("#categoryLevelThreeSection").hide();
+                        $("#kt_select2_4").val(null).trigger("change");
+                        $("#kt_select2_7").val(null).trigger("change");
+                    }
+                }
+
+            Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { 'model': categoryLevelOneIdList}, "Form - Add Item", "body", "json");
+
+            return false;
+        }
+        else {
+            $("#categoryLevelTwoSection").hide();
+            $("#categoryLevelThreeSection").hide();
+            $("#kt_select2_4").val(null).trigger("change");
+            $("#kt_select2_7").val(null).trigger("change");
+        }
+    }
+
+    function categoryLevelTwoConfiguration() {
+
+        categoryLevelTwoIdList = $("#kt_select2_4").val()
+
+        if (categoryLevelTwoIdList.length) {
+            $("#categoryLevelThreeSection").show();
+
+            $('#kt_select2_7').select2({
+                placeholder: '--Select--'
+            });
+
+            var postUrl = `/Admin/HomeSection/GetCategory`;
+            var callBack =
+                function (data) {
+                    if (data.success) {
+
+                        $('#kt_select2_7').find('option').remove().end()
+
+                        $.each(data.categories, function (i, item) {
+                            if (item.value != "") {
+                                var option = new Option(item.text, item.value);
+                                if (existCategoryLevelThree.includes(item.value)) {
+                                    option.selected = true;
+                                }
+
+                                $("#kt_select2_7").append(option);
+                            }
+                        });
+                    }
+                    else {
+                        $("#categoryLevelThreeSection").hide();
+                        $("#kt_select2_7").val(null).trigger("change");
+                    }
+                }
+
+            Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { 'model': categoryLevelTwoIdList }, "Form - Add Item", "body", "json");
+
+            return false;
+        }
+        else {
+            $("#categoryLevelThreeSection").hide();
+            $("#kt_select2_7").val(null).trigger("change");
+        }
+    }
+</script>

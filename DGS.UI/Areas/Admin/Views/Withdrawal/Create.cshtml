@@ -1,0 +1,101 @@
+﻿@model WithdrawalViewModel
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<script src="~/js/select2/select2.js?@version"></script>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id)
+
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ApplyTo)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.DropDownListFor(model => model.ApplyTo, Model.ApplyToList, htmlAttributes: new { @id = "kt_select2_2", @style = "width:100%;" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6" id="productListDropdown">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ProductId)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.DropDownListFor(m => m.ProductId, Model.ProductList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_3", @style = "width:100%;" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6" id="categoryListDropdown">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.CategoryId)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.DropDownListFor(m => m.CategoryId, Model.CategoryList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_4", @style = "width:100%;" })
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.WithdrawalTime)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.WithdrawalTime, new { @class = "form-control", @dir = "ltr", @placeholder = OrderResource.WithdrawalTime })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+        <button type="submit" data-submit="ajax" data-callback="afterSaveWithdrawal" id="btnSubmit" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+    </div>
+}
+
+<script>
+    $(document).ready(function () {
+        $('#kt_select2_2').on('change', applyToConfiguration);
+        applyToConfiguration();
+    });
+
+    function applyToConfiguration() {
+        var value = this.value;
+        if (!value) value = $('#kt_select2_2').val();
+        if (value && value != '') {
+            if (value == "AllProduct") {
+                $("#categoryListDropdown").hide();
+                $("#productListDropdown").hide();
+                $("#kt_select2_3 option:selected").prop("selected", false);
+                $("#kt_select2_4 option:selected").prop("selected", false);
+            }
+            else if (value == "SpecificProduct") {
+                $("#categoryListDropdown").hide();
+                $("#kt_select2_4 option:selected").prop("selected", false);
+                $("#productListDropdown").show();
+            }
+            else if (value == "SpecificCategory") {
+                $("#categoryListDropdown").show();
+                $("#productListDropdown").hide();
+                $("#kt_select2_3 option:selected").prop("selected", false);
+            }
+        }
+        else {
+            $("#categoryListDropdown").hide();
+            $("#productListDropdown").hide();
+            $("#kt_select2_3 option:selected").prop("selected", false);
+            $("#kt_select2_4 option:selected").prop("selected", false);
+        }
+    }
+
+    function unselectDropDown(dropDwonId) {
+        $("#" + dropDwonId + "option").each(function () {
+            if (this.selected) {
+                this.selected = false;
+            }
+        });
+    }
+</script>

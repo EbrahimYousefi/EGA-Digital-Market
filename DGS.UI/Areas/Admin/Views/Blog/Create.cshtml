@@ -1,0 +1,270 @@
+﻿@model BlogViewModel
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+
+}
+
+<link href="~/css/summernote/summernote-bs4.css?@version" rel="stylesheet" />
+<script src="~/js/summernote/summernote-bs4.min.js?@version"></script>
+<script src="~/js/summernote/summernote-ext-rtl.js?@version"></script>
+
+<script src="~/js/select2/select2.js?@version"></script>
+<script src="~/js/singleFileUploader.js?@version"></script>
+
+<style>
+    .switch input:checked ~ span:after {
+        opacity: 1;
+        color: #ffffff;
+        background-color: #ff3547 !important;
+    }
+
+    .switch input:empty ~ span:after {
+        background-color: #00c851;
+        opacity: 0.7;
+    }
+
+    textarea.form-control {
+        height: 90px !important;
+    }
+</style>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id, new { @name = "Id" })
+    @Html.HiddenFor(model => model.Code)
+    @Html.HiddenFor(model => model.UserId)
+
+    <div class="separator"><b>@BlogResource.AddBlogTitle</b></div>
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.EnglishTitle)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.EnglishTitle, new { @class = "form-control", @dir = "ltr", @placeholder = BlogResource.EnglishTitle })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.KurdishTitle)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.KurdishTitle, new { @class = "form-control", @dir = "ltr", @placeholder = BlogResource.KurdishTitle })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ArabicTitle)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.ArabicTitle, new { @class = "form-control", @dir = "ltr", @placeholder = BlogResource.ArabicTitle })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.RussianTitle)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.RussianTitle, new { @class = "form-control", @dir = "ltr", @placeholder = BlogResource.RussianTitle })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="separator"><b>@BlogResource.AddBlogShortDescription</b></div>
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.EnglishShortDescription)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextAreaFor(model => model.EnglishShortDescription, new { @class = "form-control", @dir = "ltr", @placeholder = BlogResource.EnglishShortDescription + " - " + BlogResource.UpToCharacters })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ArabicShortDescription)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextAreaFor(model => model.ArabicShortDescription, new { @class = "form-control", @dir = "ltr", @placeholder = BlogResource.ArabicShortDescription + " - " + BlogResource.UpToCharacters })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.KurdishShortDescription)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextAreaFor(model => model.KurdishShortDescription, new { @class = "form-control", @dir = "ltr", @placeholder = BlogResource.KurdishShortDescription + " - " + BlogResource.UpToCharacters })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.RussianShortDescription)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextAreaFor(model => model.RussianShortDescription, new { @class = "form-control", @dir = "ltr", @placeholder = BlogResource.RussianShortDescription + " - " + BlogResource.UpToCharacters })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="separator"><b>@BlogResource.AddBlogDescription</b></div>
+    <div class="form-group row">
+        <div class="col-md-12">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.EnglishDescription)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextAreaFor(model => model.EnglishDescription, new { @class = "form-control summernote", @id = "English", @dir = "ltr" })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-12">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.KurdishDescription)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextAreaFor(model => model.KurdishDescription, new { @class = "form-control summernote", @id = "kurdish", @dir = "ltr" })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-12">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ArabicDescription)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextAreaFor(model => model.ArabicDescription, new { @class = "form-control summernote", @id = "Arabic", @dir = "ltr" })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-12">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.RussianDescription)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextAreaFor(model => model.RussianDescription, new { @class = "form-control summernote", @id = "Russian", @dir = "ltr" })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="separator"><b>@BlogResource.AddBlogFeature</b></div>
+    <div class="form-group row">
+        <div class="col-md-4">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.BlogType)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.DropDownListFor(m => m.BlogType, Model.BlogTypeList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_1", @style = "width:100%;" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.TagsIdList)</label>
+            <div class="col-md-12">
+                <select asp-for="TagsIdList" asp-items="Model.TagsList" name="TagsIdList" class="form-control js-example-basic-multiple" multiple="multiple" id="kt_select2_2" style="width:100%;"></select>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ProductIdList)</label>
+            <div class="col-md-12">
+                <select asp-for="ProductIdList" asp-items="Model.ProductList" name="ProductIdList" class="form-control js-example-basic-multiple" multiple="multiple" id="kt_select2_3" style="width:100%;"></select>
+            </div>
+        </div>
+    </div>
+    <div class="separator"><b>@BlogResource.AddBlogYoutubeLink</b></div>
+    <div class="form-group row">
+        <div class="col-md-8">
+            <div class="col-md-12" style="margin-top: 20px; text-align: justify;    border-radius: 0.42rem; background-color: #1BC5BD;padding: 10px;">
+                <span class="text-white font-weight-bolder">
+                    @DGS.Resource.Resource.Admin.BaseResource.BlogYoutubeLinkMessageOne
+                    <br />
+                    @DGS.Resource.Resource.Admin.BaseResource.BlogYoutubeLinkMessageTwo
+                    <br />
+                    @DGS.Resource.Resource.Admin.BaseResource.Sample
+                    <br />
+                    https://www.youtube.com/watch?v=0d-U2QL2Qvc
+                    <br />
+                    https://www.youtube.com/watch?v=GsCPiP9y8kg
+                    <br />
+                    https://www.youtube.com/watch?v=pBXTHVDC9O8
+                </span>
+            </div>
+            <label style="height:50px;" class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.YoutubeLink)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextAreaFor(model => model.YoutubeLink, new { @class = "form-control", @style = "height:200px !important;", @id = "YoutubeLink", @name = "YoutubeLink", @dir = "ltr" })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="separator"><b>@BlogResource.AddBlogImages</b></div>
+    <div class="form-group row">
+        <div class="col-md-5">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.DefaultImage)</label>
+            <div class="col-md-12">
+                @Html.EditorFor(model => model.DefaultImage, new { @class = "form-control" })
+            </div>
+            <div class="col-md-12">
+                <span class="text-danger font-weight-bolder">@DGS.Resource.Resource.BaseResource.ProductCoverSizeMessage</span>
+            </div>
+            <label id="fileUploadResultType" style="color:#FF5733;font-size:13px; margin-bottom: 20px;" class="text-danger"></label>
+            <label id="fileUploadResultSize" style="color:#FF5733;font-size:13px; margin-bottom: 20px;" class="text-danger"></label>
+        </div>
+        <div class="col-md-7">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Attachments)</label>
+            <div class="col-md-12">
+                @Html.EditorFor(model => model.Attachments, new { @class = "form-control" })
+            </div>
+            <div class="col-md-12 mt-7">
+                <span class="text-danger font-weight-bolder">@DGS.Resource.Resource.BaseResource.ProductGallerySizeMessage</span>
+            </div>
+            <label id="galleyUploadResultType" style="color:#FF5733;font-size:13px; margin-bottom: 20px;" class="text-danger"></label>
+            <label id="galleryUploadResultSize" style="color:#FF5733;font-size:13px; margin-bottom: 20px;" class="text-danger"></label>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="switch">
+            @if (Model.IsDeleted)
+            {
+                <label class="font-weight-bold mr-5">@DGS.Resource.Resource.Admin.BaseResource.EnableBlog</label>
+            }
+            else
+            {
+                <label class="font-weight-bold mr-5">@DGS.Resource.Resource.Admin.BaseResource.DisableBlog</label>
+            }
+            <label class="font-weight-bolder mr-2" style="color:#00c851">@DGS.Resource.Resource.Admin.BaseResource.Enable</label>
+            <label>
+                <input asp-for="IsDeleted" name="IsDeleted" id="IsDeleted" type="checkbox">
+                <span class="lever"></span>
+            </label>
+            <label class="font-weight-bolder mr-5" style="color:#ff3547">@DGS.Resource.Resource.Admin.BaseResource.Disable</label>
+        </div>
+        <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+        <button type="submit" data-submit="ajax" data-callback="afterSaveBlog" id="btnSubmit" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+    </div>
+}
+
+<script>
+    $(document).ready(function () {
+        setSummernoteAttributes();
+    });
+
+    function setSummernoteAttributes() {
+        $('.summernote').summernote({
+            height: 200,
+            disableResizeEditor: true,
+            lineHeights: ['1.6'],
+            toolbar: [
+                ['style', ['bold', 'italic', 'underline', 'clear', 'color', 'fontsize', 'fullscreen', 'codeview', 'undo', 'redo', 'help']],
+                ['font', ['Lato', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans TC', 'Open Sans', 'sans-serif']],
+                ['fontsize', ['14px']],
+                ['para', ['ul', 'ol', 'paragraph', 'height']],
+                ['insert', ['link', 'picture', 'video', 'table', 'hr', 'ltr', 'rtl']],
+            ]
+        });
+        $('.summernote').summernote('justifyFull');
+    }
+</script>

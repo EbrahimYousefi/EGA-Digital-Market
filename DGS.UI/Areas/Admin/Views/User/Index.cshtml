@@ -1,0 +1,101 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@{ var userGridUrl = Url.Action("List", "User");}
+@(Html.Agrin2().Grid<UserViewModelList>("userGrid", url: userGridUrl, gridTitle:UserResource.UserTitle, initiateGrid: false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        bindAddUserDialog();
+        Agrin2.View.Search("#userGrid", "initiateUserGrid");
+        addSearchButton();
+        bindReloadUserGrid();
+    })
+
+    function bindAddUserDialog() {
+        $("#userGrid").find("[name='btnNewRecord']").click(function () {
+            Agrin2.View.LoadModal("/Admin/User/Create", '@Html.Raw(UserResource.NewUser)', "updateUserModal", "xl");
+        });
+    }
+
+    function loadEditUserDialog(id) {
+        Agrin2.View.LoadModal("/Admin/User/Edit/" + id, '@Html.Raw(UserResource.EditUser)', "updateUserModal", "xl");
+    }
+
+    function afterSaveUser(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("updateUserModal");
+            userGrid.InitialAndGetCountTogether();
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    $(function () {
+        initiateUserGrid();
+    })
+
+    function initiateUserGrid(data) {
+        if (data) {
+            userGrid.Url = `@(userGridUrl)?textSearch=${data}`;
+        }
+        else {
+            userGrid.Url = '@(userGridUrl)';
+        }
+        userGrid.isGetAndInitiateTogether = true;
+        userGrid.PageNumber = 1;
+        userGrid.InitialAndGetCountTogether();
+    }
+
+    function addSearchButton() {
+        var button = document.createElement("button");
+        button.innerHTML = "<i class='fas fa-search'></i>";
+        button.className += 'btn btn-primary font-weight-bolder';
+        button.style.marginLeft = '10px';
+        button.style.marginRight = '10px';
+        var userGrid = document.getElementsByClassName("card-toolbar")[0];
+        userGrid.appendChild(button);
+        button.addEventListener("click", function () {
+            Agrin2.View.LoadModal("/Admin/User/Filter", '@Html.Raw(UserResource.AdvancedSearch)', "filterUserModal");
+        });
+    }
+
+    function afterUserFilter(data) {
+        if (data) {
+            Agrin2.View.CloseModal("filterUserModal");
+            userGrid.filterParameters = data.result;
+        }
+        else {
+            userGrid.filterParameters = "";
+        }
+        userGrid.isGetAndInitiateTogether = true;
+        userGrid.PageNumber = 1;
+        userGrid.InitialAndGetCountTogether();
+    }
+
+    function bindReloadUserGrid() {
+        $(document).keypress(function (event) {
+            var keycode = (event.keyCode ? event.keyCode : event.which);
+            if (keycode == '13') {
+                userGrid.filterParameters = "";
+                userGrid.isGetAndInitiateTogether = true;
+                userGrid.PageNumber = 1;
+                userGrid.InitialAndGetCountTogether();
+            }
+        });
+    }
+
+    function userLoginActivity(id) {
+        Agrin2.View.LoadModal("/Admin/User/LoginActivity/" + id, '@Html.Raw(DGS.Resource.Resource.Admin.BaseResource.LoginActivity)', "userLoginActivityModal");
+    }
+
+    function userBlockHistory(id) {
+        Agrin2.View.LoadModal("/Admin/User/ShowBlockHistory/" + id, '@Html.Raw(DGS.Resource.Resource.Admin.BaseResource.BlockHistory)', "userShowBlockHistoryModal");
+    }
+</script>

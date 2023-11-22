@@ -1,0 +1,101 @@
+﻿@model List<ProductUserParametersViewModel>
+
+@{
+    Layout = null;
+}
+
+@if (Model.Count() > 0)
+{
+    <div class="col-md-12">
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-12 mb-5" id="@(item.Id)">
+                    <label class="col-form-label text-left col-lg-12 col-sm-12">@item.Name</label>
+                    <div class="col-md-12">
+
+                        @if (item.Type == "TextField")
+                        {
+                            <input type="text" readonly value="@item.EnteredValue" class="form-control" placeholder="@item.Comment" />
+                        }
+
+                        else if (item.Type == "TextArea")
+                        {
+                            <textarea class="form-control" readonly placeholder="@item.Comment">@item.EnteredValue</textarea>
+                        }
+
+                        else if (item.Type == "DropdownList")
+                        {
+                            <select disabled class="form-control" id="@(item.Id)-select-id" name="@(item.Id)-select-name">
+                                @foreach (var optionItem in item.Items)
+                                {
+                                    if (optionItem.IsSelectedByUser)
+                                    {
+                                        <option id="@(optionItem.Id)-option" value="@(optionItem.Id)-optionValue" selected>@optionItem.Text</option>
+
+                                    }
+                                    else
+                                    {
+                                        <option id="@(optionItem.Id)-option" value="@(optionItem.Id)-optionValue">@optionItem.Text</option>
+                                    }
+                                }
+                            </select>
+                        }
+
+                        else if (item.Type == "Checkboxes")
+                        {
+                            <div class="col-md-12 mt-4 mb-4 text-left" id="@(item.Id)-checkitems">
+                                @foreach (var optionItem in item.Items)
+                                {
+                                    <div class="form-check text-left ml-10 mb-3 mt-3" id="@(optionItem.Id)-checkFormGroupDiv">
+                                        @if (optionItem.IsSelectedByUser)
+                                        {
+                                            <input disabled type="checkbox" class="form-check-input" id="@(optionItem.Id)-check-id" name="@(optionItem.Id)-check-name" checked />
+                                        }
+                                        else
+                                        {
+                                            <input disabled type="checkbox" class="form-check-input" id="@(optionItem.Id)-check-id" name="@(optionItem.Id)-check-name" />
+                                        }
+                                        <label class="form-check-label font-weight-bold ml-1" for="@(optionItem.Id)-check-id">@optionItem.Text</label>
+                                    </div>
+                                }
+                            </div>
+                        }
+
+                        else if (item.Type == "RadioButtons")
+                        {
+                            <div class="col-md-12 mt-4 mb-4 text-left" id="@(item.Id)-radioitems">
+                                @foreach (var optionItem in item.Items)
+                                {
+                                    <div class="form-check text-left ml-10 mb-3 mt-3" id="@(optionItem.Id)-radioFormGroupDiv">
+                                        @if (optionItem.IsSelectedByUser)
+                                        {
+                                            <input disabled type="radio" class="form-check-input mt-1" id="@(optionItem.Id)-check-id" name="@(item.Id)-check-name" checked />
+                                        }
+                                        else
+                                        {
+                                            <input disabled type="radio" class="form-check-input mt-1" id="@(optionItem.Id)-check-id" name="@(item.Id)-check-name" />
+                                        }
+                                        <label class="form-check-label font-weight-bold ml-7" for="@(optionItem.Id)-check-id">@optionItem.Text</label>
+                                    </div>
+                                }
+                            </div>
+                        }
+
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+else
+{
+    <div class="col-md-12">
+        <h4 class="text-muted font-weight-bold text-center">@DGS.Resource.Resource.Admin.BaseResource.NoItemToDisplay</h4>
+    </div>
+}
+
+<div class="modal-footer">
+    <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+</div>

@@ -1,0 +1,437 @@
+﻿@model ChatOrderItemDetailViewModel
+@using DGS.Core.DomainModels.Sale
+@using DGS.Core.DomainModels.Commudity
+@using DGS.Core.DomainModels.Setting
+
+@{
+    Layout = null;
+}
+
+<style>
+    .blink {
+        -webkit-animation: blinker 1.5s infinite;
+        animation: blinker 1.5s infinite;
+    }
+
+        .blink:hover {
+            -webkit-animation: none;
+            animation: none;
+        }
+
+    @@keyframes blinker {
+        50% {
+            opacity: 0;
+        }
+    }
+</style>
+
+<div class="form-group row my-2">
+    <label class="col-4 col-form-label">@DGS.Resource.Resource.Admin.BaseResource.OrderID:</label>
+    <div class="col-8">
+        <span class="form-control-plaintext font-weight-bolder">@Model.OrderItemNo</span>
+    </div>
+</div>
+<hr />
+<div class="form-group row my-2">
+    <label class="col-4 col-form-label">@DGS.Resource.Resource.Admin.BaseResource.DateOfInvoice:</label>
+    <div class="col-8">
+        <span class="form-control-plaintext font-weight-bolder" id="dateOfInvoiceSection"></span>
+    </div>
+    <label class="col-4 col-form-label">@DGS.Resource.Resource.Admin.BaseResource.DateOfPurchase:</label>
+    <div class="col-8">
+        @if (Model.DateOfPurchase != null && Model.DateOfPurchase >= Model.DateOfInvoice)
+        {
+            <span class="form-control-plaintext font-weight-bolder" id="dateOfPurchaseSection"></span>
+        }
+        else
+        {
+            <span class="form-control-plaintext font-weight-bolder text-danger">@DGS.Resource.Resource.Admin.BaseResource.NoConfirmYet</span>
+        }
+    </div>
+</div>
+<hr />
+<div class="form-group row my-2">
+    <label class="col-4 col-form-label">@DGS.Resource.Resource.Admin.BaseResource.PaymentStatus:</label>
+    <div class="col-8">
+        @if (Model.PaymentStatus == OrderStatus.Paid)
+        {
+            <span style="font-size: 15px;" class="form-control-plaintext font-weight-bolder label label-inline label-success">@DGS.Resource.Resource.Admin.BaseResource.Paid</span>
+        }
+        else if (Model.PaymentStatus == OrderStatus.InPerson)
+        {
+            <span style="font-size: 15px;" class="form-control-plaintext font-weight-bolder label label-inline label-primary">@DGS.Resource.Resource.Admin.BaseResource.CashDelivery</span>
+        }
+        else if (Model.PaymentStatus == OrderStatus.Waiting)
+        {
+            <span style="font-size: 15px;" class="form-control-plaintext font-weight-bolder label label-inline label-warning">@DGS.Resource.Resource.Admin.BaseResource.WaitingForPayment</span>
+        }
+        else if (Model.PaymentStatus == OrderStatus.Failed)
+        {
+            <span style="font-size: 15px;" class="form-control-plaintext font-weight-bolder label label-inline label-danger">@DGS.Resource.Resource.Admin.BaseResource.Failed</span>
+        }
+        else if (Model.PaymentStatus == OrderStatus.Refunded)
+        {
+            <span style="font-size: 15px;" class="form-control-plaintext font-weight-bolder label label-inline label-danger">@DGS.Resource.Resource.Admin.BaseResource.Refunded</span>
+        }
+    </div>
+    <label class="col-4 col-form-label">@DGS.Resource.Resource.Admin.BaseResource.PaymentMethod.ToUpper():</label>
+    <div class="col-8">
+        <span style="font-size: 15px;" class="form-control-plaintext font-weight-bolder label label-inline label-primary">@(Model.PaymentType == PaymentType.QI ? "Visa/Mastercard" : Model.PaymentType.ToString())</span>
+    </div>
+    <label class="col-4 col-form-label">@DGS.Resource.Resource.Admin.BaseResource.TotalPayed:</label>
+    <div class="col-8">
+        <span style="font-size: 15px;" class="form-control-plaintext font-weight-bolder label label-inline label-primary">@Model.TotalPayed @Model.Currency</span>
+    </div>
+    @if (Model.PaymentStatus == OrderStatus.InPerson)
+    {
+        <label class="col-4 col-form-label">@DGS.Resource.Resource.Admin.BaseResource.RemainingAmount:</label>
+        <div class="col-8">
+            <span style="font-size: 15px;" class="form-control-plaintext font-weight-bolder label label-inline label-warning">@Model.RemainingPrice @Model.Currency</span>
+        </div>
+    }
+    @if (Model.UserType == UserType.Admin)
+    {
+        <label class="col-4 col-form-label">@DGS.Resource.Resource.Admin.BaseResource.ProfitForWebsite:</label>
+        <div class="col-8">
+            <span style="font-size: 15px;" class="form-control-plaintext font-weight-bolder label label-inline label-success">@Model.SiteProfit @Model.Currency</span>
+        </div>
+        <label class="col-4 col-form-label">@DGS.Resource.Resource.Admin.BaseResource.WalletBalance:</label>
+        <div class="col-8">
+            <span style="font-size: 15px;" class="form-control-plaintext font-weight-bolder label label-inline label-warning">@Model.WalletBalance USD</span>
+        </div>
+    }
+</div>
+<hr />
+<div class="form-group row my-2">
+    <label class="col-4 col-form-label">@DGS.Resource.Resource.Admin.BaseResource.BuyerDetail:</label>
+    <div class="col-8">
+        <div class="row">
+            <div class="col-12">
+                <div class="row">
+                    <label class="col-4 col-form-label">@DGS.Resource.Resource.Admin.BaseResource.BuyerEmail:</label>
+                    <div class="col-8">
+                        <a href="mailto:@Model.Email">
+                            <span class="form-control-plaintext font-weight-bolder">@Model.Email</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="row">
+                    <label class="col-4 col-form-label">@DGS.Resource.Resource.Admin.BaseResource.AccountStatus:</label>
+                    <div class="col-8">
+                        @if (Model.IsVerified)
+                        {
+                            <span style="font-size: 15px;" class="form-control-plaintext font-weight-bolder label label-inline label-success">@DGS.Resource.Resource.Admin.BaseResource.Verified</span>
+                        }
+                        else
+                        {
+                            <span style="font-size: 15px;" class="form-control-plaintext font-weight-bolder label label-inline label-danger">@DGS.Resource.Resource.Admin.BaseResource.NotVerified</span>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="row">
+                    <label class="col-4 col-form-label">@DGS.Resource.Resource.Admin.BaseResource.Ip:</label>
+                    <div class="col-8">
+                        <span class="form-control-plaintext font-weight-bolder">
+                            @Model.Ip
+
+                            <span class="blink ml-5" onclick="showIPGeolocation('@(Model.Ip)')"><i style="color: #1BC5BD; font-size: 18px; cursor: pointer" class="fa fa-location-arrow"></i></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="row">
+                    <label class="col-4 col-form-label">@DGS.Resource.Resource.Admin.BaseResource.Action:</label>
+                    <div class="col-8">
+                        <div id="unblockSection">
+                            <span class="form-control-plaintext text-muted font-weight-bolder">@DGS.Resource.Resource.Admin.BaseResource.RemoveBuyerFromBlackList</span>
+                            <button id="unblockButton" onclick="romoveUserFromBlackList()" class="btn btn-success">@DGS.Resource.Resource.Admin.BaseResource.UnBlock</button>
+                        </div>
+                        <div id="blockSection">
+                            <span class="form-control-plaintext text-muted font-weight-bolder">@DGS.Resource.Resource.Admin.BaseResource.BlockBuyer</span>
+                            <button id="blockButton" onclick="addUserToBlackList()" class="btn btn-danger mt-3">@DGS.Resource.Resource.Admin.BaseResource.Block</button>
+                        </div>
+                        <div id="allPurchasesSection">
+                            <button id="allPurchasesButton" onclick="seeAllPurchasesSection()" type="button" class="btn btn-link">@DGS.Resource.Resource.Admin.BaseResource.SeeAllPurchases</button>
+                        </div>
+                        @if (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin)
+                        {
+                            <button onclick="viewBuyerAccountDetails()" class="btn btn-link">@DGS.Resource.Resource.Admin.BaseResource.BuyerAccountDetails</button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<hr />
+<div class="form-group row my-2">
+    <label class="col-4 col-form-label">@DGS.Resource.Resource.Admin.BaseResource.ProductKeyContent:</label>
+    @if (Model.ProductType == ProductType.Digital)
+    {
+        <div class="col-8">
+            <div class="row">
+                <div class="col-12">
+                    <div class="row">
+                        <label class="col-4 col-form-label">@DGS.Resource.Resource.Admin.BaseResource.ProductKey:</label>
+                        @if (Model.ProductKeyType == ProductKeyType.TextKey)
+                        {
+                            <div class="col-8">
+                                <span class="form-control-plaintext font-weight-bolder"><textarea readonly="readonly" disabled="disabled" class="form-control" style="height:100px;border: none">@Html.Raw(Model.ProductKey)</textarea></span>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="col-8">
+                                <span class="form-control-plaintext font-weight-bolder text-success">@Html.Raw(Model.ProductKey)</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else if (Model.ProductType == ProductType.Downloadable)
+    {
+        int i = 0;
+        <div class="col-8">
+            <div class="row">
+                <div class="col-12">
+                    <div class="row">
+                        <label class="col-4 col-form-label">@DGS.Resource.Resource.Admin.BaseResource.ProductContent.ToUpper():</label>
+                        <div class="col-8">
+                            @foreach (var fileItem in Model.FileContentList)
+                            {
+                                i++;
+                                <a onclick="downloadFile('@(Model.ProductUserCode)', '@(fileItem.EntityName)', '@(fileItem.FileName)', this)" style="cursor:pointer" class="font-weight-bold text-dark-75 text-hover-primary font-size-lg mb-1">@DGS.Resource.Resource.BaseResource.DownloadLink @i</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else if (Model.ProductType == ProductType.Physical)
+    {
+        <div class="col-8">
+            <div class="row">
+                <div class="col-12">
+                    <div class="row">
+                        <label class="col-4 col-form-label">@DGS.Resource.Resource.Admin.BaseResource.DeliveryTime:</label>
+                        <div class="col-8">
+                            <span class="form-control-plaintext font-weight-bolder">@Model.DeliveryTime @DGS.Resource.Resource.Admin.BaseResource.Day</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (Model.ProductUserType == ProductUserType.VariablePriceProduct && Model.HasParameters)
+    {
+        <div class="col-8">
+            <div class="row">
+                <div class="col-12">
+                    <div class="row">
+                        <label class="col-4 col-form-label">@DGS.Resource.Resource.Admin.BaseResource.BuyerParameters:</label>
+                        <div class="col-md-8 text-right mb-5">
+                            <button onclick="seeCustomerParameters('@(Model.Id)')" type="button" class="btn btn-outline-success">@DGS.Resource.Resource.Admin.BaseResource.SeeBuyerParameters</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    var blockButton = document.getElementById("blockButton");
+    var unblockButton = document.getElementById("unblockButton");
+    var purchasesButton = document.getElementById("allPurchasesButton");
+
+    $(document).ready(function () {
+
+        setLocalDateTime();
+
+        blockButton.disabled = true;
+        blockButton.style.cursor = "not-allowed";
+
+        unblockButton.disabled = true;
+        unblockButton.style.cursor = "not-allowed";
+
+        purchasesButton.disabled = true;
+        purchasesButton.style.cursor = "not-allowed";
+
+        $('#unblockSection').hide();
+        $('#blockSection').hide();
+        $('#allPurchasesSection').hide();
+
+        @if (Model.IsBlock && Model.UserType == UserType.Seller)
+        {
+            <Text>
+                $('#unblockSection').show();
+                $('#blockSection').hide();
+                $('#allPurchasesSection').hide();
+
+                unblockButton.disabled = false;
+                unblockButton.style.cursor = "pointer";
+
+                purchasesButton.disabled = true;
+                purchasesButton.style.cursor = "not-allowed";
+            </Text>
+        }
+        else if (!Model.IsBlock && Model.UserType == UserType.Seller)
+        {
+            <Text>
+                $('#unblockSection').hide();
+                $('#blockSection').show();
+                $('#allPurchasesSection').hide();
+
+                blockButton.disabled = false;
+                blockButton.style.cursor = "pointer";
+
+                purchasesButton.disabled = true;
+                purchasesButton.style.cursor = "not-allowed";
+            </Text>
+        }
+        else if (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin)
+        {
+            <Text>
+                $('#unblockSection').hide();
+                $('#blockSection').hide();
+                $('#allPurchasesSection').show();
+
+                 purchasesButton.disabled = false;
+                 purchasesButton.style.cursor = "pointer";
+
+                 blockButton.disabled = true;
+                 blockButton.style.cursor = "not-allowed";
+
+                 unblockButton.disabled = true;
+                 unblockButton.style.cursor = "not-allowed";
+            </Text>
+        }
+
+    });
+
+    function downloadFile(folderCode, entityName, fileName) {
+        var postUrl = '@Url.Action("DownloadFile", "Documents", new { Area = ""})';
+        var callBack =
+            function (data) {
+                var url = `/Documents/ShowFile?fileName=${data.fileName}`;
+                window.location = url;
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack,
+            { 'folderCode': folderCode, 'entityName': entityName, 'fileName': fileName},
+            "Form - Add Item", "body", "json");
+
+        return false;
+    }
+
+    function addUserToBlackList() {
+        var userId = '@(Model.CustomerId)';
+        var productUserId = '@(Model.ProductUserId)';
+
+        var postUrl = `/Admin/Conversation/AddUserToBlackList`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    $('#unblockSection').show();
+                    $('#blockSection').hide();
+                    $('#allPurchasesSection').hide();
+
+                    unblockButton.disabled = false;
+                    unblockButton.style.cursor = "pointer";
+
+                    blockButton.disabled = true;
+                    blockButton.style.cursor = "not-allowed";
+
+                    purchasesButton.disabled = true;
+                    purchasesButton.style.cursor = "not-allowed";
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { 'userId': userId, 'productUserId': productUserId },
+            "Form - Add Item", "body", "json",
+            '@DGS.Resource.Resource.Admin.BaseResource.AddBuyerToBlockListConfirmMessage',
+            "#3699FF", '@DGS.Resource.Resource.Admin.BaseResource.Yes', "info");
+
+        return false;
+    }
+
+    function romoveUserFromBlackList() {
+        var userId = '@(Model.CustomerId)';
+        var productUserId = '@(Model.ProductUserId)';
+
+        var postUrl = `/Admin/Conversation/RemoveUserFromBlackList`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    $('#unblockSection').hide();
+                    $('#blockSection').show();
+                    $('#allPurchasesSection').hide();
+
+                    blockButton.disabled = false;
+                    blockButton.style.cursor = "pointer";
+
+                    unblockButton.disabled = true;
+                    unblockButton.style.cursor = "not-allowed";
+
+                    purchasesButton.disabled = true;
+                    purchasesButton.style.cursor = "not-allowed";
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { 'userId': userId, 'productUserId': productUserId },
+            "Form - Add Item", "body", "json",
+            '@DGS.Resource.Resource.Admin.BaseResource.RemoveBuyerFromBlockListConfirmMessage',
+            "#3699FF", '@DGS.Resource.Resource.Admin.BaseResource.Yes', "info");
+
+        return false;
+    }
+
+    function seeAllPurchasesSection() {
+        var id = '@(Model.CustomerId)';
+
+        Agrin2.View.LoadModal("/Admin/Conversation/AllPurchases/" + id, '@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.SeeAllPurchases)', "allPurchasesModal", "xl");
+    }
+
+    function viewBuyerAccountDetails() {
+        var id = '@(Model.CustomerId)';
+
+        Agrin2.View.LoadModal("/Admin/User/VerificationRequestDetails/" + id, '@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.BuyerAccountDetails)', "verificationRequestDetailModal");
+    }
+
+    function showIPGeolocation(ip) {
+        Agrin2.View.LoadModal("/Admin/Management/IPGeolocation?ip=" + ip, '@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.GeographicalRegion)', "ipGeolocationModal");
+    }
+
+    function seeCustomerParameters(id) {
+        Agrin2.View.LoadModal("/Admin/Order/ShowOrderItemCustomerParameters/" + id, '@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.BuyerParametersDetails)', "buyerParametersDetailsModal");
+    }
+
+    function setLocalDateTime() {
+        var dateOfInvoice = moment.utc('@Model.DateOfInvoice.ToString("o")').local();
+
+        document.getElementById("dateOfInvoiceSection").innerHTML = dateOfInvoice._d.toString().split("(", 1);
+
+        var dateOfPurchase = moment.utc('@Model.DateOfPurchase.ToString("o")').local();
+
+        document.getElementById("dateOfPurchaseSection").innerHTML = dateOfPurchase._d.toString().split("(", 1);
+    }
+</script>

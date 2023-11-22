@@ -1,0 +1,15 @@
+﻿@model DocumentViewModel
+
+@{
+    Layout = null;
+}
+
+@if (Model != null)
+{
+    <img class="header__logo" alt="@Model.FileName" src="@Url.Action("ShowProductImage","Documents",new {fileName = Model.FileName, entityName = "Company", productCode = 1, typeFolder = "Orginal" })" />
+}
+
+else
+{
+    <img src="~/image/logo.svg" alt="">
+}

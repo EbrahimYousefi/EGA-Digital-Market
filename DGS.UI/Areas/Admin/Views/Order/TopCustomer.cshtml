@@ -1,0 +1,84 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+@using Agrin2.Helper.UIHelper
+
+<style>
+    @@media (max-width: 553px) {
+        #kt_select2_1 {
+            width: auto !important;
+            margin-top: 5px !important;
+            margin-left: 50px !important;
+        }
+    }
+</style>
+
+<script src="~/js/select2/select2.js?@version"></script>
+
+@{ var topCustomerGridUrl = Url.Action("TopCustomerList", "Order");}
+@(Html.Agrin2().Grid<TopCustomerViewModelList>("topCustomerGrid", url: topCustomerGridUrl, gridTitle: @DGS.Resource.Resource.Admin.BaseResource.TopCustomer, initiateGrid: false,showAddButton:false,showDelete:false,showEdit:false, areaName: "Admin"))
+
+<script>
+    var currentTopValue = 5;
+
+    $(function () {
+        Agrin2.View.Search("#topCustomerGrid", "initiateTopCustomerGrid");
+        initiateTopCustomerGrid();
+        addCustomerSelectToGrid();
+        $('#kt_select2_2').on('change', toCustomerConfiguration);
+        toCustomerConfiguration();
+    });
+
+    function initiateTopCustomerGrid(data) {
+        if (data) {
+            topCustomerGrid.filterParameters = data;
+        }
+        else {
+            topCustomerGrid.filterParameters = "";
+        }
+        topCustomerGrid.isGetAndInitiateTogether = true;
+        topCustomerGrid.PageNumber = 1;
+        topCustomerGrid.InitialAndGetCountTogether();
+    }
+
+    function addCustomerSelectToGrid() {
+
+        var array = [5, 10, 20, 50, 100];
+
+        var selectListCustomer = document.createElement("select");
+        selectListCustomer.id = "kt_select2_2";
+        selectListCustomer.style.width = "auto";
+        selectListCustomer.className = "form-control js-example-basic-multiple";
+
+        for (var i = 0; i < array.length; i++) {
+            var option = document.createElement("option");
+            option.value = array[i];
+            option.text = array[i];
+            selectListCustomer.appendChild(option);
+        }
+
+        var topCustomerGrid = document.getElementById("topCustomerGrid");
+
+        var cardTolbar = topCustomerGrid.getElementsByClassName("card-toolbar")[0];
+
+        cardTolbar.appendChild(selectListCustomer);
+    }
+
+    function toCustomerConfiguration() {
+        var value = this.value;
+        if (!value) value = $('#kt_select2_2').val();
+        if (value && value != '') {
+            if (currentTopValue != value) {
+                currentTopValue = value;
+                topCustomerGrid.Url = `@(topCustomerGridUrl)?count=${value}`;
+                topCustomerGrid.isGetAndInitiateTogether = true;
+                topCustomerGrid.PageNumber = 1;
+                topCustomerGrid.InitialAndGetCountTogether();
+            }
+        }
+    }
+</script>

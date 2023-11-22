@@ -1,0 +1,174 @@
+﻿@model WalletCodeFilterResultViewModel
+@using DGS.Core.DomainModels.Balance
+
+@{
+    Layout = null;
+}
+
+<div class="separator"><b>@BalanceResource.WalletCodeList - @Model.WalletCodes.Count() @DGS.Resource.Resource.Admin.BaseResource.RecordsFound</b></div>
+<div id="walletResultCodeSection" name="walletCodesResultCheckboxSection" style=" max-height: 400px; overflow: auto; overflow-x: hidden">
+    @if (Model.WalletCodes.Any())
+    {
+        @foreach (var item in Model.WalletCodes)
+        {
+            <div class="form-group row my-2">
+                <div class="col-md-4">
+                    <label class="col-form-label text-left col-lg-12 col-sm-12">@BalanceResource.WalletSingleCode.ToUpper()</label>
+                    <div class="col-md-12">
+                        <span class="form-control-plaintext font-weight-bolder">
+                            @if ((!item.IsRedeemed && !item.IsDisabled && item.WalletCodeStatus == WalletCodeStatus.Approved) || (!item.IsRedeemed && !item.IsDisabled && Model.IsAdmin && item.WalletCodeStatus == WalletCodeStatus.WaitingAdminDisable))
+                            {
+                                <input value="@item.Id" id="@item.Id" type="checkbox" name="type1" class="disablecheckbox">
+                            }
+                            else
+                            {
+                                <input style="cursor:not-allowed;" value="@item.Id" id="@item.Id" disabled="disabled" type="checkbox" name="type1" class="disablecheckbox">
+                            }
+                            &nbsp;
+                            @item.WalletCode
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="col-form-label text-left col-lg-12 col-sm-12">@BalanceResource.EnableStatus.ToUpper()</label>
+                    <div class="col-md-12">
+                        @if (item.IsDisabled == true && item.WalletCodeStatus == WalletCodeStatus.WaitingAdminApproval)
+                        {
+                            <b style="font-size:13px;" class="badge badge-info">@DGS.Resource.Resource.Admin.BaseResource.WaitingForApprovalByAdmin</b>
+                            <i style="color:#3699FF" class="fas fa-spinner fa-pulse"></i>
+                        }
+                        else if (item.IsDisabled == true && item.WalletCodeStatus == WalletCodeStatus.Disabled)
+                        {
+                            <b style="font-size:13px;" class="badge badge-danger">@DGS.Resource.Resource.Admin.BaseResource.InBlockList</b>
+                            <i style="color:red" class="fa fa-ban" aria-hidden="true"></i>
+                        }
+                        else if (item.IsDisabled == false && item.WalletCodeStatus == WalletCodeStatus.Approved)
+                        {
+                            <b style="font-size:13px;" class="badge badge-success">@DGS.Resource.Resource.Admin.BaseResource.Approved</b>
+                            <i style="color:green" class="fa fa-check-circle" aria-hidden="true"></i>
+                        }
+                        else if (item.IsDisabled == false && item.WalletCodeStatus == WalletCodeStatus.WaitingAdminDisable)
+                        {
+                            <b style="font-size:13px;" class="badge badge-warning"> @DGS.Resource.Resource.Admin.BaseResource.WaitingForBlockByAdmin</b>
+                            <i style="color:orange" class="fas fa-spinner fa-pulse" aria-hidden="true"></i>
+                        }
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <label class="col-form-label text-left col-lg-12 col-sm-12">@BalanceResource.RedeemSingleStatus.ToUpper()</label>
+                    <div class="col-md-12">
+                        @if (item.IsRedeemed)
+                        {
+                            <b style="font-size:13px;" class="badge badge-success">@DGS.Resource.Resource.Admin.BaseResource.Redeemed</b>
+                            <i style="color:green" class="fa fa-check-circle" aria-hidden="true"></i>
+                        }
+                        else
+                        {
+                            <b style="font-size:13px;" class="badge badge-info">@DGS.Resource.Resource.Admin.BaseResource.NotYet</b>
+                            <i style="color:#3699FF" class="fas fa-spinner fa-pulse" aria-hidden="true"></i>
+                        }
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <label class="col-form-label text-left col-lg-12 col-sm-12">@BalanceResource.Operations.ToUpper()</label>
+                    <div class="col-md-12">
+                        @if (!item.IsRedeemed && !item.IsDisabled && item.WalletCodeStatus == WalletCodeStatus.Approved)
+                        {
+                            <button onclick="disableSingleWalletCodes(null, '@(item.Id)', '@(Model.Result)', true)" style="color:white" type="button" class="btn btn-bg-danger font-weight-bold">@DGS.Resource.Resource.Admin.BaseResource.Block</button>
+                        }
+                        else if (Model.IsAdmin && item.WalletCodeStatus == WalletCodeStatus.WaitingAdminDisable)
+                        {
+                            <button onclick="approveDisableSingleWalletCodes(null, '@(item.Id)', '@(Model.Result)', true)" style="color:white" type="button" class="btn btn-bg-danger font-weight-bold">@DGS.Resource.Resource.Admin.BaseResource.Block</button>
+                            <button onclick="rejectDisableSingleWalletCodes(null, '@(item.Id)', '@(Model.Result)', true)" style="color: white;" type="button" class="btn btn-bg-success font-weight-bold">@DGS.Resource.Resource.Admin.BaseResource.Reject</button>
+                        }
+                        else
+                        {
+                            <i style="color:red" class="fas fa-ban" aria-hidden="true"></i>
+                        }
+                    </div>
+                </div>
+                <div class="col-md-1">
+                    <label class="col-form-label text-left col-lg-12 col-sm-12">@BalanceResource.Logs.ToUpper()</label>
+                    <div class="col-md-12">
+                        @if (item.IsRedeemed)
+                        {
+                            <i style="color:green; cursor:pointer" onclick="loadWalletCodeRedeemLog('@(item.Id)')" class="fa fa-eye" aria-hidden="true"></i>
+                        }
+                        else
+                        {
+                            <i style="color:red" class="fas fa-ban" aria-hidden="true"></i>
+                        }
+                    </div>
+                </div>
+            </div>
+            <hr />
+        }
+    }
+</div>
+<div class="modal-footer">
+    <button id="disableChosenWalletResultCodesButton" onclick="disableSearchChosenWalletCodes('@(Model.Result)')" style="color:white" type="button" class="btn btn-bg-warning font-weight-bold">@DGS.Resource.Resource.Admin.BaseResource.BlockChosenCodes</button>
+    <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+</div>
+
+<script>
+    var walletCodesModel = [];
+    var walletCodesUniqueModel = [];
+
+    var chosenButton = document.getElementById("disableChosenWalletResultCodesButton");
+
+    $(document).ready(function () {
+        chosenButton.disabled = true;
+        chosenButton.style.cursor = "not-allowed";
+
+        $('.disablecheckbox').on('change', disableCheckBoxConfiguration);
+        disableCheckBoxConfiguration();
+
+        $("[name='walletCodesResultCheckboxSection']").find("input").change(function () {
+            $('input:checked').each(function () {
+                walletCodesUniqueModel = [];
+                walletCodesModel.push($(this).val());
+                $.each(walletCodesModel, function (i, el) {
+                    if ($.inArray(el, walletCodesUniqueModel) === -1) walletCodesUniqueModel.push(el);
+                });
+            });
+            walletCodesModel = [];
+        });
+    });
+
+    function disableCheckBoxConfiguration() {
+        var boxes = $('input[name=type1]:checked');
+        if (boxes.length > 0) {
+
+            chosenButton.disabled = false;
+            chosenButton.style.cursor = "pointer";
+        }
+        else {
+            chosenButton.disabled = true;
+            chosenButton.style.cursor = "not-allowed";
+        }
+    }
+
+    function disableSearchChosenWalletCodes(result) {
+        var postUrl = `/Admin/Wallet/DisableChosenWalletCodes`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    Agrin2.View.CloseModal("filterWalletCodeResultModal");
+                    var url = `/Admin/Wallet/SearchResult?result=${result}`;
+                    Agrin2.View.LoadModal(url, '@Html.Raw(DGS.Resource.Resource.Admin.BaseResource.WalletCodeSearch)', "filterWalletCodeResultModal", "xl");
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { 'model': walletCodesUniqueModel },
+            "Form - Add Item", "body", "json",
+            '@DGS.Resource.Resource.Admin.BaseResource.BlockCosenCodeConfirmMessage',
+            "#d33", '@DGS.Resource.Resource.Admin.BaseResource.Yes', "warning");
+
+        return false;
+    }
+</script>

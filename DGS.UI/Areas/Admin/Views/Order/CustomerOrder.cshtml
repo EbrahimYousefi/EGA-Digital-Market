@@ -1,0 +1,29 @@
+﻿@model Guid
+
+@{
+    Layout = null;
+}
+
+@using Agrin2.Helper.UIHelper
+
+@{ var orderGridUrl = Url.Action("CustomerOrderList", "Order", new { @userId = Model });}
+@(Html.Agrin2().Grid<CustomerOrderList>("customerOrderGrid", url: orderGridUrl, gridTitle: DGS.Resource.Resource.Admin.BaseResource.OrderList, initiateGrid: false,showAddButton:false, showDelete:false, showEdit:false, showSearchPanel:false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        Agrin2.View.Search("#customerOrderGrid", "initiateCustomerOrderGrid");
+        initiateCustomerOrderGrid();
+    })
+
+    function initiateCustomerOrderGrid(data) {
+        if (data) {
+            customerOrderGrid.filterParameters = data;
+        }
+        else {
+            customerOrderGrid.filterParameters = "";
+        }
+        customerOrderGrid.isGetAndInitiateTogether = true;
+        customerOrderGrid.PageNumber = 1;
+        customerOrderGrid.InitialAndGetCountTogether();
+    }
+</script>

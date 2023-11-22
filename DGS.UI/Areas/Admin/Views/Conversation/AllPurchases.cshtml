@@ -1,0 +1,27 @@
+﻿@model Guid
+
+@{
+    Layout = null;
+}
+
+<div id="customerAllPurchasesSection"></div>
+
+<script>
+    $(document).ready(function () {
+
+        @if (Model != null && Model != Guid.Empty)
+        {
+            <text>
+                loadAllPurchases();
+            </text>
+        }
+    });
+
+    function loadAllPurchases() {
+        var userId = '@(Model)'
+        var url = `/Admin/Order/CustomerOrder?userId=${userId}`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#customerAllPurchasesSection").html(data);
+        }, "#customerAllPurchasesSection");
+    }
+</script>

@@ -1,0 +1,27 @@
+﻿@model Guid
+
+@{
+    Layout = null;
+}
+
+<div id="seeUserBlockHistorySection"></div>
+
+<script>
+    $(document).ready(function () {
+
+        @if (Model != null && Model != Guid.Empty)
+        {
+            <text>
+                loadUserBlockHistoryList();
+            </text>
+        }
+    });
+
+    function loadUserBlockHistoryList() {
+        var userId = '@(Model)'
+        var url = `/Admin/User/BlockHistory?userId=${userId}`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#seeUserBlockHistorySection").html(data);
+        }, "#seeUserBlockHistorySection");
+    }
+</script>

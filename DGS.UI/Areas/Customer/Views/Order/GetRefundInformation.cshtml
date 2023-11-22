@@ -1,0 +1,160 @@
+﻿@model CustomerRefundViewModel
+@using DGS.Core.DomainModels.Sale
+
+@{
+    Layout = null;
+}
+
+@if (Model.RefundStatus == RefundStatus.Waiting)
+{
+    <div class="d-flex align-items-center bg-light-success rounded p-5 mb-9">
+        <div class="d-flex flex-column flex-grow-1 mr-2">
+            <span class="text-muted font-weight-bold mb-5">@OrderResource.YourPurchase</span>
+            @if (Model.PaymentType == PaymentType.QI)
+            {
+                <span class="text-muted font-weight-bold mb-5">@OrderResource.PaymentType: <b>Visa/Mastercard</b></span>
+            }
+            else
+            {
+                <span class="text-muted font-weight-bold mb-5">@OrderResource.PaymentType: <b>@Model.PaymentType</b></span>
+            }
+            @using (Html.BeginForm())
+            {
+                @Html.HiddenFor(model => model.Id)
+                @Html.HiddenFor(model => model.OrderItemId)
+                @if (Model.PaymentType == PaymentType.CreditCard || Model.PaymentType == PaymentType.DebitCard)
+                {
+                    @Html.HiddenFor(model => model.PaymentMethodNumber)
+                    <span class="text-dark-75 font-weight-bold mb-5">@OrderResource.PurchaseRefundMessageCrediCard</span>
+                }
+                else if (Model.PaymentType == PaymentType.Wallet)
+                {
+                    @Html.HiddenFor(model => model.PaymentMethodNumber)
+                    <span class="text-dark-75 font-weight-bold mb-5">@OrderResource.OrderRefundWalletMessage</span>
+                }
+                else if (Model.PaymentType == PaymentType.WebMoney)
+                {
+                    <div class="row">
+                        <div class="col-md-12">
+                            <span class="text-dark-75 font-weight-bold mb-5">@OrderResource.PurchaseRefundMessageWebMoney</span>
+                            <br />
+                        </div>
+                        <div class="col-md-6">
+                            <div class="typeahead">
+                                @Html.TextBoxFor(model => model.PaymentMethodNumber, new { @class = "form-control mt-5", @dir = "ltr", @placeholder = OrderResource.PaymentMethodNumber })
+                                <i class="icon-exclamation-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                }
+                else if (Model.PaymentType == PaymentType.FastPay)
+                {
+                    <div class="row">
+                        <div class="col-md-12">
+                            <span class="text-dark-75 font-weight-bold mb-5">@OrderResource.PurchaseRefundMessageFastPay</span>
+                            <br />
+                        </div>
+                        <div class="col-md-6">
+                            <div class="typeahead">
+                                @Html.TextBoxFor(model => model.PaymentMethodNumber, new { @class = "form-control mt-5", @dir = "ltr", @placeholder = OrderResource.PaymentMethodNumber })
+                                <i class="icon-exclamation-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else if (Model.PaymentType == PaymentType.ZainCash)
+                {
+                    <div class="row">
+                        <div class="col-md-12">
+                            <span class="text-dark-75 font-weight-bold mb-5">@OrderResource.PurchaseRefundMessageZainCach</span>
+                            <br />
+                        </div>
+                        <div class="col-md-6">
+                            <div class="typeahead">
+                                @Html.TextBoxFor(model => model.PaymentMethodNumber, new { @class = "form-control mt-5", @dir = "ltr", @placeholder = OrderResource.PaymentMethodNumber })
+                                <i class="icon-exclamation-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else if (Model.PaymentType == PaymentType.AsiaHawala)
+                {
+                    <div class="row">
+                        <div class="col-md-12">
+                            <span class="text-dark-75 font-weight-bold mb-5">@OrderResource.PurchaseRefundMessageAsiaHawala</span>
+                            <br />
+                        </div>
+                        <div class="col-md-6">
+                            <div class="typeahead">
+                                @Html.TextBoxFor(model => model.PaymentMethodNumber, new { @class = "form-control mt-5", @dir = "ltr", @placeholder = OrderResource.PaymentMethodNumber })
+                                <i class="icon-exclamation-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else if (Model.PaymentType == PaymentType.QI)
+                {
+                    <div class="row">
+                        <div class="col-md-12">
+                            <span class="text-dark-75 font-weight-bold mb-5">@OrderResource.PurchaseRefundMessageQi</span>
+                            <br />
+                        </div>
+                        <div class="col-md-6">
+                            <div class="typeahead">
+                                @Html.TextBoxFor(model => model.PaymentMethodNumber, new { @class = "form-control mt-5", @dir = "ltr", @placeholder = OrderResource.PaymentMethodNumber })
+                                <i class="icon-exclamation-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else if (Model.PaymentType == PaymentType.USDTERC20 || Model.PaymentType == PaymentType.USDTTRC20)
+                {
+                    <div class="row">
+                        <div class="col-md-12">
+                            <span class="text-dark-75 font-weight-bold mb-5">@OrderResource.PurchaseRefundMessageTRC02</span>
+                            <br />
+                        </div>
+                        <div class="col-md-6">
+                            <div class="typeahead">
+                                @Html.TextBoxFor(model => model.PaymentMethodNumber, new { @class = "form-control mt-5", @dir = "ltr", @placeholder = OrderResource.PaymentMethodNumber })
+                                <i class="icon-exclamation-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                }
+                <div class="modal-footer">
+                    <button type="submit" data-submit="ajax" data-callback="afterSubmitRefund" id="btnSubmit" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+else if (Model.RefundStatus == RefundStatus.InProgress)
+{
+    <div class="d-flex align-items-center bg-light-success rounded p-5 mb-9">
+        <div class="d-flex flex-column flex-grow-1 mr-2">
+            <span class="text-muted font-weight-bold mb-5">@OrderResource.YourPurchase</span>
+            <b style="font-size:13px;" class="badge badge-light">
+                @OrderResource.RefundStatus: &nbsp;
+                @OrderResource.InProgress
+                <i style="color:#3699FF" class="fas fa-spinner fa-pulse"></i>
+            </b>
+        </div>
+    </div>
+}
+
+else
+{
+    <div class="d-flex align-items-center bg-light-success rounded p-5 mb-9">
+        <div class="d-flex flex-column flex-grow-1 mr-2">
+            <span class="text-muted font-weight-bold mb-5">@OrderResource.YourPurchase</span>
+            <b style="font-size:13px;" class="badge badge-light">
+                @OrderResource.RefundStatus: &nbsp;
+                @Model.RefundStatus
+                <i style="color:green" class="fa fa-check-circle" aria-hidden="true"></i>
+            </b>
+        </div>
+    </div>
+}

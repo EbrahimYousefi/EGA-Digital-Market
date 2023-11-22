@@ -1,0 +1,72 @@
+﻿
+@{
+    ViewData["Title"] = "Buy & Sell PC Games, Softwares, Hardwares, Digital Products and More on EGA Digital Market";
+    ViewData["Description"] = "Feel free to contact the customer support team about your inquiry.";
+}
+
+<script async="" defer="" src="https://www.google.com/recaptcha/api.js?hl=en"></script>
+
+<div class="content">
+    <div class="new-checkout pt-5 container">
+        <h1 class="checkout-title">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M11 23.59v-3.6c-5.01-.26-9-4.42-9-9.49C2 5.26 6.26 1 11.5 1S21 5.26 21 10.5c0 4.95-3.44 9.93-8.57 12.4l-1.43.69zM11.5 3C7.36 3 4 6.36 4 10.5S7.36 18 11.5 18H13v2.3c3.64-2.3 6-6.08 6-9.8C19 6.36 15.64 3 11.5 3zm-1 11.5h2v2h-2zm2-1.5h-2c0-3.25 3-3 3-5c0-1.1-.9-2-2-2s-2 .9-2 2h-2c0-2.21 1.79-4 4-4s4 1.79 4 4c0 2.5-3 2.75-3 5z" fill="currentColor" /></svg>
+            @BaseResource.Contacts
+        </h1>
+        <div class="checkout-upsell-container"></div>
+        <div class="checkout-main-area-container">
+            <div class="main-container" style="width:63%">
+                <div class="notifications"></div>
+                <div class="checkout-items">
+                    <div>
+                        <div class="checkout-item game" id="newContactSection">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="side-container" style="width:37%">
+                <div class="basket-summary new-basket">
+                    <h4>Info</h4>
+                    <div>
+                        <div id="siteInformationSection">
+
+                        </div>
+                        <div class="summary-line-container line-breaker">
+                            <div class="summary-text"><div>@DGS.Resource.Resource.BaseResource.DoHaveQuestion</div></div>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <a href="/support" id="api-button" class="btn-payment btn btn-primary btn-lg btn-block">
+                            <div class="text-icon-container">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="2em" height="2em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M12 2C6.486 2 2 6.486 2 12v4.143C2 17.167 2.897 18 4 18h1a1 1 0 0 0 1-1v-5.143a1 1 0 0 0-1-1h-.908C4.648 6.987 7.978 4 12 4s7.352 2.987 7.908 6.857H19a1 1 0 0 0-1 1V18c0 1.103-.897 2-2 2h-2v-1h-4v3h6c2.206 0 4-1.794 4-4c1.103 0 2-.833 2-1.857V12c0-5.514-4.486-10-10-10z" fill="currentColor" /></svg>
+                                <div class="btn-text">@DGS.Resource.Resource.EndUser.BaseResource.SupportHub</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        getSiteInformation();
+        addNewContacts();
+
+        $("body").preloader();
+    });
+
+    function getSiteInformation() {
+        var url = `/Contacts/GetSiteInformation`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $('#siteInformationSection').html(data);
+        }, "#siteInformationSection");
+    }
+
+    function addNewContacts() {
+        var url = `/Contacts/NewContacts`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $('#newContactSection').html(data);
+        }, "#newContactSection");
+    }
+</script>

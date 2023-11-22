@@ -1,0 +1,312 @@
+﻿@model BlogDetailsViewModel
+
+@{
+    var currentCulture = _entityHelper.GetCurrentCulture();
+    var version = _entityHelper.GetStaticFileVersion();
+    ViewData["Title"] = Model.EnglishTitle;
+    ViewData["Description"] = HttpUtility.HtmlDecode(_entityHelper.RemoveHTMLTags(Model.EnglishDescription)).Trim();
+}
+
+<div class="content">
+    <div class="fanatical-blog">
+        <a href="">
+            <div st class="background-img-fluid blog-header" style="background-position: center top; background-size: cover;height: 160px;">
+                <div class="container">
+                    <div class="heading-container">
+                        <h1 class="blog-header-title">@BlogPageResource.EGABlog <span>@BlogPageResource.Blog</span></h1>
+                        <div class="blog-header-point-container">
+                            <div class="left"></div>
+                            <div class="center">
+                                @if (currentCulture == "en")
+                                {
+                                    <div style="font-size: 20px; line-height: 1.2; margin: -9px;text-align:justify" class="blog-header-point">@Model.EnglishTitle</div>
+                                }
+                                else if (currentCulture == "ru" && !string.IsNullOrEmpty(Model.RussianTitle))
+                                {
+                                    <div style="font-size: 20px; line-height: 1.2; margin: -9px;text-align:justify" class="blog-header-point">@Model.RussianTitle</div>
+                                }
+                                else if (currentCulture == "ru" && string.IsNullOrEmpty(Model.RussianTitle))
+                                {
+                                    <div style="font-size: 20px; line-height: 1.2; margin: -9px;text-align:justify" class="blog-header-point">@Model.EnglishTitle</div>
+                                }
+                                else if (currentCulture == "ar" && !string.IsNullOrEmpty(Model.ArabicTitle))
+                                {
+                                    <div style="font-size: 20px; line-height: 1.2; margin: -9px;text-align:justify" class="blog-header-point">@Model.ArabicTitle</div>
+                                }
+                                else if (currentCulture == "ar" && string.IsNullOrEmpty(Model.ArabicTitle))
+                                {
+                                    <div style="font-size: 20px; line-height: 1.2; margin: -9px;text-align:justify" class="blog-header-point">@Model.EnglishTitle</div>
+                                }
+                                else if (currentCulture == "ku" && !string.IsNullOrEmpty(Model.KurdishTitle))
+                                {
+                                    <div style="font-size: 20px; line-height: 1.2; margin: -9px;text-align:justify" class="blog-header-point">@Model.KurdishTitle</div>
+                                }
+                                else if (currentCulture == "ku" && string.IsNullOrEmpty(Model.KurdishTitle))
+                                {
+                                    <div style="font-size: 20px; line-height: 1.2; margin: -9px;text-align:justify" class="blog-header-point">@Model.EnglishTitle</div>
+                                }
+                            </div>
+                            <div class="right"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+        <div class="blog-post-page container">
+            <div class="row">
+                <div class="col-12 col-lg-8">
+                    <div class="d-sm-none d-md-block d-sm-block">
+                        <div class="blog-hero-container d-none d-md-block">
+                            <div class="responsive-image responsive-image--16by9">
+                                @if (Model.Document != null)
+                                {
+                                    <img alt="@Model.EnglishTitle" class="img-fluid blog-card-img" src="@Context.Request.PathBase/File/Images/Blog/@Model.Code/Cover/@Model.Document.FileName?@version" />
+                                }
+                            </div>
+                            <div class="blog-hero-text-container">
+                                <div class="blog-hero-title-container p-3">
+                                    @if (currentCulture == "en")
+                                    {
+                                        <h1 style=" font-weight: bold; font-size: 1.3rem; line-height: 1.4;text-align:justify" class="blog-post-title">@Model.EnglishTitle</h1>
+                                    }
+                                    else if (currentCulture == "ru" && !string.IsNullOrEmpty(Model.RussianTitle))
+                                    {
+                                        <h1 style=" font-weight: bold; font-size: 1.3rem; line-height: 1.4;text-align:justify" class="blog-post-title">@Model.RussianTitle</h1>
+                                    }
+                                    else if (currentCulture == "ru" && string.IsNullOrEmpty(Model.RussianTitle))
+                                    {
+                                        <h1 style=" font-weight: bold; font-size: 1.3rem; line-height: 1.4;text-align:justify" class="blog-post-title">@Model.EnglishTitle</h1>
+                                    }
+                                    else if (currentCulture == "ar" && !string.IsNullOrEmpty(Model.ArabicTitle))
+                                    {
+                                        <h1 style=" font-weight: bold; font-size: 1.3rem; line-height: 1.4;text-align:justify" class="blog-post-title">@Model.ArabicTitle</h1>
+                                    }
+                                    else if (currentCulture == "ar" && string.IsNullOrEmpty(Model.ArabicTitle))
+                                    {
+                                        <h1 style=" font-weight: bold; font-size: 1.3rem; line-height: 1.4;text-align:justify" class="blog-post-title">@Model.EnglishTitle</h1>
+                                    }
+                                    else if (currentCulture == "ku" && !string.IsNullOrEmpty(Model.KurdishTitle))
+                                    {
+                                        <h1 style=" font-weight: bold; font-size: 1.3rem; line-height: 1.4;text-align:justify" class="blog-post-title">@Model.KurdishTitle</h1>
+                                    }
+                                    else if (currentCulture == "ku" && string.IsNullOrEmpty(Model.KurdishTitle))
+                                    {
+                                        <h1 style=" font-weight: bold; font-size: 1.3rem; line-height: 1.4;text-align:justify" class="blog-post-title">@Model.EnglishTitle</h1>
+                                    }
+                                    <div class="d-flex">
+                                        <span>@DGS.Resource.Resource.BaseResource.From @Model.UserUserName.ToLower()</span>
+                                        <a class="blog-post-category-news">@Model.BlogType</a>
+                                    </div>
+                                </div>
+                                <div class="blog-hero-date-container">
+                                    <div class="blog-post-date">
+                                        <p class="date-number">@Model.CreatedDate.Day.ToString()</p>
+                                        <p class="date-month">@Convert.ToDateTime(Model.CreatedDate).ToString("MMMM yyyy")</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="blog-article-container p-3">
+                        <div class="mb-4 d-md-none row">
+                            <div class="d-flex justify-content-center flex-column col-12 col-md-10">
+                                @if (currentCulture == "en")
+                                {
+                                    <h1 style=" font-weight: bold; font-size: 1.3rem; line-height: 1.4;text-align:justify" class="blog-post-title">@Model.EnglishTitle</h1>
+                                }
+                                else if (currentCulture == "ru" && !string.IsNullOrEmpty(Model.RussianTitle))
+                                {
+                                    <h1 style=" font-weight: bold; font-size: 1.3rem; line-height: 1.4;text-align:justify" class="blog-post-title">@Model.RussianTitle</h1>
+                                }
+                                else if (currentCulture == "ru" && string.IsNullOrEmpty(Model.RussianTitle))
+                                {
+                                    <h1 style=" font-weight: bold; font-size: 1.3rem; line-height: 1.4;text-align:justify" class="blog-post-title">@Model.EnglishTitle</h1>
+                                }
+                                else if (currentCulture == "ar" && !string.IsNullOrEmpty(Model.ArabicTitle))
+                                {
+                                    <h1 style=" font-weight: bold; font-size: 1.3rem; line-height: 1.4;text-align:justify" class="blog-post-title">@Model.ArabicTitle</h1>
+                                }
+                                else if (currentCulture == "ar" && string.IsNullOrEmpty(Model.ArabicTitle))
+                                {
+                                    <h1 style=" font-weight: bold; font-size: 1.3rem; line-height: 1.4;text-align:justify" class="blog-post-title">@Model.EnglishTitle</h1>
+                                }
+                                else if (currentCulture == "ku" && !string.IsNullOrEmpty(Model.KurdishTitle))
+                                {
+                                    <h1 style="font-weight: bold; font-size: 1.3rem; line-height: 1.4;text-align:justify" class="blog-post-title">@Model.KurdishTitle</h1>
+                                }
+                                else if (currentCulture == "ku" && string.IsNullOrEmpty(Model.KurdishTitle))
+                                {
+                                    <h1 style=" font-weight: bold; font-size: 1.3rem; line-height: 1.4;text-align:justify" class="blog-post-title">@Model.EnglishTitle</h1>
+                                }
+                                <p class="m-0">By @Model.UserUserName.ToLower()<span class="d-md-none">&nbsp;- @Convert.ToDateTime(Model.CreatedDate).ToString("MMMM dd yyyy")</span><a class="blog-post-category-news">@Model.BlogType</a></p>
+                            </div>
+                            <div class="d-none d-md-block col-md-2">
+                                <div class="blog-post-date">
+                                    <p class="date-number">@Model.CreatedDate.Day.ToString()</p>
+                                    <p class="date-month">@Convert.ToDateTime(Model.CreatedDate).ToString("MMMM yy")</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="blog-page-intro mb-4">
+                            @if (currentCulture == "en")
+                            {
+                                <p>@Model.EnglishShortDescription!</p>
+                            }
+                            else if (currentCulture == "ru" && !string.IsNullOrEmpty(Model.RussianShortDescription))
+                            {
+                                <p>@Model.RussianShortDescription!</p>
+                            }
+                            else if (currentCulture == "ru" && string.IsNullOrEmpty(Model.RussianShortDescription))
+                            {
+                                <p>@Model.EnglishShortDescription!</p>
+                            }
+                            else if (currentCulture == "ar" && !string.IsNullOrEmpty(Model.ArabicShortDescription))
+                            {
+                                <p>@Model.ArabicShortDescription!</p>
+                            }
+                            else if (currentCulture == "ar" && string.IsNullOrEmpty(Model.ArabicShortDescription))
+                            {
+                                <p>@Model.EnglishShortDescription!</p>
+                            }
+                            else if (currentCulture == "ku" && !string.IsNullOrEmpty(Model.KurdishShortDescription))
+                            {
+                                <p>@Model.KurdishShortDescription!</p>
+                            }
+                            else if (currentCulture == "ku" && string.IsNullOrEmpty(Model.KurdishShortDescription))
+                            {
+                                <p>@Model.EnglishShortDescription!</p>
+                            }
+                        </div>
+                        <disv class="d-md-none d-lg-none responsive-image responsive-image--16by9">
+                            @if (Model.Document != null)
+                            {
+                                <img alt="@Model.EnglishTitle" class="img-fluid mb-3" src="@Context.Request.PathBase/File/Images/Blog/@Model.Code/Cover/@Model.Document.FileName?@version" />
+                            }
+                        </disv>
+                        <div class="mb-5">
+                            <div>
+                                @if (currentCulture == "en")
+                                {
+                                    <p>@Html.Raw(Model.EnglishDescription)</p>
+                                }
+                                else if (currentCulture == "ru" && !string.IsNullOrEmpty(Html.Raw(Model.RussianDescription).ToString()))
+                                {
+                                    <p>@Html.Raw(Model.RussianDescription)</p>
+                                }
+                                else if (currentCulture == "ru" && string.IsNullOrEmpty(Html.Raw(Model.RussianDescription).ToString()))
+                                {
+                                    <p>@Html.Raw(Model.EnglishDescription)</p>
+                                }
+                                else if (currentCulture == "ar" && !string.IsNullOrEmpty(Html.Raw(Model.ArabicDescription).ToString()))
+                                {
+                                    <p>@Html.Raw(Model.ArabicDescription)</p>
+                                }
+                                else if (currentCulture == "ar" && string.IsNullOrEmpty(Html.Raw(Model.ArabicDescription).ToString()))
+                                {
+                                    <div style=" direction: ltr; text-align: left;">
+                                        <p>@Html.Raw(Model.EnglishDescription)</p>
+                                    </div>
+                                }
+                                else if (currentCulture == "ku" && !string.IsNullOrEmpty(Html.Raw(Model.KurdishDescription).ToString()))
+                                {
+                                    <p>@Html.Raw(Model.KurdishDescription)</p>
+                                }
+                                else if (currentCulture == "ku" && string.IsNullOrEmpty(Html.Raw(Model.KurdishDescription).ToString()))
+                                {
+                                    <div style=" direction: ltr; text-align: left;">
+                                        <p>@Html.Raw(Model.EnglishDescription)</p>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                        <div id="instagram" class="text-center"><div></div></div>
+                        <div></div>
+                        <div></div>
+
+                        <div id="youtubeSection"></div>
+
+                        <div class="blog-post-share">
+                            <hr class="blog-post-hr pt-2">
+                            <h5>@BlogPageResource.SharePost</h5>
+                            <div class="d-flex justify-content-center blog-post-share-btn-container">
+                                <div class="d-inline-block">
+                                    <a class="react-sharing-button__link react-sharing-button--facebook" href="#" rel="noopener noreferrer" title="Facebook">
+                                        <svg class="react-sharing-button__icon" xmlns="http://www.w3.org/2000/svg" version="1.1" width="24px" height="24px" x="0px" y="0px" viewBox="0 0 24 24" enable-background="new 0 0 24 24" xml:space="preserve"><g><path d="M18.768,7.465H14.5V5.56c0-0.896,0.594-1.105,1.012-1.105s2.988,0,2.988,0V0.513L14.171,0.5C10.244,0.5,9.5,3.438,9.5,5.32 v2.145h-3v4h3c0,5.212,0,12,0,12h5c0,0,0-6.85,0-12h3.851L18.768,7.465z"></path></g></svg>
+                                    </a>
+                                </div>
+                                <div class="d-inline-block">
+                                    <a class="react-sharing-button__link react-sharing-button--twitter" href="#" rel="noopener noreferrer" title="Twitter">
+                                        <svg class="react-sharing-button__icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path stroke-width="2px" stroke-linejoin="round" stroke-miterlimit="10" d="M23.407 4.834c-.814.363-1.5.375-2.228.016.938-.562.981-.957 1.32-2.019-.878.521-1.851.9-2.886 1.104-.827-.882-2.009-1.435-3.315-1.435-2.51 0-4.544 2.036-4.544 4.544 0 .356.04.703.117 1.036-3.776-.189-7.125-1.998-9.366-4.748-.391.671-.615 1.452-.615 2.285 0 1.577.803 2.967 2.021 3.782-.745-.024-1.445-.228-2.057-.568l-.001.057c0 2.202 1.566 4.038 3.646 4.456-.666.181-1.368.209-2.053.079.579 1.804 2.257 3.118 4.245 3.155-1.944 1.524-4.355 2.159-6.728 1.881 2.012 1.289 4.399 2.041 6.966 2.041 8.358 0 12.928-6.924 12.928-12.929l-.012-.588c.886-.64 1.953-1.237 2.562-2.149z"></path></svg>
+                                    </a>
+                                </div>
+                                <div class="d-inline-block">
+                                    <a class="react-sharing-button__link react-sharing-button--reddit" href="#" rel="noopener noreferrer" title="@(Model.EnglishTitle)"><svg class="react-sharing-button__icon" xmlns="http://www.w3.org/2000/svg" version="1.1" x="0px" y="0px" width="24px" height="24px" viewBox="0 0 24 24" enable-background="new 0 0 24 24" xml:space="preserve"><path d="M24,11.5c0-1.654-1.346-3-3-3c-0.964,0-1.863,0.476-2.422,1.241c-1.639-1.006-3.747-1.64-6.064-1.723 c0.064-1.11,0.4-3.049,1.508-3.686c0.72-0.414,1.733-0.249,3.01,0.478C17.189,6.317,18.452,7.5,20,7.5c1.654,0,3-1.346,3-3 s-1.346-3-3-3c-1.382,0-2.536,0.944-2.883,2.217C15.688,3,14.479,2.915,13.521,3.466c-1.642,0.945-1.951,3.477-2.008,4.551 C9.186,8.096,7.067,8.731,5.422,9.741C4.863,8.976,3.964,8.5,3,8.5c-1.654,0-3,1.346-3,3c0,1.319,0.836,2.443,2.047,2.844 C2.019,14.56,2,14.778,2,15c0,3.86,4.486,7,10,7s10-3.14,10-7c0-0.222-0.019-0.441-0.048-0.658C23.148,13.938,24,12.795,24,11.5z  M2.286,13.366C1.522,13.077,1,12.351,1,11.5c0-1.103,0.897-2,2-2c0.635,0,1.217,0.318,1.59,0.816 C3.488,11.17,2.683,12.211,2.286,13.366z M6,13.5c0-1.103,0.897-2,2-2s2,0.897,2,2c0,1.103-0.897,2-2,2S6,14.603,6,13.5z  M15.787,18.314c-1.063,0.612-2.407,0.949-3.787,0.949c-1.387,0-2.737-0.34-3.803-0.958c-0.239-0.139-0.321-0.444-0.182-0.683 c0.139-0.24,0.444-0.322,0.683-0.182c1.828,1.059,4.758,1.062,6.59,0.008c0.239-0.138,0.545-0.055,0.683,0.184 C16.108,17.871,16.026,18.177,15.787,18.314z M16,15.5c-1.103,0-2-0.897-2-2c0-1.103,0.897-2,2-2s2,0.897,2,2 C18,14.603,17.103,15.5,16,15.5z M21.713,13.365c-0.397-1.155-1.201-2.195-2.303-3.048C19.784,9.818,20.366,9.5,21,9.5 c1.103,0,2,0.897,2,2C23,12.335,22.468,13.073,21.713,13.365z"></path></svg></a>
+                                </div>
+                                <div class="d-inline-block">
+                                    <a class="react-sharing-button__link react-sharing-button--email" href="#" rel="noopener noreferrer" title="@Model.EnglishTitle">
+                                        <svg class="react-sharing-button__icon" xmlns="http://www.w3.org/2000/svg" version="1.1" x="0px" y="0px" width="24px" height="24px" viewBox="0 0 24 24" enable-background="new 0 0 24 24" xml:space="preserve"><path d="M22,4H2C0.897,4,0,4.897,0,6v12c0,1.103,0.897,2,2,2h20c1.103,0,2-0.897,2-2V6C24,4.897,23.103,4,22,4z M7.248,14.434 l-3.5,2C3.67,16.479,3.584,16.5,3.5,16.5c-0.174,0-0.342-0.09-0.435-0.252c-0.137-0.239-0.054-0.545,0.186-0.682l3.5-2 c0.24-0.137,0.545-0.054,0.682,0.186C7.571,13.992,7.488,14.297,7.248,14.434z M12,14.5c-0.094,0-0.189-0.026-0.271-0.08l-8.5-5.5 C2.997,8.77,2.93,8.46,3.081,8.229c0.15-0.23,0.459-0.298,0.691-0.147L12,13.405l8.229-5.324c0.232-0.15,0.542-0.084,0.691,0.147 c0.15,0.232,0.083,0.542-0.148,0.691l-8.5,5.5C12.189,14.474,12.095,14.5,12,14.5z M20.934,16.248 C20.842,16.41,20.673,16.5,20.5,16.5c-0.084,0-0.169-0.021-0.248-0.065l-3.5-2c-0.24-0.137-0.323-0.442-0.186-0.682 s0.443-0.322,0.682-0.186l3.5,2C20.988,15.703,21.071,16.009,20.934,16.248z"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div id="relatedGamesSection"></div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-4">
+                    <div id="blogRelatedProductsSection"></div>
+                    <div id="relatedPostSection"></div>
+                    <div id="blogTagsSection"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var blogId = '@(Model.Id)';
+
+    $(document).ready(function () {
+        loadRelatedGames();
+        loadBlogRelatedProducts();
+        loadBlogTags();
+        loadRelatedPost();
+        loadYoutubeVideo(blogId);
+    });
+
+    function loadRelatedGames() {
+        var url = `/Products/CartRelatedGames`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $('#relatedGamesSection').html(data);
+        }, "none");
+    }
+
+    function loadBlogRelatedProducts() {
+        var url = `/Blog/BlogRelatedProducts?blogId=${blogId}`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $('#blogRelatedProductsSection').html(data);
+        }, "none");
+    }
+
+    function loadBlogTags() {
+        var url = `/Blog/BlogTags`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $('#blogTagsSection').html(data);
+        }, "none");
+    }
+
+    function loadRelatedPost() {
+        var url = `/Blog/RelatedPost?blogId=${blogId}`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $('#relatedPostSection').html(data);
+        }, "none");
+    }
+
+    function loadYoutubeVideo(blogId) {
+        var url = `/Blog/YoutubeVideo?blogId=${blogId}`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $('#youtubeSection').html(data);
+        }, "none");
+    }
+</script>

@@ -1,0 +1,258 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+		<xsd:element name="root" msdata:IsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="metadata">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" />
+							</xsd:sequence>
+							<xsd:attribute name="name" use="required" type="xsd:string" />
+							<xsd:attribute name="type" type="xsd:string" />
+							<xsd:attribute name="mimetype" type="xsd:string" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="assembly">
+						<xsd:complexType>
+							<xsd:attribute name="alias" type="xsd:string" />
+							<xsd:attribute name="name" type="xsd:string" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="AfterBalance" xml:space="preserve">
+    <value>بالانسی بەکارهێنەر دوای داخڵکردنی</value>
+  </data>
+	<data name="ApproveWalletEmail" xml:space="preserve">
+    <value>جزدانێکی نوێ دروست کرا</value>
+  </data>
+	<data name="BeforeBalance" xml:space="preserve">
+    <value>باڵانسی بەکارهێنەر پێش داخڵکردنی</value>
+  </data>
+	<data name="Code" xml:space="preserve">
+    <value>رەقەمی جزدان</value>
+  </data>
+	<data name="ConfirmWalletEmil" xml:space="preserve">
+    <value>کۆدی ڤێرفکەیشن بۆ دروست کردنی جزدانێک</value>
+  </data>
+	<data name="ConfirmYourEmail" xml:space="preserve">
+    <value>کۆدێکی ڤێرفکەیشن نێردرا بۆ ئیمەیڵەکەت، تکایە بینوسە</value>
+  </data>
+	<data name="Countries" xml:space="preserve">
+    <value>وڵاتێک هەڵبژێرە</value>
+  </data>
+	<data name="CountriesList" xml:space="preserve">
+    <value>لیستی ئەو وڵاتانەی کە دەتوانرێ کۆدەکەی تێدا داخڵ بکرێ</value>
+  </data>
+	<data name="CountrySelectMessage" xml:space="preserve">
+    <value>کۆدەکان تەنها دەبێت دووبارە بەکار بهێنرێتەوە ئەگەر وڵاتێکی دیاریکراو هەڵبژێرم بۆ کڕیارەکە، ئەگەر وڵاتێک دیاری نەکەیت دەبێت کار لەسەر هەموو بکات</value>
+  </data>
+	<data name="CreateDate" xml:space="preserve">
+    <value>بەروارێک دروست بکە</value>
+  </data>
+	<data name="Creator" xml:space="preserve">
+    <value>دروستکەر</value>
+  </data>
+	<data name="CreatorEmail" xml:space="preserve">
+    <value>ئیمەیڵی دروستکەر یان ناوی بەکارهێنەر</value>
+  </data>
+	<data name="Currency" xml:space="preserve">
+    <value>دراو</value>
+  </data>
+	<data name="CurrentBalance" xml:space="preserve">
+    <value>باڵانسی بەکارهێنەری ئیستا</value>
+  </data>
+	<data name="Details" xml:space="preserve">
+    <value>وردەکاریەکان</value>
+  </data>
+	<data name="DisableCodesRequest" xml:space="preserve">
+    <value>داواکەت بۆ لەکارخستنی کۆدەکان نێردراوە بۆ بەڕێوەبەر</value>
+  </data>
+	<data name="DisableWalletCodeEmail" xml:space="preserve">
+    <value>داواکردن بۆ لەکارخستنی کۆدی جزدان</value>
+  </data>
+	<data name="EditWallet" xml:space="preserve">
+    <value>دەسکاری کردنی جزدان</value>
+  </data>
+	<data name="Email" xml:space="preserve">
+    <value>ئیمەیڵی بەکارهێنەر</value>
+  </data>
+	<data name="EmailVerification" xml:space="preserve">
+    <value>ئیمەیڵی ڤێرفکەیشن</value>
+  </data>
+	<data name="EnableStatus" xml:space="preserve">
+    <value>حاڵەت</value>
+  </data>
+	<data name="EnterVerificationCodeErrorMessage" xml:space="preserve">
+    <value>ئەو کۆدەی داخڵت کردوە هەڵەیە، یان بەسەرچووە</value>
+  </data>
+	<data name="Logs" xml:space="preserve">
+    <value>تۆمارەکان</value>
+  </data>
+	<data name="NewWallet" xml:space="preserve">
+    <value>جزدانێکی نوێ</value>
+  </data>
+	<data name="NoCodeToDisable" xml:space="preserve">
+    <value>هیچ کۆدێک نییە بۆ ناچالاککردن</value>
+  </data>
+	<data name="NoRequestToBlock" xml:space="preserve">
+    <value>هیچ داواکارییەک نییە بۆ بلۆککردن</value>
+  </data>
+	<data name="NumbersOfGenerate" xml:space="preserve">
+    <value>ژمارەی دروستکردن</value>
+  </data>
+	<data name="NumbersOfGenerateRange" xml:space="preserve">
+    <value>ژمارەی بەرهەمهینان دەبێت لەنێوان 1 و 100 بێت</value>
+  </data>
+	<data name="NumbersOfGenerateRangePlace" xml:space="preserve">
+    <value>ژمارەی دروستکردن (1 بۆ 100)</value>
+  </data>
+	<data name="Operations" xml:space="preserve">
+    <value>کردارەکان</value>
+  </data>
+	<data name="Price" xml:space="preserve">
+    <value>نرخ</value>
+  </data>
+	<data name="PriceRange" xml:space="preserve">
+    <value>نرخەکە دەبێت لە نێوان 5 دۆلار و 1000 دۆلار بێت</value>
+  </data>
+	<data name="RedeemHistory" xml:space="preserve">
+    <value>داخڵبووەکانی پێشوو</value>
+  </data>
+	<data name="RedeemingDate" xml:space="preserve">
+    <value>بەرواری داخڵ کردن</value>
+  </data>
+	<data name="RedeemSingleStatus" xml:space="preserve">
+    <value>دۆخی داخڵ کردن</value>
+  </data>
+	<data name="RedeemStatus" xml:space="preserve">
+    <value>داخڵکراوە</value>
+  </data>
+	<data name="ResendCodeErrorMessage" xml:space="preserve">
+    <value>هەڵەیەک ڕوویدا</value>
+  </data>
+	<data name="UserEmail" xml:space="preserve">
+    <value>داخڵ کردن بە ئیمەیڵ</value>
+  </data>
+	<data name="UserName" xml:space="preserve">
+    <value>ناوی بەکارهێنەر</value>
+  </data>
+	<data name="VerificationCode" xml:space="preserve">
+    <value>کۆدی ڤێرفکەیشن</value>
+  </data>
+	<data name="WaletSavedSuccessfully" xml:space="preserve">
+    <value>جزدانەکەت بە سەرکەوتووی خەزن کرا</value>
+  </data>
+	<data name="WalletCode" xml:space="preserve">
+    <value>کۆدەکانی جزدان</value>
+  </data>
+	<data name="WalletCodeList" xml:space="preserve">
+    <value>لیستی کۆدەکانی جزدان</value>
+  </data>
+	<data name="WalletCodeLog" xml:space="preserve">
+    <value>تۆماری کۆدی جزدان</value>
+  </data>
+	<data name="WalletSingleCode" xml:space="preserve">
+    <value>کۆدی جزدان</value>
+  </data>
+	<data name="WalletTitle" xml:space="preserve">
+    <value>لیستی جزدان</value>
+  </data>
+</root>

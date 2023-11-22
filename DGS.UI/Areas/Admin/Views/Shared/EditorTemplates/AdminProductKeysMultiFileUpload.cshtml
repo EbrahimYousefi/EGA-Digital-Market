@@ -1,0 +1,219 @@
+﻿@model MultiFileUploadViewModel
+
+@{
+    var fieldName = ViewData.TemplateInfo.HtmlFieldPrefix;
+    var btnShowFiles = Guid.NewGuid();
+    var fileUpload = Guid.NewGuid();
+}
+
+<script>
+    var adminProductKeysValueResult = "";
+    var adminProductKeysResult = [];
+
+    $(document).ready(function () {
+        $("#@btnShowFiles").on("click", function () {
+            $("#@fileUpload").click();
+        });
+        $("#@fileUpload").change(function () {
+            adminProductKeysReadURL(this);
+        });
+        adminProductKeysLoadFiles();
+    });
+
+    function adminProductKeysLoadFiles() {
+        var html = "";
+        adminProductKeysValueResult = "";
+        @{
+            if (Model!=null&&Model.ItemsList != null)
+            {
+                int index = 0;
+                foreach (var item in Model.ItemsList)
+                {
+                    index++;
+                   <text>
+                    adminProductKeysResult.push({ name: '@item.FileName', value: '@item.Base64Content',Id:'@item.Id' });
+                    html += "<div class='filePnale'>" + "<span class = 'text-muted'>@index- </span>" + "<a href='#' style = 'display: none;' class='adminProductKeysDeleteFile'><span><i class='fa fa-times deleteICon'></i></span></a>" + "<a href='#' class='showFile'><span style = 'font-weight: bold !important;' class='adminProductKeysFileName text-info'>" + '@item.FileName' + "</span></a>" + "<span class = 'ml-3'><i style = 'color: #8950FC;' class='fa fa-arrow-alt-circle-down'></i></span>" + "</div>" + "<hr />";
+                    adminProductKeysValueResult += '@item.FileName' + "*" + '@item.Base64Content' +'*'+'@item.Id'+ "?";
+                  </text>
+               }
+           }
+        }
+        $("#Files_@fieldName").html(html);
+        $("#@fieldName").val(adminProductKeysValueResult);
+        adminProductKeysBindDeleteFile();
+        adminProductKeysBindShowFile();
+    }
+
+    function adminProductKeysDeleteFileInArray(fileName) {
+        for(var index=0;index<adminProductKeysResult.length;index++){
+            if (adminProductKeysResult[index].name == fileName) {
+                adminProductKeysResult.splice(index, 1);
+                adminProductKeysRenewFilesValue();
+                break;
+            }
+        }
+    }
+
+    function adminProductKeysRenewFilesValue() {
+        adminProductKeysValueResult = "";
+        for (var index = 0; index < adminProductKeysResult.length; index++) {
+            if (adminProductKeysResult[index].name && adminProductKeysResult[index].value)
+                adminProductKeysValueResult += adminProductKeysResult[index].name + "*" + adminProductKeysResult[index].value + "*" + adminProductKeysResult[index].Id + "?";
+        }
+        $("#@fieldName").val(adminProductKeysValueResult);
+    }
+
+    function adminProductKeysBindDeleteFile() {
+        $(".adminProductKeysDeleteFile").bind("click", function () {
+            //var fileName = $(this).parent("div").find(".adminProductKeysFileName").html();
+             //adminProductKeysDeleteFileInArray(fileName);
+            //$(this).parent("div").html("");
+        });
+    }
+
+    function adminProductKeysReadMultiFiles(files) {
+        var reader = new FileReader();
+        function readFile(index) {
+            if (index >= files.length) {
+                adminProductKeysBindShowFile();
+                $("#@fieldName").val(adminProductKeysValueResult);
+                return
+            };
+            var file = files[index];
+            if (file.size <= 2000000 && (file.type == "image/jpeg" || file.type == "image/png")) {
+                reader.onload = function (e) {
+                    adminProductKeysResult.push({ name: file.name, value: e.target.result });
+                    adminProductKeysValueResult += file.name + "*" + e.target.result + "?";
+                    readFile(index + 1)
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+        readFile(0);
+    }
+
+    function adminProductKeysReadURL(input) {
+        adminProductKeysReadMultiFiles(input.files);
+        var html = $("#Files_@fieldName").html();
+        $.each(input.files, function (index, value) {
+            if (input.files[index].size <= 2000000) {
+                $("#galleryadminProductKeysUploadResultSize").html("");
+                if (input.files[index].type == "image/jpeg" || input.files[index].type == "image/png") {
+                    $("#galleyadminProductKeysUploadResultType").html("");
+                    html += "<div class='filePnale'>" + "<a href='#' class='adminProductKeysDeleteFile'><span><i class='fa fa-times deleteICon'></i></span></a>" + "<a href='#' class='showFile'><span class=adminProductKeysFileName>" + value.name + "</span></a>" + "</div>";
+                }
+                else {
+                    $("#galleyadminProductKeysUploadResultType").html("<i style='color: red' class='fa fa-exclamation-triangle' aria-hidden='true'></i> @DGS.Resource.Resource.Admin.BaseResource.FileUploderMessage1");
+                }
+            }
+            else {
+                $("#galleryadminProductKeysUploadResultSize").html("<i style='color: red' class='fa fa-exclamation-triangle' aria-hidden='true'></i> @DGS.Resource.Resource.Admin.BaseResource.FileUploderMessage2");
+            }
+        });
+        $("#Files_@fieldName").html(html);
+        adminProductKeysBindDeleteFile();
+    }
+
+    function adminProductKeysBindShowFile() {
+        $(".showFile").on("click", function () {
+            $.post("/Documents/DownloadFileInUploader", { FileName: $(this).find('span').html(), Base64Content: adminProductKeysFindBase64Value($(this).find('span').html()), Id: adminProductKeysFindId($(this).find('span').html()) }, function (result) {
+                window.location="/Documents/ShowFile?fileName=" + result.fileName;
+            });
+        });
+    }
+
+    function adminProductKeysFindBase64Value(fileName) {
+        for (var index = 0; index < adminProductKeysResult.length; index++) {
+            if (adminProductKeysResult[index].name == fileName) {
+                return adminProductKeysResult[index].value;
+            }
+        }
+    }
+
+    function adminProductKeysFindId(fileName) {
+        for (var index = 0; index < adminProductKeysResult.length; index++) {
+            if (adminProductKeysResult[index].name == fileName) {
+                return adminProductKeysResult[index].Id;
+            }
+        }
+    }
+</script>
+
+<style>
+    .filePnale {
+        margin: 10px;
+    }
+
+    .deleteICon {
+        margin-left: 10px;
+        color: #d42f2f;
+        padding-right: 10px;
+    }
+
+    button.btnChooseFile {
+        width: 50px;
+        color: #3699FF;
+        height: 32px;
+        background: none;
+        border: 1px solid #3699FF;
+        text-align: center;
+        border-radius: 2px;
+        text-decoration: none;
+        cursor: pointer;
+        position: absolute;
+        top: 50%;
+        right: 16%;
+        transform: translate(-50%, -50%);
+    }
+
+        button.btnChooseFile:before {
+            line-height: 12px;
+            background: rgba(0, 0, 0, 0);
+            padding: 10px 9px;
+            display: inline-block;
+            position: relative;
+            font-size: 17px;
+        }
+
+        button.btnChooseFile:hover {
+            border-color: #E1F0FF;
+            color: #E1F0FF;
+        }
+
+    .box-upload-key {
+        border: 1px solid #d2d2d2;
+        border-radius: 5px;
+        padding: 10px 0;
+        height: 200px;
+    }
+
+        .box-upload-key .filelist-key {
+            overflow-y: scroll;
+            height: 185px;
+        }
+
+            .box-upload-key .filelist-key::-webkit-scrollbar-track {
+                -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+                border-radius: 12px;
+                background-color: #F5F5F5;
+            }
+
+            .box-upload-key .filelist-key::-webkit-scrollbar {
+                width: 8px;
+                background-color: #F5F5F5;
+            }
+
+            .box-upload-key .filelist-key::-webkit-scrollbar-thumb {
+                border-radius: 10px;
+                -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,.3);
+                background-color: #b9b9b9;
+            }
+</style>
+
+<div class="box-upload-key col-sm-12">
+    <div class="col-xs-8 filelist-key" style="border-left: 1px solid #ddd">
+        <input id="@fileUpload" type="file" accept=".jpeg, .png, .jpg" value="select Files" style="display:none;" multiple="" />
+        <div id="Files_@fieldName"></div>
+        <input type="hidden" id="@fieldName" name="@fieldName" />
+    </div>
+</div>

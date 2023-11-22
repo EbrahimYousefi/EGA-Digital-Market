@@ -1,0 +1,55 @@
+﻿@model CountryRestrictionsViewModel
+
+@{
+    Layout = null;
+}
+
+<style>
+    .country-flag-margin {
+        margin-right: 10px;
+    }
+
+    .rtl .country-flag-margin {
+        margin-left: 10px;
+    }
+</style>
+
+<div>
+    <div class="region-locked">
+        <div class="region-locked-content">
+            @if (Model.IsActivates)
+            {
+                <div class="region-name" style="color:#43a047; font-weight: bold;font-size: 15px;">
+                    <img src="https://flagcdn.com/28x21/@(Model.Iso.ToLower()).png" srcset="https://flagcdn.com/56x42/@(Model.Iso.ToLower()).png 2x, https://flagcdn.com/84x63/@(Model.Iso.ToLower()).png 3x" width="28" height="21" alt="@(Model.Iso.ToLower())" class="country-flag-margin">
+                    @DGS.Resource.Resource.BaseResource.ActivatesIn @Model.Title
+                </div>
+            }
+            else if (!Model.IsActivates && !Model.IsInValid)
+            {
+                <div class="region-name" style="color:#dc3545; font-weight: bold;font-size: 15px;">
+                    <img src="https://flagcdn.com/28x21/@(Model.Iso.ToLower()).png" srcset="https://flagcdn.com/56x42/@(Model.Iso.ToLower()).png 2x, https://flagcdn.com/84x63/@(Model.Iso.ToLower()).png 3x" width="28" height="21" alt="@(Model.Iso.ToLower())" class="country-flag-margin">
+                    @DGS.Resource.Resource.BaseResource.NotActivatesIn @Model.Title
+                </div>
+            }
+            else if (!Model.IsActivates && Model.IsInValid)
+            {
+                <div class="region-name" style="color:#dc3545; font-weight: bold;font-size: 15px;">
+                    @DGS.Resource.Resource.BaseResource.LocationNotDetectedCorrectly
+                </div>
+            }
+
+            <div class="toggle-restictions-toggle-container"><button class="toggle-restrictions-button" onclick="loadCountryActivationCheck()">@DGS.Resource.Resource.BaseResource.CheckCountryRestrictions</button></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function loadCountryActivationCheck() {
+        var title = '@(Model.Title)';
+        var iso = '@(Model.Iso)';
+        var productId = '@(Model.ProductId)';
+
+        var url = `/Products/CountryActivationCheck?productId=${productId}&title=${title}&iso=${iso}`;
+        Agrin2.View.LoadActivationModal(url, '@Html.Raw(DGS.Resource.Resource.BaseResource.CheckCountryRestrictions)', "activationCheckModal");
+    }
+</script>

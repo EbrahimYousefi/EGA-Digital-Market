@@ -1,0 +1,194 @@
+﻿@model PaymentPurchaseSummaryViewModel
+@using DGS.Core.DomainModels.Sale
+
+@{
+    ViewData["Title"] = "EGADM | Checkout Result";
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<div class="content">
+    <div class="new-checkout pt-5 container">
+        <div style="padding: 0.5rem !important;" class="empty-cart">
+            @if (Model.PaymentStatus == PaymentStatus.Paid)
+            {
+                <h3 style="margin-top: 20px !important;font-size: 15px;" class="pb-3 font-weight-bold">
+                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.5em" height="1.5em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1024 1024"><path d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448s448-200.6 448-448S759.4 64 512 64zm193.5 301.7l-210.6 292a31.8 31.8 0 0 1-51.7 0L318.5 484.9c-3.8-5.3 0-12.7 6.5-12.7h46.9c10.2 0 19.9 4.9 25.9 13.3l71.2 98.8l157.2-218c6-8.3 15.6-13.3 25.9-13.3H699c6.5 0 10.3 7.4 6.5 12.7z" fill="#228B22" /><rect x="0" y="0" width="1024" height="1024" fill="rgba(0, 0, 0, 0)" /></svg>
+                    @PaymentPageResource.PaymentWasSuccessful
+                </h3>
+            }
+            else
+            {
+                <h3 style="margin-top: 20px !important;font-size: 17px;" class="pb-3 font-weight-bold">
+                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.5em" height="1.5em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 36 36"><path class="clr-i-solid clr-i-solid-path-1" d="M18 2.1a16 16 0 1 0 16 16a16 16 0 0 0-16-16zm-1.4 6.7a1.4 1.4 0 0 1 2.8 0v12a1.4 1.4 0 0 1-2.8 0zM18 28.6a1.8 1.8 0 1 1 1.8-1.8a1.8 1.8 0 0 1-1.8 1.8z" fill="#FF0000" /><rect x="0" y="0" width="36" height="36" fill="rgba(0, 0, 0, 0)" /></svg>
+                    @PaymentPageResource.PaymentFailed
+                </h3>
+            }
+        </div>
+        <h3 class="pb-2">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width=".9em" height=".9em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 20 20"><path d="M17 8h1v11H2V8h1V6c0-2.76 2.24-5 5-5c.71 0 1.39.15 2 .42A4.94 4.94 0 0 1 12 1c2.76 0 5 2.24 5 5v2zM5 6v2h2V6c0-1.13.39-2.16 1.02-3H8C6.35 3 5 4.35 5 6zm10 2V6c0-1.65-1.35-3-3-3h-.02A4.98 4.98 0 0 1 13 6v2h2zm-5-4.22C9.39 4.33 9 5.12 9 6v2h2V6c0-.88-.39-1.67-1-2.22z" fill="currentColor" /><rect x="0" y="0" width="20" height="20" fill="rgba(0, 0, 0, 0)" /></svg>
+            @PaymentPageResource.PurchaseSummary
+        </h3>
+        <div class="checkout-upsell-container"></div>
+        <div class="checkout-main-area-container">
+            <div class="main-container">
+                <div class="notifications"></div>
+                <div class="checkout-items">
+                    @if (Model.OrderItemList.Count() > 0 && Model.PaymentStatus == PaymentStatus.Paid)
+                    {
+                        @foreach (var item in Model.OrderItemList)
+                        {
+                            string productTitle = Regex.Replace(item.Title, @"[^\w\d]", "-");
+                            productTitle = Regex.Replace(productTitle, @"\-+", "-");
+
+                            <div>
+                                <div class="checkout-item game">
+                                    <div class="item-image">
+                                        <div class="responsive-image-island">
+                                            <div class="responsive-image responsive-image--16by9">
+                                                <a href='@Url.Action("Details", "Products",new {productCode = item.Code, productTitle = productTitle, store = "product"})'>
+                                                    @if (item.DefaultDocument != null)
+                                                    {
+                                                        <img alt="@item.Title" src="@Context.Request.PathBase/File/Images/Product/@item.Code/Cover/@item.DefaultDocument.FileName?@version" class="img-fluid img-full img-force-full" />
+                                                    }
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="item-container">
+                                        <div class="details-container">
+                                            <div class="name-container">
+                                                <a href='@Url.Action("Details", "Products",new {productCode = item.Code, productTitle = productTitle, store = "product"})'>@item.Title</a>
+
+                                                <p class="m-0">@DGS.Resource.Resource.BaseResource.From @item.SellerUserName</p>
+                                            </div>
+                                        </div>
+                                        <div class="quantity-price-delete-container">
+                                            <div class="quantity-container">
+                                                <div id="SKU_quantity">
+                                                    <div id="quantity">
+                                                        <label style="border: none !important" class="cpt-quantity">
+                                                            <input class="pay-result-quantity" id="buyAmountInput" type="number" step="1" name="buy_amount" value="@item.Quantity" data-buy-amount-old="@item.Quantity" readonly="readonly">
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="discount-price-container">
+                                                <div class="price-was-price-container">
+                                                    <div class="price-container"><span>@item.OrginalPrice @item.Currency</span></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <h3 class="pb-3 text-muted" style="text-align: center;margin-top: 10px;">
+                            @PaymentPageResource.YourOrderCurrentlyEmpty
+                        </h3>
+                    }
+                </div>
+                <div id="relatedGamesSection"></div>
+            </div>
+            <div class="side-container">
+                <div class="basket-summary new-basket">
+                    <h4>@PaymentPageResource.PaymentSummary</h4>
+                    @if (Model.OrderItemList.Count() > 0 && Model.PaymentStatus == PaymentStatus.Paid)
+                    {
+                        <div>
+                            <div class="summary-line-container checkout-full-price">
+                                <div class="summary-text">@PaymentPageResource.OrderNo:</div>
+                                <div style="text-decoration: none;" class="summary-number">@Model.OrderNo</div>
+                            </div>
+                            <div class="summary-line-container checkout-full-price">
+                                <div class="summary-text">@PaymentPageResource.PaymentType:</div>
+                                <div style="text-decoration: none;" class="summary-number">@Model.PaymentType</div>
+                            </div>
+                            <div class="summary-line-container checkout-full-price">
+                                <div class="summary-text">@PaymentPageResource.Date:</div>
+                                <div style="text-decoration: none;" class="summary-number">@Model.PurchaseDate</div>
+                            </div>
+                            <div class="summary-line-container checkout-full-price">
+                                <div class="summary-text">@PaymentPageResource.TransactionId:</div>
+                                <div style="text-decoration: none;" class="summary-number">@Model.TransactionId</div>
+                            </div>
+                            <div class="summary-line-container checkout-saving">
+                                <div class="summary-text">@PaymentPageResource.Status:</div>
+                                <div class="summary-number">@DGS.Resource.Resource.BaseResource.Paid</div>
+                            </div>
+                            <div class="summary-line-container line-breaker checkout-total">
+                                <div class="summary-text">@PaymentPageResource.PaidAmount:</div>
+                                <div class="summary-number">@Model.PaymentAmount @Model.PaymentCurrency</div>
+                            </div>
+                            <div class="summary-line-container small-print">
+                                <div class="summary-text"><div>@DGS.Resource.Resource.BaseResource.PaidBy @Model.Email</div></div>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="summary-line-container checkout-full-price">
+                            <div class="summary-text">@PaymentPageResource.Date:</div>
+                            <div class="summary-number pay-error-msg-date">@Model.PurchaseDate</div>
+                        </div>
+                        <div class="summary-line-container checkout-saving">
+                            <div class="summary-text">@PaymentPageResource.Status:</div>
+                            <div class="summary-number pay-error-msg">@DGS.Resource.Resource.BaseResource.Failed</div>
+                        </div>
+                        <div class="summary-line-container checkout-saving">
+                            <div class="summary-text">@DGS.Resource.Resource.BaseResource.ErrorMessage</div>
+                            <div class="summary-number pay-error-msg">@Model.Message</div>
+                        </div>
+                    }
+                </div>
+                <div class="guarantee-safe-secure-container">
+                    <div class="money-back-guarantee">
+                        <div class="icon-title-container">
+                            <div class="title-container">
+                                @CartPageResource.MoneyBackGuarantee
+                            </div>
+                        </div>
+                        <div class="message-container">@CartPageResource.MoneyBackGuaranteeMessage</div>
+                        <div style="text-align: center;" class="message-container mt-5">
+                            <a style="font-weight: bold" class="btn btn-primary btn-lg font-weight-bold" href='@Url.Action("Index", "Products",new {categoryCode = 0, categoryTitle = "all-categories"})'>@PaymentPageResource.ViewAllDeals</a>
+                            <a style="font-weight: bold" class="btn btn-primary btn-lg font-weight-bold" href="/Customer/Order/Index">@PaymentPageResource.OrderHistory</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        loadRelatedGames();
+        showResultNotification();
+
+        window.history.pushState(null, "", "/checkout/result");
+    });
+
+    function showResultNotification() {
+        @if (Model.PaymentStatus == PaymentStatus.Paid)
+        {
+            <Text>
+                Agrin2.Notification.Success('@(Model.Message)');
+            </Text>
+        }
+        else
+        {
+            <Text>
+                Agrin2.Notification.Error('@(Model.Message)');
+            </Text>
+        }
+    }
+
+    function loadRelatedGames() {
+        var url = `/Products/CartRelatedGames`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $('#relatedGamesSection').html(data);
+        }, "#relatedGamesSection");
+    }
+</script>

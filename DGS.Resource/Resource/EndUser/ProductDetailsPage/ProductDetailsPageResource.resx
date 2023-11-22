@@ -1,0 +1,369 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AddToCart" xml:space="preserve">
+    <value>Add to cart</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="AllRating" xml:space="preserve">
+    <value>All Ratings</value>
+  </data>
+  <data name="Availableon" xml:space="preserve">
+    <value>Available on</value>
+  </data>
+  <data name="Bestprice" xml:space="preserve">
+    <value>Best price</value>
+  </data>
+  <data name="Bestrating" xml:space="preserve">
+    <value>Best rating</value>
+  </data>
+  <data name="Buynow" xml:space="preserve">
+    <value>Buy now</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="CompanyName" xml:space="preserve">
+    <value>Company name</value>
+  </data>
+  <data name="CompanyPhone" xml:space="preserve">
+    <value>Company phone</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="DeleteReplayCommentConfirmMessage" xml:space="preserve">
+    <value>Would you like to delete this comment?</value>
+  </data>
+  <data name="DeleteReplayCommentYesButton" xml:space="preserve">
+    <value>Yes, delete it!</value>
+  </data>
+  <data name="DeleteReplySuccessMessage" xml:space="preserve">
+    <value>Your comment was deleted successfully</value>
+  </data>
+  <data name="Developer" xml:space="preserve">
+    <value>Developer</value>
+  </data>
+  <data name="Doesnthaveanycommentyet" xml:space="preserve">
+    <value>NO COMMENTS YET</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="EditReplayCommentConfirmMessage" xml:space="preserve">
+    <value>Would you like to edit this comment?</value>
+  </data>
+  <data name="EditReplayCommentYesButton" xml:space="preserve">
+    <value>Yes, edit it!</value>
+  </data>
+  <data name="FirstName" xml:space="preserve">
+    <value>First name</value>
+  </data>
+  <data name="Franchise" xml:space="preserve">
+    <value>Franchise</value>
+  </data>
+  <data name="GameDetails" xml:space="preserve">
+    <value>Game details</value>
+  </data>
+  <data name="Genres" xml:space="preserve">
+    <value>Genres</value>
+  </data>
+  <data name="Get" xml:space="preserve">
+    <value>get</value>
+  </data>
+  <data name="HasCashDelivery" xml:space="preserve">
+    <value>HAS CASH DELIVERY</value>
+  </data>
+  <data name="Instantdeliveryoffers" xml:space="preserve">
+    <value>Instant delivery offers</value>
+  </data>
+  <data name="Languages" xml:space="preserve">
+    <value>Languages</value>
+  </data>
+  <data name="Lastmonths" xml:space="preserve">
+    <value>last 12 months</value>
+  </data>
+  <data name="LastName" xml:space="preserve">
+    <value>Last name</value>
+  </data>
+  <data name="Linux" xml:space="preserve">
+    <value>Linux</value>
+  </data>
+  <data name="Loadmore" xml:space="preserve">
+    <value>Load more</value>
+  </data>
+  <data name="Mac" xml:space="preserve">
+    <value>Mac</value>
+  </data>
+  <data name="Maximal" xml:space="preserve">
+    <value>Maximum</value>
+  </data>
+  <data name="Minimal" xml:space="preserve">
+    <value>Minimum</value>
+  </data>
+  <data name="Nationality" xml:space="preserve">
+    <value>Nationality</value>
+  </data>
+  <data name="Negative" xml:space="preserve">
+    <value>Negative</value>
+  </data>
+  <data name="NegativeFeedback" xml:space="preserve">
+    <value>Negative feedback</value>
+  </data>
+  <data name="Nofeedbackyet" xml:space="preserve">
+    <value>NO FEEDBACK YET</value>
+  </data>
+  <data name="NoOffer" xml:space="preserve">
+    <value>NO OFFERS YET</value>
+  </data>
+  <data name="NumberofRefunds" xml:space="preserve">
+    <value>Number of Refunds</value>
+  </data>
+  <data name="OFF" xml:space="preserve">
+    <value>OFF</value>
+  </data>
+  <data name="Offers" xml:space="preserve">
+    <value>Offers</value>
+  </data>
+  <data name="Pay" xml:space="preserve">
+    <value>Pay</value>
+  </data>
+  <data name="Platform" xml:space="preserve">
+    <value>Platform</value>
+  </data>
+  <data name="Positivefeedback" xml:space="preserve">
+    <value>Positive feedback</value>
+  </data>
+  <data name="Possitive" xml:space="preserve">
+    <value>Possitive</value>
+  </data>
+  <data name="PRICE" xml:space="preserve">
+    <value>PRICE</value>
+  </data>
+  <data name="Productdescription" xml:space="preserve">
+    <value>About this Product</value>
+  </data>
+  <data name="ProductDetails" xml:space="preserve">
+    <value>Product Details</value>
+  </data>
+  <data name="Products" xml:space="preserve">
+    <value>products</value>
+  </data>
+  <data name="Publisher" xml:space="preserve">
+    <value>Publisher</value>
+  </data>
+  <data name="purchased" xml:space="preserve">
+    <value>purchased</value>
+  </data>
+  <data name="ReleaseDate" xml:space="preserve">
+    <value>ReleaseDate</value>
+  </data>
+  <data name="Reply" xml:space="preserve">
+    <value>Reply</value>
+  </data>
+  <data name="replyed" xml:space="preserve">
+    <value>replyed</value>
+  </data>
+  <data name="ReplyErrorMessage" xml:space="preserve">
+    <value>An error has occurred</value>
+  </data>
+  <data name="ReplySuccessMessage" xml:space="preserve">
+    <value>Your comment was saved successfully</value>
+  </data>
+  <data name="Requirements" xml:space="preserve">
+    <value>Requirements</value>
+  </data>
+  <data name="Salesfeedback" xml:space="preserve">
+    <value>Sales feedback</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="SaveReplayCommentConfirmMessage" xml:space="preserve">
+    <value>Would you like to save this comment?</value>
+  </data>
+  <data name="SaveReplayCommentYesButton" xml:space="preserve">
+    <value>Yes, save it!</value>
+  </data>
+  <data name="Seecomments" xml:space="preserve">
+    <value>See comments</value>
+  </data>
+  <data name="Seeotherproducts" xml:space="preserve">
+    <value>See other products</value>
+  </data>
+  <data name="Seeotherproductsfromthisseller" xml:space="preserve">
+    <value>See other products from this seller</value>
+  </data>
+  <data name="SelectedOfferFrom" xml:space="preserve">
+    <value>Selected offer from</value>
+  </data>
+  <data name="SellerDescription" xml:space="preserve">
+    <value>Seller Description</value>
+  </data>
+  <data name="SellerStore" xml:space="preserve">
+    <value>Seller Store</value>
+  </data>
+  <data name="Sortby" xml:space="preserve">
+    <value>Sort by</value>
+  </data>
+  <data name="State" xml:space="preserve">
+    <value>State</value>
+  </data>
+  <data name="Street" xml:space="preserve">
+    <value>Street</value>
+  </data>
+  <data name="String1" xml:space="preserve">
+    <value />
+  </data>
+  <data name="SystemRequirement" xml:space="preserve">
+    <value>System Requirement</value>
+  </data>
+  <data name="Thereisnodiscountyet" xml:space="preserve">
+    <value>There is no discount yet</value>
+  </data>
+  <data name="ViewAll" xml:space="preserve">
+    <value>View All</value>
+  </data>
+  <data name="ViewInformation" xml:space="preserve">
+    <value>ABOUT SELLER</value>
+  </data>
+  <data name="ViewRatings" xml:space="preserve">
+    <value>SELLER'S RATING</value>
+  </data>
+  <data name="Windows" xml:space="preserve">
+    <value>Windows</value>
+  </data>
+  <data name="Writeyourreplyfor" xml:space="preserve">
+    <value>Write your reply for</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>You</value>
+  </data>
+  <data name="Youmayalsolike" xml:space="preserve">
+    <value>You may also like</value>
+  </data>
+  <data name="ZipCode" xml:space="preserve">
+    <value>Zip code</value>
+  </data>
+</root>

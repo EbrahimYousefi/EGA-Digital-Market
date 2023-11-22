@@ -1,0 +1,496 @@
+﻿
+@{
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>EGADM | Dashboard</title>
+    <meta name="description" content="Updates and statistics" />
+    <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
+    <meta http-equiv="pragma" content="no-cache" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" />
+    <script src="~/lib/jquery/dist/jquery.min.js?@version"></script>
+    <link href="~/css/jstree/style.css?@version" rel="stylesheet" />
+    <link href="~/css/jstree/style.min.css?@version" rel="stylesheet" />
+    <script src="~/js/contentLayout.js?@version"></script>
+    <link href="~/css/plugins.bundle.css?@version" rel="stylesheet" type="text/css" />
+    <link href="~/css/style.bundle.css?@version" rel="stylesheet" type="text/css" />
+    <link href="~/css/header.css?@version" rel="stylesheet" type="text/css" />
+    <link href="~/css/brand.css?@version" rel="stylesheet" type="text/css" />
+    <link href="~/css/aside.css?@version" rel="stylesheet" type="text/css" />
+    <link href="~/css/style.bundle.rtl.css?@version" rel="stylesheet" type="text/css" />
+    <link href="~/css/sellers.css?@version" rel="stylesheet" />
+    <link href="~/css/sweetalert/sweetalert.css?@version" rel="stylesheet" />
+    <link href="~/css/loading/preloader.css?@version" rel="stylesheet" />
+    <link href="~/css/custom/custom-panel.css?@version" rel="stylesheet" />
+
+    <link rel="icon" type="image/png" href="~/icon/favicon-32x32.png" sizes="32x32">
+    <link rel="apple-touch-icon" href="~/icon/favicon-32x32.png">
+</head>
+
+<body id="kt_body" class="header-mobile-fixed subheader-enabled subheader-fixed aside-enabled aside-fixed aside-minimize-hoverable page-loading">
+    <div id="kt_header_mobile" class="header-mobile align-items-center header-mobile-fixed">
+        <a href="/">
+            <img alt="Logo" class="logo-small" src="~/image/ega-logo-light.png" />
+        </a>
+        <div class="d-flex align-items-center">
+            <button class="btn p-0 burger-icon burger-icon-left" id="kt_aside_mobile_toggle">
+                <span></span>
+            </button>
+            <button class="btn btn-hover-text-primary p-0 ml-2" id="kt_header_mobile_topbar_toggle">
+                <span class="svg-icon svg-icon-xl">
+                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                        <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                            <polygon points="0 0 24 0 24 24 0 24" />
+                            <path d="M12,11 C9.790861,11 8,9.209139 8,7 C8,4.790861 9.790861,3 12,3 C14.209139,3 16,4.790861 16,7 C16,9.209139 14.209139,11 12,11 Z" fill="#000000" fill-rule="nonzero" opacity="0.3" />
+                            <path d="M3.00065168,20.1992055 C3.38825852,15.4265159 7.26191235,13 11.9833413,13 C16.7712164,13 20.7048837,15.2931929 20.9979143,20.2 C21.0095879,20.3954741 20.9979143,21 20.2466999,21 C16.541124,21 11.0347247,21 3.72750223,21 C3.47671215,21 2.97953825,20.45918 3.00065168,20.1992055 Z" fill="#000000" fill-rule="nonzero" />
+                        </g>
+                    </svg>
+                </span>
+            </button>
+        </div>
+    </div>
+
+    <div class="d-flex flex-column flex-root">
+        <div class="d-flex flex-row flex-column-fluid page">
+            @await Component.InvokeAsync(typeof(DGS.UI.Areas.Admin.ViewComponents.MenuViewComponents));
+            <div class="d-flex flex-column flex-row-fluid wrapper" id="kt_wrapper">
+                <div id="kt_header" class="header">
+                    <div class="container-fluid d-flex align-items-stretch justify-content-end">
+                        <div class="topbar">
+                            <div class="dropdown" id="customerWalletSummSections"></div>
+                            <div class="dropdown" id="kt_quick_search_toggle">
+                                <div class="topbar-item" data-toggle="dropdown" data-offset="10px,0px">
+                                    <div class="btn btn-icon btn-clean btn-lg btn-dropdown mr-1">
+                                        <span class="svg-icon svg-icon-xl svg-icon-primary">
+                                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                                    <rect x="0" y="0" width="24" height="24" />
+                                                    <path d="M14.2928932,16.7071068 C13.9023689,16.3165825 13.9023689,15.6834175 14.2928932,15.2928932 C14.6834175,14.9023689 15.3165825,14.9023689 15.7071068,15.2928932 L19.7071068,19.2928932 C20.0976311,19.6834175 20.0976311,20.3165825 19.7071068,20.7071068 C19.3165825,21.0976311 18.6834175,21.0976311 18.2928932,20.7071068 L14.2928932,16.7071068 Z" fill="#000000" fill-rule="nonzero" opacity="0.3" />
+                                                    <path d="M11,16 C13.7614237,16 16,13.7614237 16,11 C16,8.23857625 13.7614237,6 11,6 C8.23857625,6 6,8.23857625 6,11 C6,13.7614237 8.23857625,16 11,16 Z M11,18 C7.13400675,18 4,14.8659932 4,11 C4,7.13400675 7.13400675,4 11,4 C14.8659932,4 18,7.13400675 18,11 C18,14.8659932 14.8659932,18 11,18 Z" fill="#000000" fill-rule="nonzero" />
+                                                </g>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="dropdown-menu p-0 m-0 dropdown-menu-right dropdown-menu-anim-up dropdown-menu-lg">
+                                    <div class="quick-search quick-search-dropdown" id="kt_quick_search_dropdown">
+                                        <div class="quick-search-form">
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">
+                                                        <span class="svg-icon svg-icon-lg">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                                                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                                                    <rect x="0" y="0" width="24" height="24" />
+                                                                    <path d="M14.2928932,16.7071068 C13.9023689,16.3165825 13.9023689,15.6834175 14.2928932,15.2928932 C14.6834175,14.9023689 15.3165825,14.9023689 15.7071068,15.2928932 L19.7071068,19.2928932 C20.0976311,19.6834175 20.0976311,20.3165825 19.7071068,20.7071068 C19.3165825,21.0976311 18.6834175,21.0976311 18.2928932,20.7071068 L14.2928932,16.7071068 Z" fill="#000000" fill-rule="nonzero" opacity="0.3" />
+                                                                    <path d="M11,16 C13.7614237,16 16,13.7614237 16,11 C16,8.23857625 13.7614237,6 11,6 C8.23857625,6 6,8.23857625 6,11 C6,13.7614237 8.23857625,16 11,16 Z M11,18 C7.13400675,18 4,14.8659932 4,11 C4,7.13400675 7.13400675,4 11,4 C14.8659932,4 18,7.13400675 18,11 C18,14.8659932 14.8659932,18 11,18 Z" fill="#000000" fill-rule="nonzero" />
+                                                                </g>
+                                                            </svg>
+                                                        </span>
+                                                    </span>
+                                                </div>
+                                                <input type="text" class="form-control" placeholder="@DGS.Resource.Resource.Admin.BaseResource.YourSearchHere" autocomplete="off" title="@DGS.Resource.Resource.Admin.BaseResource.YourSearchHere" id="basicAutoComplete" />
+                                            </div>
+                                        </div>
+                                        <div class="quick-search-wrapper scroll" data-scroll="true" data-height="325" data-mobile-height="200"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            @await Component.InvokeAsync(typeof(DGS.UI.Areas.Admin.ViewComponents.NotificationsViewComponents))
+                            <div class="dropdown" id="languageListSection"></div>
+                            <div class="dropdown topbar-item align-items-center" data-toggle="dropdown" data-offset="10px,0px">
+                                <div id="userLoginInformation">
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gradient-primary pb-8 pt-5 pt-md-8">
+                    <div class="container-fluid">
+                        <div class="header-body">
+                        </div>
+                    </div>
+                </div>
+                <div class="content d-flex flex-column flex-column-fluid" id="kt_content">
+                    <div id="menuContent" style="overflow:visible;">
+                        @RenderBody()
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="kt_scrolltop" class="scrolltop">
+        <span class="svg-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                    <polygon points="0 0 24 0 24 24 0 24" />
+                    <rect fill="#000000" opacity="0.3" x="11" y="10" width="2" height="10" rx="1" />
+                    <path d="M6.70710678,12.7071068 C6.31658249,13.0976311 5.68341751,13.0976311 5.29289322,12.7071068 C4.90236893,12.3165825 4.90236893,11.6834175 5.29289322,11.2928932 L11.2928932,5.29289322 C11.6714722,4.91431428 12.2810586,4.90106866 12.6757246,5.26284586 L18.6757246,10.7628459 C19.0828436,11.1360383 19.1103465,11.7686056 18.7371541,12.1757246 C18.3639617,12.5828436 17.7313944,12.6103465 17.3242754,12.2371541 L12.0300757,7.38413782 L6.70710678,12.7071068 Z" fill="#000000" fill-rule="nonzero" />
+                </g>
+            </svg>
+        </span>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js?@version"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js?@version"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js?@version"></script>
+    <script src="~/js/plugins.bundle.js?@version"></script>
+    <script src="~/js/scripts.bundle.js?@version"></script>
+    <script src="~/js/bootstrap-datepicker.js?@version"></script>
+    <script src="~/js/chat.js?@version"></script>
+    <script src="~/js/app.js?@version"></script>
+    <script src="~/js/AjaxManager.js?@version"></script>
+    <script src="~/js/agrin2Grid.js?@version"></script>
+    <script src="~/js/sweetalert/sweetalert.min.js?@version"></script>
+    <script src="~/js/jstree/jstree.min.js?@version"></script>
+    <script src="~/js/loading/jquery.preloader.js?@version"></script>
+    <script src="~/js/pre-load.js?@version"></script>
+    <script src="~/js/bootstrap-switchc3e8.js?@version"></script>
+    <script src="~/js/widgetsc3e8.js?@version"></script>
+    <script src="~/js/apexchartsc3e8.js?@version"></script>
+    <script src="~/js/profilec3e8.js?@version"></script>
+    <script src="~/js/jqueryui/jquery-ui.js?@version"></script>
+    <script src="https://unpkg.com/@@aspnet/signalr@@1.0.2/dist/browser/signalr.js" integrity="sha384-gjN8HGdgW45EWYHOqrWrZ8XHLv1zKBralQ9UU94n//6MvoCdsF3NJrBt9FssrFK3" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.22.2/moment.min.js" integrity="sha256-CutOzxCRucUsn6C6TcEYsauvvYilEniTXldPa6/wu0k=" crossorigin="anonymous"></script>
+    <script src="~/js/signalR/userHub.js?@version"></script>
+    <script src="~/js/signalR/notifications.js?@version"></script>
+    <script src="~/js/select2/select2.js?@version"></script>
+    <script src="~/js/summernote/summernote-ext-rtl.js?@version" async></script>
+    <script src="~/js/xlsx.mini.min.js?@version"></script>
+</body>
+
+</html>
+
+<script>
+    $(document).ready(function () {
+        getUserLoinInformation();
+        getSiteLogo();
+        fixGrid();
+        loadSerachList();
+        loadLanguageList();
+    });
+
+    function notificationDetail(id) {
+        Agrin2.View.LoadModal("/Admin/Notification/Detail/" + id, '@Html.Raw(BaseResource.NotificationDetail)', "notificationDetailModal");
+    }
+
+    function getAllNotification() {
+        getUnreadNotificationCount();
+        getAllNotificationCount();
+        var url = `/Admin/Notification/GetAllNotification`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#getAllNotification").html(data);
+        }, "#getAllNotification");
+    }
+
+    function getMessageNotification() {
+        getUnreadMessageNotificationCount();
+        getMessageNotificationCount();
+        var url = `/Admin/Notification/GetMessageNotification`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#getMessageNotification").html(data);
+        }, "#getMessageNotification");
+    }
+
+    function getComplaintNotification() {
+        getUnreadComplaintNotificationCount();
+        getComplaintNotificationCount();
+        var url = `/Admin/Notification/GetComplaintNotification`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#getComplaintNotification").html(data);
+        }, "#getComplaintNotification");
+    }
+
+    function getAllNotificationCount() {
+        var postUrl = `/Admin/Notification/GetNotificationCount`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    $('#viewAllNotificationCount').text(data.notificationCount);
+                    $('#viewMessageNotificationCount').text(data.notificationCount);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack,"Form - Add Item", "body", "json");
+
+        return false;
+    }
+
+    function getMessageNotificationCount() {
+        var postUrl = `/Admin/Notification/GetMessageNotificationCount`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    $('#viewMessageNotificationCount').text(data.notificationCount);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, "Form - Add Item", "body", "json");
+
+        return false;
+    }
+
+    function getComplaintNotificationCount() {
+        var postUrl = `/Admin/Notification/GetComplaintNotificationCount`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    $('#viewComplaintNotificationCount').text(data.notificationCount);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, "Form - Add Item", "body", "json");
+
+        return false;
+
+        Agrin2.Loader.ShowLoader("body");
+        $.ajax({
+            url: '/Admin/Notification/GetComplaintNotificationCount',
+            type: 'POST',
+            dataType: 'json',
+        }).done(function (data) {
+            if (data.success) {
+                $('#viewComplaintNotificationCount').text(data.notificationCount);
+                Agrin2.Loader.HideLoader("body");
+            }
+        });
+    }
+
+    function getUnreadNotificationCount() {
+        var postUrl = `/Admin/Notification/GetUnreadNotificationCount`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    if (data.notificationUnreadCount > 0) {
+                        $("#allNotificationCountringSpan").addClass("pulse-ring");
+                    }
+                    else {
+                        $("#allNotificationCountringSpan").removeClass("pulse-ring");
+                    }
+                    $('#notifcountSection').text(data.notificationUnreadCount);
+                    $('#notifUnreadcountSection').text(data.notificationUnreadCount);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, "Form - Add Item", "body", "json");
+
+        return false;
+    }
+
+    function getUnreadMessageNotificationCount() {
+        var postUrl = `/Admin/Notification/GetUnreadMessageNotificationCount`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    if (data.notificationUnreadCount > 0) {
+                        $("#messageNotificationCountringSpan").addClass("pulse-ring");
+                    }
+                    else {
+                        $("#messageNotificationCountringSpan").removeClass("pulse-ring");
+                    }
+                    $('#messageNotifcountSection').text(data.notificationUnreadCount);
+                    $('#messageUnreadNotifcountSection').text(data.notificationUnreadCount);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, "Form - Add Item", "body", "json");
+
+        return false;
+    }
+
+    function getUnreadComplaintNotificationCount() {
+        var postUrl = `/Admin/Notification/GetUnreadComplaintNotificationCount`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    if (data.notificationUnreadCount > 0) {
+                        $("#complaintNotificationCountringSpan").addClass("pulse-ring");
+                    }
+                    else {
+                        $("#complaintNotificationCountringSpan").removeClass("pulse-ring");
+                    }
+                    $('#complaintNotifcountSection').text(data.notificationUnreadCount);
+                    $('#complaintUnreadNotifcountSection').text(data.notificationUnreadCount);
+                    Agrin2.Loader.HideLoader("body");
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, "Form - Add Item", "body", "json");
+
+        return false;
+    }
+
+    function goToNotificationList() {
+        window.location = "/Admin/Notification/Index";
+    }
+
+    function getUserLoinInformation() {
+        var url = '@Url.Action("GetUserInformation", "Management", new { Area = "Admin" })';
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#userLoginInformation").html(data);
+        }, "#userLoginInformation");
+    }
+
+    function getSiteLogo() {
+        var url = `/Home/GetSiteLogo`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $('#siteLogoSection').html(data);
+        }, "#siteLogoSection");
+    }
+
+    function fixGrid() {
+        var printSection = document.getElementsByClassName("d-flex flex-wrap py-2 mr-3");
+        if (printSection.length > 0) {
+            for (var i = 0; i < printSection.length; i++) {
+                printSection[i].classList.remove("flex-wrap");
+            }
+        }
+
+        var warpSection = document.getElementsByClassName("d-flex justify-content-between align-items-center flex-wrap pt-4 pb-3");
+
+        if (warpSection.length > 0) {
+            for (var i = 0; i < warpSection.length; i++) {
+                warpSection[i].classList.add("px-8");
+            }
+        }
+    }
+
+    function loadSerachList() {
+        var postUrl = `/Admin/Management/GetSearchList`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    autocomplete(document.getElementById("basicAutoComplete"), data.result);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, {}, "Form - Add Item", "none", "json");
+
+        return false;
+    }
+
+    function autocomplete(inp, arr) {
+        var currentFocus;
+        inp.addEventListener("input", function (e) {
+            var a, b, i, val = this.value;
+            closeAllLists();
+            if (!val) { return false; }
+            currentFocus = -1;
+            a = document.createElement("div");
+            a.setAttribute("id", this.id + "autocomplete-list");
+            a.setAttribute("class", "autocomplete-items");
+            this.parentNode.appendChild(a);
+            for (i = 0; i < arr.length; i++) {
+                if (arr[i].englishTitle.substr(0, val.length).toUpperCase() == val.toUpperCase()) {
+                    noRes = false;
+                    b = document.createElement("div");
+                    b.innerHTML = "<strong>" + arr[i].englishTitle.substr(0, val.length) + "</strong>";
+                    b.innerHTML += arr[i].englishTitle.substr(val.length);
+                    b.id = i;
+                    b.innerHTML += "<input type='hidden' value='" + arr[i].englishTitle + "' id='" + i + "'>";
+
+                    b.addEventListener("click", function (e) {
+                        inp.value = this.getElementsByTagName("input")[0].value;
+
+                        var url = arr[this.getElementsByTagName("input")[0].id].url;
+                        var modalSize = arr[this.getElementsByTagName("input")[0].id].modalSize;
+                        var modalId = arr[this.getElementsByTagName("input")[0].id].modalId;
+                        var modalTitle = arr[this.getElementsByTagName("input")[0].id].modalTitle;
+
+                        if (modalId == "updateProductModal") {
+                            location.href = url;
+                        }
+                        else {
+                            Agrin2.View.LoadModal(url, modalTitle, modalId, modalSize);
+                        }
+
+                        closeAllLists();
+                    });
+
+                    a.appendChild(b);
+                }
+            }
+        });
+
+        inp.addEventListener("keydown", function (e) {
+            var x = document.getElementById(this.id + "autocomplete-list");
+            if (x) x = x.getElementsByTagName("div");
+
+            if (e.keyCode == 40) {
+                currentFocus++;
+                addActive(x);
+            } else if (e.keyCode == 38) {
+                currentFocus--;
+                addActive(x);
+            } else if (e.keyCode == 13) {
+                e.preventDefault();
+                if (currentFocus > -1) {
+                    if (x) x[currentFocus].click();
+                }
+            }
+        });
+
+        function addActive(x) {
+            if (!x) return false;
+            removeActive(x);
+            if (currentFocus >= x.length) currentFocus = 0;
+            if (currentFocus < 0) currentFocus = (x.length - 1);
+            x[currentFocus].classList.add("autocomplete-active");
+            x[currentFocus].onclick = function () {
+                var url = arr[x[currentFocus].id].url;
+                var modalSize = arr[x[currentFocus].id].modalSize;
+                var modalId = arr[x[currentFocus].id].modalId;
+                var modalTitle = arr[x[currentFocus].id].modalTitle;
+
+                if (modalId == "updateProductModal") {
+                    location.href = url;
+                }
+                else {
+                    Agrin2.View.LoadModal(url, modalTitle, modalId, modalSize);
+                }
+            };
+        }
+
+        function removeActive(x) {
+            for (var i = 0; i < x.length; i++) {
+                x[i].classList.remove("autocomplete-active");
+            }
+        }
+
+        function closeAllLists(elmnt) {
+            var x = document.getElementsByClassName("autocomplete-items");
+            for (var i = 0; i < x.length; i++) {
+                if (elmnt != x[i] && elmnt != inp) {
+                    x[i].parentNode.removeChild(x[i]);
+                }
+            }
+        }
+
+        document.addEventListener("click", function (e) {
+            closeAllLists(e.target);
+        });
+    }
+
+    function loadWalletSummary() {
+        var url = `/Admin/Management/WalletSummary`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#customerWalletSummSections").html(data);
+        }, "#customerWalletSummSections");
+    }
+
+    function loadLanguageList() {
+        var url = `/Admin/Management/LanguageList`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#languageListSection").html(data);
+        }, "#languageListSection");
+    }
+</script>

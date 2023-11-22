@@ -1,0 +1,61 @@
+﻿@model UserViewModel
+
+@{
+    Layout = null;
+}
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id)
+    @Html.HiddenFor(model => model.Email)
+    @Html.HiddenFor(model => model.Mobile)
+    @Html.HiddenFor(model => model.MobileCode)
+    @Html.HiddenFor(model => model.UserName)
+    @Html.HiddenFor(model => model.UserType)
+    @Html.HiddenFor(model => model.Password)
+    @Html.HiddenFor(model => model.ConfirmPassword)
+    @Html.HiddenFor(model => model.Code)
+
+    <div class="row">
+        <label class="col-xl-3"></label>
+        <div class="col-lg-9 col-xl-6">
+            <h5 class="font-weight-bold mb-6">@DGS.Resource.Resource.Admin.BaseResource.YourInfo</h5>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-xl-3 col-lg-3">@Html.LabelFor(model => model.EnglishName)</label>
+        <div class="col-lg-9 col-xl-6">
+            @Html.TextBoxFor(model => model.EnglishName, new { @class = "form-control", @dir = "ltr", @placeholder = UserResource.EnglishName })
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-xl-3 col-lg-3">@Html.LabelFor(model => model.KurdishName)</label>
+        <div class="col-lg-9 col-xl-6">
+            @Html.TextBoxFor(model => model.KurdishName, new { @class = "form-control", @dir = "ltr", @placeholder = UserResource.KurdishName })
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-xl-3 col-lg-3">@Html.LabelFor(model => model.ArabicName)</label>
+        <div class="col-lg-9 col-xl-6">
+            @Html.TextBoxFor(model => model.ArabicName, new { @class = "form-control", @dir = "ltr", @placeholder = UserResource.ArabicName })
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-xl-3 col-lg-3">@Html.LabelFor(model => model.FamilyName)</label>
+        <div class="col-lg-9 col-xl-6">
+            @Html.TextBoxFor(model => model.FamilyName, new { @class = "form-control", @dir = "ltr", @placeholder = UserResource.FamilyName })
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-xl-3 col-lg-3">@Html.LabelFor(model => model.Tell)</label>
+        <div class="col-lg-9 col-xl-6">
+            @Html.TextBoxFor(model => model.Tell, new { @class = "form-control", @dir = "ltr", @placeholder = UserResource.Tell })
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" data-submit="ajax" data-callback="afterEditUser" id="btnSubmit" class="btn btn-success mr-2 font-weight-bold">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="2em" height="1.75em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 640 600"><path d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0S96 57.3 96 128s57.3 128 128 128zm89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h274.9c-2.4-6.8-3.4-14-2.6-21.3l6.8-60.9l1.2-11.1l7.9-7.9l77.3-77.3c-24.5-27.7-60-45.5-99.9-45.5zm45.3 145.3l-6.8 61c-1.1 10.2 7.5 18.8 17.6 17.6l60.9-6.8l137.9-137.9l-71.7-71.7l-137.9 137.8zM633 268.9L595.1 231c-9.3-9.3-24.5-9.3-33.8 0l-37.8 37.8l-4.1 4.1l71.8 71.7l41.8-41.8c9.3-9.4 9.3-24.5 0-33.9z" fill="#FFF" /><rect x="0" y="0" width="640" height="512" fill="rgba(0, 0, 0, 0)" /></svg>
+            @DGS.Resource.Resource.Admin.BaseResource.SaveChanges
+        </button>
+    </div>
+}

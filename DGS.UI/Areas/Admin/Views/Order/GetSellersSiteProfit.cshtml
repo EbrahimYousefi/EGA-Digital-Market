@@ -1,0 +1,29 @@
+﻿
+@{
+
+    Layout = null;
+}
+
+@using Agrin2.Helper.UIHelper
+
+@{ var orderGridUrl = Url.Action("GetSellersSiteProfitList", "Order");}
+@(Html.Agrin2().Grid<SellerSiteProfitViewModelList>("sellersSiteProfitGrid", url: orderGridUrl, gridTitle: "", initiateGrid: false,showAddButton:false,showEdit:false,showDelete:false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        Agrin2.View.Search("#sellersSiteProfitGrid", "initiateSellerSiteProfitGrid");
+        initiateSellerSiteProfitGrid();
+    });
+
+    function initiateSellerSiteProfitGrid(data) {
+        if (data) {
+            sellersSiteProfitGrid.filterParameters = data;
+        }
+        else {
+            sellersSiteProfitGrid.filterParameters = "";
+        }
+        sellersSiteProfitGrid.isGetAndInitiateTogether = true;
+        sellersSiteProfitGrid.PageNumber = 1;
+        sellersSiteProfitGrid.InitialAndGetCountTogether();
+    }
+</script>

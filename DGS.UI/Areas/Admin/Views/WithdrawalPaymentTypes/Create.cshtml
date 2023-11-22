@@ -1,0 +1,33 @@
+﻿@model WithdrawalPaymentTypesViewModel
+@{
+    Layout = null;
+}
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id)
+
+    <div class="form-group row">
+        <div class="col-md-12">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Title)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.Title, new { @class = "form-control", @dir = "ltr", @placeholder = OrderResource.Title })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Description)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextAreaFor(model => model.Description, new { @class = "form-control", @dir = "ltr", @placeholder = OrderResource.Description })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+        <button type="submit" data-submit="ajax" data-callback="afterSaveWithdrawalPaymentType" id="btnSubmit" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+    </div>
+}

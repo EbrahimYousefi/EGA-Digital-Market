@@ -1,0 +1,115 @@
+﻿@model AddUserAddressViewModel
+
+@{
+    Layout = null;
+}
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id)
+    @Html.HiddenFor(model => model.Email)
+    @Html.HiddenFor(model => model.CurrentMobile)
+    @Html.HiddenFor(model => model.UserAddress.Id)
+
+    <label for="Email" class="form-field">
+        @CartPageResource.CheckoutTo <span style="font-weight:bold"> @Model.Email </span>
+    </label>
+    <div class="dropdown-container form-field" style="margin-bottom:10px;">
+        <div class="pb-1">@DGS.Resource.Resource.BaseResource.ChooseYourCountry </div>
+        @Html.DropDownListFor(model => model.CountryId, Model.CountryList, htmlAttributes: new { @style = "width: 100%; background-color: #fff;border: 1px solid #e4e4e4;", @id = "kt_select2_1" })
+    </div>
+    <div class="row">
+        <div class="col-md-3">
+            <label for="MobileCode" class="form-field">
+                @RegisterPageResource.MobileCode
+                @Html.TextBoxFor(model => model.MobileCode, new { @class = "", @dir = "ltr", @disabled = "disabled", @placeholder = "+00", @id = "mobileCodeValue" })
+            </label>
+        </div>
+        <div class="col-md-9">
+            <label for="Mobile" class="form-field">
+                @RegisterPageResource.Mobile
+                @Html.TextBoxFor(model => model.Mobile, new { @class = "", @dir = "ltr", @placeholder = @RegisterPageResource.Mobile })
+                <i class="icon-exclamation-circle"></i>
+            </label>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <label for="UserAddress.State" class="form-field">
+                @RegisterPageResource.State
+                @Html.TextBoxFor(model => model.UserAddress.State, new { @class = "", @dir = "ltr", @placeholder = @RegisterPageResource.State })
+                <i class="icon-exclamation-circle"></i>
+            </label>
+        </div>
+        <div class="col-md-6">
+            <label for="UserAddress.City" class="form-field">
+                @RegisterPageResource.City
+                @Html.TextBoxFor(model => model.UserAddress.City, new { @class = "", @dir = "ltr", @placeholder = @RegisterPageResource.City })
+                <i class="icon-exclamation-circle"></i>
+            </label>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <label for="UserAddress.Street" class="form-field">
+                @RegisterPageResource.Street
+                @Html.TextBoxFor(model => model.UserAddress.Street, new { @class = "", @dir = "ltr", @placeholder = @RegisterPageResource.Street })
+                <i class="icon-exclamation-circle"></i>
+            </label>
+        </div>
+        <div class="col-md-4">
+            <label for="UserAddress.ZipCode" class="form-field">
+                @RegisterPageResource.ZipCode
+                @Html.TextBoxFor(model => model.UserAddress.ZipCode, new { @class = "", @dir = "ltr", @placeholder = @RegisterPageResource.ZipCode })
+                <i class="icon-exclamation-circle"></i>
+            </label>
+        </div>
+        <div class="col-md-4">
+            <label for="UserAddress.HouseNumber" class="form-field">
+                @RegisterPageResource.HouseNumber
+                @Html.TextBoxFor(model => model.UserAddress.HouseNumber, new { @class = "", @dir = "ltr", @placeholder = @RegisterPageResource.HouseNumber })
+                <i class="icon-exclamation-circle"></i>
+            </label>
+        </div>
+    </div>
+    <button type="submit" data-submit="ajax" data-callback="afterAddUserAddress" id="btnSearch" class="btn btn-primary sign-in-button">@CartPageResource.ProceedToCheckout</button>
+}
+
+<script>
+    $(document).ready(function () {
+        $('#kt_select2_1').on('change', mobileCodeConfiguration);
+        mobileCodeConfiguration();
+    });
+
+    function mobileCodeConfiguration() {
+        var value = this.value;
+        if (!value) value = $('#kt_select2_1').val();
+        if (value && value != '') {
+            var postUrl = `/Account/GetMobileCode`;
+            var callBack =
+                function (data) {
+                    if (data.success) {
+                        $("#mobileCodeValue").val("+" + data.code);
+                    }
+                }
+
+            Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { 'id': value }, "Form - Add Item", "body", "json");
+
+            return false;
+        }
+    }
+
+    function afterAddUserAddress(data) {
+        if (data.success) {
+            var button = document.getElementById("btnSearch");
+            button.disabled = true;
+            button.style.cursor = "not-allowed";
+
+            Agrin2.View.CloseModal("cartAddUserAddressModal");
+            location.href = '/checkout';
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+</script>

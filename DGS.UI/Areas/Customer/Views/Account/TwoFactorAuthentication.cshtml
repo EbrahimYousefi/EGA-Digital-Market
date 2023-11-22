@@ -1,0 +1,116 @@
+﻿@model TwoFactorAuthenticationViewModel
+
+@{
+    Layout = null;
+}
+
+@if (Model.TwoFactorEnabled)
+{
+    <div class="form-group row my-2">
+        <div class="col-md-12">
+            <label class="col-form-label font-weight-bolder text-left col-lg-12 col-sm-12">@DGS.Resource.Resource.Admin.BaseResource.TwoFactorAuthenticationIsOn</label>
+        </div>
+    </div>
+    <div class="form-group row my-2">
+        <div class="col-md-12">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@DGS.Resource.Resource.BaseResource.TwoFactorEnabledEmailMessage @Model.Email.ToLower()</label>
+        </div>
+    </div>
+    <div class="form-group row my-2 mt-10">
+        <div class="col-md-12">
+            <div class="col-md-12">
+                <button onclick="disableTwoFactorAuthentication(this)" style="color:white" type="button" class="btn btn-bg-danger font-weight-bold">@DGS.Resource.Resource.Admin.BaseResource.TurnOff</button>
+            </div>
+        </div>
+    </div>
+}
+
+else
+{
+    <div class="form-group row my-2">
+        <div class="col-md-12">
+            <label class="col-form-label font-weight-bolder text-left col-lg-12 col-sm-12">@DGS.Resource.Resource.Admin.BaseResource.TwoFactorAuthenticationOff</label>
+        </div>
+    </div>
+    <div class="form-group row my-2">
+        <div class="col-md-12">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@DGS.Resource.Resource.BaseResource.TwoFactorEnabledEmailMessage @Model.Email.ToLower()</label>
+        </div>
+    </div>
+    <div class="form-group row my-2 mt-10">
+        <div class="col-md-12">
+            <div class="col-md-12">
+                <button onclick="enableTwoFactorAuthentication(this)" style="color:white" type="button" class="btn btn-bg-success font-weight-bold">@DGS.Resource.Resource.Admin.BaseResource.TurnOn</button>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="modal-footer">
+    <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+</div>
+
+<script>
+    function disableTwoFactorAuthentication(e) {
+        e.disabled = true;
+        e.style.cursor = "not-allowed";
+        var id = '@(Model.Id)';
+
+        var postUrl = "/Customer/Account/DisableTwoFactorAuthentication";
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    Agrin2.View.CloseModal("twoFactorAuthenticationModal");
+                    Agrin2.View.LoadModal("/Customer/Account/TwoFactorAuthentication", '@Html.Raw(DGS.Resource.Resource.BaseResource.TwoFactorAuthentication)', "twoFactorAuthenticationModal");
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { id },
+            "Form - Edit Item", "body", "json",
+            '@DGS.Resource.Resource.Admin.BaseResource.TurnOffTwoFactorConfirmMessage',
+            "#d33", '@DGS.Resource.Resource.Admin.BaseResource.Yes', "warning");
+
+        return false;
+    }
+
+    function enableTwoFactorAuthentication(e) {
+        e.disabled = true;
+        e.style.cursor = "not-allowed";
+        var id = '@(Model.Id)';
+
+        var postUrl = "/Customer/Account/EnableTwoFactorAuthentication";
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    Agrin2.View.CloseModal("twoFactorAuthenticationModal");
+                    Agrin2.View.LoadModal("/Customer/Account/VerifyTwoFactorAuthentication", '@Html.Raw(DGS.Resource.Resource.BaseResource.TwoFactorAuthentication)', "verifytwoFactorAuthenticationModal");
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { id },
+            "Form - Edit Item", "body", "json",
+            '@DGS.Resource.Resource.Admin.BaseResource.TurnOnTwoFactorConfirmMessage',
+            "#3699FF", '@DGS.Resource.Resource.Admin.BaseResource.Yes', "info");
+
+        return false;
+    }
+
+    function afterTwoFactorEmailVerification(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("verifytwoFactorAuthenticationModal");
+            Agrin2.View.LoadModal("/Customer/Account/TwoFactorAuthentication", '@Html.Raw(DGS.Resource.Resource.BaseResource.TwoFactorAuthentication)', "twoFactorAuthenticationModal");
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+</script>

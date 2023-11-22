@@ -1,0 +1,115 @@
+﻿@model CustomerCommentViewModel
+
+@{
+    Layout = null;
+}
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id, new { @name = "Id" })
+    @Html.HiddenFor(model => model.UserId, new { @name = "UserId" })
+    @Html.HiddenFor(model => model.ProductUserId, new { @name = "ProductUserId" })
+    @Html.HiddenFor(model => model.OrderItemId, new { @name = "OrderItemId" })
+
+    <div class="form-group row">
+        <label class="col-form-label text-left col-lg-3 col-sm-12">@Html.LabelFor(model => model.SellerEmail)</label>
+        <div class="col-lg-7 col-sm-12">
+            <div class="typeahead">
+                @Html.TextBoxFor(model => model.SellerEmail, new { @class = "form-control", @dir = "ltr", @readonly = "readonly" })
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-form-label text-left col-lg-3 col-sm-12">@Html.LabelFor(model => model.EnglishTitle)</label>
+        <div class="col-lg-7 col-sm-12">
+            <div class="typeahead">
+                @Html.TextBoxFor(model => model.EnglishTitle, new { @class = "form-control", @dir = "ltr", @readonly = "readonly" })
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-form-label text-left col-lg-3 col-sm-12">@Html.LabelFor(model => model.CommentTypes)</label>
+        <div class="col-lg-7 col-sm-12">
+            <div class="typeahead">
+                @if (Model.CommentTypes == DGS.Core.DomainModels.Review.CommentType.Like)
+                {
+                    <b style="font-size:13px;" class="badge badge-success">@Model.CommentTypes</b>
+                    <i style="color:green" class="fa fa-thumbs-up" aria-hidden="true"></i>
+                }
+                else
+                {
+                    <b style="font-size:13px;" class="badge badge-danger">@Model.CommentTypes</b>
+                    <i style="color:red" class="fa fa-thumbs-down" aria-hidden="true"></i>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-form-label text-left col-lg-3 col-sm-12">@Html.LabelFor(model => model.Date)</label>
+        <div class="col-lg-7 col-sm-12">
+            <div class="typeahead">
+                <b style="font-size:13px;" class="badge badge-secondary">@Model.Date</b>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-3 col-form-label">@CommentResource.YourRating: </label>
+        <div class="col-9 col-form-label">
+            <div class="radio-inline">
+                <label class="radio radio-success">
+                    <input asp-for="CommentTypes" value="@DGS.Core.DomainModels.Review.CommentType.Like" type="radio" name="radios12">
+                    <span></span>@CommentResource.POSITIVE
+                </label>
+                <label class="radio radio-danger">
+                    <input asp-for="CommentTypes" value="@DGS.Core.DomainModels.Review.CommentType.Dislike" type="radio" name="radios12">
+                    <span></span>@CommentResource.POSITIVE
+                </label>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-form-label text-left col-lg-3 col-sm-12">@Html.LabelFor(model => model.Description)</label>
+        <div class="col-lg-7 col-sm-12">
+            <div class="typeahead">
+                @Html.TextAreaFor(model => model.Description, new { @class = "form-control", @dir = "ltr", @name = "Description" })
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+        <button type="button" onclick="editComment()" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+    </div>
+}
+
+<script>
+    function editComment() {
+        var commentTypeValue = $("input[name='radios12']:checked").val();
+        var model = {
+            Id: $("#updateCommentModal").find("[name='Id']").val(),
+            UserId: $("#updateCommentModal").find("[name='UserId']").val(),
+            ProductUserId: $("#updateCommentModal").find("[name='ProductUserId']").val(),
+            Description: $("#updateCommentModal").find("[name='Description']").val(),
+            CommentTypes: commentTypeValue,
+            OrderItemId: $("#updateCommentModal").find("[name='OrderItemId']").val()
+        }
+        var postUrl = "/Customer/Comment/Edit";
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    Agrin2.View.CloseModal("updateCommentModal");
+                    commentGrid.InitialAndGetCountTogether();
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { model },
+            "Form - Add Item", "body", "json",
+            '@(CommentResource.EditCommentConfirmMessage)',
+            "#3699FF", '@(CommentResource.EditCommentYesButtonConfirm)', "info");
+
+        return false;
+    }
+</script>

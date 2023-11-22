@@ -1,0 +1,91 @@
+﻿@model IEnumerable<UserLoginActivityViewModel>
+
+@{
+    Layout = null;
+}
+
+<style>
+    .blink {
+        -webkit-animation: blinker 1.5s infinite;
+        animation: blinker 1.5s infinite;
+    }
+
+        .blink:hover {
+            -webkit-animation: none;
+            animation: none;
+        }
+
+    @@keyframes blinker {
+        50% {
+            opacity: 0;
+        }
+    }
+</style>
+
+@if (Model.Any())
+{
+    int i = 0;
+    foreach (var item in Model)
+    {
+        i++;
+        <div class="form-group row my-2">
+            <label class="col-4 col-form-label">@DGS.Resource.Resource.Admin.BaseResource.Activity #@i:</label>
+            <div class="col-8">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="row">
+                            <label class="col-4 col-form-label">@DGS.Resource.Resource.Admin.BaseResource.EnterDate:</label>
+                            <div class="col-8">
+                                <span class="form-control-plaintext font-weight-bolder text-success">@_entityHelper.ConvertUtcToLocalDateTime(item.EnterDate)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="row">
+                            <label class="col-4 col-form-label">@DGS.Resource.Resource.Admin.BaseResource.ExitDate:</label>
+                            <div class="col-8">
+                                @if (item.ExitDate != null)
+                                {
+                                    item.RealExitDate = (DateTime)item.ExitDate;
+                                    <span class="form-control-plaintext font-weight-bolder text-danger">@_entityHelper.ConvertUtcToLocalDateTime(item.RealExitDate)</span>
+                                }
+                                else if (item.ExitDate == null && (DateTime.UtcNow - item.EnterDate).TotalDays < 10)
+                                {
+                                    <span class="form-control-plaintext font-weight-bolder text-success">@DGS.Resource.Resource.Admin.BaseResource.IsLoggedIn</span>
+                                }
+                                else
+                                {
+                                    <span class="form-control-plaintext font-weight-bolder text-danger">@_entityHelper.ConvertUtcToLocalDateTime(item.EnterDate.AddDays(10))</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="row">
+                            <label class="col-4 col-form-label">@DGS.Resource.Resource.Admin.BaseResource.Ip:</label>
+                            <div class="col-8">
+                                <span class="form-control-plaintext font-weight-bolder">
+                                    @item.Ip
+
+                                    <span class="blink ml-5" onclick="showIPGeolocation('@(item.Ip)')"><i style="color: #1BC5BD; font-size: 18px; cursor: pointer" class="fa fa-location-arrow"></i></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <hr />
+    }
+}
+
+else
+{
+    <h4 style="text-align:center" class="text-muted font-weight-bolder">@DGS.Resource.Resource.Admin.BaseResource.NoLoginActivity</h4>
+}
+
+<script>
+    function showIPGeolocation(ip) {
+        Agrin2.View.LoadModal("/Admin/Management/IPGeolocation?ip=" + ip, '@Html.Raw(DGS.Resource.Resource.Admin.BaseResource.GeographicalRegion)', "ipGeolocationModal");
+    }
+</script>

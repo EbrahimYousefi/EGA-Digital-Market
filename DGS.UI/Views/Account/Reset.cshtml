@@ -1,0 +1,27 @@
+﻿@model string
+
+@{
+    ViewData["Title"] = "EGADM | Reset Password";
+}
+
+<section class="seller-store-info">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center" style=" margin: 100px 0 100px 0;">
+                <div class="prod-offer-page">
+                    <h2 class="section__title">
+                        @DGS.Resource.Resource.BaseResource.EGADMResetPassword
+                    </h2>
+                    <button style="margin-top:30px;" onclick="loadResetPasswordModal('@(Model)')" class="btn btn-primary sign-in-button">@RegisterPageResource.ResetPasswordButton</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    $(document).ready(function () {
+        loadResetPasswordModal('@(Model)');
+        window.history.pushState(null, "", "/reset");
+    });
+</script>

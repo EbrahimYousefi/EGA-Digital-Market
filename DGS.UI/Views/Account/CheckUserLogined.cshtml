@@ -1,0 +1,234 @@
+﻿@model CheckUserLoginedViewModel
+@using DGS.Core.DomainModels.Setting
+
+@{
+    Layout = null;
+}
+
+<ul class="login-cart-container d-none d-lg-flex navbar-nav">
+    <li class="pr-0 nav-item">
+        <div class="nav-top-links pr-1">
+            <div class="d-flex w-100 ">
+                <div id="account-link" class="justify-content-end navbar-nav nav-item w-100 dropdown">
+                    @if (Model.IsLogin)
+                    {
+                        <a aria-haspopup="true" href="#" class="nav-account-dropdown nav-link" aria-expanded="false">
+                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="mr-1 fa-w-16 fa-fw" viewBox="0 0 24 24" version="1.1"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <polygon points="0 0 24 0 24 24 0 24" /> <path d="M12,11 C9.790861,11 8,9.209139 8,7 C8,4.790861 9.790861,3 12,3 C14.209139,3 16,4.790861 16,7 C16,9.209139 14.209139,11 12,11 Z" fill-rule="nonzero" opacity="0.3" /> <path d="M3.00065168,20.1992055 C3.38825852,15.4265159 7.26191235,13 11.9833413,13 C16.7712164,13 20.7048837,15.2931929 20.9979143,20.2 C21.0095879,20.3954741 20.9979143,21 20.2466999,21 C16.541124,21 11.0347247,21 3.72750223,21 C3.47671215,21 2.97953825,20.45918 3.00065168,20.1992055 Z" fill-rule="nonzero" /></g></svg>
+                            @DGS.Resource.Resource.BaseResource.MyAccount
+                        </a>
+                    }
+                    else
+                    {
+                        <a aria-haspopup="true" href="#" class="nav-account-dropdown nav-link" aria-expanded="false">
+                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="mr-1 fa-w-16 fa-fw" version="1.1" focusable="true" width="1.75em" height="1.75em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 36 36"><path fill-rule="nonzero" opacity="1" class="clr-i-outline--badged clr-i-outline-path-1--badged" d="M11.1 18c0 3.9 3.1 7 7 7s7-3.1 7-7s-3.1-7-7-7s-7 3.1-7 7zm12 0c0 2.8-2.2 5-5 5s-5-2.2-5-5s2.2-5 5-5s5 2.2 5 5z" fill="currentColor" /><path class="clr-i-outline--badged clr-i-outline-path-2--badged" d="M32.8 14.7l-2.8-.9l-.1-.3c-.8 0-1.6-.2-2.4-.4c.3.6.6 1.3.8 1.9l.1.5l3.6 1.1v2.8l-3.6 1.1l-.1.5l-.9 2.1l-.3.5l1.8 3.3l-2 2l-3.3-1.8l-.5.3c-.7.4-1.4.7-2.1.9l-.5.1l-1.1 3.6h-2.8l-1.1-3.6l-.5-.1l-2.1-.9l-.5-.3l-3.3 1.8l-2-2l1.8-3.3l-.3-.5c-.4-.7-.7-1.4-.9-2.1l-.1-.5L4 19.4v-2.8l3.4-1l.2-.5c.2-.8.5-1.5.9-2.2l.3-.5l-1.7-3.3l2-2l3.2 1.8l.5-.3c.7-.4 1.4-.7 2.2-.9l.5-.2L16.6 4h2.8l1.1 3.5l.5.2c.7.2 1.3.5 1.9.8c-.3-.8-.4-1.6-.4-2.5l-.4-.2l-.9-2.8c-.2-.5-.8-1-1.5-1h-3.4c-.7 0-1.3.5-1.4 1.2L14 6c-.6.1-1.1.3-1.6.6L9.8 5.2c-.6-.3-1.4-.2-1.9.3L5.5 7.9c-.5.5-.6 1.3-.3 1.9l1.3 2.5c-.2.5-.4 1.1-.6 1.6l-2.8.9c-.6.2-1.1.8-1.1 1.5v3.4c0 .7.5 1.3 1.2 1.5l2.8.9l.6 1.5l-1.4 2.6c-.3.6-.2 1.4.3 1.9l2.4 2.4c.5.5 1.3.6 1.9.3l2.6-1.4l1.5.6l.9 2.9c.2.6.8 1.1 1.5 1.1h3.4c.7 0 1.3-.5 1.5-1.1l.9-2.9l1.5-.6l2.6 1.4c.6.3 1.4.2 1.9-.3l2.4-2.4c.5-.5.6-1.3.3-1.9l-1.4-2.6l.6-1.5l2.9-.9c.6-.2 1.1-.8 1.1-1.5v-3.4c0-.7-.5-1.4-1.2-1.6z" fill="currentColor" /><circle class="clr-i-outline--badged clr-i-outline-path-3--badged clr-i-badge" cx="30" cy="6" r="5" fill="#626262" /><rect x="0" y="0" width="36" height="36" fill="rgba(0, 0, 0, 0)" /></svg>
+                            @DGS.Resource.Resource.BaseResource.Setting
+                        </a>
+                    }
+                    <div class="dropdown-menu">
+                        @if (Model.IsLogin)
+                        {
+                            <div tabindex="-1" class="text-muted dropdown-header">
+                                <div class="mb-0">
+                                    @DGS.Resource.Resource.BaseResource.LoggedInAs
+                                    <div class="pt-2 pb-2" style="font-weight:bold;">@Model.Email</div>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div tabindex="-1" class="text-muted dropdown-header">
+                                <div class="mb-0" style="font-weight:bold">
+                                    @DGS.Resource.Resource.BaseResource.NotLoggedIn
+                                </div>
+                            </div>
+                        }
+                        <div tabindex="-1" class="dropdown-divider"></div>
+
+                        <div class="d-flex">
+                            <div class="account-drop-left">
+                                <div class="logged-items">
+                                    @if (Model.IsLogin)
+                                    {
+                                        <a tabindex="0" role="menuitem" class="acccount-dropdown-item dropdown-item" href="/Account/Dashboard">
+                                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.5em" height="1.5em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 36 36"><path class="clr-i-outline--badged clr-i-outline-path-1--badged" d="M15.85 18.69a3 3 0 1 0 4.83.85l5.92-5.81l-1.41-1.41l-5.91 5.81a3 3 0 0 0-3.43.56z" fill="#1e90ff" /><path class="clr-i-outline--badged clr-i-outline-path-2--badged" d="M32.58 13a7.45 7.45 0 0 1-2.06.44a14.4 14.4 0 0 1 1.93 6.43h-3.53v2h3.53a14.43 14.43 0 0 1-3.11 7.84H6.66a14.43 14.43 0 0 1-3.11-7.84H7v-2H3.55A14.41 14.41 0 0 1 7 11.29l2.45 2.45l1.41-1.41l-2.43-2.46A14.41 14.41 0 0 1 17 6.29v3.5h2V6.3a14.41 14.41 0 0 1 3.58.7a7.52 7.52 0 0 1-.08-1a7.52 7.52 0 0 1 .09-1.09A16.49 16.49 0 0 0 5.4 31.4l.3.35h24.6l.3-.35a16.45 16.45 0 0 0 2-18.36z" fill="#1e90ff" /><circle class="clr-i-outline--badged clr-i-outline-path-3--badged clr-i-badge" cx="30" cy="6" r="5" fill="#1e90ff" /><rect x="0" y="0" width="36" height="36" fill="rgba(0, 0, 0, 0)" /></svg>
+                                            @DGS.Resource.Resource.BaseResource.Dashboard
+                                        </a>
+                                        <a tabindex="0" role="menuitem" class="acccount-dropdown-item dropdown-item" href="/Customer/Order/Index">
+                                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.5em" height="1.5em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12h2a8 8 0 1 0 1.385-4.5H8v2H2v-6h2V6a9.98 9.98 0 0 1 8-4zm1 5v4.585l3.243 3.243l-1.415 1.415L11 12.413V7h2z" fill="#1e90ff" /><rect x="0" y="0" width="24" height="24" fill="rgba(0, 0, 0, 0)" /></svg>
+                                            @DGS.Resource.Resource.BaseResource.OrderHistory
+                                        </a>
+                                        <a tabindex="0" role="menuitem" class="acccount-dropdown-item dropdown-item" href="@(Url.Action("Index", "Favorite"))">
+                                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.5em" height="1.5em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3C4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5C22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1l-.1-.1C7.14 14.24 4 11.39 4 8.5C4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5c0 2.89-3.14 5.74-7.9 10.05z" fill="#1e90ff" /><rect x="0" y="0" width="24" height="24" fill="rgba(0, 0, 0, 0)" /></svg>
+                                            @DGS.Resource.Resource.BaseResource.MyWishlist
+                                        </a>
+                                        <a style="cursor:pointer;" tabindex="0" role="menuitem" class="acccount-dropdown-item dropdown-item" href="/Customer/Payment/Index">
+                                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1.5em" height="1.5em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 32 32"><path d="M6 3v26h16v-2H8V5h10v6h6v2h2V9.6l-.3-.3l-6-6l-.3-.3H6zm14 3.4L22.6 9H20V6.4zM10 13v2h12v-2H10zm17 2v2c-1.7.3-3 1.7-3 3.5c0 2 1.5 3.5 3.5 3.5h1c.8 0 1.5.7 1.5 1.5s-.7 1.5-1.5 1.5H25v2h2v2h2v-2c1.7-.3 3-1.7 3-3.5c0-2-1.5-3.5-3.5-3.5h-1c-.8 0-1.5-.7-1.5-1.5s.7-1.5 1.5-1.5H31v-2h-2v-2h-2zm-17 3v2h7v-2h-7zm9 0v2h3v-2h-3zm-9 4v2h7v-2h-7zm9 0v2h3v-2h-3z" fill="dodgerblue" /></svg>
+                                            @DGS.Resource.Resource.BaseResource.Invoices
+                                        </a>
+                                        <a style="cursor:pointer;" tabindex="0" role="menuitem" class="acccount-dropdown-item dropdown-item" href="/Customer/Coupon/Index">
+                                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1.8em" height="1.3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1025 1024"><g transform="translate(0 1024) scale(1 -1)"><path d="M896.428 896l11 8q-11 10-11 24q0 13 9.5 22.5t22.5 9.5h53l17 13q-39 51-102 51h-768q-53 0-90.5-37.5T.428 896V128q0-53 37.5-90.5t90.5-37.5h768q63 0 102 51l-17 13h-53q-13 0-22.5 9.5t-9.5 22.5q0 14 11 24l-11 8l128 96l-128 96l128 96l-128 96l128 96l-128 96l128 96zm-352 64h64q13 0 22.5-9.5t9.5-22.5t-9.5-22.5t-22.5-9.5h-64q-13 0-22.5 9.5t-9.5 22.5t9.5 22.5t22.5 9.5zm160-192q53 0 90.5-37.5t37.5-90.5t-37.5-90.5t-90.5-37.5t-90.5 37.5t-37.5 90.5t37.5 90.5t90.5 37.5zm-352 192h64q13 0 22.5-9.5t9.5-22.5t-9.5-22.5t-22.5-9.5h-64q-13 0-22.5 9.5t-9.5 22.5t9.5 22.5t22.5 9.5zm-192 0h64q13 0 22.5-9.5t9.5-22.5t-9.5-22.5t-22.5-9.5h-64q-13 0-22.5 9.5t-9.5 22.5t9.5 22.5t22.5 9.5zm-96-128q0 13 9.5 22.5t22.5 9.5t22.5-9.5t9.5-22.5v-64q0-13-9.5-22.5t-22.5-9.5t-22.5 9.5t-9.5 22.5v64zm0-192q0 13 9.5 22.5t22.5 9.5t22.5-9.5t9.5-22.5v-64q0-13-9.5-22.5t-22.5-9.5t-22.5 9.5t-9.5 22.5v64zm0-192q0 13 9.5 22.5t22.5 9.5t22.5-9.5t9.5-22.5v-64q0-13-9.5-22.5t-22.5-9.5t-22.5 9.5t-9.5 22.5v64zm32-288q-13 0-22.5 9.5t-9.5 22.5v64q0 13 9.5 22.5t22.5 9.5t22.5-9.5t9.5-22.5v-64q0-13-9.5-22.5t-22.5-9.5zm128-96h-64q-13 0-22.5 9.5t-9.5 22.5t9.5 22.5t22.5 9.5h64q13 0 22.5-9.5t9.5-22.5t-9.5-22.5t-22.5-9.5zm192 0h-64q-13 0-22.5 9.5t-9.5 22.5t9.5 22.5t22.5 9.5h64q13 0 22.5-9.5t9.5-22.5t-9.5-22.5t-22.5-9.5zm-32 192q-53 0-90.5 37.5t-37.5 90.5t37.5 90.5t90.5 37.5t90.5-37.5t37.5-90.5t-37.5-90.5t-90.5-37.5zm224-192h-64q-13 0-22.5 9.5t-9.5 22.5t9.5 22.5t22.5 9.5h64q13 0 22.5-9.5t9.5-22.5t-9.5-22.5t-22.5-9.5zm81.5 196.5q-10.5-6.5-22.5-3.5t-19 15l-260 449q-6 11-3 24t14 19.5t23 3t18-14.5l261-450q6-11 2.5-23.5t-14-19zM800.428 64h-64q-13 0-22.5 9.5t-9.5 22.5t9.5 22.5t22.5 9.5h64q13 0 22.5-9.5t9.5-22.5t-9.5-22.5t-22.5-9.5zm0 832h-64q-13 0-22.5 9.5t-9.5 22.5t9.5 22.5t22.5 9.5h64q13 0 22.5-9.5t9.5-22.5t-9.5-22.5t-22.5-9.5zm-415.5-448q-26.5 0-45.5-19t-19-45.5t19-45t45.5-18.5t45 18.5t18.5 45t-18.5 45.5t-45 19zm320 128q26.5 0 45 18.5t18.5 45t-18.5 45.5t-45 19t-45.5-19t-19-45.5t19-45t45.5-18.5z" fill="dodgerblue" /></g></svg>
+                                            @DGS.Resource.Resource.BaseResource.Coupons
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <a tabindex="0" role="menuitem" class="acccount-dropdown-item dropdown-item" onclick="loadLoginModal()">
+                                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.5em" height="1.5em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 32 32"><path d="M16 4C10.422 4 5.742 7.832 4.406 13H6.47C7.746 8.945 11.53 6 16 6c5.516 0 10 4.484 10 10s-4.484 10-10 10c-4.469 0-8.254-2.945-9.531-7H4.406c1.336 5.168 6.016 9 11.594 9c6.617 0 12-5.383 12-12S22.617 4 16 4zm-.656 7.281l-1.438 1.438L16.187 15H4v2h12.188l-2.282 2.281l1.438 1.438l4-4L20.03 16l-.687-.719z" fill="#1e90ff" /><rect x="0" y="0" width="32" height="32" fill="rgba(0, 0, 0, 0)" /></svg>
+                                            @DGS.Resource.Resource.BaseResource.SignIn
+                                        </a>
+                                        <a tabindex="0" role="menuitem" class="acccount-dropdown-item dropdown-item" onclick="loadLoginModal(null, false)">
+                                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.5em" height="1.5em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1024 1024"><path d="M678.3 642.4c24.2-13 51.9-20.4 81.4-20.4h.1c3 0 4.4-3.6 2.2-5.6a371.67 371.67 0 0 0-103.7-65.8c-.4-.2-.8-.3-1.2-.5C719.2 505 759.6 431.7 759.6 349c0-137-110.8-248-247.5-248S264.7 212 264.7 349c0 82.7 40.4 156 102.6 201.1c-.4.2-.8.3-1.2.5c-44.7 18.9-84.8 46-119.3 80.6a373.42 373.42 0 0 0-80.4 119.5A373.6 373.6 0 0 0 137 888.8a8 8 0 0 0 8 8.2h59.9c4.3 0 7.9-3.5 8-7.8c2-77.2 32.9-149.5 87.6-204.3C357 628.2 432.2 597 512.2 597c56.7 0 111.1 15.7 158 45.1a8.1 8.1 0 0 0 8.1.3zM512.2 521c-45.8 0-88.9-17.9-121.4-50.4A171.2 171.2 0 0 1 340.5 349c0-45.9 17.9-89.1 50.3-121.6S466.3 177 512.2 177s88.9 17.9 121.4 50.4A171.2 171.2 0 0 1 683.9 349c0 45.9-17.9 89.1-50.3 121.6C601.1 503.1 558 521 512.2 521zM880 759h-84v-84c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v84h-84c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h84v84c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-84h84c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8z" fill="#1e90ff" /><rect x="0" y="0" width="1024" height="1024" fill="rgba(0, 0, 0, 0)" /></svg>
+                                            @DGS.Resource.Resource.BaseResource.Register
+                                        </a>
+                                    }
+                                </div>
+                                <a class="theme-toogle-container btn btn-link">
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.5em" height="1.5em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><g fill="none"><path d="M10 22h4M5 9a7 7 0 0 1 14 0a6.972 6.972 0 0 1-3 5.734l-.542 2.566a2 2 0 0 1-1.977 1.7h-2.962a2 2 0 0 1-1.977-1.7L8 14.745A6.992 6.992 0 0 1 5 9z" stroke="#1e90ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M8 15h8" stroke="#1e90ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></g><rect x="0" y="0" width="24" height="24" fill="rgba(0, 0, 0, 0)" /></svg>
+                                    <div class="text-container" style="text-transform: none;">@DGS.Resource.Resource.BaseResource.LightTheme</div>
+                                    <div class="switch-container">
+                                        <lable class="switch" for="theme-toggle-account-dropdown">
+                                            <input @(Model.IsLightMode ? "checked" : "") id="check_light_mode" type="checkbox" name="theme-toggle" aria-label="theme-toggle" />
+                                            <span class="theme-slider round"></span>
+                                        </lable>
+                                    </div>
+                                </a>
+                            </div>
+                            <div>
+                                <div id="u_settings_wrp">
+                                    <div class="inner">
+                                        <div>
+                                            <ul id="s_menu">
+                                                <li>
+                                                    <label class="cpt-select">
+                                                        <span icon="translate"></span>
+                                                        <select name="language" id="user_language_dropdown" class="language_selector" ga-data="2004" ga-data-playload="Language">
+                                                            @if (Model.CurrentCulture == "en")
+                                                            {
+                                                                <option selected="selected" value="en">@DGS.Resource.Resource.BaseResource.English</option>
+                                                            }
+                                                            @if (Model.CurrentCulture != "en")
+                                                            {
+                                                                <option value="en">@DGS.Resource.Resource.BaseResource.English</option>
+                                                            }
+                                                            @if (Model.CurrentCulture == "ku")
+                                                            {
+                                                                <option selected="selected" value="ku">@DGS.Resource.Resource.BaseResource.Kurdish</option>
+                                                            }
+                                                            @if (Model.CurrentCulture != "ku")
+                                                            {
+                                                                <option value="ku">@DGS.Resource.Resource.BaseResource.Kurdish</option>
+                                                            }
+                                                            @if (Model.CurrentCulture == "ar")
+                                                            {
+                                                                <option selected="selected" value="ar">@DGS.Resource.Resource.BaseResource.Arabic</option>
+                                                            }
+                                                            @if (Model.CurrentCulture != "ar")
+                                                            {
+                                                                <option value="ar">@DGS.Resource.Resource.BaseResource.Arabic</option>
+                                                            }
+                                                            @if (Model.CurrentCulture == "ru")
+                                                            {
+                                                                <option selected="selected" value="ru">@DGS.Resource.Resource.BaseResource.Russian</option>
+                                                            }
+                                                            @if (Model.CurrentCulture != "ru")
+                                                            {
+                                                                <option value="ru">@DGS.Resource.Resource.BaseResource.Russian</option>
+                                                            }
+                                                        </select>
+                                                    </label>
+                                                </li>
+                                                <li>
+                                                    <div class="currencyListSection"></div>
+                                                </li>
+                                                <li>
+                                                    <div class="btc text-center">
+                                                        <a onclick="location.reload(true)" class="btn btn-primary w-100 mt-2">@DGS.Resource.Resource.BaseResource.SaveSettings</a>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div tabindex="-1" class="dropdown-divider"></div>
+                        @if (Model.IsLogin)
+                        {
+                            <a href="/Account/SignOut" tabindex="0" role="menuitem" class="acccount-dropdown-item dropdown-item">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.5em" height="1.5em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 32 32"><path d="M16 4C9.383 4 4 9.383 4 16s5.383 12 12 12c4.05 0 7.64-2.012 9.813-5.094l-1.625-1.156A9.985 9.985 0 0 1 16 26c-5.535 0-10-4.465-10-10S10.465 6 16 6a9.99 9.99 0 0 1 8.188 4.25l1.625-1.156A11.987 11.987 0 0 0 16 4zm7.344 7.281l-1.438 1.438L24.188 15H12v2h12.188l-2.282 2.281l1.438 1.438l4-4L28.03 16l-.687-.719z" fill="#1e90ff" /><rect x="0" y="0" width="32" height="32" fill="rgba(0, 0, 0, 0)" /></svg>
+                                @DGS.Resource.Resource.BaseResource.SignOut
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+        @if (Model.IsLogin)
+        {
+            <div class="cart-items">
+                <a class="nav-wishlist-btn" aria-label="Wishlist" href="@(Url.Action("Index", "Favorite"))">
+                    <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="heart" class="svg-inline--fa fa-heart fa-w-16 fa-fw mr-2" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M462.3 62.6C407.5 15.9 326 24.3 275.7 76.2L256 96.5l-19.7-20.3C186.1 24.3 104.5 15.9 49.7 62.6c-62.8 53.6-66.1 149.8-9.9 207.9l193.5 199.8c12.5 12.9 32.8 12.9 45.3 0l193.5-199.8c56.3-58.1 53-154.3-9.8-207.9z"></path></svg>
+                    @DGS.Resource.Resource.BaseResource.MyWishlist
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="cart-items">
+                <a class="nav-wishlist-btn" aria-label="Wishlist" onclick="loadLoginModal()">
+                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-prefix="fas" focusable="true" width="1.5em" height="1.5em" class="fa-w-16 fa-fw mr-2" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 20 20"><path fill="currentColor" d="M9.76 0C15.417 0 20 4.477 20 10S15.416 20 9.76 20c-3.191 0-6.142-1.437-8.07-3.846a.644.644 0 0 1 .115-.918a.68.68 0 0 1 .94.113c1.678 2.095 4.24 3.343 7.016 3.343c4.915 0 8.9-3.892 8.9-8.692c0-4.8-3.985-8.692-8.9-8.692a8.961 8.961 0 0 0-6.944 3.255a.68.68 0 0 1-.942.101a.644.644 0 0 1-.103-.92C3.703 1.394 6.615 0 9.761 0zm.545 6.862l2.707 2.707c.262.262.267.68.011.936L10.38 13.15a.662.662 0 0 1-.937-.011a.662.662 0 0 1-.01-.937l1.547-1.548l-10.31.001A.662.662 0 0 1 0 10c0-.361.3-.654.67-.654h10.268L9.38 7.787a.662.662 0 0 1-.01-.937a.662.662 0 0 1 .935.011z" /><rect x="0" y="0" width="20" height="20" fill="rgba(0, 0, 0, 0)" /></svg>
+                    @DGS.Resource.Resource.BaseResource.SignIn
+                </a>
+            </div>
+        }
+        <div class="cart-items">
+            <a class="nav-cart-btn d-flex align-items-center" aria-label="Cart" href="@(Url.Action("Index", "Cart"))">
+                <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="shopping-cart" class="svg-inline--fa fa-shopping-cart fa-w-18 fa-fw mr-2" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"> <path fill="currentColor" d="M528.12 301.319l47.273-208C578.806 78.301 567.391 64 551.99 64H159.208l-9.166-44.81C147.758 8.021 137.93 0 126.529 0H24C10.745 0 0 10.745 0 24v16c0 13.255 10.745 24 24 24h69.883l70.248 343.435C147.325 417.1 136 435.222 136 456c0 30.928 25.072 56 56 56s56-25.072 56-56c0-15.674-6.447-29.835-16.824-40h209.647C430.447 426.165 424 440.326 424 456c0 30.928 25.072 56 56 56s56-25.072 56-56c0-22.172-12.888-41.332-31.579-50.405l5.517-24.276c3.413-15.018-8.002-29.319-23.403-29.319H218.117l-6.545-32h293.145c11.206 0 20.92-7.754 23.403-18.681z"></path></svg>
+                <span class="d-inline-block nav-cart-total">@DGS.Resource.Resource.BaseResource.MyCart</span>
+            </a>
+        </div>
+    </li>
+</ul>
+
+<script>
+    var currentCulture = '@(Model.CurrentCulture)';
+
+    $(document).ready(function () {
+        $(".switch-container").click(function () {
+            if ($("#check_light_mode").attr("checked")) {
+                $("#check_light_mode").attr("checked", false);
+                setLightModeValue("dark");
+            } else {
+                $("#check_light_mode").attr("checked", true);
+                setLightModeValue("light");
+            }
+        });
+
+        $('#check_light_mode').on('change', ligtModeConfiguration);
+        ligtModeConfiguration();
+
+        $('#user_language_dropdown').on('change', changesLanguageConfiguration);
+        changesLanguageConfiguration();
+
+        loadCurrencyList();
+    });
+
+    function changesLanguageConfiguration() {
+        var value = this.value;
+        if (!value) value = $('#user_language_dropdown').val();
+        if (value && value != '' && value != currentCulture) {
+            var postUrl = '/Home/SetCulture';
+            var callBack =
+                function (result) {
+                    location.reload(true);
+                }
+
+            Agrin2.AjaxManager.GeneralRequest(postUrl, callBack,
+                { 'culture': value },
+                "Form - Add Item", "body", "json");
+
+            return false;
+        }
+    }
+</script>

@@ -1,0 +1,324 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@{ var walletGridUrl = Url.Action("List", "Wallet");}
+@(Html.Agrin2().Grid<WalletViewModelList>("walletGrid", url: walletGridUrl,gridTitle:BalanceResource.WalletTitle, initiateGrid: false, showEdit:false, showDelete:false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        bindAddWalletDialog();
+        addSearchButton();
+        addLogButton();
+        Agrin2.View.Search("#walletGrid","initiateWalletGrid");
+    })
+
+    function bindAddWalletDialog() {
+        $("#walletGrid").find("[name='btnNewRecord']").click(function () {
+            Agrin2.View.LoadModal("/Admin/Wallet/Create", '@Html.Raw(BalanceResource.NewWallet)', "updateWalletModal");
+        });
+    }
+
+    function loadEditWalletDialog(id) {
+        Agrin2.View.LoadModal("/Admin/Wallet/Edit/" + id, '@Html.Raw(BalanceResource.EditWallet)', "updateWalletModal");
+    }
+
+    function afterSaveWallet(data) {
+        if (data.success && data.isAdmin == false) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("updateWalletModal");
+            walletGrid.InitialAndGetCountTogether();
+        }
+        else if (data.success && data.isAdmin == true) {
+            var url = `/Admin/Wallet/EmailVerification?result=${data.result}`;
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("updateWalletModal");
+            Agrin2.View.LoadModal(url, '@Html.Raw(BalanceResource.EmailVerification)', "confirmEmailWalletModal");
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function afterWalletEmailVerification(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("confirmEmailWalletModal");
+            walletGrid.InitialAndGetCountTogether();
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    $(function () {
+        initiateWalletGrid();
+    })
+
+    function initiateWalletGrid(data) {
+        if (data) {
+            walletGrid.filterParameters = data;
+        }
+        else {
+            walletGrid.filterParameters = "";
+        }
+        walletGrid.isGetAndInitiateTogether = true;
+        walletGrid.PageNumber = 1;
+        walletGrid.InitialAndGetCountTogether();
+    }
+
+    function loadWalletCodes(id) {
+        Agrin2.View.LoadModal("/Admin/Wallet/LoadWalletCodes/" + id, '@Html.Raw(BalanceResource.WalletCodeList)', "loadWalletCodesListModal", "xl");
+    }
+
+    function enableWallet(id, inDetailse = false) {
+        var postUrl = `/Admin/Wallet/EnableWallet`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    walletGrid.InitialAndGetCountTogether();
+                    if (inDetailse) {
+                        Agrin2.View.CloseModal("loadWalletCodesListModal");
+                        Agrin2.View.LoadModal("/Admin/Wallet/LoadWalletCodes/" + id, '@Html.Raw(BalanceResource.WalletCodeList)', "loadWalletCodesListModal", "xl");
+                    }
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { 'walletId': id },
+            "Form - Add Item", "body", "json",
+            '@DGS.Resource.Resource.Admin.BaseResource.WalletConfirmMessage',
+            "#3699FF", '@DGS.Resource.Resource.Admin.BaseResource.Yes', "info");
+
+        return false;
+    }
+
+    function disableAllWalletCodes(id, inDetailse = false) {
+        var postUrl = `/Admin/Wallet/DisableAllWalletCodes`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    walletGrid.InitialAndGetCountTogether();
+                    if (inDetailse) {
+                        Agrin2.View.CloseModal("loadWalletCodesListModal");
+                        Agrin2.View.LoadModal("/Admin/Wallet/LoadWalletCodes/" + id, '@Html.Raw(BalanceResource.WalletCodeList)', "loadWalletCodesListModal", "xl");
+                    }
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { 'walletId': id },
+            "Form - Add Item", "body", "json",
+            '@DGS.Resource.Resource.Admin.BaseResource.WalletBlockConfirmMessage',
+            "#d33", '@DGS.Resource.Resource.Admin.BaseResource.Yes', "warning");
+
+        return false;
+    }
+
+    function disableSingleWalletCodes(id, walletCodeId, result = null, isSearch = false) {
+        var postUrl = `/Admin/Wallet/DisableSingleWalletCodes`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    if (!isSearch) {
+                        Agrin2.Notification.Success(data.message);
+                        Agrin2.View.CloseModal("loadWalletCodesListModal");
+                        Agrin2.View.LoadModal("/Admin/Wallet/LoadWalletCodes/" + id, '@Html.Raw(BalanceResource.WalletCodeList)', "loadWalletCodesListModal", "xl");
+                    }
+                    else {
+                        Agrin2.View.CloseModal("filterWalletCodeResultModal");
+                        var url = `/Admin/Wallet/SearchResult?result=${result}`;
+                        Agrin2.View.LoadModal(url, '@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.WalletCodeSearch)', "filterWalletCodeResultModal", "xl");
+                    }
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { 'walletCodeId': walletCodeId },
+            "Form - Add Item", "body", "json",
+            '@DGS.Resource.Resource.Admin.BaseResource.WalletSingleBlockConfirmMessage',
+            "#d33", '@DGS.Resource.Resource.Admin.BaseResource.Yes', "warning");
+
+        return false;
+    }
+
+    function approveDisableSingleWalletCodes(id, walletCodeId, result = null, isSearch = false) {
+        var postUrl = `/Admin/Wallet/ApproveDisableSingleWalletCodes`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    if (!isSearch) {
+                        Agrin2.Notification.Success(data.message);
+                        Agrin2.View.CloseModal("loadWalletCodesListModal");
+                        Agrin2.View.LoadModal("/Admin/Wallet/LoadWalletCodes/" + id, '@Html.Raw(BalanceResource.WalletCodeList)', "loadWalletCodesListModal", "xl");
+                    }
+                    else {
+                        Agrin2.View.CloseModal("filterWalletCodeResultModal");
+                        var url = `/Admin/Wallet/SearchResult?result=${result}`;
+                        Agrin2.View.LoadModal(url, '@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.WalletCodeSearch)', "filterWalletCodeResultModal", "xl");
+                    }
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { 'walletCodeId': walletCodeId },
+            "Form - Add Item", "body", "json",
+            '@DGS.Resource.Resource.Admin.BaseResource.WalletSingleBlockConfirmMessage',
+            "#d33", '@DGS.Resource.Resource.Admin.BaseResource.Yes', "warning");
+
+        return false;
+    }
+
+    function rejectDisableSingleWalletCodes(id, walletCodeId, result = null, isSearch = false) {
+        var postUrl = `/Admin/Wallet/RejectDisableSingleWalletCodes`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    if (!isSearch) {
+                        Agrin2.Notification.Success(data.message);
+                        Agrin2.View.CloseModal("loadWalletCodesListModal");
+                        Agrin2.View.LoadModal("/Admin/Wallet/LoadWalletCodes/" + id, '@Html.Raw(BalanceResource.WalletCodeList)', "loadWalletCodesListModal", "xl");
+                    }
+                    else {
+                        Agrin2.View.CloseModal("filterWalletCodeResultModal");
+                        var url = `/Admin/Wallet/SearchResult?result=${result}`;
+                        Agrin2.View.LoadModal(url, '@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.WalletCodeSearch)', "filterWalletCodeResultModal", "xl");
+                    }
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { 'walletCodeId': walletCodeId },
+            "Form - Add Item", "body", "json",
+            '@DGS.Resource.Resource.Admin.BaseResource.RejectRequestConfirmMessage',
+            "#d33", '@DGS.Resource.Resource.Admin.BaseResource.Yes', "warning");
+
+        return false;
+    }
+
+    function rejectDisableAllWalletCodes(id) {
+        var postUrl = `/Admin/Wallet/RejectDisableAllWalletCodes`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    Agrin2.View.CloseModal("loadWalletCodesListModal");
+                    Agrin2.View.LoadModal("/Admin/Wallet/LoadWalletCodes/" + id, '@Html.Raw(BalanceResource.WalletCodeList)', "loadWalletCodesListModal", "xl");
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { 'walletId': id },
+            "Form - Add Item", "body", "json",
+            '@DGS.Resource.Resource.Admin.BaseResource.RejectRequestConfirmMessage',
+            "#3699FF", '@DGS.Resource.Resource.Admin.BaseResource.Yes', "info");
+
+        return false;
+    }
+
+    function addSearchButton() {
+        var button = document.createElement("button");
+        button.innerHTML = "<i class='fas fa-search'></i>";
+        button.className += 'btn btn-primary font-weight-bolder';
+        button.style.marginLeft = '10px';
+        button.style.marginRight = '10px';
+        var walletGrid = document.getElementsByClassName("card-toolbar")[0];
+        walletGrid.appendChild(button);
+        button.addEventListener("click", function () {
+             Agrin2.View.LoadModal("/Admin/Wallet/Filter", '@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.WalletCodeSearch)', "filterWalletCodeModal");
+        });
+    }
+
+    function addLogButton() {
+        var button = document.createElement("button");
+        button.innerHTML = "@DGS.Resource.Resource.BaseResource.ExportCodesButton";
+        button.className += 'btn btn-info font-weight-bolder';
+        button.style.marginLeft = '10px';
+        button.style.marginRight = '10px';
+        var walletGrid = document.getElementsByClassName("card-toolbar")[0];
+        walletGrid.appendChild(button);
+        button.addEventListener("click", function () {
+            exportWalletCode(null);
+        });
+    }
+
+    function exportWalletCode(walletId) {
+         var postUrl = `/Admin/Wallet/ExportAllCodes`;
+         var callBack =
+             function (data) {
+                 if (data.success) {
+                     var newPostUrl = '@Url.Action("DownloadKeyFile", "Documents", new { Area = ""})';
+                     var callBack =
+                         function (file) {
+                             var url = `/Documents/ShowKeyFile?fileName=${file.fileName}`;
+                             window.location = url;
+
+                             var deletePostUrl = '/Admin/Wallet/DeleteCodesFile';
+                              var callBack =
+                                  function (result) {
+                                      Agrin2.Notification.Success(result.message);
+                                  }
+
+                              Agrin2.AjaxManager.GeneralRequest(deletePostUrl, callBack,
+                                  { 'fileName': data.fileName },
+                                  "Form - Add Item", "body", "json");
+
+                              return false;
+                         }
+
+                     Agrin2.AjaxManager.GeneralRequest(newPostUrl, callBack,
+                         { 'fileName': data.fileName },
+                         "Form - Add Item", "body", "json");
+
+                     return false;
+
+                 }
+                 else {
+                     Agrin2.Notification.Error(data.message);
+                 }
+             }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { 'walletId': walletId },
+             "Form - Add Item", "body", "json",
+            '@DGS.Resource.Resource.Admin.BaseResource.ExportAllWalletCodeConfirmMessage',
+            "#3699FF", '@DGS.Resource.Resource.Admin.BaseResource.Yes', "info");
+
+         return false;
+    }
+
+    function afterWalletCodeFilter(data) {
+        if (data) {
+            Agrin2.View.CloseModal("filterWalletCodeModal");
+            var url = `/Admin/Wallet/SearchResult?result=${data.result}`;
+            Agrin2.View.LoadModal(url, '@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.WalletCodeSearch)', "filterWalletCodeResultModal", "xl");
+        }
+    }
+
+    function loadWalletCodeRedeemLog(id) {
+        Agrin2.View.LoadModal("/Admin/Wallet/LoadWalletCodeLog/" + id, '@Html.Raw(BalanceResource.WalletCodeLog)', "loadWalletCodeLogModal");
+    }
+</script>

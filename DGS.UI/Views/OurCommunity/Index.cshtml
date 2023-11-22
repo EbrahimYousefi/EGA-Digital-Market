@@ -1,0 +1,48 @@
+﻿@model string
+
+@{
+    ViewData["Title"] = "Buy & Sell PC Games, Softwares, Hardwares, Digital Products and More on EGA Digital Market";
+    ViewData["Description"] = "You are in the right place! check out our deals, pre-order games, cheap game keys, PC accessories, gaming consoles and more.";
+}
+
+@if (!string.IsNullOrEmpty(Model))
+{
+    <div class="content">
+        <div class="new-checkout pt-5 container">
+            <h1 class="checkout-title">
+                @BaseResource.OurCommunity
+            </h1>
+            <div class="checkout-upsell-container"></div>
+            <div class="checkout-main-area-container">
+                <div class="side-container other-page-section">
+                    <div class="basket-summary new-basket">
+                        <h6 style="text-align:justify">
+                            @Html.Raw(Model)
+                        </h6>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+else
+{
+    <div class="new-checkout pt-5  mb-5 container">
+        <h1 class="checkout-title">
+            @BaseResource.OurCommunity
+        </h1>
+        <div class="checkout-upsell-container"></div>
+        <div class="checkout-main-area-container">
+            <div class="side-container other-page-section">
+                <div class="basket-summary new-basket">
+                    <h6 style="text-align:center">
+                        @BaseResource.NoItemeToDisplay
+                    </h6>
+
+                </div>
+            </div>
+        </div>
+    </div>
+}

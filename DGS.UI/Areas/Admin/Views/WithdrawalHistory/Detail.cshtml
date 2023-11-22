@@ -1,0 +1,254 @@
+﻿@model WithdrawalHistoryDetailViewModel
+@using DGS.Core.DomainModels.Sale
+@using DGS.Core.DomainModels.Setting
+
+@{
+    Layout = null;
+}
+
+<style>
+    .blink {
+        -webkit-animation: blinker 1.5s infinite;
+        animation: blinker 1.5s infinite;
+    }
+
+        .blink:hover {
+            -webkit-animation: none;
+            animation: none;
+        }
+
+    @@keyframes blinker {
+        50% {
+            opacity: 0;
+        }
+    }
+</style>
+
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.WithdrawalNo)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.WithdrawalNo</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Date)</label>
+        <div class="col-md-12">
+            <b style="font-size:13px;" class="badge badge-light" id="dateOfInvoiceSection"></b>
+        </div>
+    </div>
+</div>
+@if (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin)
+{
+    <div class="form-group row my-2">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserEmail)</label>
+            <div class="col-md-12">
+                <span class="form-control-plaintext font-weight-bolder">@Model.UserEmail</span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.OrderNo)</label>
+            <div class="col-md-12">
+                @if (Model.OrderNo != null)
+                {
+                    <span class="form-control-plaintext font-weight-bolder">@Model.OrderNo</span>
+                }
+                else
+                {
+                    <span class="form-control-plaintext font-weight-bolder text-primary">@OrderResource.WithdrawalAllItem</span>
+                }
+            </div>
+        </div>
+    </div>
+}
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Amount)</label>
+        <div class="col-md-12">
+            @if (Model.ReceiveDebt > 0 && Model.ReceiveDebt != null)
+            {
+                <span style="font-size: 16px;" class="form-control-plaintext font-weight-bolder text-info">@Model.Amount <span style="font-size: 13px;" class="text-muted font-weight-normal">(That's @Model.ReceiveDebt in debt)</span></span>
+            }
+            else
+            {
+                <span style="font-size: 16px;" class="form-control-plaintext font-weight-bolder text-info">@Model.Amount</span>
+            }
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.AmountToPaid)</label>
+        <div class="col-md-12">
+            <span style="font-size: 16px;" class="form-control-plaintext font-weight-bolder text-warning">@Model.AmountToPaid</span>
+        </div>
+    </div>
+</div>
+@if (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin)
+{
+    <div class="form-group row my-2">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.SiteProfit)</label>
+            <div class="col-md-12">
+                <span style="font-size: 16px;" class="form-control-plaintext font-weight-bolder text-success">@Model.SiteProfit</span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Ip)</label>
+            <div class="col-md-12">
+                <span style="font-size: 16px;" class="form-control-plaintext font-weight-bolder text-primary">
+                    @Model.Ip
+                    @if (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin)
+                    {
+                        <span class="blink ml-5" onclick="showIPGeolocation('@(Model.Ip)')"><i style="color: #1BC5BD; font-size: 18px; cursor: pointer" class="fa fa-location-arrow"></i></span>
+                    }
+                </span>
+            </div>
+        </div>
+    </div>
+}
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.WithdrawalCost)</label>
+        <div class="col-md-12">
+            <span style="font-size: 16px;" class="form-control-plaintext font-weight-bolder text-primary">@Model.WithdrawalCost</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Currency)</label>
+        <div class="col-md-12">
+            <span style="font-size: 16px;" class="form-control-plaintext font-weight-bolder text-primary">@Model.Currency</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.WithdrawalPaymentTypesTitle)</label>
+        <div class="col-md-12">
+            <span style="font-size: 16px;" class="form-control-plaintext font-weight-bolder text-primary">@Model.WithdrawalPaymentTypesTitle</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.PaymentMethodNumber)</label>
+        <div class="col-md-12">
+            <span style="font-size: 16px;" class="form-control-plaintext font-weight-bolder text-warning">@Model.PaymentMethodNumber</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.TransactionId)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.TransactionId</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.WithdrawalStatus)</label>
+        <div class="col-md-12">
+            @if (Model.WithdrawalStatus == WithdrawalStatus.Waiting)
+            {
+                <div class="text-muted">
+                    <b style="font-size:13px;" class="badge badge-light">@Model.WithdrawalStatus</b>
+                    <i style="color:#3699FF" class="fas fa-spinner fa-pulse"></i>
+                </div>
+            }
+            else if (Model.WithdrawalStatus == WithdrawalStatus.Rejected)
+            {
+                <div class="text-muted">
+                    <b style="font-size:13px;" class="badge badge-warning">@Model.WithdrawalStatus</b>
+                    <i style="color:red" class="fa fa-ban"></i>
+                </div>
+            }
+            else if (Model.WithdrawalStatus == WithdrawalStatus.Accepted)
+            {
+                <div class="text-muted">
+                    <b style="font-size:13px;" class="badge badge-success">@Model.WithdrawalStatus</b>
+                    <i style="color:green" class="fa fa-check-circle" aria-hidden="true"></i>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-12">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Message)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Html.Raw(Model.Message)</span>
+        </div>
+    </div>
+</div>
+@if (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin)
+{
+    if (Model.ProductsList.Count() > 0)
+    {
+        <hr />
+        <div class="form-group row my-2">
+            <div class="col-md-12">
+                <label class="col-form-label text-left col-lg-12 col-sm-12">@DGS.Resource.Resource.Admin.BaseResource.WithdrawalMessage1:</label>
+                @foreach (var item in Model.ProductsList)
+                {
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-10">
+                                <span class="form-control-plaintext font-weight-bolder">@item.ProductContent</span>
+                            </div>
+                            <div class="col-md-2">
+                                <span class="form-control-plaintext font-weight-bolder">@item.Quantity</span>
+                            </div>
+                        </div>
+                    </div>
+                    <hr />
+                }
+            </div>
+        </div>
+    }
+}
+@if (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin)
+{
+    <div class="form-group row my-2">
+        <div class="col-md-12">
+            <button onclick="viewSellerInformation()" class="btn btn-link">@DGS.Resource.Resource.Admin.BaseResource.MoreInfo</button>
+        </div>
+        <div class="col-md-12">
+            <button onclick="viewSellerWithdrawalHistory()" class="btn btn-link">@DGS.Resource.Resource.Admin.BaseResource.ViewSellerWithdrawalHistory</button>
+        </div>
+    </div>
+}
+<div class="modal-footer">
+    <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+    @if (Model.WithdrawalStatus == WithdrawalStatus.Waiting && (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin))
+    {
+        <button onclick="acceptWithdrawalRequest('@(Model.Id)')" style="color:white" type="button" class="btn btn-success font-weight-bold">@ProductResource.AcceptButton</button>
+        <button onclick="rejectWithdrawalRequest('@(Model.Id)')" style="color:white" type="button" class="btn btn-danger font-weight-bold">@ProductResource.RejectButton</button>
+    }
+</div>
+
+<script>
+    $(document).ready(function () {
+        setLocalDateTime();
+    });
+
+    function viewSellerInformation() {
+        var id = '@(Model.SellerId)';
+        Agrin2.View.LoadModal("/Admin/User/SellerDetail/" + id, '@Html.Raw(UserResource.UserDetail)', "sellerDetailModal");
+    }
+
+    function viewSellerWithdrawalHistory() {
+        var id = '@(Model.SellerId)';
+        Agrin2.View.LoadModal("/Admin/WithdrawalHistory/SellerWithdrawalHistory/" + id, '@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.ViewSellerWithdrawalHistory)', "sellersWithdrawalHistoryModal", "xl");
+    }
+
+    function showIPGeolocation(ip) {
+        @if (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin)
+        {
+            <Text>
+                Agrin2.View.LoadModal("/Admin/Management/IPGeolocation?ip=" + ip, '@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.GeographicalRegion)', "ipGeolocationModal");
+            </Text>
+        }
+    }
+
+    function setLocalDateTime() {
+        var dateOfInvoice = moment.utc('@Model.Date.ToString("o")').local();
+
+        document.getElementById("dateOfInvoiceSection").innerHTML = dateOfInvoice._d.toString().split("(", 1);
+    }
+</script>

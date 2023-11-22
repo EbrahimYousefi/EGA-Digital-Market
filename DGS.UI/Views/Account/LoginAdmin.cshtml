@@ -1,0 +1,72 @@
+﻿@model AdminLoginViewModel
+
+@{
+    Layout = null;
+}
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.ReturnUri)
+
+    <label for="Email" class="form-field">
+        @LoginPageResource.Email
+        @Html.TextBoxFor(model => model.Email, new { @class = "", @dir = "ltr", @placeholder = LoginPageResource.Email })
+        <i class="icon-exclamation-circle"></i>
+    </label>
+    <label for="Password" class="form-field">
+        @LoginPageResource.Password
+        @Html.PasswordFor(model => model.Password, new { @class = "", @dir = "ltr", @placeholder = LoginPageResource.Password })
+        <i class="icon-exclamation-circle"></i>
+    </label>
+    <div class="form-field">
+        <div id="adminCaptcha"></div>
+    </div>
+    <div class="remember-forgot-container">
+        <div class="remember-container">
+            <label for="rememberMe" class="form-field"> <input type="checkbox" name="rememberMe" aria-label="Keep me signed in" checked="" />@DGS.Resource.Resource.BaseResource.KeepSignIn </label>
+        </div>
+        <div class="forgot-password-container">
+            <button class="btn link-btn-primary" id="forgetpass_btn" type="button" onclick="loadForgotPasswordModal()">@DGS.Resource.Resource.BaseResource.ForgotPassword?</button>
+        </div>
+    </div>
+    <button type="submit" data-submit="ajax" data-callback="afterLogin" id="btnSearch" class="btn btn-primary sign-in-button">@LoginPageResource.SignIn</button>
+}
+
+<script>
+    var widgetIdLogin;
+
+    $(function () {
+        createAdminLoginRecaptcha();
+    });
+
+    function createAdminLoginRecaptcha() {
+        widgetIdLogin = grecaptcha.render("adminCaptcha", { sitekey: '@(Model.GoogleRecaptchaResponse)', theme: "light" });
+    }
+
+    function afterLogin(data) {
+        if (data.success) {
+            var button = document.getElementById("btnSearch");
+            button.disabled = true;
+            button.style.cursor = "not-allowed";
+            Agrin2.View.CloseModal("adminSignInModal");
+
+            if (data.isTwoFactor) {
+                var url = `/Account/VerifyAccount/?id=${data.userId}&returnUri=${data.returnUri}`;
+                Agrin2.View.LoadLoginModal(url, '@Html.Raw(DGS.Resource.Resource.BaseResource.VerifyAccount)', "verifyAccountModal");
+            }
+            else {
+                Agrin2.Notification.Success(data.message);
+
+                setTimeout(function () {
+                    if (!data.error) {
+                        location.href = data.returnUri;
+                    }
+                }, 2000);
+            }
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+            grecaptcha.reset(widgetIdLogin);
+        }
+    }
+</script>

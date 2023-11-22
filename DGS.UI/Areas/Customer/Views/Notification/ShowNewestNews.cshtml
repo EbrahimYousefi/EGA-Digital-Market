@@ -1,0 +1,48 @@
+﻿@model IEnumerable<ShowNewestNewsViewModel>
+
+@{
+    Layout = null;
+}
+
+<style>
+    .post-content p, span {
+        text-align: justify !important;
+        font-weight: normal;
+        line-height: 28px !important;
+        font-family: Poppins !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 300ch;
+    }
+</style>
+
+@foreach (var item in Model)
+{
+    <div class="form-group post-content row my-2">
+        <div class="col-md-12">
+            <label class="col-form-label text-muted text-left col-lg-12 col-sm-12">@item.Title</label>
+            <div class="col-md-12">
+                <span class="form-control-plaintext font-weight-bolder">@Html.Raw(item.Message)</span>
+            </div>
+            <button onclick="newsDetail('@(item.Id)')" class="btn btn-link">@DGS.Resource.Resource.Admin.BaseResource.ShowMore</button>
+        </div>
+    </div>
+    <div class="form-group row my-2">
+        <div class="col-md-12">
+            <label class="col-form-label text-muted text-left col-lg-12 col-sm-12">@DGS.Resource.Resource.Admin.BaseResource.At @item.CreatedDate.ToShortDateString()</label>
+        </div>
+    </div>
+    <hr />
+}
+
+<div class="modal-footer">
+    <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@DGS.Resource.Resource.Admin.BaseResource.Close</button>
+</div>
+
+<script>
+    function newsDetail(id) {
+        Agrin2.View.CloseModal("showNewestNewsModal");
+        Agrin2.View.LoadModal("/Customer/News/Detail/" + id, '@Html.Raw(DGS.Resource.Resource.Admin.BaseResource.NewsDetails)', "newsDetailModal");
+    }
+</script>

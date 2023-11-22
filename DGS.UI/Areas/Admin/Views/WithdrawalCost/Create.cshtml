@@ -1,0 +1,68 @@
+﻿@model WithdrawalCostViewModel
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<script src="~/js/select2/select2.js?@version"></script>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id)
+
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.WithdrawalPaymentTypesId)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.DropDownListFor(model => model.WithdrawalPaymentTypesId, Model.WithdrawalPaymentTypesList, htmlAttributes: new { @id = "kt_select2_2", @style = "width:100%;" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6" id="productListDropdown">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Currency)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.DropDownListFor(m => m.Currency, Model.CurrencyList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_3", @style = "width:100%;" })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Amount)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.Amount, new { @class = "form-control", @dir = "ltr", @placeholder = OrderResource.Amount })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ExchangeRate)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.ExchangeRate, new { @class = "form-control", @dir = "ltr", @placeholder = OrderResource.ExchangeRate })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-12">
+            <div class="col-md-12">
+                <div class="typeahead">
+                    <span style="text-align:justify" class="form-control-plaintext text-muted font-weight-bolder">
+                        <i style="color:red" class="fa fa-exclamation-circle"></i>
+                        @OrderResource.ExchangeRateMessage
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+        <button type="submit" data-submit="ajax" data-callback="afterSaveWithdrawalCost" id="btnSubmit" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+    </div>
+}

@@ -1,0 +1,63 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+
+}
+
+@using Agrin2.Helper.UIHelper
+
+@{var ProductUserUrl = Url.Action("SellerList", "ProductUser");}
+@(Html.Agrin2().Grid<SellerProductUserViewModelList>("productUserGrid", url: ProductUserUrl, gridTitle:SellerProductUserResource.ProductUserTitle, initiateGrid: false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        bindAddProductUserDialog();
+        Agrin2.View.Search("#productUserGrid", "initiateProductUserGrid");
+    })
+
+    function bindAddProductUserDialog() {
+        $("#productUserGrid").find("[name='btnNewRecord']").click(function () {
+            Agrin2.View.LoadModal("/Admin/ProductUser/SellerCreate", '@Html.Raw(SellerProductUserResource.NewProductUser)', "updateProductUserModal", "xl");
+        });
+    }
+
+    function loadEditProductUserDialog(id) {
+        Agrin2.View.LoadModal("/Admin/ProductUser/SellerEdit/" + id, '@Html.Raw(SellerProductUserResource.EditProductUser)', "updateProductUserModal", "xl");
+    }
+
+    function afterSaveProductUser(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("updateProductUserModal");
+            productUserGrid.InitialAndGetCountTogether();
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    $(function () {
+        initiateProductUserGrid();
+    })
+
+    function initiateProductUserGrid(data) {
+        if (data) {
+            productUserGrid.filterParameters = data;
+        }
+        else {
+            productUserGrid.filterParameters = "";
+        }
+        productUserGrid.isGetAndInitiateTogether = true;
+        productUserGrid.PageNumber = 1;
+        productUserGrid.InitialAndGetCountTogether();
+    }
+
+    function sellerProductUserDetail(id) {
+        Agrin2.View.LoadModal("/Admin/ProductUser/SellerProductUserDetail/" + id, '@Html.Raw(SellerProductUserResource.ProductDetail)', "sellerProductUserDetailModal","xl");
+    }
+
+    function closeModal() {
+        Agrin2.View.CloseModal("updateProductUserModal");
+        Agrin2.Notification.Error('@Html.Raw(SellerProductUserResource.AllProductInSaleList)');
+    }
+</script>

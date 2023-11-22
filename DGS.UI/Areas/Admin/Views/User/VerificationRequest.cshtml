@@ -1,0 +1,96 @@
+﻿@model bool
+
+@{
+    ViewData["Title"] = "Index";
+    if (Model == true)
+    {
+        Layout = null;
+    }
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<UserVerificationRequestViewModelList>("verificationRequestGrid", url: Url.Action("VerificationRequestList", "User"), gridTitle: DGS.Resource.Resource.Admin.BaseResource.VerificationRequest, initiateGrid: false,showAddButton:false,showDelete:false,showEdit:false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        Agrin2.View.Search("#verificationRequestGrid", "initiateVerificationRequestGrid");
+    })
+
+    function acceptUserVerificationRequest(id) {
+        var postUrl = "/Admin/User/AcceptVerificationRequest";
+        var callBack =
+        function (data) {
+            if (data.success) {
+                Agrin2.Notification.Success(data.message);
+                verificationRequestGrid.InitialAndGetCountTogether();
+                Agrin2.View.CloseModal("verificationRequestDetailModal");
+            }
+            else {
+                Agrin2.Notification.Error(data.message);
+            }
+        }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+        postUrl, callBack, { id },
+            "Form - Add Item", "body", "json",
+            '@DGS.Resource.Resource.Admin.BaseResource.VerifyAccountConfirmMessage',
+            "#3699FF", '@DGS.Resource.Resource.Admin.BaseResource.Yes', "info");
+
+        return false;
+    }
+
+    function rejectUserVerificationRequest(id) {
+        Agrin2.View.CloseModal("verificationRequestDetailModal");
+        Agrin2.View.LoadModal("/Admin/User/RejectVerificationRequest/" + id, '@Html.Raw(UserResource.RejectDetail)', "rejectVerificationRequestModal");
+    }
+
+    function afterRejectVerificationRequest(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            verificationRequestGrid.InitialAndGetCountTogether();
+            Agrin2.View.CloseModal("rejectVerificationRequestModal");
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function userVerificationRequestDetail(id) {
+        Agrin2.View.LoadModal("/Admin/User/VerificationRequestDetails/" + id, '@Html.Raw(UserResource.RequestDetail)', "verificationRequestDetailModal");
+    }
+
+    $(function () {
+        initiateVerificationRequestGrid();
+        fixGrid();
+    })
+
+    function initiateVerificationRequestGrid(data) {
+        if (data) {
+            verificationRequestGrid.filterParameters = data;
+        }
+        else {
+            verificationRequestGrid.filterParameters = "";
+        }
+        verificationRequestGrid.isGetAndInitiateTogether = true;
+        verificationRequestGrid.PageNumber = 1;
+        verificationRequestGrid.InitialAndGetCountTogether();
+    }
+
+    function fixGrid() {
+        var printSection = document.getElementsByClassName("d-flex flex-wrap py-2 mr-3");
+        if (printSection.length > 0) {
+            for (var i = 0; i < printSection.length; i++) {
+                printSection[i].classList.remove("flex-wrap");
+            }
+        }
+
+        var warpSection = document.getElementsByClassName("d-flex justify-content-between align-items-center flex-wrap pt-4 pb-3");
+
+        if (warpSection.length > 0) {
+            for (var i = 0; i < warpSection.length; i++) {
+                warpSection[i].classList.add("px-8");
+            }
+        }
+    }
+</script>

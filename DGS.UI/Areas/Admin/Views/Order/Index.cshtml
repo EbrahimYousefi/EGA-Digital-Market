@@ -1,0 +1,219 @@
+﻿@model Guid
+
+@{
+    if (Model != null && Model != Guid.Empty)
+    {
+        Layout = null;
+    }
+}
+
+@using Agrin2.Helper.UIHelper
+
+@{ var orderGridUrl = Url.Action("List", "Order", new { @productUserId = Model });}
+@(Html.Agrin2().Grid<OrderViewModelList>("orderGrid", url: orderGridUrl, gridTitle: OrderResource.OrderList, initiateGrid: false,showAddButton:false,showEdit:false,showDelete:false, areaName: "Admin"))
+
+<div id="annualProfitDetailSection"></div>
+
+<script>
+    var currentSellerDept = 0;
+    var currentDeptCurrency;
+
+    $(function () {
+        Agrin2.View.Search("#orderGrid", "initiateOrderGrid");
+        initiateOrderGrid();
+        bindRelaodOrderGrid();
+        @if (Model == null || Model == Guid.Empty)
+        {
+            <text>
+                addSearchButton();
+                @*annualProfitDetail();*@
+            </text>
+        }
+
+    });
+
+    function initiateOrderGrid(data) {
+
+        if (data) {
+            @if (Model != null && Model != Guid.Empty)
+            {
+                @: orderGrid.Url = `@(orderGridUrl)&textSearch=${data}`;
+            }
+            else
+            {
+                @: orderGrid.Url = `@(orderGridUrl)&textSearch=${data}`;
+            }
+        }
+        else {
+            orderGrid.Url = '@(orderGridUrl)';
+        }
+        orderGrid.isGetAndInitiateTogether = true;
+        orderGrid.PageNumber = 1;
+        orderGrid.InitialAndGetCountTogether();
+    }
+
+    function addSearchButton() {
+        var button = document.createElement("button");
+        button.innerHTML = "<i class='fas fa-search'></i>";
+        button.className += 'btn btn-primary font-weight-bolder';
+        button.style.marginLeft = '10px';
+        var orderGrid = document.getElementsByClassName("card-toolbar")[0];
+        orderGrid.appendChild(button);
+        button.addEventListener("click", function () {
+            Agrin2.View.LoadModal("/Admin/Order/Filter", '@Html.Raw(OrderResource.AdvancedSearch)', "filterOrderModal");
+        });
+    }
+
+    function afterOrderFilter(data) {
+        if (data) {
+            Agrin2.View.CloseModal("filterOrderModal");
+            orderGrid.filterParameters = data.result;
+        }
+        else {
+            orderGrid.filterParameters = "";
+        }
+        orderGrid.isGetAndInitiateTogether = true;
+        orderGrid.PageNumber = 1;
+        orderGrid.InitialAndGetCountTogether();
+    }
+
+    function annualProfitDetail() {
+        var url = '@Url.Action("AnnualProfit", "Order", new { Area = "Admin" })';
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#annualProfitDetailSection").html(data);
+            Agrin2.Loader.HideLoader("body");
+        }, "#annualProfitDetailSection");
+    }
+
+    function afterCalculateAnnualProfit(data) {
+        if (data.success) {
+            $("#totalSaleSection").text(data.model.totalSale);
+            $("#sellerProfitSection").text(data.model.sellerProfit);
+            $("#sellerRefundFeeSection").text(data.model.sellerDebt);
+            $("#siteProfitSection").text(data.model.siteProfit);
+            orderGrid.filterParameters = data.result;
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+            orderGrid.filterParameters = "";
+        }
+        orderGrid.isGetAndInitiateTogether = true;
+        orderGrid.PageNumber = 1;
+        orderGrid.InitialAndGetCountTogether();
+    }
+
+    function refundCustmerOrder(id) {
+        var postUrl = "/Admin/Order/Refund";
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { id },
+            "Form - Add Item", "body", "json",
+            '@(OrderResource.RefundMessage)',
+            "#d33", '@(OrderResource.YesRefundButton)', "warning");
+
+        return false;
+    }
+
+    function withdrawalSingleOrder(id, price, remainingPrice, basePrice, currency) {
+        var postUrl = `/Admin/Order/CalculateSingleWithdrawalOrder`;
+        var callBack =
+            function (data) {
+                if (data.success && data.amount > 0) {
+                    var orderIdArray = [id];
+                    var model = JSON.stringify(orderIdArray);
+                    var url = `/Admin/Order/WithdrawalOrder?modelParameters=${model}&amount=${data.amount}&currency=${currency}&sellerDept=${data.currentDeptAmount}&totalProfit=${data.totalProfit}`;
+                    Agrin2.View.LoadModal(url, '@Html.Raw(OrderResource.WithdrawalMoney)', "withdrawalSingleOrderModal");
+                }
+                else if (data.success && data.amount <= 0) {
+                    Agrin2.Notification.Error('@(OrderResource.CanNotWithdrawal)');
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { "orderItemId": id, "price": price, "remainingPrice": remainingPrice, "basePrice": basePrice, "currency": currency, 'currentDeptAmount': currentSellerDept, 'currentDeptCurrency': currentDeptCurrency }, "Form - Add Item", "body", "json");
+
+        return false;
+    }
+
+    function afterRequestToWithdrawal(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("withdrawalSingleOrderModal");
+            var buttonSubmit = document.getElementById("withdrawalAllOrderButton");
+            if (buttonSubmit) {
+                buttonSubmit.disabled = true;
+                buttonSubmit.style.cursor = "not-allowed";
+            }
+            setTimeout(function () {
+                if (!data.error) {
+                    location.reload();
+                }
+            }, 2000);
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+            if (data.isSuspended) {
+                setTimeout(function () {
+                    if (!data.error) {
+                        location.reload();
+                    }
+                }, 2000);
+            }
+        }
+    }
+
+    function bindRelaodOrderGrid() {
+        $(document).keypress(function (event) {
+            var keycode = (event.keyCode ? event.keyCode : event.which);
+            if (keycode == '13') {
+                orderGrid.filterParameters = "";
+                orderGrid.isGetAndInitiateTogether = true;
+                orderGrid.PageNumber = 1;
+                orderGrid.InitialAndGetCountTogether();
+                this.location.reload();
+            }
+        });
+    }
+
+    function getSellerDeptValue(sellerDept, currency) {
+        currentSellerDept = sellerDept;
+        currentDeptCurrency = currency;
+    }
+
+    function transactionInformationDetail(id) {
+        Agrin2.View.LoadModal("/Admin/Order/TransactionInformation/" + id, '@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.TransactionInformation)', "transactionInformationModal", "xl");
+    }
+
+    function adminSatisfyOrderItem(id) {
+        var postUrl = "/Admin/Order/SatisfyOrderItem";
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    orderGrid.InitialAndGetCountTogether();
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { id },
+            "Form - Add Item", "body", "json",
+            '@DGS.Resource.Resource.Admin.BaseResource.SatisfyConfirmMessage',
+            "#3699FF", '@DGS.Resource.Resource.Admin.BaseResource.Yes', "info");
+
+        return false;
+    }
+</script>

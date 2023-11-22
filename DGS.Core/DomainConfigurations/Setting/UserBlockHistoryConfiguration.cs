@@ -1,0 +1,24 @@
+﻿using DGS.Core.DomainModels.Setting;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace DGS.Core.DomainConfigurations.Setting
+{
+    public class UserBlockHistoryConfiguration : IEntityTypeConfiguration<UserBlockHistory>
+    {
+        public void Configure(EntityTypeBuilder<UserBlockHistory> builder)
+        {
+            builder.ToTable("UserBlockHistory", "setting");
+
+            builder
+              .HasOne(p => p.User)
+              .WithMany(p => p.UserBlockHistories)
+              .HasForeignKey(p => p.UserId)
+              .OnDelete(DeleteBehavior.Restrict)
+              .IsRequired(true);
+        }
+    }
+}

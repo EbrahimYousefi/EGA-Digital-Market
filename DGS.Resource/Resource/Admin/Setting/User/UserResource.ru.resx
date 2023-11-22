@@ -1,0 +1,537 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+		<xsd:element name="root" msdata:IsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="metadata">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" />
+							</xsd:sequence>
+							<xsd:attribute name="name" use="required" type="xsd:string" />
+							<xsd:attribute name="type" type="xsd:string" />
+							<xsd:attribute name="mimetype" type="xsd:string" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="assembly">
+						<xsd:complexType>
+							<xsd:attribute name="alias" type="xsd:string" />
+							<xsd:attribute name="name" type="xsd:string" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="Accept" xml:space="preserve">
+    <value>Принимать</value>
+  </data>
+	<data name="AccepteUserSellerReqestEmailSubject" xml:space="preserve">
+    <value>Запрос стать продавцом</value>
+  </data>
+	<data name="AcceptMessage" xml:space="preserve">
+    <value>Do you accept with this user request to become a seller?Принимаете ли вы запрос этого пользователя стать продавцом?</value>
+  </data>
+	<data name="AcceptTerms" xml:space="preserve">
+    <value>я принимаю</value>
+  </data>
+	<data name="AcceptTermsRequired" xml:space="preserve">
+    <value>Требуется принять условия</value>
+  </data>
+	<data name="Address" xml:space="preserve">
+    <value>Адрес</value>
+  </data>
+	<data name="AddressAttachments" xml:space="preserve">
+    <value>Подтверждение адреса проживания (необязательно)</value>
+  </data>
+	<data name="AddressChangedSuccessfully" xml:space="preserve">
+    <value>Адрес успешно изменен</value>
+  </data>
+	<data name="AddRoleButton" xml:space="preserve">
+    <value>Добавить роли</value>
+  </data>
+	<data name="AdminUserRoles" xml:space="preserve">
+    <value>Это даст доступ ко всем разделам админки. Чтобы ограничить пользователя администратором, измените тип пользователя на субадминистратора и укажите его роли.</value>
+  </data>
+	<data name="AdvancedSearch" xml:space="preserve">
+    <value>Расширенный поиск</value>
+  </data>
+	<data name="ArabicName" xml:space="preserve">
+    <value>арабское имя</value>
+  </data>
+	<data name="AvailableProducts" xml:space="preserve">
+    <value>Доступные продукты</value>
+  </data>
+	<data name="BirthDate" xml:space="preserve">
+    <value>Дата рождения</value>
+  </data>
+	<data name="BirthDateRequired" xml:space="preserve">
+    <value>Дата рождения</value>
+  </data>
+	<data name="BlockDate" xml:space="preserve">
+    <value>Дата блокировки</value>
+  </data>
+	<data name="BlockHistory" xml:space="preserve">
+    <value>История блоков</value>
+  </data>
+	<data name="BockReason" xml:space="preserve">
+    <value>Бок Причина</value>
+  </data>
+	<data name="BusinessAttachments" xml:space="preserve">
+    <value>Свидетельство о регистрации / Регистрация бизнеса (обязательно)</value>
+  </data>
+	<data name="BusinessAttachmentsRequired" xml:space="preserve">
+    <value>Требуются бизнес-приложения (свидетельство о регистрации / регистрация бизнеса)</value>
+  </data>
+	<data name="BusinessEntityType" xml:space="preserve">
+    <value>Тип бизнес-объекта</value>
+  </data>
+	<data name="BusinessEntityTypeRequired" xml:space="preserve">
+    <value>Укажите тип бизнес-объекта.</value>
+  </data>
+	<data name="BusinessPersonalAttachments" xml:space="preserve">
+    <value>Документ, удостоверяющий личность, подтверждающий личность ИП (обязательно)</value>
+  </data>
+	<data name="BusinessPersonalAttachmentsRequired" xml:space="preserve">
+    <value>Требуются деловые личные вложения</value>
+  </data>
+	<data name="CertificateAttachments" xml:space="preserve">
+    <value>Сертификат НДС или номер налогоплательщика (необязательно)</value>
+  </data>
+	<data name="City" xml:space="preserve">
+    <value>Город</value>
+  </data>
+	<data name="CityRequired" xml:space="preserve">
+    <value>Укажите город</value>
+  </data>
+	<data name="CompanyName" xml:space="preserve">
+    <value>Название компании</value>
+  </data>
+	<data name="CompanyNameRequired" xml:space="preserve">
+    <value>Укажите название компании.</value>
+  </data>
+	<data name="CompanyRole" xml:space="preserve">
+    <value>Роль в компании</value>
+  </data>
+	<data name="CompanyRoleRequired" xml:space="preserve">
+    <value>Требуется роль компании</value>
+  </data>
+	<data name="ConfirmNewPassword" xml:space="preserve">
+    <value>Подтвердите новый пароль</value>
+  </data>
+	<data name="ConfirmNewPasswordRequired" xml:space="preserve">
+    <value>Подтвердите новый пароль требуется</value>
+  </data>
+	<data name="ConfirmPassword" xml:space="preserve">
+    <value>Подтвердите пароль</value>
+  </data>
+	<data name="ConfirmPasswordRequired" xml:space="preserve">
+    <value>Требуется подтверждение пароля</value>
+  </data>
+	<data name="Countries" xml:space="preserve">
+    <value>Страна проживания</value>
+  </data>
+	<data name="CountriesRequired" xml:space="preserve">
+    <value>Выберите страну</value>
+  </data>
+	<data name="CountryTitle" xml:space="preserve">
+    <value>Страна</value>
+  </data>
+	<data name="CustomerEmailList" xml:space="preserve">
+    <value>Список адресов электронной почты клиентов</value>
+  </data>
+	<data name="Detail" xml:space="preserve">
+    <value>Деталь</value>
+  </data>
+	<data name="DuplicateEmail" xml:space="preserve">
+    <value>Электронная почта уже существует</value>
+  </data>
+	<data name="DuplicateMobile" xml:space="preserve">
+    <value>Мобильный уже есть</value>
+  </data>
+	<data name="DuplicateUserName" xml:space="preserve">
+    <value>Имя пользователя уже существует</value>
+  </data>
+	<data name="EditAddress" xml:space="preserve">
+    <value>Изменить адрес</value>
+  </data>
+	<data name="EditUser" xml:space="preserve">
+    <value>Изменить пользователя</value>
+  </data>
+	<data name="Email" xml:space="preserve">
+    <value>Электронное письмо</value>
+  </data>
+	<data name="EmailList" xml:space="preserve">
+    <value>Список адресов электронной почты</value>
+  </data>
+	<data name="EmailRequired" xml:space="preserve">
+    <value>Электронная почта обязательна</value>
+  </data>
+	<data name="EnglishName" xml:space="preserve">
+    <value>английское имя</value>
+  </data>
+	<data name="EnglishNameRequired" xml:space="preserve">
+    <value>Требуется английское имя</value>
+  </data>
+	<data name="EqualNewOldPassword" xml:space="preserve">
+    <value>Новый пароль совпадает со старым паролем</value>
+  </data>
+	<data name="FamilyName" xml:space="preserve">
+    <value>Фамилия</value>
+  </data>
+	<data name="FamilyNameRequired" xml:space="preserve">
+    <value>Укажите фамилию.</value>
+  </data>
+	<data name="FirstName" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+	<data name="FirstNameRequired" xml:space="preserve">
+    <value>Требуется имя</value>
+  </data>
+	<data name="HouseNumber" xml:space="preserve">
+    <value>номер дома</value>
+  </data>
+	<data name="HouseNumberRequired" xml:space="preserve">
+    <value>Укажите номер дома</value>
+  </data>
+	<data name="IncorrectOldPassword" xml:space="preserve">
+    <value>Старый пароль неверный</value>
+  </data>
+	<data name="InvalidUser" xml:space="preserve">
+    <value>Недействительный пользователь</value>
+  </data>
+	<data name="IsSuspended" xml:space="preserve">
+    <value>Заблокировать пользователя</value>
+  </data>
+	<data name="KurdishName" xml:space="preserve">
+    <value>Курдское имя</value>
+  </data>
+	<data name="LastName" xml:space="preserve">
+    <value>Фамилия</value>
+  </data>
+	<data name="LoginActivity" xml:space="preserve">
+    <value>Вход в систему</value>
+  </data>
+	<data name="Message" xml:space="preserve">
+    <value>Введите ваше сообщение</value>
+  </data>
+	<data name="Mobile" xml:space="preserve">
+    <value>Мобильный</value>
+  </data>
+	<data name="MobileCode" xml:space="preserve">
+    <value>Мобильный код</value>
+  </data>
+	<data name="MobileRequired" xml:space="preserve">
+    <value>Требуется мобильный</value>
+  </data>
+	<data name="MonthlyTurnover" xml:space="preserve">
+    <value>Ожидаемый ежемесячный оборот</value>
+  </data>
+	<data name="MonthlyTurnoverRequired" xml:space="preserve">
+    <value>Требуется месячный оборот</value>
+  </data>
+	<data name="Nationality" xml:space="preserve">
+    <value>Национальность</value>
+  </data>
+	<data name="NationalityRequired" xml:space="preserve">
+    <value>Требуется национальность</value>
+  </data>
+	<data name="NewPassword" xml:space="preserve">
+    <value>новый пароль</value>
+  </data>
+	<data name="NewPasswordRequired" xml:space="preserve">
+    <value>Требуется новый пароль</value>
+  </data>
+	<data name="NewUser" xml:space="preserve">
+    <value>Новый пользователь</value>
+  </data>
+	<data name="NumberOfComplaint" xml:space="preserve">
+    <value>Номер жалобы</value>
+  </data>
+	<data name="NumberOfLike" xml:space="preserve">
+    <value>Номер жалобы</value>
+  </data>
+	<data name="NumberOfSales" xml:space="preserve">
+    <value>Количество продаж</value>
+  </data>
+	<data name="OldPassword" xml:space="preserve">
+    <value>Прежний пароль</value>
+  </data>
+	<data name="OldPasswordRequired" xml:space="preserve">
+    <value>Требуется старый пароль</value>
+  </data>
+	<data name="oo" xml:space="preserve">
+    <value />
+  </data>
+	<data name="PassportAttachments" xml:space="preserve">
+    <value>Национальное удостоверение личности, паспорт или водительские права</value>
+  </data>
+	<data name="Password" xml:space="preserve">
+    <value>Пароль</value>
+  </data>
+	<data name="PasswordChangedSuccessfully" xml:space="preserve">
+    <value>Пароль успешно изменен</value>
+  </data>
+	<data name="PasswordComplexity" xml:space="preserve">
+    <value>Пароль должен состоять не менее чем из 8 символов и содержать как минимум одну букву, одну цифру и один специальный символ (например, @$!%*#?&amp;)</value>
+  </data>
+	<data name="PasswordDoesNotMatch" xml:space="preserve">
+    <value>Пароль не совпадает</value>
+  </data>
+	<data name="PasswordRequired" xml:space="preserve">
+    <value>Необходим пароль</value>
+  </data>
+	<data name="PayoutDestination" xml:space="preserve">
+    <value>Ожидаемое назначение выплаты</value>
+  </data>
+	<data name="PayoutDestinationRequired" xml:space="preserve">
+    <value>Укажите назначение выплаты.</value>
+  </data>
+	<data name="PersonalAttachments" xml:space="preserve">
+    <value>ID/паспорт/водительские права (обязательно)</value>
+  </data>
+	<data name="PersonalAttachmentsRequired" xml:space="preserve">
+    <value>Требуются личные приложения (удостоверение личности/паспорт/водительские права)</value>
+  </data>
+	<data name="PhotoAttachments" xml:space="preserve">
+    <value>Селфи фото</value>
+  </data>
+	<data name="PleaseUploadAllRequirements" xml:space="preserve">
+    <value>Пожалуйста, загрузите все требования</value>
+  </data>
+	<data name="PurchasesNumber" xml:space="preserve">
+    <value>Количество покупок</value>
+  </data>
+	<data name="RegistrationNumber" xml:space="preserve">
+    <value>Регистрационный номер</value>
+  </data>
+	<data name="RegistrationNumberRequired" xml:space="preserve">
+    <value>Требуется регистрационный номер</value>
+  </data>
+	<data name="Reject" xml:space="preserve">
+    <value>Отклонять</value>
+  </data>
+	<data name="RejectDetail" xml:space="preserve">
+    <value>Отклонить детали</value>
+  </data>
+	<data name="RejectMessage" xml:space="preserve">
+    <value>Вы отклоняете эту просьбу?</value>
+  </data>
+	<data name="RejectUserRequestMessage" xml:space="preserve">
+    <value>Напишите причину отклонения запроса пользователя по электронной почте {0}</value>
+  </data>
+	<data name="RequestBecomeSellerStatus" xml:space="preserve">
+    <value>Статус запроса</value>
+  </data>
+	<data name="RequestBecomeSellerType" xml:space="preserve">
+    <value>тип запроса</value>
+  </data>
+	<data name="RequestDetail" xml:space="preserve">
+    <value>Детали запроса</value>
+  </data>
+	<data name="RequsestAccept" xml:space="preserve">
+    <value>Запрос успешно принят</value>
+  </data>
+	<data name="RequsestReject" xml:space="preserve">
+    <value>Запрос успешно отклонен</value>
+  </data>
+	<data name="SalesNumber" xml:space="preserve">
+    <value>Количество продаж</value>
+  </data>
+	<data name="SecondName" xml:space="preserve">
+    <value>Отчество</value>
+  </data>
+	<data name="SellerEmailList" xml:space="preserve">
+    <value>Список адресов электронной почты продавца</value>
+  </data>
+	<data name="SellerTitle" xml:space="preserve">
+    <value>Список продавцов</value>
+  </data>
+	<data name="SellerType" xml:space="preserve">
+    <value>Тип продавца</value>
+  </data>
+	<data name="SetDefaultAddress" xml:space="preserve">
+    <value>Установить адрес по умолчанию</value>
+  </data>
+	<data name="State" xml:space="preserve">
+    <value>Состояние</value>
+  </data>
+	<data name="StateRequired" xml:space="preserve">
+    <value>Требуется состояние</value>
+  </data>
+	<data name="Street" xml:space="preserve">
+    <value>улица</value>
+  </data>
+	<data name="StreetRequired" xml:space="preserve">
+    <value>Укажите улицу</value>
+  </data>
+	<data name="TaxNumber" xml:space="preserve">
+    <value>Налоговый номер</value>
+  </data>
+	<data name="TaxNumberRequired" xml:space="preserve">
+    <value>Укажите налоговый номер.</value>
+  </data>
+	<data name="Tell" xml:space="preserve">
+    <value>Телефонный номер</value>
+  </data>
+	<data name="TermsConditions" xml:space="preserve">
+    <value>Условия</value>
+  </data>
+	<data name="ThirdName" xml:space="preserve">
+    <value>Третье имя</value>
+  </data>
+	<data name="TopCustomerList" xml:space="preserve">
+    <value>Топ 5 клиентов</value>
+  </data>
+	<data name="TopSellersList" xml:space="preserve">
+    <value>Топ 5 продавцов</value>
+  </data>
+	<data name="TotalAmount" xml:space="preserve">
+    <value>Общая сумма продаж</value>
+  </data>
+	<data name="UploadeOneFile" xml:space="preserve">
+    <value>Пожалуйста, загрузите только один файл для каждого требования</value>
+  </data>
+	<data name="UserDeletedSuccessfully" xml:space="preserve">
+    <value>Пользователь успешно удален</value>
+  </data>
+	<data name="UserDetail" xml:space="preserve">
+    <value>Детали пользователя</value>
+  </data>
+	<data name="UserEditedSuccessfully" xml:space="preserve">
+    <value>Пользователь успешно изменен</value>
+  </data>
+	<data name="UserName" xml:space="preserve">
+    <value>Имя пользователя</value>
+  </data>
+	<data name="UserNameRequired" xml:space="preserve">
+    <value>Имя пользователя требуется</value>
+  </data>
+	<data name="UserRoles" xml:space="preserve">
+    <value>Выберите роль</value>
+  </data>
+	<data name="UserSavedSuccessfully" xml:space="preserve">
+    <value>Пользователь успешно сохранен</value>
+  </data>
+	<data name="UserTitle" xml:space="preserve">
+    <value>Список пользователей</value>
+  </data>
+	<data name="UserType" xml:space="preserve">
+    <value>Выберите тип пользователя</value>
+  </data>
+	<data name="UserTypeView" xml:space="preserve">
+    <value>Тип пользователя</value>
+  </data>
+	<data name="VerificationStatus" xml:space="preserve">
+    <value>Статус проверки</value>
+  </data>
+	<data name="VerifyAccount" xml:space="preserve">
+    <value>Статус аккаунта</value>
+  </data>
+	<data name="YourAccountSuspended" xml:space="preserve">
+    <value>Ваша учетная запись была приостановлена</value>
+  </data>
+	<data name="YourAccountUnlocked" xml:space="preserve">
+    <value>Ваша учетная запись разблокирована</value>
+  </data>
+	<data name="ZipCode" xml:space="preserve">
+    <value>Почтовый Индекс</value>
+  </data>
+	<data name="ZipCodeRequired" xml:space="preserve">
+    <value>Требуется почтовый индекс</value>
+  </data>
+</root>

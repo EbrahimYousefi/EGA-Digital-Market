@@ -1,0 +1,483 @@
+﻿@model IEnumerable<NotificationViewModel>
+@using DGS.Core.DomainModels.Communication
+@using DGS.Core.DomainModels.Setting
+
+@{ 
+    Layout = null;
+}
+
+@if (Model.Any())
+{
+    foreach (var notificationItem in Model)
+    {
+        <div class="d-flex align-items-center mb-6">
+            @if (notificationItem.NotificationType == DGS.Core.DomainModels.Communication.NotificationType.Complaint)
+            {
+                <div class="symbol symbol-40 symbol-light-danger mr-5">
+                    <i class="symbol-label far fa-thumbs-down text-danger"></i>
+                </div>
+            }
+
+            else if (notificationItem.NotificationType == DGS.Core.DomainModels.Communication.NotificationType.Like)
+            {
+                <div class="symbol symbol-40 symbol-light-success mr-5">
+                    <i class="symbol-label far fa-thumbs-up text-success"></i>
+                </div>
+            }
+            else
+            {
+                <div class="symbol symbol-40 symbol-light-success mr-5">
+                    <span class="symbol-label">
+                        <span class="svg-icon svg-icon-lg svg-icon-success">
+                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                    <rect x="0" y="0" width="24" height="24" />
+                                    <path d="M16,15.6315789 L16,12 C16,10.3431458 14.6568542,9 13,9 L6.16183229,9 L6.16183229,5.52631579 C6.16183229,4.13107011 7.29290239,3 8.68814808,3 L20.4776218,3 C21.8728674,3 23.0039375,4.13107011 23.0039375,5.52631579 L23.0039375,13.1052632 L23.0206157,17.786793 C23.0215995,18.0629336 22.7985408,18.2875874 22.5224001,18.2885711 C22.3891754,18.2890457 22.2612702,18.2363324 22.1670655,18.1421277 L19.6565168,15.6315789 L16,15.6315789 Z" fill="#000000" />
+                                    <path d="M1.98505595,18 L1.98505595,13 C1.98505595,11.8954305 2.88048645,11 3.98505595,11 L11.9850559,11 C13.0896254,11 13.9850559,11.8954305 13.9850559,13 L13.9850559,18 C13.9850559,19.1045695 13.0896254,20 11.9850559,20 L4.10078614,20 L2.85693427,21.1905292 C2.65744295,21.3814685 2.34093638,21.3745358 2.14999706,21.1750444 C2.06092565,21.0819836 2.01120804,20.958136 2.01120804,20.8293182 L2.01120804,18.32426 C1.99400175,18.2187196 1.98505595,18.1104045 1.98505595,18 Z M6.5,14 C6.22385763,14 6,14.2238576 6,14.5 C6,14.7761424 6.22385763,15 6.5,15 L11.5,15 C11.7761424,15 12,14.7761424 12,14.5 C12,14.2238576 11.7761424,14 11.5,14 L6.5,14 Z M9.5,16 C9.22385763,16 9,16.2238576 9,16.5 C9,16.7761424 9.22385763,17 9.5,17 L11.5,17 C11.7761424,17 12,16.7761424 12,16.5 C12,16.2238576 11.7761424,16 11.5,16 L9.5,16 Z" fill="#000000" opacity="0.3" />
+                                </g>
+                            </svg>
+                        </span>
+                    </span>
+                </div>
+            }
+            <div class="d-flex flex-column font-weight-bold">
+                @if (notificationItem.EntityType == EntityType.AdminRequestToSellerList && (notificationItem.UserType == UserType.Admin || notificationItem.UserType == UserType.SubAdmin))
+                {
+                    <a href="#" onclick="readNotification('@(notificationItem.Id)', '/Admin/User/UserRequestDetail/', '@(notificationItem.NotificationType)', '@(notificationItem.RelatedId)', '@(UserResource.RequestDetail)', 'requestDetailModal', true, false)" class="text-dark text-hover-primary mb-1 font-size-lg">@notificationItem.Title</a>
+                }
+                else if (notificationItem.EntityType == EntityType.AdminChatList && (notificationItem.UserType == UserType.Admin || notificationItem.UserType == UserType.SubAdmin))
+                {
+                    <a href="#" onclick="readNotification('@(notificationItem.Id)', '/Admin/Conversation/ChatList?roomId=@notificationItem.RelatedId', '@(notificationItem.NotificationType)', '@(notificationItem.RelatedId)', null, null, false, false)" class="text-dark text-hover-primary mb-1 font-size-lg">@notificationItem.Title</a>
+                }
+                else if (notificationItem.EntityType == EntityType.AccountVerification && (notificationItem.UserType == UserType.Admin || notificationItem.UserType == UserType.SubAdmin))
+                {
+                    <a href="#" onclick="readNotification('@(notificationItem.Id)', '/Admin/User/VerificationRequestDetails/', '@(notificationItem.NotificationType)', '@(notificationItem.RelatedId)', '@(UserResource.RequestDetail)', 'verificationRequestDetailModal', true, false)" class="text-dark text-hover-primary mb-1 font-size-lg">@notificationItem.Title</a>
+                }
+                else if (notificationItem.EntityType == EntityType.AccountVerificationRefundList && (notificationItem.UserType == UserType.Admin || notificationItem.UserType == UserType.SubAdmin))
+                {
+                    <a href="#" onclick="readNotification('@(notificationItem.Id)', '/Admin/Order/RequestToRefundDetail/', '@(notificationItem.NotificationType)', '@(notificationItem.RelatedId)', 'Request To Refund Detail (Not Verified Account)', 'requestToRefundDetailModal', true, false)" class="text-dark text-hover-primary mb-1 font-size-lg">@notificationItem.Title</a>
+                }
+                else if (notificationItem.EntityType == EntityType.Contacts && (notificationItem.UserType == UserType.Admin || notificationItem.UserType == UserType.SubAdmin))
+                {
+                    <a href="#" onclick="readNotification('@(notificationItem.Id)', '/Admin/Contacts/Detail/', '@(notificationItem.NotificationType)', '@(notificationItem.RelatedId)', '@(CompanyResource.ContactsDetail)', 'contactsDetailModal', true, false)" class="text-dark text-hover-primary mb-1 font-size-lg">@notificationItem.Title</a>
+                }
+                else if (notificationItem.EntityType == EntityType.CommentList && notificationItem.UserType == UserType.Seller)
+                {
+                    <a href="#" onclick="notificationDetail('@(notificationItem.Id)')" class="text-dark text-hover-primary mb-1 font-size-lg">@notificationItem.Title</a>
+                }
+                else if (notificationItem.EntityType == EntityType.CouponList)
+                {
+                    <a href="#" onclick="readNotification('@(notificationItem.Id)', '/Admin/Coupon/Index', '@(notificationItem.NotificationType)', '@(notificationItem.RelatedId)', null, null, false, false)" class="text-dark text-hover-primary mb-1 font-size-lg">@notificationItem.Title</a>
+                }
+                else if (notificationItem.EntityType == EntityType.NewsList)
+                {
+                    <a href="#" onclick="readNotification('@(notificationItem.Id)', '/Customer/News/Detail/', '@(notificationItem.NotificationType)', '@(notificationItem.RelatedId)', 'News Details', 'newsDetailModal', true, false)" class="text-dark text-hover-primary mb-1 font-size-lg">@notificationItem.Title</a>
+                }
+                else if (notificationItem.EntityType == EntityType.SaleProduct)
+                {
+                    <a href="#" onclick="readNotification('@(notificationItem.Id)', '/Admin/Order/Index', '@(notificationItem.NotificationType)', '@(notificationItem.RelatedId)', null, null, false, false)" class="text-dark text-hover-primary mb-1 font-size-lg">@notificationItem.Title</a>
+                }
+                else if (notificationItem.EntityType == EntityType.CustomerCouponList && notificationItem.UserType == UserType.Seller)
+                {
+                    <a href="#" onclick="readNotification('@(notificationItem.Id)', '/Customer/Coupon/Index', '@(notificationItem.NotificationType)', '@(notificationItem.RelatedId)', null, null, false, false)" class="text-dark text-hover-primary mb-1 font-size-lg">@notificationItem.Title</a>
+                }
+                else if (notificationItem.EntityType == EntityType.ProductList && (notificationItem.UserType == UserType.Admin || notificationItem.UserType == UserType.SubAdmin))
+                {
+                    <a href="#" onclick="readNotification('@(notificationItem.Id)', '/Admin/Product/Edit?id=@notificationItem.RelatedId', '@(notificationItem.NotificationType)', '@(notificationItem.RelatedId)', null, null, false, false)" class="text-dark text-hover-primary mb-1 font-size-lg">@notificationItem.Title</a>
+                }
+                else if (notificationItem.EntityType == EntityType.ProductList && notificationItem.UserType == UserType.Seller)
+                {
+                    <a href="#" onclick="readNotification('@(notificationItem.Id)', '/Admin/Product/Edit?id=@notificationItem.RelatedId', '@(notificationItem.NotificationType)', '@(notificationItem.RelatedId)', null, null, false, false)" class="text-dark text-hover-primary mb-1 font-size-lg">@notificationItem.Title</a>
+                }
+                else if (notificationItem.EntityType == EntityType.EditProductUserList && (notificationItem.UserType == UserType.Admin || notificationItem.UserType == UserType.SubAdmin))
+                {
+                    <a href="#" onclick="readNotification('@(notificationItem.Id)', '/Admin/ProductUser/AdminEdit/', '@(notificationItem.NotificationType)', '@(notificationItem.RelatedId)', '@(AdminProductUserResource.EditProductUser)', 'updateProductUserModal', true, true)" class="text-dark text-hover-primary mb-1 font-size-lg">@notificationItem.Title</a>
+                }
+                else if (notificationItem.EntityType == EntityType.AcceptProductUserList && (notificationItem.UserType == UserType.Admin || notificationItem.UserType == UserType.SubAdmin))
+                {
+                    <a href="#" onclick="readNotification('@(notificationItem.Id)', '/Admin/ProductUser/AdminProductUserDetail/', '@(notificationItem.NotificationType)', '@(notificationItem.RelatedId)', '@(AdminProductUserResource.ProductStats)', 'adminProductUserDetailModal', true, true)" class="text-dark text-hover-primary mb-1 font-size-lg">@notificationItem.Title</a>
+                }
+                else if (notificationItem.EntityType == EntityType.EditProductUserList && notificationItem.UserType == UserType.Seller)
+                {
+                    <a href="#" onclick="readNotification('@(notificationItem.Id)', '/Admin/ProductUser/SellerEdit/', '@(notificationItem.NotificationType)', '@(notificationItem.RelatedId)', '@(SellerProductUserResource.EditProductUser)', 'updateProductUserModal', true, true)" class="text-dark text-hover-primary mb-1 font-size-lg">@notificationItem.Title</a>
+                }
+                else if (notificationItem.EntityType == EntityType.AcceptProductUserList && notificationItem.UserType == UserType.Seller)
+                {
+                    <a href="#" onclick="readNotification('@(notificationItem.Id)', '/Admin/ProductUser/SellerProductUserDetail/', '@(notificationItem.NotificationType)', '@(notificationItem.RelatedId)', '@(SellerProductUserResource.ProductDetail)', 'sellerProductUserDetailModal', true, true)" class="text-dark text-hover-primary mb-1 font-size-lg">@notificationItem.Title</a>
+                }
+                else if (notificationItem.EntityType == EntityType.RefundList)
+                {
+                    <a href="#" onclick="readNotification('@(notificationItem.Id)', '/Admin/Order/RefundDetali/', '@(notificationItem.NotificationType)', '@(notificationItem.RelatedId)', '@(OrderResource.RefundDetail)', 'refundDetailModal', true, false)" class="text-dark text-hover-primary mb-1 font-size-lg">@notificationItem.Title</a>
+                }
+                else if (notificationItem.EntityType == EntityType.CustomerRefundList)
+                {
+                    <a href="#" onclick="readNotification('@(notificationItem.Id)', '/Customer/Order/RefundDetali/', '@(notificationItem.NotificationType)', '@(notificationItem.RelatedId)', '@(OrderResource.RefundDetail)', 'refundDetailModal', true, false)" class="text-dark text-hover-primary mb-1 font-size-lg">@notificationItem.Title</a>
+                }
+                else if (notificationItem.EntityType == EntityType.SellerChatList && notificationItem.UserType == UserType.Seller)
+                {
+                    <a href="#" onclick="readNotification('@(notificationItem.Id)', '/Admin/Conversation/Index?roomId=@notificationItem.RelatedId', '@(notificationItem.NotificationType)', '@(notificationItem.RelatedId)', null, null, false, false)" class="text-dark text-hover-primary mb-1 font-size-lg">@notificationItem.Title</a>
+                }
+                else if (notificationItem.EntityType == EntityType.CustomerChatList && notificationItem.UserType == UserType.Seller)
+                {
+                    <a href="#" onclick="readNotification('@(notificationItem.Id)', '/Customer/Conversation/Index?roomId=@notificationItem.RelatedId', '@(notificationItem.NotificationType)', '@(notificationItem.RelatedId)', null, null, false, false)" class="text-dark text-hover-primary mb-1 font-size-lg">@notificationItem.Title</a>
+                }
+                else if (notificationItem.EntityType == EntityType.CustomerRequestToSellerList && notificationItem.UserType == UserType.Seller)
+                {
+                    <a href="#" onclick="notificationDetail('@(notificationItem.Id)')" class="text-dark text-hover-primary mb-1 font-size-lg">@notificationItem.Title</a>
+                }
+                else if (notificationItem.EntityType == EntityType.AccountVerification && notificationItem.UserType == UserType.Seller)
+                {
+                    <a href="#" onclick="notificationDetail('@(notificationItem.Id)')" class="text-dark text-hover-primary mb-1 font-size-lg">@notificationItem.Title</a>
+                }
+                else if (notificationItem.EntityType == EntityType.WithdrawalHistory)
+                {
+                    <a href="#" onclick="readNotification('@(notificationItem.Id)', '/Admin/WithdrawalHistory/Detail/', '@(notificationItem.NotificationType)', '@(notificationItem.RelatedId)', '@(OrderResource.Detail)', 'withdrawalDetailModal', true, false)" class="text-dark text-hover-primary mb-1 font-size-lg">@notificationItem.Title</a>
+                }
+                <span class="text-muted">@BaseResource.From: @notificationItem.SenderEmail</span>
+                <span class="text-muted">@notificationItem.SendTime</span>
+            </div>
+        </div>
+    }
+}
+
+else
+{
+    <div class="d-flex align-items-center mb-6">
+        <div class="symbol symbol-40 symbol-light-danger mr-5">
+            <span class="symbol-label">
+                <span class="svg-icon svg-icon-lg svg-icon-danger">
+                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                        <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                            <rect x="0" y="0" width="24" height="24" />
+                            <path d="M11.7573593,15.2426407 L8.75735931,15.2426407 C8.20507456,15.2426407 7.75735931,15.6903559 7.75735931,16.2426407 C7.75735931,16.7949254 8.20507456,17.2426407 8.75735931,17.2426407 L11.7573593,17.2426407 L11.7573593,18.2426407 C11.7573593,19.3472102 10.8619288,20.2426407 9.75735931,20.2426407 L5.75735931,20.2426407 C4.65278981,20.2426407 3.75735931,19.3472102 3.75735931,18.2426407 L3.75735931,14.2426407 C3.75735931,13.1380712 4.65278981,12.2426407 5.75735931,12.2426407 L9.75735931,12.2426407 C10.8619288,12.2426407 11.7573593,13.1380712 11.7573593,14.2426407 L11.7573593,15.2426407 Z" fill="#000000" opacity="0.3" transform="translate(7.757359, 16.242641) rotate(-45.000000) translate(-7.757359, -16.242641)" />
+                            <path d="M12.2426407,8.75735931 L15.2426407,8.75735931 C15.7949254,8.75735931 16.2426407,8.30964406 16.2426407,7.75735931 C16.2426407,7.20507456 15.7949254,6.75735931 15.2426407,6.75735931 L12.2426407,6.75735931 L12.2426407,5.75735931 C12.2426407,4.65278981 13.1380712,3.75735931 14.2426407,3.75735931 L18.2426407,3.75735931 C19.3472102,3.75735931 20.2426407,4.65278981 20.2426407,5.75735931 L20.2426407,9.75735931 C20.2426407,10.8619288 19.3472102,11.7573593 18.2426407,11.7573593 L14.2426407,11.7573593 C13.1380712,11.7573593 12.2426407,10.8619288 12.2426407,9.75735931 L12.2426407,8.75735931 Z" fill="#000000" transform="translate(16.242641, 7.757359) rotate(-45.000000) translate(-16.242641, -7.757359)" />
+                            <path d="M5.89339828,3.42893219 C6.44568303,3.42893219 6.89339828,3.87664744 6.89339828,4.42893219 L6.89339828,6.42893219 C6.89339828,6.98121694 6.44568303,7.42893219 5.89339828,7.42893219 C5.34111353,7.42893219 4.89339828,6.98121694 4.89339828,6.42893219 L4.89339828,4.42893219 C4.89339828,3.87664744 5.34111353,3.42893219 5.89339828,3.42893219 Z M11.4289322,5.13603897 C11.8194565,5.52656326 11.8194565,6.15972824 11.4289322,6.55025253 L10.0147186,7.96446609 C9.62419433,8.35499039 8.99102936,8.35499039 8.60050506,7.96446609 C8.20998077,7.5739418 8.20998077,6.94077682 8.60050506,6.55025253 L10.0147186,5.13603897 C10.4052429,4.74551468 11.0384079,4.74551468 11.4289322,5.13603897 Z M0.600505063,5.13603897 C0.991029355,4.74551468 1.62419433,4.74551468 2.01471863,5.13603897 L3.42893219,6.55025253 C3.81945648,6.94077682 3.81945648,7.5739418 3.42893219,7.96446609 C3.0384079,8.35499039 2.40524292,8.35499039 2.01471863,7.96446609 L0.600505063,6.55025253 C0.209980772,6.15972824 0.209980772,5.52656326 0.600505063,5.13603897 Z" fill="#000000" opacity="0.3" transform="translate(6.014719, 5.843146) rotate(-45.000000) translate(-6.014719, -5.843146)" />
+                            <path d="M17.9142136,15.4497475 C18.4664983,15.4497475 18.9142136,15.8974627 18.9142136,16.4497475 L18.9142136,18.4497475 C18.9142136,19.0020322 18.4664983,19.4497475 17.9142136,19.4497475 C17.3619288,19.4497475 16.9142136,19.0020322 16.9142136,18.4497475 L16.9142136,16.4497475 C16.9142136,15.8974627 17.3619288,15.4497475 17.9142136,15.4497475 Z M23.4497475,17.1568542 C23.8402718,17.5473785 23.8402718,18.1805435 23.4497475,18.5710678 L22.0355339,19.9852814 C21.6450096,20.3758057 21.0118446,20.3758057 20.6213203,19.9852814 C20.2307961,19.5947571 20.2307961,18.9615921 20.6213203,18.5710678 L22.0355339,17.1568542 C22.4260582,16.76633 23.0592232,16.76633 23.4497475,17.1568542 Z M12.6213203,17.1568542 C13.0118446,16.76633 13.6450096,16.76633 14.0355339,17.1568542 L15.4497475,18.5710678 C15.8402718,18.9615921 15.8402718,19.5947571 15.4497475,19.9852814 C15.0592232,20.3758057 14.4260582,20.3758057 14.0355339,19.9852814 L12.6213203,18.5710678 C12.2307961,18.1805435 12.2307961,17.5473785 12.6213203,17.1568542 Z" fill="#000000" opacity="0.3" transform="translate(18.035534, 17.863961) scale(1, -1) rotate(45.000000) translate(-18.035534, -17.863961)" />
+                        </g>
+                    </svg>
+                </span>
+            </span>
+        </div>
+        <div style="text-align:center;" class="d-flex flex-column font-weight-bold">
+            <a class="text-dark text-hover-primary mb-1 font-size-lg">@BaseResource.Nounreadnotifications</a>
+        </div>
+    </div>
+}
+
+<script>
+    function readNotification(id, url, notificationType, relatedId, modalTitle, modalId, isModal, isLargeModal) {
+        var postUrl = `/Admin/Notification/ReadNotification`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    if (isModal == true) {
+                        if (isLargeModal == true) {
+                            Agrin2.View.LoadModal(url + relatedId, modalTitle, modalId, "xl");
+                        }
+                        else {
+                            Agrin2.View.LoadModal(url + relatedId, modalTitle, modalId);
+                        }
+                    }
+                    else {
+                        location.href = url;
+                    }
+                    getUnreadNotificationCount();
+                    getUnreadMessageNotificationCount();
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { id }, "Form - Add Item", "body", "json");
+
+        return false;
+    }
+
+    function afterSaveProduct(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            setTimeout(function () {
+                if (!data.error) {
+                    location.reload();
+                }
+            }, 2000);
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function afterSaveProductUser(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("updateProductUserModal");
+            setTimeout(function () {
+                if (!data.error) {
+                    location.reload();
+                }
+            }, 3000);
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function afterSubmitRefund(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("refundDetailModal");
+            setTimeout(function () {
+                if (!data.error) {
+                    location.reload();
+                }
+            }, 3000);
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function acceptRefundCustmer(id) {
+        Agrin2.View.CloseModal("refundDetailModal");
+        Agrin2.View.LoadModal("/Admin/Order/AcceptRefund/" + id, '@Html.Raw(OrderResource.RefundDetail)', "acceptRefundDetailModalModal");
+    }
+
+    function afterAcceptRefund(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("acceptRefundDetailModalModal");
+            setTimeout(function () {
+                if (!data.error) {
+                    location.reload();
+                }
+            }, 3000);
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function acceptWithdrawalRequest(id) {
+        Agrin2.View.CloseModal("withdrawalDetailModal");
+        Agrin2.View.LoadModal("/Admin/WithdrawalHistory/AcceptWithdrawal/" + id, '@Html.Raw(OrderResource.AcceptWithdrawalHistory)', "acceptWithdrawalModal");
+    }
+
+    function rejectWithdrawalRequest(id) {
+        Agrin2.View.CloseModal("withdrawalDetailModal");
+        Agrin2.View.LoadModal("/Admin/WithdrawalHistory/RejectWithdrawal/" + id, '@Html.Raw(OrderResource.RejectWithdrawalHistory)', "rejectWithdrawalModal");    }
+
+    function afterAcceptWithdrawal(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("acceptWithdrawalModal");
+            setTimeout(function () {
+                if (!data.error) {
+                    location.reload();
+                }
+            }, 3000);
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function afterRejectWithdrawal(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("rejectWithdrawalModal");
+            setTimeout(function () {
+                if (!data.error) {
+                    location.reload();
+                }
+            }, 3000);
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function downloadFile(folderCode, entityName, fileName) {
+        var postUrl = '@Url.Action("DownloadFile", "Documents", new { Area = ""})';
+        var callBack =
+            function (data) {
+                var url = `/Documents/ShowFile?fileName=${data.fileName}`;
+                window.location = url;
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack,
+            { 'folderCode': folderCode, 'entityName': entityName, 'fileName': fileName},
+            "Form - Add Item", "body", "json");
+
+        return false;
+    }
+
+    function replayContacts(id) {
+        Agrin2.View.CloseModal("contactsDetailModal");
+        Agrin2.View.LoadModal("/Admin/Contacts/ReplayContacts/" + id, '@Html.Raw(CompanyResource.ReplayContacts)', "replayContactsModal");
+    }
+
+    function afterReplayContacts(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("replayContactsModal");
+            setTimeout(function () {
+                if (!data.error) {
+                    location.reload();
+                }
+            }, 3000);
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function acceptUserRequest(id) {
+        var postUrl = "/Admin/User/AcceptRequestToSeller";
+        var callBack =
+        function (data) {
+            if (data.success) {
+                Agrin2.Notification.Success(data.message);
+                Agrin2.View.CloseModal("requestDetailModal");
+                setTimeout(function () {
+                    if (!data.error) {
+                        location.reload();
+                    }
+                }, 3000);
+            }
+            else {
+                Agrin2.Notification.Error(data.message);
+            }
+        }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+        postUrl, callBack, { id },
+        "Form - Add Item", "body", "json",
+        "@(UserResource.AcceptMessage)",
+        "#3699FF", "@(DGS.Resource.Resource.BaseResource.Yes)!", "info");
+
+        return false;
+    }
+
+    function rejectUserRequestDetail(id) {
+        Agrin2.View.CloseModal("requestDetailModal");
+        Agrin2.View.LoadModal("/Admin/User/RejectUserRequestDetail/" + id, '@Html.Raw(UserResource.RejectDetail)', "rejectUserRequestDetailModal");
+    }
+
+    function afterRejectUserRequset(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("rejectUserRequestDetailModal");
+            setTimeout(function () {
+                if (!data.error) {
+                    location.reload();
+                }
+            }, 3000);
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function userRequestToSellerDetail(id) {
+        Agrin2.View.LoadModal("/Admin/User/UserRequestDetail/" + id, '@Html.Raw(UserResource.RequestDetail)', "requestDetailModal");
+    }
+
+    function acceptUserVerificationRefundRequest(id) {
+        var postUrl = "/Admin/Order/AcceptVerificationRefundRequest";
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    Agrin2.View.CloseModal("requestToRefundDetailModal");
+                    setTimeout(function () {
+                        if (!data.error) {
+                            location.reload();
+                        }
+                    }, 3000);
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { id },
+            "Form - Add Item", "body", "json",
+            '@(DGS.Resource.Resource.Admin.BaseResource.RefundAllOrderConfirmMessage)',
+            "#3699FF", '@(DGS.Resource.Resource.Admin.BaseResource.Yes)', "info");
+
+        return false;
+    }
+
+    function rejectUserVerificationRefundRequest(id) {
+        var postUrl = "/Admin/Order/RejectVerificationRefundRequest";
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    Agrin2.View.CloseModal("requestToRefundDetailModal");
+                    setTimeout(function () {
+                        if (!data.error) {
+                            location.reload();
+                        }
+                    }, 3000);
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { id },
+            "Form - Add Item", "body", "json",
+            '@(DGS.Resource.Resource.Admin.BaseResource.RejectRequestConfirmMessage)',
+            "#d33", '@(DGS.Resource.Resource.Admin.BaseResource.Yes)', "warning");
+
+        return false;
+    }
+
+    function acceptUserVerificationRequest(id) {
+        var postUrl = "/Admin/User/AcceptVerificationRequest";
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    Agrin2.View.CloseModal("verificationRequestDetailModal");
+                    setTimeout(function () {
+                        if (!data.error) {
+                            location.reload();
+                        }
+                    }, 3000);
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { id },
+            "Form - Add Item", "body", "json",
+            '@(DGS.Resource.Resource.Admin.BaseResource.VerifyAccountConfirmMessage)',
+            "#3699FF", '@(DGS.Resource.Resource.Admin.BaseResource.Yes)', "info");
+
+        return false;
+    }
+
+    function rejectUserVerificationRequest(id) {
+        Agrin2.View.CloseModal("verificationRequestDetailModal");
+        Agrin2.View.LoadModal("/Admin/User/RejectVerificationRequest/" + id, '@Html.Raw(UserResource.RejectDetail)', "rejectVerificationRequestModal");
+    }
+
+    function afterRejectVerificationRequest(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("rejectVerificationRequestModal");
+            setTimeout(function () {
+                if (!data.error) {
+                    location.reload();
+                }
+            }, 3000);
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+</script>

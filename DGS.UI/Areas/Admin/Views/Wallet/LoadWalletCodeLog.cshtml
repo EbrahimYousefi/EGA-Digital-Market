@@ -1,0 +1,153 @@
+﻿@model WalletCodeLogViewModel
+@using DGS.Core.DomainModels.Setting
+
+@{
+    Layout = null;
+}
+
+<style>
+    .blink {
+        -webkit-animation: blinker 1.5s infinite;
+        animation: blinker 1.5s infinite;
+    }
+
+        .blink:hover {
+            -webkit-animation: none;
+            animation: none;
+        }
+
+    @@keyframes blinker {
+        50% {
+            opacity: 0;
+        }
+    }
+</style>
+
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.WalletCode)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.WalletCode</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Price)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.Price</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Email)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.Email</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserName)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.UserName</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.BeforeBalance)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.BeforeBalance</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.AfterBalance)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.AfterBalance</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-4">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.CurrentBalance)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.CurrentBalance</span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.RedeemingDate)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder" id="redeemingDateSection"></span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@DGS.Resource.Resource.Admin.BaseResource.Ip</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">
+                @Model.Ip
+                @if (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin)
+                {
+                    <span class="blink ml-5" onclick="showIPGeolocation('@(Model.Ip)')"><i style="color: #1BC5BD; font-size: 18px; cursor: pointer" class="fa fa-location-arrow"></i></span>
+                }
+            </span>
+        </div>
+    </div>
+</div>
+@if (Model.UserType == UserType.Admin)
+{
+    <div class="form-group row my-2">
+        <div class="col-md-12">
+            <button onclick="viewLoginActivity()" class="btn btn-link">@DGS.Resource.Resource.Admin.BaseResource.LoginActivity</button>
+        </div>
+    </div>
+    <div class="form-group row my-2">
+        <div class="col-md-12">
+            <button onclick="seeAllPurchasesSection()" class="btn btn-link">@DGS.Resource.Resource.Admin.BaseResource.SeeAllPurchases</button>
+        </div>
+    </div>
+    <div class="form-group row my-2">
+        <div class="col-md-12">
+            <button onclick="seeAllWallLog()" class="btn btn-link">@DGS.Resource.Resource.Admin.BaseResource.RedeemingHistory</button>
+        </div>
+    </div>
+}
+<div class="modal-footer">
+    <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+</div>
+
+<script>
+    $(document).ready(function () {
+        setLocalDateTime();
+    });
+
+    function viewLoginActivity() {
+        var id = '@(Model.UserId)';
+
+        Agrin2.View.LoadModal("/Admin/User/LoginActivity/" + id, '@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.LoginActivity)', "userLoginActivityModal");
+    }
+
+    function seeAllPurchasesSection() {
+        var id = '@(Model.UserId)';
+
+        Agrin2.View.LoadModal("/Admin/Conversation/AllPurchases/" + id, '@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.SeeAllPurchases)', "allPurchasesModal", "xl");
+    }
+
+    function seeAllWallLog() {
+        var id = '@(Model.UserId)';
+
+        Agrin2.View.LoadModal("/Admin/Wallet/AllWallLog/" + id, '@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.RedeemingHistory)', "seeAllWallLogModal", "xl");
+    }
+
+    function showIPGeolocation(ip) {
+        @if (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin)
+        {
+            <Text>
+                Agrin2.View.LoadModal("/Admin/Management/IPGeolocation?ip=" + ip, '@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.GeographicalRegion)', "ipGeolocationModal");
+            </Text>
+        }
+    }
+
+    function setLocalDateTime() {
+        var redeemingDate = moment.utc('@Model.RedeemingDate.ToString("o")').local();
+
+        document.getElementById("redeemingDateSection").innerHTML = redeemingDate._d.toString().split("(", 1);
+    }
+</script>

@@ -1,0 +1,268 @@
+﻿@model VerifyAccountViewModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<link href="~/css/bs-stepper/bs-stepper.css" rel="stylesheet" />
+<script src="~/js/bs-stepper/bs-stepper.js"></script>
+
+<style>
+    .bs-stepper .step-trigger {
+        margin-top: 25px;
+        margin-left: 14px;
+    }
+
+    .file-upload .file-select .file-select-name {
+        display: none !important;
+    }
+
+    .file-upload .file-select:hover {
+        border: none !important;
+    }
+
+    .file-upload .file-select:hover {
+        border: none !important;
+    }
+
+    .file-upload .file-select {
+        border: none !important;
+    }
+
+    .file-select {
+        text-align: center !important;
+    }
+
+    .file-upload {
+        top: 10px;
+    }
+</style>
+
+<div class="content d-flex flex-column flex-column-fluid">
+    <div class="d-flex flex-column-fluid">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="flex-row-fluid col-xxl-12">
+                    <div class="card card-custom card-stretch">
+                        <div class="card-body">
+                            <div class="col-md-12 text-center mt-10">
+                                <h3 class="card-title align-items-start flex-column">
+                                    <span class="card-label font-weight-bolder text-dark">
+                                        @DGS.Resource.Resource.BaseResource.AccountVerification
+                                    </span>
+                                </h3>
+                            </div>
+                            <div class="bs-stepper">
+                                <div id="individualSwitchSteeperButton" class="bs-stepper-header" role="tablist">
+                                    <div style="cursor:pointer;" onclick="nationalCardPart()" class="step" data-target="#seller-detail-part">
+                                        <button type="button" class="step-trigger" role="tab" aria-controls="seller-detail-part" id="seller-detail-part-trigger">
+                                            <span id="stepOneCircle" class="bs-stepper-circle">1</span>
+                                        </button>
+                                        <div>
+                                            <span class="bs-stepper-label font-weight-bold">
+                                                @DGS.Resource.Resource.Admin.BaseResource.ProofOfIdentity
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="line"></div>
+                                    <div style="cursor:pointer;" onclick="selfiePhotoPart()" class="step" data-target="#attachments-part">
+                                        <button type="button" class="step-trigger" role="tab" aria-controls="attachments-part" id="attachments-part-trigger">
+                                            <span id="stepTwoCircle" class="bs-stepper-circle">2</span>
+                                        </button>
+                                        <div>
+                                            <span class="bs-stepper-label font-weight-bold">
+                                                @DGS.Resource.Resource.Admin.BaseResource.SelfieWithProof
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                @using (Html.BeginForm(new { @id = "individualForm" }))
+                                {
+                                    <div class="bs-stepper-content individual">
+                                        <div id="seller-detail-part" class="content" role="tabpanel" aria-labelledby="seller-detail-part-trigger">
+                                            <div class="form-group row mt-10">
+                                                <div class="col-md-12">
+                                                    <div class="col-md-12 text-justify">
+                                                        <span class="text-dark font-weight-bold" style="font-weight: bold !important">@DGS.Resource.Resource.Admin.BaseResource.UserVerifyMessage1</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group row" style="margin: 5px;">
+                                                <div class="col-md-1"></div>
+                                                <div class="col-md-4" style=" border: 2px dashed rgba(0,0,0,.12); border-radius: 11px; background: ghostwhite">
+                                                    <div class="col-md-12">
+                                                        @Html.EditorFor(model => model.PassportAttachments, new { @class = "form-control" })
+                                                    </div>
+                                                    <div class="col-md-12 mt-5">
+                                                        <label id="fileUploadResultType" style="color:#FF5733;font-size:13px; margin-bottom: 20px;" class="text-danger"></label>
+                                                        <label id="fileUploadResultSize" style="color:#FF5733;font-size:13px; margin-bottom: 20px;" class="text-danger"></label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2 mt-5"></div>
+                                                <div class="col-md-4" style="border: 2px solid rgba(0,0,0,.12); border-radius: 10px;">
+                                                    <div class="col-md-12">
+                                                        <div>
+                                                            <img style=" height: 250px; width: 100%;" src="~/image/id-card.png" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-1"></div>
+                                            </div>
+                                            <div class="form-group row">
+                                                <div class="col-md-12 mt-10 text-center">
+                                                    <span class="text-danger font-weight-bolder">
+                                                        <i class="fa fa-exclamation-triangle" style="color: #F64E60"></i>
+                                                        @DGS.Resource.Resource.Admin.BaseResource.UserVerifyMessage2
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="form-group row text-center mt-5 modal-footer">
+                                                <div class="col-md-12">
+                                                    <button onclick="selfiePhotoPart()" type="button" class="font-weight-bolder btn btn-success">
+                                                        @DGS.Resource.Resource.Admin.BaseResource.Proceed
+                                                        <i class="fa fa-arrow-alt-circle-right"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div id="attachments-part" class="content" role="tabpanel" aria-labelledby="attachments-part-trigger">
+
+                                            <div class="form-group row mt-10">
+                                                <div class="col-md-12">
+                                                    <div class="col-md-12 text-center">
+                                                        <h4 class="text-dark font-weight-bold" style="font-weight: bold !important">@DGS.Resource.Resource.Admin.BaseResource.UserVerifyMessage3</h4>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group row mt-10">
+                                                <div class="col-md-12">
+                                                    <div class="col-md-12 text-justify">
+                                                        <span class="text-dark">@DGS.Resource.Resource.Admin.BaseResource.UserVerifyMessage4</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group row" style="margin: 5px;">
+                                                <div class="col-md-1"></div>
+                                                <div class="col-md-4" style=" border: 2px dashed rgba(0,0,0,.12); border-radius: 11px; background: ghostwhite">
+                                                    <div class="col-md-12">
+                                                        @Html.EditorFor(model => model.SelfiePhotoAttachments, new { @class = "form-control" })
+                                                    </div>
+                                                    <div class="col-md-12 mt-5">
+                                                        <label id="fileSecondUploadResultType" style="color:#FF5733;font-size:13px; margin-bottom: 20px;" class="text-danger"></label>
+                                                        <label id="fileSecondUploadResultSize" style="color:#FF5733;font-size:13px; margin-bottom: 20px;" class="text-danger"></label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2 mt-5"></div>
+                                                <div class="col-md-4" style="border: 2px solid rgba(0,0,0,.12); border-radius: 10px;">
+                                                    <div class="col-md-12">
+                                                        <div>
+                                                            <img style=" height: 250px; width: 100%;" src="~/image/selfie-icon.png" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-1"></div>
+                                            </div>
+                                            <div class="form-group row text-center mt-5 modal-footer">
+                                                <div class="col-md-12">
+                                                    <button id="previousButton" onclick="nationalCardPart()" type="button" class="font-weight-bolder btn btn-secondary mr-10">
+                                                        <i class="fa fa-arrow-alt-circle-left"></i>
+                                                        @DGS.Resource.Resource.Admin.BaseResource.GoBack
+                                                    </button>
+                                                    <button id="checkAllDocumentButton" onclick="checkAllDocument()" type="button" class="font-weight-bolder btn btn-success mr-10">
+                                                        @DGS.Resource.Resource.Admin.BaseResource.Check
+                                                        <i class="fa fa-check-circle"></i>
+                                                    </button>
+                                                    <button style="display: none" type="submit" data-submit="ajax" data-callback="afterSaveRequirements" id="btnSubmit" class="font-weight-bolder btn btn-primary">
+                                                        @DGS.Resource.Resource.Admin.BaseResource.Upload
+                                                        <i class="fa fa-arrow-alt-circle-up ml-2"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var stepper = null;
+
+    $(document).ready(function () {
+        stepper = new Stepper($('.bs-stepper')[0]);
+    });
+
+    function selfiePhotoPart() {
+        var nationalCard = document.getElementById("PassportAttachments");
+
+        if (nationalCard.value && nationalCard.value != null && nationalCard.value != '') {
+            $("#stepOneCircle").html("<i class='fa fa-check' style='color:white; margin-top: -1px;' aria-hidden='true'></i>");
+            $("#stepOneCircle").css("background-color", "green");
+            stepper.next();
+        }
+        else {
+            $("#stepOneCircle").html("<i class='fa fa-ban' style='color:#F64E60; margin-top: -1px; font-size: 20px;' aria-hidden='true'></i>");
+            $("#stepOneCircle").css("background-color", "#FFF");
+            Agrin2.Notification.Error('@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.UserVerifyMessage5)');
+        }
+    }
+
+    function nationalCardPart() {
+        var selfiePhoto = document.getElementById("SelfiePhotoAttachments");
+
+        if (selfiePhoto.value && selfiePhoto.value != null && selfiePhoto.value != '') {
+            $("#stepTwoCircle").html("<i class='fa fa-check' style='color:white; margin-top: -1px;' aria-hidden='true'></i>");
+            $("#stepTwoCircle").css("background-color", "green");
+        }
+        else {
+            $("#stepTwoCircle").html("<i class='fa fa-ban' style='color:#F64E60; margin-top: -1px; font-size: 20px;' aria-hidden='true'></i>");
+            $("#stepTwoCircle").css("background-color", "#FFF");
+        }
+
+        stepper.previous();
+    }
+
+    function checkAllDocument() {
+        var selfiePhoto = document.getElementById("SelfiePhotoAttachments");
+
+        if (selfiePhoto.value && selfiePhoto.value != null && selfiePhoto.value != '') {
+            $("#stepTwoCircle").html("<i class='fa fa-check' style='color:white; margin-top: -1px;' aria-hidden='true'></i>");
+            $("#stepTwoCircle").css("background-color", "green");
+            $("#btnSubmit").show();
+            $("#checkAllDocumentButton").hide();
+        }
+        else {
+            $("#stepTwoCircle").html("<i class='fa fa-ban' style='color:#F64E60; margin-top: -1px; font-size: 20px;' aria-hidden='true'></i>");
+            $("#stepTwoCircle").css("background-color", "#FFF");
+            Agrin2.Notification.Error('@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.UserVerifyMessage6)');
+            $("#btnSubmit").hide();
+            $("#checkAllDocumentButton").show();
+        }
+    }
+
+    function goToIndex() {
+        window.location.href = "/customer/dashboard"
+    }
+
+    function afterSaveRequirements(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            var buttonSubmit = document.getElementById("btnSubmit");
+            buttonSubmit.disabled = true;
+            buttonSubmit.style.cursor = "not-allowed";
+            setTimeout(function () {
+                if (!data.error) {
+                    location.href = "/customer/dashboard";
+                }
+            }, 5000);
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+</script>

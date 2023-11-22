@@ -1,0 +1,29 @@
+﻿
+@{
+
+    Layout = null;
+}
+
+@using Agrin2.Helper.UIHelper
+
+@{ var orderGridUrl = Url.Action("GetSellersWithdrawalList", "Order");}
+@(Html.Agrin2().Grid<SellerWithdrawalViewModelList>("sellersWithdrawalGrid", url: orderGridUrl, gridTitle: "", initiateGrid: false,showAddButton:false,showEdit:false,showDelete:false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        Agrin2.View.Search("#sellersWithdrawalGrid", "initiateSellerWithdrawalGrid");
+        initiateSellerWithdrawalGrid();
+    });
+
+    function initiateSellerWithdrawalGrid(data) {
+        if (data) {
+            sellersWithdrawalGrid.filterParameters = data;
+        }
+        else {
+            sellersWithdrawalGrid.filterParameters = "";
+        }
+        sellersWithdrawalGrid.isGetAndInitiateTogether = true;
+        sellersWithdrawalGrid.PageNumber = 1;
+        sellersWithdrawalGrid.InitialAndGetCountTogether();
+    }
+</script>

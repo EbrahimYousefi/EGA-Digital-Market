@@ -1,0 +1,76 @@
+﻿@model CustomerCouponDetailViewModel
+
+@{
+    Layout = null;
+}
+
+<div class="form-group row">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.CouponCode)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.CouponCode</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.AmountOfUses)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.AmountOfUses</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Rate)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.Rate</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ToDate)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.ToDate</span>
+        </div>
+    </div>
+</div>
+@if (Model.ItemList.Count() > 0)
+{
+    <div class="form-group row">
+        <div class="typeahead">
+            <div class="col-md-12">
+                <h1 class="form-control-plaintext font-weight-bolder">@CouponResource.ProductListForUse</h1>
+            </div>
+        </div>
+    </div>
+    <hr />
+    foreach (var couponItem in Model.ItemList)
+    {
+        <div class="form-group row">
+            <div class="col-md-6">
+                <label class="col-form-label text-left col-lg-12 col-sm-12">@CouponResource.ProductTitle</label>
+                <div class="col-md-12">
+                    <span class="form-control-plaintext font-weight-bolder">@couponItem.ProductTitle</span>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="col-form-label text-left col-lg-12 col-sm-12">@CouponResource.UserEmail</label>
+                <div class="col-md-12">
+                    <span class="form-control-plaintext font-weight-bolder">@couponItem.UserEmail</span>
+                </div>
+            </div>
+        </div>
+        <hr />
+    }
+}
+else
+{
+    <div class="form-group row">
+        <div class="typeahead">
+            <div class="col-md-12">
+                <span class="form-control-plaintext font-weight-bolder">@CouponResource.UsedForAllProduct</span>
+            </div>
+        </div>
+    </div>
+}
+<div class="modal-footer">
+    <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+</div>

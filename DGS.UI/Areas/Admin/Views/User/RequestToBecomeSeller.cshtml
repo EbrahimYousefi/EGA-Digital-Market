@@ -1,0 +1,96 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+
+    if (Model == true)
+    {
+        Layout = null;
+    }
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<UserRequestViewModelList>("userSellerGrid", url: Url.Action("RequestToBecomeSellerList", "User"), gridTitle: DGS.Resource.Resource.Admin.BaseResource.BecomeToSeller, initiateGrid: false,showAddButton:false,showDelete:false,showEdit:false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        Agrin2.View.Search("#userSellerGrid", "initiateUserSellerGrid");
+    })
+
+    function acceptUserRequest(id) {
+        var postUrl = "/Admin/User/AcceptRequestToSeller";
+        var callBack =
+        function (data) {
+            if (data.success) {
+                Agrin2.Notification.Success(data.message);
+                userSellerGrid.InitialAndGetCountTogether();
+                Agrin2.View.CloseModal("requestDetailModal");
+            }
+            else {
+                Agrin2.Notification.Error(data.message);
+            }
+        }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+        postUrl, callBack, { id },
+        "Form - Add Item", "body", "json",
+        "@(UserResource.AcceptMessage)",
+        "#3699FF", "@(DGS.Resource.Resource.BaseResource.Yes)!", "info");
+
+        return false;
+    }
+
+    function rejectUserRequestDetail(id) {
+        Agrin2.View.CloseModal("requestDetailModal");
+        Agrin2.View.LoadModal("/Admin/User/RejectUserRequestDetail/" + id, '@Html.Raw(UserResource.RejectDetail)', "rejectUserRequestDetailModal");
+    }
+
+    function afterRejectUserRequset(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("rejectUserRequestDetailModal");
+            userSellerGrid.InitialAndGetCountTogether();
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function userRequestToSellerDetail(id) {
+        Agrin2.View.LoadModal("/Admin/User/UserRequestDetail/" + id, '@Html.Raw(UserResource.RequestDetail)', "requestDetailModal");
+    }
+
+    $(function () {
+        initiateUserSellerGrid();
+        fixGrid();
+    })
+
+    function initiateUserSellerGrid(data) {
+        if (data) {
+            userSellerGrid.filterParameters = data;
+        }
+        else {
+            userSellerGrid.filterParameters = "";
+        }
+        userSellerGrid.isGetAndInitiateTogether = true;
+        userSellerGrid.PageNumber = 1;
+        userSellerGrid.InitialAndGetCountTogether();
+    }
+
+    function fixGrid() {
+        var printSection = document.getElementsByClassName("d-flex flex-wrap py-2 mr-3");
+        if (printSection.length > 0) {
+            for (var i = 0; i < printSection.length; i++) {
+                printSection[i].classList.remove("flex-wrap");
+            }
+        }
+
+        var warpSection = document.getElementsByClassName("d-flex justify-content-between align-items-center flex-wrap pt-4 pb-3");
+
+        if (warpSection.length > 0) {
+            for (var i = 0; i < warpSection.length; i++) {
+                warpSection[i].classList.add("px-8");
+            }
+        }
+    }
+</script>

@@ -1,0 +1,52 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<CouponViewModelList>("couponGrid",gridTitle:CouponResource.CouponTitle, initiateGrid: false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        bindAddCouponDialog();
+        Agrin2.View.Search("#couponGrid", "initiateCouponGrid");
+    })
+
+    function bindAddCouponDialog() {
+        $("#couponGrid").find("[name='btnNewRecord']").click(function () {
+            Agrin2.View.LoadModal("/Admin/Coupon/Create", '@Html.Raw(CouponResource.NewCoupon)', "updateCouponModal");
+        });
+    }
+
+    function loadEditCouponDialog(id) {
+        Agrin2.View.LoadModal("/Admin/Coupon/Edit/" + id, '@Html.Raw(CouponResource.EditCoupon)', "updateCouponModal");
+    }
+
+    function afterSaveCoupon(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("updateCouponModal");
+            couponGrid.InitialAndGetCountTogether();
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    $(function () {
+        initiateCouponGrid();
+    })
+
+    function initiateCouponGrid(data) {
+        if (data) {
+            couponGrid.filterParameters = data;
+        }
+        else {
+            couponGrid.filterParameters = "";
+        }
+        couponGrid.isGetAndInitiateTogether = true;
+        couponGrid.PageNumber = 1;
+        couponGrid.InitialAndGetCountTogether();
+    }
+</script>

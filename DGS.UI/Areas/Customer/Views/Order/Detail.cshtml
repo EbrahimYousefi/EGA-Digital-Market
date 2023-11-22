@@ -1,0 +1,584 @@
+﻿@model OrderDetailViewModel
+@using DGS.Core.DomainModels.Sale
+@using DGS.Core.DomainModels.Commudity
+
+@{
+    Layout = null;
+}
+
+<style>
+    span.form-control-plaintext.font-weight-bolder {
+        text-align: justify !important;
+    }
+</style>
+
+<div class="row">
+    <div class="col-xxl-12 order-2 order-xxl-1">
+        <div class="card card-custom card-stretch gutter-b">
+            <div class="card card-custom">
+                <div class="card-header h-auto py-4">
+                    <div class="card-title">
+                        <h3 class="card-label">@OrderResource.Purchase</h3>
+                    </div>
+                </div>
+                <div class="card-body py-4">
+                    @if (Model.IsRefund)
+                    {
+                        <div id="refundSection">
+
+                        </div>
+                    }
+                    else
+                    {
+                        @if (Model.ProductType == ProductType.Digital)
+                        {
+                            if (Model.ProductUserType != ProductUserType.PreOrderProduct)
+                            {
+                                <div class="d-flex align-items-center bg-light-success rounded p-5 mb-9">
+
+                                    @if (Model.ProductKeyType == ProductKeyType.TextKey)
+                                    {
+                                        <div class="col-11">
+                                            <div class="d-flex flex-column flex-grow-1 mr-2">
+                                                <span class="text-muted font-weight-bold mb-5">@OrderResource.YourPurchase</span>
+                                                <textarea type="text" class="font-weight-bold text-dark-75 text-hover-primary font-size-lg mb-1" id="productKeyVal" value="@Html.Raw(Model.ProductKey)" style="background: transparent; border: none;height:100px" readonly="readonly">@Html.Raw(Model.ProductKey)</textarea>
+                                            </div>
+                                        </div>
+                                        <div class="col-1 mt-10">
+                                            <a onclick="copyProductKey()" class="font-weight-bolder text-success py-1 font-size-lg mt-10" href="#"><i class="text-success font-weight-bold far fa-copy"></i></a>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="col-11">
+                                            <div class="d-flex flex-column flex-grow-1 mr-2">
+                                                <span class="text-muted font-weight-bold mb-5">@OrderResource.YourPurchase</span>
+                                                <span class="font-weight-bold text-danger">@Html.Raw(Model.ProductKey)</span>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            }
+
+                            @if (Model.IsNotSatisfy)
+                            {
+                                <div class="col-md-12" style="text-align: end" id="@Model.Id-satisfyOrderItemBtnDetails">
+                                    <button class="btn btn-outline-danger font-weight-bold" type="button" onclick="satisfyOrderItem('@(Model.Id)')">@DGS.Resource.Resource.Admin.BaseResource.IReceivedThisOrder</button>
+                                </div>
+                            }
+                        }
+                        else if (Model.ProductType == ProductType.Downloadable)
+                        {
+                            int i = 0;
+                            <div class="d-flex align-items-center bg-light-success rounded p-5 mb-9">
+                                <div class="d-flex flex-column flex-grow-1 mr-2">
+                                    <span class="text-muted font-weight-bold mb-5">@OrderResource.PurchaseDownloadLink</span>
+
+                                    @foreach (var fileItem in Model.FileContentList)
+                                    {
+                                        i++;
+                                        <a onclick="downloadFile('@(Model.ProductUserCode)', '@(fileItem.EntityName)', '@(fileItem.FileName)', this)" style="cursor:pointer" class="font-weight-bold text-dark-75 text-hover-primary font-size-lg mb-1">@DGS.Resource.Resource.BaseResource.DownloadLink @i</a>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    }
+                    <div class="form-group row my-2">
+                        <label class="col-4 col-form-label">@Html.LabelFor(model => model.OrderItemNo)</label>
+                        <div class="col-8">
+                            <span class="form-control-plaintext font-weight-bolder">@Model.OrderItemNo</span>
+                        </div>
+                    </div>
+                    <div class="form-group row my-2">
+                        <label class="col-4 col-form-label">@Html.LabelFor(model => model.OrderStatus)</label>
+                        <div class="col-8">
+                            @if (Model.OrderStatus == OrderStatus.Paid || Model.OrderStatus == OrderStatus.InPerson)
+                            {
+                                <span style="font-size:13px;" class="form-control-plaintext font-weight-bolder label label-inline label-success">@Model.OrderStatus</span>
+                            }
+                            else if (Model.OrderStatus == OrderStatus.Refunded)
+                            {
+                                <span style="font-size:13px;" class="form-control-plaintext font-weight-bolder label label-inline label-danger">@Model.OrderStatus</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="form-group row my-2">
+                        <label class="col-4 col-form-label">@Html.LabelFor(model => model.CreatedDate)</label>
+                        <div class="col-8">
+                            <span style="font-size:13px;" class="form-control-plaintext font-weight-bolder label label-inline label-light" id="dateOfInvoiceSection"></span>
+                        </div>
+                    </div>
+                    @if (Model.ProductType == ProductType.Physical)
+                    {
+                        <div class="form-group row my-2">
+                            <label class="col-4 col-form-label">@Html.LabelFor(model => model.DeliveryTime)</label>
+                            <div class="col-8">
+                                <span style="font-size:13px;" class="form-control-plaintext font-weight-bolder label label-inline label-light">@Model.CreatedDate.AddDays((float)Model.DeliveryTime).ToShortDateString()</span>
+                            </div>
+                        </div>
+                        <div class="form-group row my-2">
+                            <label class="col-4 col-form-label">@OrderResource.Purchasedetails</label>
+                            <div class="col-8">
+                                <span class="form-control-plaintext font-weight-bolder">@OrderResource.Purchasedetailstext</span>
+                            </div>
+                        </div>
+                        <div class="form-group row my-2">
+                            <label class="col-4 col-form-label">@Html.LabelFor(model => model.DeliveryAddress):</label>
+                            <div class="col-8">
+                                <span class="form-control-plaintext font-weight-bolder">@Html.Raw(Model.DeliveryAddress)</span>
+                            </div>
+                        </div>
+                    }
+                    <div class="form-group row my-2">
+                        <label class="col-4 col-form-label">@Html.LabelFor(model => model.Title): </label>
+                        <div class="col-8">
+                            <span class="form-control-plaintext">
+                                <span class="font-weight-bolder">@Model.Title</span>&nbsp;
+                            </span>
+                        </div>
+                    </div>
+                    <div class="form-group row my-2">
+                        <label class="col-4 col-form-label">@Html.LabelFor(model => model.EnglishDescription):</label>
+                        <div class="col-8">
+                            <a href="#" onclick="viewSellerDescription('@(Model.Id)')" class="btn btn-light-primary font-weight-bold">@DGS.Resource.Resource.BaseResource.ViewSellerDescription</a>
+                        </div>
+                    </div>
+                    <div class="form-group row my-2">
+                        <label class="col-4 col-form-label">@Html.LabelFor(model => model.Email):</label>
+                        <div class="col-8">
+                            <span class="form-control-plaintext font-weight-bolder">
+                                <a target="_blank" href="mailto:@Model.Email">@Model.Email</a>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="form-group row my-2">
+                        <label class="col-4 col-form-label">@OrderResource.ContactPerson:</label>
+                        <div class="col-8">
+                            <span class="form-control-plaintext font-weight-bolder">
+                                <a onclick="viewContactInformation('@(Model.ProductUserId)')" href="#">@OrderResource.ViewContactInformation</a>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    @if (Model.OrderStatus == OrderStatus.Paid || Model.OrderStatus == OrderStatus.InPerson)
+                    {
+                        <a id="complainButton" class="btn btn-primary font-weight-bold mr-2">@OrderResource.Complain</a>
+                    }
+                    @if (Model.ProductType != ProductType.Physical)
+                    {
+                        <a href="#" onclick="viewInstructionsOfUse('@(Model.ProductUserId)')" class="btn btn-light-primary font-weight-bold">@OrderResource.InstructionsOfUse</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mb-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="card card-custom">
+                <div class="card-header card-header-tabs-line">
+                    <div class="card-toolbar">
+                        <ul class="nav nav-tabs nav-bold nav-tabs-line">
+                            @if (Model.OrderStatus == OrderStatus.Paid || Model.OrderStatus == OrderStatus.InPerson)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link active" data-toggle="tab" href="#tab_pane_2" id="complain-tab">
+                                        <span class="nav-icon">
+                                            <i class="fas fa-comment-alt"></i>
+                                        </span>
+                                        <span class="nav-text">@OrderResource.Feedback</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item" style="margin-right: 10px;">
+                                    <a onclick="messageDetails()" class="nav-link" data-toggle="tab" href="#tab_pane_1">
+                                        <span class="nav-icon">
+                                            <i class="fas fa-comment"></i>
+                                        </span>
+                                        <span class="nav-text">@OrderResource.Chat</span>
+                                    </a>
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="nav-item">
+                                    <a onclick="messageDetails()" class="nav-link active" data-toggle="tab" href="#tab_pane_1">
+                                        <span class="nav-icon">
+                                            <i class="fas fa-comment"></i>
+                                        </span>
+                                        <span class="nav-text">@OrderResource.Chat</span>
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="tab-content">
+                        @if (Model.OrderStatus == OrderStatus.Paid || Model.OrderStatus == OrderStatus.InPerson)
+                        {
+                            <div class="tab-pane fade show active" id="tab_pane_2" role="tabpanel" aria-labelledby="tab_pane_2">
+                                @if (Model.CustomerComment != null && Model.CustomerComment.IsEdit)
+                                {
+                                    <form class="form">
+                                        <div class="form-group row">
+                                            <div class="col-md-12" style="text-align:justify">
+                                                <span class="text-muted">
+                                                    @DGS.Resource.Resource.Admin.BaseResource.FeedBackMessage1
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label class="col-3 col-form-label">@CommentResource.YourRating: </label>
+                                            <div class="col-9 col-form-label">
+                                                <div class="radio-inline">
+                                                    <label class="radio radio-success">
+                                                        <input @(Model.CustomerComment.CommentTypes == DGS.Core.DomainModels.Review.CommentType.Like ? "checked" : "") value="@DGS.Core.DomainModels.Review.CommentType.Like" type="radio" name="radios13">
+                                                        <span></span>@CommentResource.POSITIVE
+                                                    </label>
+                                                    <label class="radio radio-danger">
+                                                        <input @(Model.CustomerComment.CommentTypes == DGS.Core.DomainModels.Review.CommentType.Dislike ? "checked" : "") value="@DGS.Core.DomainModels.Review.CommentType.Dislike" type="radio" name="radios13">
+                                                        <span></span>@CommentResource.NEGATIVE
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            @Html.TextAreaFor(model => model.CustomerComment.Description, new { @class = "form-control form-control-lg form-control-solid", @id = "exampleTextarea", @row = "3" })
+                                        </div>
+                                        <div class="row">
+                                            <div class="col">
+                                                <a onclick="editComment()" style="cursor:pointer;" class="btn btn-light-primary font-weight-bold">@OrderResource.EditFeedbackButton</a>
+                                                <a onclick="deleteComment('@(Model.CustomerComment.Id)')" style="cursor:pointer;" class="btn btn-light-danger font-weight-bold">@OrderResource.DeleteFeedbackButton</a>
+                                            </div>
+                                        </div>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form class="form">
+                                        <div class="form-group row">
+                                            <div class="col-md-12" style="text-align:justify">
+                                                <span class="text-dark-75">
+                                                    @DGS.Resource.Resource.Admin.BaseResource.FeedBackMessage1
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label class="col-3 col-form-label">@CommentResource.YourRating: </label>
+                                            <div class="col-9 col-form-label">
+                                                <div class="radio-inline">
+                                                    <label class="radio radio-success">
+                                                        <input checked="checked" value="@DGS.Core.DomainModels.Review.CommentType.Like" type="radio" name="radios13">
+                                                        <span></span>@CommentResource.POSITIVE
+                                                    </label>
+                                                    <label class="radio radio-danger">
+                                                        <input value="@DGS.Core.DomainModels.Review.CommentType.Dislike" type="radio" name="radios13">
+                                                        <span></span>@CommentResource.NEGATIVE
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <textarea class="form-control form-control-lg form-control-solid" id="exampleTextarea" rows="3" placeholder="@OrderResource.YourFeedback"></textarea>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col">
+                                                <a onclick="addComment()" style="cursor:pointer;" class="btn btn-light-primary font-weight-bold">@OrderResource.SaveFeedbackButton</a>
+                                            </div>
+                                        </div>
+                                    </form>
+                                }
+                            </div>
+                            <div class="tab-pane fade" id="tab_pane_1" role="tabpanel" aria-labelledby="tab_pane_1">
+                                <div id="getMessageDetails">
+
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="tab-pane fade show active" id="tab_pane_1" role="tabpanel" aria-labelledby="tab_pane_1">
+                                <div id="getMessageDetails">
+
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-footer">
+    <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+</div>
+
+<script>
+    $(document).ready(function () {
+
+        setLocalDateTime();
+
+        @if (Model.IsRefund)
+        {
+            <Text>
+                setRefundSection();
+            </text>
+        }
+
+        @if (Model.OrderStatus == OrderStatus.Refunded)
+        {
+            <Text>
+                messageDetails();
+            </text>
+        }
+
+        $('#complainButton').click(function (e) {
+            e.preventDefault();
+            var next_tab = $('#complain-tab');
+            if (next_tab) {
+                next_tab.trigger('click');
+            }
+        });
+    });
+
+    function downloadFile(folderCode, entityName, fileName) {
+        var postUrl = '@Url.Action("DownloadFile", "Documents", new { Area = ""})';
+        var callBack =
+            function (data) {
+                var url = `/Documents/ShowFile?fileName=${data.fileName}`;
+                window.location = url;
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack,
+            { 'folderCode': folderCode, 'entityName': entityName, 'fileName': fileName},
+            "Form - Add Item", "body", "json");
+
+        return false;
+    }
+
+    function addComment() {
+        var id = Agrin2.GUID.GenerateNew(true);
+        var commentTypeValue = $("input[name='radios13']:checked").val();
+        var descriptionValue = $("#exampleTextarea").val();
+        if (descriptionValue == '') {
+            $("#exampleTextarea").css("border", "1px solid red");
+        }
+        else {
+            $("#exampleTextarea").css("border", "1px solid #E4E6EF");
+            var model = {
+                Id: id,
+                ProductUserId: '@(Model.ProductUserId)',
+                Description: descriptionValue,
+                CommentTypes: commentTypeValue,
+                OrderItemId: '@(Model.Id)'
+            }
+            var orderId = '@(Model.Id)';
+            var postUrl = "/Customer/Comment/Create";
+            var callBack =
+                function (data) {
+                    if (data.success) {
+                        Agrin2.Notification.Success(data.message);
+                        Agrin2.View.CloseModal("orderDetailModal");
+                        Agrin2.View.LoadModal("/Customer/Order/Detail/" + orderId, '@(OrderResource.OrderDetail)', "orderDetailModal", "xl");
+                        $("#exampleTextarea").val("");
+                    }
+                    else {
+                        Agrin2.Notification.Error(data.message);
+                    }
+                }
+            Agrin2.AjaxManager.GeneralRequestWithConfirm(
+                postUrl, callBack, { model },
+                "Form - Add Item", "body", "json",
+                '@DGS.Resource.Resource.Admin.BaseResource.SaveCommentConfirmMessage',
+                "#3699FF", '@DGS.Resource.Resource.Admin.BaseResource.Yes', "info");
+
+            return false;
+        }
+    }
+
+    function editComment() {
+        var commentTypeValue = $("input[name='radios13']:checked").val();
+        var descriptionValue = $("#exampleTextarea").val();
+        if (descriptionValue == '') {
+            $("#exampleTextarea").css("border", "1px solid red");
+        }
+        else {
+            $("#exampleTextarea").css("border", "1px solid #E4E6EF");
+            var model = {
+                 Id: '@(Model.CustomerComment.Id)',
+                 ProductUserId: '@(Model.ProductUserId)',
+                 Description: descriptionValue,
+                 UserId : '@(Model.CustomerComment.UserId)',
+                 CommentTypes: commentTypeValue,
+                 OrderItemId: '@(Model.Id)'
+            }
+            var postUrl = "/Customer/Comment/Edit";
+            var callBack =
+                function (data) {
+                    if (data.success) {
+                        Agrin2.Notification.Success(data.message);
+                    }
+                    else {
+                        Agrin2.Notification.Error(data.message);
+                    }
+                }
+            Agrin2.AjaxManager.GeneralRequestWithConfirm(
+                postUrl, callBack, { model },
+                "Form - Add Item", "body", "json",
+                '@DGS.Resource.Resource.Admin.BaseResource.EditCommentConfirmMessage',
+                "#3699FF", '@DGS.Resource.Resource.Admin.BaseResource.Yes', "info");
+
+            return false;
+        }
+    }
+
+    function deleteComment(id) {
+        var postUrl = "/Customer/Comment/Delete";
+        var orderId = '@(Model.Id)';
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    Agrin2.View.CloseModal("orderDetailModal");
+                    Agrin2.View.LoadModal("/Customer/Order/Detail/" + orderId, '@(OrderResource.OrderDetail)', "orderDetailModal", "xl");
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { id },
+            "Form - Delete Item", "body", "json",
+            '@DGS.Resource.Resource.Admin.BaseResource.DeleteCommentConfirmMessage',
+            "#d33", '@DGS.Resource.Resource.Admin.BaseResource.Yes', "warning");
+
+        return false;
+    }
+
+    function copyProductKey() {
+        var copyText = document.getElementById("productKeyVal");
+        copyText.select();
+        copyText.setSelectionRange(0, 99999);
+        document.execCommand("copy");
+        Agrin2.Notification.Success('@Html.Raw(OrderResource.TheCopied)');
+    }
+
+    function messageDetails() {
+        var orderItemId = '@(Model.Id)';
+
+        setReadMessage(orderItemId, null, false);
+
+        Agrin2.AjaxManager.GetRequestAsync("/Customer/Conversation/GetMessageDetails?id=" + orderItemId, function (data) {
+            $("#getMessageDetails").html(data);
+        }, "#getMessageDetails");
+    }
+
+    function setReadMessage(roomId, activeConversationId, isUpdate) {
+        var postUrl = `/Customer/Conversation/UpdateReadMessage`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    if (isUpdate) {
+                        updateMessageNew(activeConversationId);
+                    }
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { 'id': roomId }, "Form - Add Item", "body", "json");
+
+        return false;
+    }
+
+    function sendMessage(e) {
+        var description = $("#messageText").val();
+        var attachment = $("#chatForm").find("[name='Attachment']").val();
+        if (description == '' && attachment == '') {
+            $("#messageText").css("border", "1px solid red");
+            Agrin2.Notification.Error('@Html.Raw(DGS.Resource.Resource.Admin.BaseResource.PleaseMessageOrSelectFile)');
+        }
+        else {
+            e.disabled = true;
+            e.style.cursor = "not-allowed";
+            $("#messageText").css("border", "1px solid #E4E6EF");
+
+            var postUrl = `/Customer/Conversation/AddMessage`;
+
+            var model = {
+                Description: description,
+                Attachment: attachment,
+                OrderItemId: '@(Model.Id)'
+            }
+
+            var callBack =
+                function (data) {
+                    e.disabled = false;
+                    e.style.cursor = "pointer";
+                    var noMessage = document.getElementById("noMessageContentSection");
+                    if (noMessage) {
+                        noMessage.style.display = "none";
+                    }
+                    $("#messageText").val("");
+                    sendEmail(description, '@(Model.Id)');
+                }
+
+            Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { model }, "Form - Add Item", "body", "json");
+
+            return false;
+        }
+    }
+
+    function sendEmail(message, orderItemId) {
+        var postUrl = `/Customer/Conversation/SendMessageEmail`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    $("#messageText").val("");
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { 'message': message, 'orderItemId': orderItemId }, "Form - Add Item", "body", "json");
+
+        return false;
+    }
+
+    function viewInstructionsOfUse(id) {
+        Agrin2.View.LoadModal("/Customer/Order/InstructionsOfUseDetail/" + id, '@Html.Raw(OrderResource.InstructionsOfUse)', "viewInstructionsOfUseModal");
+    }
+
+    function viewSellerDescription(id) {
+        Agrin2.View.LoadModal("/Customer/Order/SellerDescription/" + id, '@Html.Raw(DGS.Resource.Resource.Admin.BaseResource.SellerDescription)', "viewSellerDescriptionModal");
+    }
+
+    function setRefundSection() {
+        var url = '@Url.Action("GetRefundInformation", "Order", new { Area = "Customer", orderItemId = Model.Id })';
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#refundSection").html(data);
+        }, "#refundSection");
+    }
+
+    function afterSubmitRefund(data) {
+        if (data.success) {
+            var orderId = '@(Model.Id)';
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("orderDetailModal");
+            Agrin2.View.LoadModal("/Customer/Order/Detail/" + orderId, '@Html.Raw(OrderResource.OrderDetail)', "orderDetailModal", "xl");
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function viewContactInformation(id) {
+        Agrin2.View.LoadModal("/Customer/Order/ViewContactInformation/" + id, '@Html.Raw(DGS.Resource.Resource.BaseResource.Contact)', "viewContactInformationModal");
+    }
+
+    function setLocalDateTime() {
+        var dateOfInvoice = moment.utc('@Model.CreatedDate.ToString("o")').local();
+
+        document.getElementById("dateOfInvoiceSection").innerHTML = dateOfInvoice._d.toString().split("(", 1);
+    }
+</script>

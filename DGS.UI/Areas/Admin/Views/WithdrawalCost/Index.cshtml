@@ -1,0 +1,49 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<WithdrawalCostViewModelList>("withdrawalCostGrid", gridTitle:OrderResource.WithdrawalCostTitle, initiateGrid: false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        bindAddWithdrawalCostDialog();
+        Agrin2.View.Search("#withdrawalCostGrid", "initiateWithdrawalCostGrid");
+        initiateWithdrawalCostGrid();
+    })
+
+    function bindAddWithdrawalCostDialog() {
+        $("#withdrawalCostGrid").find("[name='btnNewRecord']").click(function () {
+            Agrin2.View.LoadModal("/Admin/WithdrawalCost/Create", '@Html.Raw(OrderResource.AddWithdrawalCost)', "updateWithdrawalCostModal");
+        });
+    }
+
+    function loadEditWithdrawalCostDialog(id) {
+        Agrin2.View.LoadModal("/Admin/WithdrawalCost/Edit/" + id, '@Html.Raw(OrderResource.EditWithdrawalCost)', "updateWithdrawalCostModal");
+    }
+
+    function afterSaveWithdrawalCost(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("updateWithdrawalCostModal");
+            withdrawalCostGrid.InitialAndGetCountTogether();
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function initiateWithdrawalCostGrid(data) {
+        if (data) {
+            withdrawalCostGrid.filterParameters = data;
+        }
+        else {
+            withdrawalCostGrid.filterParameters = "";
+        }
+        withdrawalCostGrid.isGetAndInitiateTogether = true;
+        withdrawalCostGrid.PageNumber = 1;
+        withdrawalCostGrid.InitialAndGetCountTogether();
+    }
+</script>

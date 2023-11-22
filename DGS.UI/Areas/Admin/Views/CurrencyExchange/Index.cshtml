@@ -1,0 +1,52 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<CurrencyExchangeViewModelList>("currencyExchangeGrid",gridTitle:CurrencyExchangeResource.CurrencyExchangeTitle, initiateGrid: false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        bindAddCurrencyExchangeDialog();
+        Agrin2.View.Search("#currencyExchangeGrid", "initiateCurrencyExchangeGrid");
+    })
+
+    function bindAddCurrencyExchangeDialog() {
+        $("#currencyExchangeGrid").find("[name='btnNewRecord']").click(function () {
+            Agrin2.View.LoadModal("/Admin/CurrencyExchange/Create", '@Html.Raw(CurrencyExchangeResource.NewCurrencyExchange)', "updateCurrencyExchangeModal");
+        });
+    }
+
+    function loadEditCurrencyExchangeDialog(id) {
+        Agrin2.View.LoadModal("/Admin/CurrencyExchange/Edit/" + id, '@Html.Raw(CurrencyExchangeResource.EditCurrencyExchange)', "updateCurrencyExchangeModal");
+    }
+
+    function afterSaveCurrencyExchange(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("updateCurrencyExchangeModal");
+            currencyExchangeGrid.InitialAndGetCountTogether();
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    $(function () {
+        initiateCurrencyExchangeGrid();
+    })
+
+    function initiateCurrencyExchangeGrid(data) {
+        if (data) {
+            currencyExchangeGrid.filterParameters = data;
+        }
+        else {
+            currencyExchangeGrid.filterParameters = "";
+        }
+        currencyExchangeGrid.isGetAndInitiateTogether = true;
+        currencyExchangeGrid.PageNumber = 1;
+        currencyExchangeGrid.InitialAndGetCountTogether();
+    }
+</script>

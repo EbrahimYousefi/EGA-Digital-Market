@@ -1,0 +1,218 @@
+﻿@model ProductFilterViewModel
+
+@{
+    Layout = null;
+}
+
+<style>
+    #errmsg {
+        color: #fd6060;
+        font-size: 12px;
+    }
+
+    .show-filter-btn {
+        position: absolute;
+        font-weight: bold;
+        font-size: 13px;
+        text-transform: uppercase;
+        margin-left: 20px;
+        margin-top: 7px;
+    }
+
+    .rtl .show-filter-btn {
+        position: absolute;
+        font-weight: bold;
+        font-size: 13px;
+        text-transform: uppercase;
+        margin-right: 20px;
+        margin-top: 7px;
+    }
+
+    @@media (max-width: 767px) {
+        #show-filter-btn-section {
+            display: block;
+        }
+
+        #filter-box-section {
+            display: none;
+        }
+    }
+
+    @@media (min-width: 768px) {
+        #show-filter-btn-section {
+            display: none;
+        }
+
+        #filter-box-section {
+            display: block;
+        }
+    }
+</style>
+
+<div class="row">
+    <div class="col-md-12">
+        <h4 id="show-filter-btn-section" style="margin-left:10px;" class="filter__title">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1.5em" height="1.5em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><g fill="none"><ellipse cx="12" cy="5" rx="9" ry="2" stroke="#007ffb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M3 5c0 2.23 3.871 6.674 5.856 8.805A4.197 4.197 0 0 1 10 16.657V22l4-2v-3.343c0-1.061.421-2.075 1.144-2.852C17.13 11.674 21 7.231 21 5" stroke="#007ffb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></g></svg>
+            <button class="show-filter-btn" id="filterBtnClick" type="button" onclick="showFilterSection()">@DGS.Resource.Resource.BaseResource.ShowFilter</button>
+        </h4>
+    </div>
+    <div class="col-12">
+        <div class="filter" id="filter-box-section">
+            <h4 class="filter__title">@ProductListPageResource.Filters</h4>
+            @if (Model.CurrentCategoryParentCode != -1)
+            {
+                <h4 style="margin-left:10px;" class="filter__title">
+                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1em" height="1.5em" class="filter_box_arrow_icon" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M11.67 3.87L9.9 2.1L0 12l9.9 9.9l1.77-1.77L3.54 12z" fill="#007ffb" /><rect x="0" y="0" width="24" height="24" fill="rgba(0, 0, 0, 0)" /></svg>
+                    @{
+                        string categoryTitle = Regex.Replace(Model.CurrentCategoryParentTitle, @"[^\w\d]", "-");
+                        categoryTitle = Regex.Replace(categoryTitle, @"\-+", "-");
+                    }
+                    <button type="button" style="position:absolute; font-weight:bold;font-size: 13px;text-transform: uppercase" onclick="backToIndex('@(Model.CurrentCategoryParentCode)', '@categoryTitle')">@ProductListPageResource.BackTo @System.Web.HttpUtility.HtmlDecode(Model.CurrentCategoryParentTitle)</button>
+                </h4>
+            }
+
+            <div class="filter__group">
+                <label class="filter__label"><strong>@ProductListPageResource.Genres</strong></label>
+                @if (Model.SubCategory.Count() > 0)
+                {
+                    <ul class="filter__checkboxes">
+                        @foreach (var categoryItem in Model.SubCategory)
+                        {
+                            <li>
+                                <div>
+                                    <input asp-for="@Model.CurrentCategoryCode" value="@categoryItem.Code" id="@categoryItem.Code" type="radio" name="type5">
+                                    <label for="@categoryItem.Code">@System.Web.HttpUtility.HtmlDecode(categoryItem.EnglishTitle)</label>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+
+            <div class="filter__group">
+                <label for="sort" class="filter__label"><strong>@ProductListPageResource.Sortby</strong></label>
+                <div class="filter__select-wrap">
+                    <select name="sort" id="sort" class="filter__select">
+                        <option value="@ProductSortBy.BestMatch">@ProductListPageResource.BestMatch</option>
+                        <option value="@ProductSortBy.LatestRelease">@ProductListPageResource.LatestRelease</option>
+                        <option value="@ProductSortBy.LowestPrice">@ProductListPageResource.PriceLowest_first</option>
+                        <option value="@ProductSortBy.HighestPrice">@ProductListPageResource.PriceHighest_first</option>
+                        <option value="@ProductSortBy.PreOrders">@ProductListPageResource.Preorders</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="filter__group">
+                <label class="filter__label"><strong>@ProductListPageResource.Keyword</strong> </label>
+                <input id="keywordInput" type="text" class="filter__input" placeholder="@ProductListPageResource.Keyword">
+            </div>
+
+            <div class="filter__group">
+                <label class="filter__label">
+                    <strong>@ProductListPageResource.Price</strong> <span>(@Model.Currency)</span> &nbsp;
+                    <span id="errmsg"></span>
+                </label>
+                <div class="sign__group">
+                    <input name="priceFromInput" id="priceFromInput" type="text" class="sign__input priceInput" placeholder="@ProductListPageResource.From">
+                </div>
+                <div class="sign__group">
+                    <input name="priceToInput" id="priceToInput" type="text" class="sign__input priceInput" placeholder="@ProductListPageResource.To">
+                </div>
+            </div>
+
+            <div class="filter__group" name="platformsCheckboxSection">
+                <label class="filter__label"><strong>@ProductListPageResource.Platforms</strong> </label>
+                @if (Model.Platforms.Count() > 0)
+                {
+                    <ul class="filter__checkboxes">
+                        @foreach (var platformItem in Model.Platforms)
+                        {
+                            <li>
+                                <input value="@platformItem.Id" id="@platformItem.Code" type="checkbox" name="type1">
+                                <label for="@platformItem.Code">@platformItem.EnglishTitle</label>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var platformsModel = [];
+    var platformsUniqueModel = [];
+    var fromPriceValue = null;
+    var toPriceValue = null;
+    var keywordValue = null;
+    var sortByValue = null;
+    var showFilterCounter = 0;
+
+    $(document).ready(function () {
+        $('input[type=radio][name=type5]').change(function () {
+            getCategoryTitle(this.value);
+        });
+
+        $("[name='platformsCheckboxSection']").find("input").change(function () {
+            $('input:checked').each(function () {
+                platformsUniqueModel = [];
+                platformsModel.push($(this).val());
+                $.each(platformsModel, function (i, el) {
+                    if ($.inArray(el, platformsUniqueModel) === -1) platformsUniqueModel.push(el);
+                });
+            });
+            serializeFilterModel('@(Model.CurrentCategoryCode)', '@(Model.CurrentCategoryTitle)', platformsModel, fromPriceValue, toPriceValue, keywordValue, sortByValue);
+            platformsModel = [];
+        });
+
+        $("#priceFromInput").keyup(function (e) {
+            fromPriceValue = this.value;
+            serializeFilterModel('@(Model.CurrentCategoryCode)', '@(Model.CurrentCategoryTitle)', platformsModel, fromPriceValue, toPriceValue, keywordValue, sortByValue);
+        });
+
+        $("#priceToInput").keyup(function (e) {
+            toPriceValue = this.value;
+            serializeFilterModel('@(Model.CurrentCategoryCode)', '@(Model.CurrentCategoryTitle)', platformsModel, fromPriceValue, toPriceValue, keywordValue, sortByValue);
+        });
+
+        $("#keywordInput").keyup(function (e) {
+            keywordValue = this.value;
+            serializeFilterModel('@(Model.CurrentCategoryCode)', '@(Model.CurrentCategoryTitle)', platformsModel, fromPriceValue, toPriceValue, keywordValue, sortByValue);
+        });
+
+        $(".priceInput").keypress(function (e) {
+            if (e.which != 8 && e.which != 0 && (e.which < 48 || e.which > 57)) {
+                $("#errmsg").html("Digits Only").show().fadeOut("slow");
+                return false;
+            }
+        });
+
+        $('#sort').on('change', sortByConfiguration);
+
+        sortByConfiguration();
+    });
+
+    function sortByConfiguration() {
+        var value = this.value;
+        if (!value) value = $('#sort').val();
+        if (value && value != '') {
+            sortByValue = value;
+            serializeFilterModel('@(Model.CurrentCategoryCode)', '@(Model.CurrentCategoryTitle)', platformsModel, fromPriceValue, toPriceValue, keywordValue, sortByValue);
+        }
+    }
+
+    function showFilterSection() {
+        showFilterCounter += 1;
+
+        var filterBtn = document.getElementById("filterBtnClick");
+
+        if ((showFilterCounter % 2) == 0) {
+            filterBtn.innerHTML = "@DGS.Resource.Resource.BaseResource.ShowFilter";
+            $("#filter-box-section").hide();
+        }
+        else {
+            filterBtn.innerHTML = "@DGS.Resource.Resource.BaseResource.HideFilter";
+            $("#filter-box-section").show();
+        }
+    }
+</script>

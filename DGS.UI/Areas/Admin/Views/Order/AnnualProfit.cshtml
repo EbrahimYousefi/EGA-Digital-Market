@@ -1,0 +1,345 @@
+﻿@model AnnualProfitViewModel
+@using DGS.Core.DomainModels.Setting
+@using DGS.Core.DomainModels.Sale
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<script src="~/js/select2/select2.js?@version"></script>
+<script src="~/js/bootstrap-datepicker.js?@version"></script>
+
+<div class="content d-flex flex-column flex-column-fluid">
+    <div class="d-flex flex-column-fluid">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="flex-row-fluid col-xxl-12">
+                    <div class="card card-custom card-stretch">
+                        <div class="card-header py-3">
+                            <h3 class="card-title align-items-start flex-column">
+                                <span class="card-label font-weight-bolder text-dark">
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="2.5em" height="2.5em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 960 993"><path d="M704 992q-45 1-224 1t-224-1q-127-3-191.5-17T0 928q0-20 20-80.5t44-127t44-153T128 416q0-192 352-192t352 192q0 65 20 151.5t44 153t44 127t20 80.5q0 33-64.5 47T704 992zM480 448q68 0 113.5 16t46.5 47v1q0 13 9.5 22.5T672 544t22.5-9.5T704 512q0-117-192-127v-33q0-13-9.5-22.5T480 320t-22.5 9.5T448 352v33q-192 10-192 127q0 22 6.5 38t21 26.5t31.5 17t45 9.5t54 4t66 1q69 0 114.5 16.5T640 672t-45.5 47.5T480 736q-68 0-113.5-16T320 673v-1q0-13-9.5-22.5T288 640t-22.5 9.5T256 672q0 117 192 127v33q0 13 9.5 22.5T480 864t22.5-9.5T512 832v-33q192-10 192-127q0-128-224-128q-14 0-35 .5t-34 1t-29 0t-26-2.5t-19-5.5t-13-10t-4-15.5q0-31 46-47.5T480 448zm0-288q-60 0-110 6q-21-42-35.5-81.5T320 32q0-16 26-32q24 14 61 23t73 9t73-9t61-23q26 16 26 32q0 13-14.5 52.5T590 166q-50-6-110-6z" fill="#3699FF" /><rect x="0" y="0" width="960" height="993" fill="rgba(0, 0, 0, 0)" /></svg>
+                                    @DGS.Resource.Resource.BaseResource.AnnualProfit
+                                </span>
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            @using (Html.BeginForm())
+                            {
+                                @Html.HiddenFor(model => model.UserType)
+                                <div class="form-group row">
+                                    <div class="col-md-6">
+                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.FromCreateDate)</label>
+                                        <div class="col-md-12">
+                                            <div class="typeahead">
+                                                <div class="input-group date">
+                                                    <input asp-for="FromCreateDate" name="FromCreateDate" type="text" class="form-control" id="kt_datepicker_3_modal" />
+                                                    <div class="input-group-append">
+                                                        <span class="input-group-text">
+                                                            <i class="la la-calendar"></i>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ToCreateDate)</label>
+                                        <div class="col-md-12">
+                                            <div class="typeahead">
+                                                <div class="input-group date">
+                                                    <input asp-for="ToCreateDate" name="ToCreateDate" type="text" class="form-control" id="kt_datepicker_3_modal_1" />
+                                                    <div class="input-group-append">
+                                                        <span class="input-group-text">
+                                                            <i class="la la-calendar"></i>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-6">
+                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Currency)</label>
+                                        <div class="typeahead">
+                                            <div class="col-md-12">
+                                                @Html.DropDownListFor(model => model.Currency, Model.CurrencyList, htmlAttributes: new { @id = "kt_select2_1", @style = "width:100%;" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.TotalSale)</label>
+                                        <div class="typeahead">
+                                            <div class="col-md-12">
+                                                <span id="totalSaleSection" style="font-size: 20px;" class="form-control-plaintext font-weight-bolder text-info">@Model.TotalSale</span>
+                                            </div>
+                                        </div>
+                                        @if ((Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin) && Model.TotalSale > 0)
+                                        {
+                                            <div class="typeahead">
+                                                <div class="col-md-12">
+                                                    <button onclick="seeSellersProfit()" class="btn btn-info" type="button">@DGS.Resource.Resource.Admin.BaseResource.MoreInfo</button>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="form-group row mt-5">
+                                    <div class="col-md-4">
+                                        @if (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin)
+                                        {
+                                            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.SellerProfit)</label>
+                                        }
+                                        else
+                                        {
+                                            <label class="col-form-label text-left col-lg-12 col-sm-12">@OrderResource.YourProfit</label>
+                                        }
+                                        <div class="typeahead">
+                                            <div class="col-md-12">
+                                                <span id="sellerProfitSection" style="font-size: 20px;" class="form-control-plaintext font-weight-bolder text-success">@Model.SellerProfit</span>
+                                            </div>
+                                        </div>
+                                        @if ((Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin) && Model.SellerProfit > 0)
+                                        {
+                                            <div class="typeahead">
+                                                <div class="col-md-12">
+                                                    <button onclick="seeSellersProfit()" class="btn btn-success" type="button">@DGS.Resource.Resource.Admin.BaseResource.MoreInfo</button>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                    <div class="col-md-4">
+                                        @if (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin)
+                                        {
+                                            <label class="col-form-label text-left col-lg-12 col-sm-12">@OrderResource.SellerTotalDept</label>
+                                        }
+                                        else
+                                        {
+                                            <label class="col-form-label text-left col-lg-12 col-sm-12">@OrderResource.YourTotalDept</label>
+                                        }
+                                        <div class="typeahead">
+                                            <div class="col-md-12">
+                                                <span id="sellerRefundFeeSection" style="font-size: 20px;" class="form-control-plaintext font-weight-bolder text-danger">@Model.SellerDebt</span>
+                                            </div>
+                                        </div>
+                                        @if ((Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin) && Model.SellerDebt > 0)
+                                        {
+                                            <div class="typeahead">
+                                                <div class="col-md-12">
+                                                    <button onclick="seeSellersDebet()" class="btn btn-danger" type="button">@DGS.Resource.Resource.Admin.BaseResource.MoreInfo</button>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.SiteProfit)</label>
+                                        <div class="typeahead">
+                                            <div class="col-md-12">
+                                                <span id="siteProfitSection" style="font-size: 20px;" class="form-control-plaintext font-weight-bolder text-primary">@Model.SiteProfit</span>
+                                            </div>
+                                        </div>
+                                        @if ((Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin) && Model.SiteProfit > 0)
+                                        {
+                                            <div class="typeahead">
+                                                <div class="col-md-12">
+                                                    <button onclick="seeSellersSiteProfit()" class="btn btn-warning" type="button">@DGS.Resource.Resource.Admin.BaseResource.MoreInfo</button>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="submit" data-submit="ajax" data-callback="afterCalculateAnnualProfit" id="btnSearch" class="btn btn-primary font-weight-bold">@BaseResource.Calculate</button>
+                                </div>
+                                @if (Model.UserType == DGS.Core.DomainModels.Setting.UserType.Seller && Model.SellerDebt > 0)
+                                {
+                                    <div class="form-group row mt-5">
+                                        <div class="col-md-12">
+                                            <span style="text-align:justify" class="form-control-plaintext font-weight-bolder text-muted">
+                                                <i style="color:red " class="fa fa-exclamation-circle"></i>
+                                                @DGS.Resource.Resource.Admin.BaseResource.DebtErrorMessage1
+                                            </span>
+                                            <span style="text-align:justify" class="form-control-plaintext font-weight-boldest text-danger">
+                                                <i style="color:red " class="fa fa-exclamation-circle"></i>
+                                                @DGS.Resource.Resource.Admin.BaseResource.DebtErrorMessage2
+                                            </span>
+                                        </div>
+                                    </div>
+                                }
+                                @if (Model.UserType == UserType.Seller && Model.SellerDebt >= Model.AllAvailableWithdrawals && Model.AllAvailableWithdrawals > 0)
+                                {
+                                    <div class="form-group row mt-5">
+                                        <div class="col-md-12">
+                                            <span style="text-align:justify" class="form-control-plaintext font-weight-boldest text-danger">
+                                                <i style="color:red " class="fa fa-exclamation-circle"></i>
+                                                @DGS.Resource.Resource.Admin.BaseResource.DebtErrorMessage3
+                                            </span>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-row-fluid col-xxl-12">
+                    <div class="card card-custom card-stretch">
+                        <div class="card-header py-3">
+                            <h3 class="card-title align-items-start flex-column">
+                                <span class="card-label font-weight-bolder text-dark">
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="2.5em" height="2.5em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M22 2H2a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h3v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9h3a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1zM7 20v-2a2 2 0 0 1 2 2zm10 0h-2a2 2 0 0 1 2-2zm0-4a4 4 0 0 0-4 4h-2a4 4 0 0 0-4-4V8h10zm4-6h-2V7a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v3H3V4h18zm-9 5a3 3 0 1 0-3-3a3 3 0 0 0 3 3zm0-4a1 1 0 1 1-1 1a1 1 0 0 1 1-1z" fill="#3699FF" /><rect x="0" y="0" width="24" height="24" fill="rgba(0, 0, 0, 0)" /></svg>
+                                    @DGS.Resource.Resource.BaseResource.WithdrawalHistory
+                                </span>
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group row mt-5">
+                                <div class="col-md-6">
+                                    <label class="col-form-label text-left col-lg-12 col-sm-12">@OrderResource.TotalWithdrawalsPrevious</label>
+                                    <div class="typeahead">
+                                        <div class="col-md-12">
+                                            <span id="allAvailableWithdrawalsSection" style="font-size: 20px;" class="form-control-plaintext font-weight-bolder text-info">@Model.TotalWithdrawalsPrevious <sub>@Model.Currency</sub></span>
+                                        </div>
+                                        @if ((Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin) && Model.TotalWithdrawalsPrevious > 0)
+                                        {
+                                            <div class="col-md-12">
+                                                <button onclick="seeAcceptWithdrawalList('@(WithdrawalStatus.Accepted)')" class="btn btn-info" type="button">@DGS.Resource.Resource.Admin.BaseResource.MoreInfo</button>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="col-form-label text-left col-lg-12 col-sm-12">@OrderResource.TotalWithdrawalsPreviousCost</label>
+                                    <div class="typeahead">
+                                        <div class="col-md-12">
+                                            <span id="allAvailableWithdrawalsSection" style="font-size: 20px;" class="form-control-plaintext font-weight-bolder text-warning">@Model.TotalWithdrawalsPreviousCost <sub>@Model.Currency</sub></span>
+                                        </div>
+                                        @if ((Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin) && Model.TotalWithdrawalsPreviousCost > 0)
+                                        {
+                                            <div class="col-md-12">
+                                                <button onclick="seeAcceptWithdrawalList('@(WithdrawalStatus.Accepted)')" class="btn btn-warning" type="button">@DGS.Resource.Resource.Admin.BaseResource.MoreInfo</button>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row mt-5">
+                                <div class="col-md-6">
+                                    <label class="col-form-label text-left col-lg-12 col-sm-12">@OrderResource.WaitingWithdrawalConfirmation</label>
+                                    <div class="typeahead">
+                                        <div class="col-md-12">
+                                            <span id="allAvailableWithdrawalsSection" style="font-size: 20px;" class="form-control-plaintext font-weight-bolder text-dark">@Model.WaitingWithdrawalConfirmation <sub>@Model.Currency</sub></span>
+                                        </div>
+                                        @if ((Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin) && Model.WaitingWithdrawalConfirmation > 0)
+                                        {
+                                            <div class="col-md-12">
+                                                <button onclick="seeAcceptWithdrawalList('@(WithdrawalStatus.Waiting)')" class="btn btn-dark" type="button">@DGS.Resource.Resource.Admin.BaseResource.MoreInfo</button>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    @if (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin)
+                                    {
+                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@OrderResource.SellerAllProfitCanWithdrawal</label>
+                                    }
+                                    else
+                                    {
+                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@OrderResource.YouAllProfitCanWithdrawal</label>
+                                    }
+                                    <div class="typeahead">
+                                        <div class="col-md-12">
+                                            <span id="allAvailableWithdrawalsSection" style="font-size: 20px;" class="form-control-plaintext font-weight-bolder text-success">@Model.AllAvailableWithdrawals <sub>@Model.Currency</sub></span>
+                                        </div>
+                                    </div>
+                                    @if ((Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin) && Model.AllAvailableWithdrawals > 0)
+                                    {
+                                        <div class="col-md-12">
+                                            <button onclick="seeSellersWithdrawal()" class="btn btn-success" type="button">@DGS.Resource.Resource.Admin.BaseResource.MoreInfo</button>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                            @if (Model.UserType == UserType.Seller && Model.AllAvailableWithdrawals > 0 && Model.SellerDebt < Model.AllAvailableWithdrawals)
+                            {
+                                <div class="modal-footer">
+                                    <button id="withdrawalAllOrderButton" onclick="withdrawalAllOrder()" class="btn btn-success font-weight-bold">@BaseResource.AllWithdrawalButton (@Model.AllAvailableWithdrawals @Model.Currency)</button>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        @if (Model.UserType == UserType.Seller)
+        {
+            <Text>
+                var sellerDept = '@(Model.SellerDebt)';
+                var currency = '@(Model.Currency)';
+                getSellerDeptValue(sellerDept, currency);
+            </Text>
+        }
+    });
+
+    function withdrawalAllOrder() {
+        var model = '@Html.Raw(Json.Serialize(Model.AllOrderItemWithdrawalsList))';
+        var price = '@Model.AllAvailableWithdrawals';
+        var currency = '@Model.Currency';
+        var sellerDept = '@(Model.SellerDebt)';
+        var totalProfit = '@(Model.AllAvailableWithdrawals + Model.SellerDebt)';
+        var url = `/Admin/Order/WithdrawalOrder?modelParameters=${model}&amount=${price}&currency=${currency}&sellerDept=${sellerDept}&totalProfit=${totalProfit}`;
+        Agrin2.View.LoadModal(url, '@Html.Raw(OrderResource.WithdrawalMoney)', "withdrawalSingleOrderModal");
+    }
+
+    function seeAcceptWithdrawalList(id) {
+
+        @if (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin)
+        {
+            <Text>
+                Agrin2.View.LoadModal("/Admin/WithdrawalHistory/AcceptWithdrawalList/" + id, '', "acceptWithdrawalHistoryListModal", "xl");
+            </Text>
+        }
+    }
+
+    function seeSellersDebet() {
+        @if (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin)
+        {
+            <Text>
+        Agrin2.View.LoadModal("/Admin/Order/SeeSellersDebet/", '@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.SellersDebetList)', "sellersDebetListModal", "xl");
+            </Text>
+        }
+    }
+
+    function seeSellersProfit() {
+        @if (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin)
+        {
+            <Text>
+                Agrin2.View.LoadModal("/Admin/Order/SeeSellersProfit/", '@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.SellersProfitList)', "sellersProfitListModal", "xl");
+            </Text>
+        }
+    }
+
+    function seeSellersSiteProfit() {
+        @if (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin)
+        {
+            <Text>
+                Agrin2.View.LoadModal("/Admin/Order/SeeSellersSiteProfit/", '@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.SellersSiteProfitList)', "sellersSiteProfitListModal", "xl");
+            </Text>
+        }
+    }
+
+    function seeSellersWithdrawal() {
+        @if (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin)
+        {
+            <Text>
+                Agrin2.View.LoadModal("/Admin/Order/SeeSellersWithdrawal/", '@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.SellersWithdrawalList)', "sellersWithdrawalListModal", "xl");
+            </Text>
+        }
+    }
+</script>

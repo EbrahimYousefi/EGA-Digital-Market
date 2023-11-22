@@ -1,0 +1,84 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@{var ProductUserUrl = Url.Action("AdminList", "ProductUser");}
+@(Html.Agrin2().Grid<AdminProductUserViewModelList>("productUserGrid", url: ProductUserUrl, gridTitle:AdminProductUserResource.ProductUserTitle, initiateGrid: false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        loadFilterProductUserDialog();
+        Agrin2.View.Search("#productUserGrid", "initiateProductUserGrid");
+        bindRelaodProductUserGrid();
+        $("#productUserGrid").find("[name='btnNewRecord']").html("<i class='fas fa-search'></i>");
+    })
+
+    function loadFilterProductUserDialog() {
+        $("#productUserGrid").find("[name='btnNewRecord']").click(function () {
+            Agrin2.View.LoadModal("/Admin/ProductUser/AdminProductUserFilter", '@Html.Raw(AdminProductUserResource.AdvancedSearch)', "filterProductUserDialog");
+        });
+    }
+
+    function afterProductUserFilter(data) {
+        if (data) {
+            Agrin2.View.CloseModal("filterProductUserDialog");
+            productUserGrid.filterParameters = data.result;
+        }
+        else {
+            productUserGrid.filterParameters = "";
+        }
+        productUserGrid.isGetAndInitiateTogether = true;
+        productUserGrid.PageNumber = 1;
+        productUserGrid.InitialAndGetCountTogether();
+    }
+
+    function loadAdminEditProductUserDialog(id) {
+        Agrin2.View.LoadModal("/Admin/ProductUser/AdminEdit/" + id, '@Html.Raw(AdminProductUserResource.EditProductUser)', "updateProductUserModal", "xl");
+    }
+
+    function afterSaveProductUser(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("updateProductUserModal");
+            productUserGrid.InitialAndGetCountTogether();
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    $(function () {
+        initiateProductUserGrid();
+    })
+
+    function initiateProductUserGrid(data) {
+        if (data) {
+            productUserGrid.Url = `@(ProductUserUrl)?textSearch=${data}`;
+        }
+        else {
+            productUserGrid.Url = '@(ProductUserUrl)';
+        }
+        productUserGrid.isGetAndInitiateTogether = true;
+        productUserGrid.PageNumber = 1;
+        productUserGrid.InitialAndGetCountTogether();
+    }
+
+    function adminProductUserDetail(id) {
+        Agrin2.View.LoadModal("/Admin/ProductUser/AdminProductUserDetail/" + id, '@Html.Raw(AdminProductUserResource.ProductStats)', "adminProductUserDetailModal","xl");
+    }
+
+    function bindRelaodProductUserGrid() {
+        $(document).keypress(function (event) {
+            var keycode = (event.keyCode ? event.keyCode : event.which);
+            if (keycode == '13') {
+                productUserGrid.filterParameters = "";
+                productUserGrid.isGetAndInitiateTogether = true;
+                productUserGrid.PageNumber = 1;
+                productUserGrid.InitialAndGetCountTogether();
+            }
+        });
+    }
+</script>

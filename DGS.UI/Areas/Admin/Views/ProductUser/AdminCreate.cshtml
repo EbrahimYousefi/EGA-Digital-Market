@@ -1,0 +1,902 @@
+﻿@model AdminProductUserViewModel
+@using DGS.Core.DomainModels.Commudity
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<link href="~/css/summernote/summernote-bs4.css?@version" rel="stylesheet" />
+<link href="~/css/JGrid2/jGrid2.css?@version" rel="stylesheet" />
+<script src="~/js/summernote/summernote-bs4.min.js?@version"></script>
+<script src="~/js/summernote/summernote-ext-rtl.js?@version"></script>
+<script src="~/js/app.js?@version"></script>
+<script src="~/js/JGrid2/InitiateJGrid2.js?@version"></script>
+<script src="~/js/AjaxManager.js?@version"></script>
+<script src="~/js/select2/select2.js?@version"></script>
+<script src="~/js/bootstrap-datepicker.js?@version"></script>
+
+@using Agrin2.Helper.UIHelper
+
+@*@if (Model.CurrentStatus != Status.Rejected)
+{
+    <div class="form-group">
+        <div class="alert alert-info font-weight-bold" style="text-align:center;" role="alert">
+            <i class="fas fa-info-circle"></i>
+            @AdminProductUserResource.EditSellerEndEditTime
+        </div>
+        <div class="row">
+            <div class="col-md-5">
+                <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.EndEditTime)</label>
+                <div class="col-md-12">
+                    <div class="typeahead">
+                        <div class="input-group date">
+                            <input asp-for="EndEditTime" name="EndEditTime" type="text" class="form-control" id="kt_datepicker_3_modal" />
+                            <i style="margin-top: 19px; margin-right: 35px;font-size:23px;" class="icon-exclamation-circle"></i>
+                            <div class="input-group-append">
+                                <span class="input-group-text">
+                                    <i class="la la-calendar"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="col-form-label text-left col-lg-12 col-sm-12"></label>
+                <div class="col-md-12">
+                    <div class="typeahead">
+                        <button onclick="addSellerEditTime()" style="color:white" type="button" class="btn btn-bg-primary font-weight-bold mt-6">@AdminProductUserResource.EditEndTimeButton</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}*@
+
+<div id="dcacl">
+    @using (Html.BeginForm())
+    {
+        @Html.HiddenFor(model => model.Id)
+        @Html.HiddenFor(model => model.UserId)
+        @Html.HiddenFor(model => model.Code)
+        @Html.HiddenFor(model => model.ProductId)
+        @Html.HiddenFor(model => model.EndEditTime)
+        @Html.HiddenFor(model => model.CurrentStatus)
+        @Html.HiddenFor(model => model.ProductId);
+        @Html.HiddenFor(model => model.ProductType);
+        @Html.HiddenFor(model => model.Stock);
+        @Html.HiddenFor(model => model.ProductUserType);
+        @Html.HiddenFor(model => model.HasParameters);
+
+        @if (Model.IsEdit && Model.ProfitRangeId != null && Model.ProfitRangeId != Guid.Empty)
+        {
+            @Html.HiddenFor(model => model.ProfitRangeId)
+        }
+
+        <div class="alert alert-danger font-weight-bold" id="rejectAlert" style="text-align:center;" role="alert">
+            @AdminProductUserResource.NotPermission
+        </div>
+        <div class="separator"><b>@AdminProductUserResource.SelectProductTitle</b></div>
+        <div class="form-group row">
+            <div class="col-md-6">
+                <label class="col-form-label text-left col-lg-12 col-sm-12">@AdminProductUserResource.ProductTitle</label>
+                <div class="col-md-12">
+                    @Html.TextBoxFor(model => model.ProductEnglishTitle, new { @class = "form-control", @readonly = "readonly", @dir = "ltr" })
+                </div>
+            </div>
+        </div>
+        <div class="separator"><b>@AdminProductUserResource.ProductDescription</b></div>
+        <div class="form-group row">
+            <div class="col-md-12">
+                <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.EnglishDescription)</label>
+                <div class="col-md-12">
+                    <div class="typeahead">
+                        @Html.TextAreaFor(model => model.EnglishDescription, new { @class = "form-control summernote", @id = "English", @name = "EnglishDescription", @dir = "ltr", @placeholder = AdminProductUserResource.EnglishDescription })
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-group row">
+            <div class="col-md-12">
+                <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.KurdishDescription)</label>
+                <div class="col-md-12">
+                    <div class="typeahead">
+                        @Html.TextAreaFor(model => model.KurdishDescription, new { @class = "form-control summernote", @id = "kurdish", @name = "KurdishDescription", @dir = "ltr", @placeholder = AdminProductUserResource.KurdishDescription })
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-group row">
+            <div class="col-md-12">
+                <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ArabicDescription)</label>
+                <div class="col-md-12">
+                    <div class="typeahead">
+                        @Html.TextAreaFor(model => model.ArabicDescription, new { @class = "form-control summernote", @id = "Arabic", @name = "ArabicDescription", @dir = "ltr", @placeholder = AdminProductUserResource.ArabicDescription })
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-group row">
+            <div class="col-md-12">
+                <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.RussianDescription)</label>
+                <div class="col-md-12">
+                    <div class="typeahead">
+                        @Html.TextAreaFor(model => model.RussianDescription, new { @class = "form-control summernote", @id = "Russian", @name = "RussianDescription", @dir = "ltr", @placeholder = AdminProductUserResource.RussianDescription })
+                    </div>
+                </div>
+            </div>
+        </div>
+        @if (Model.ProductType != ProductType.Physical)
+        {
+            <div class="separator"><b>@AdminProductUserResource.ProductInstructionsOfUse</b></div>
+            <div class="form-group row">
+                <div class="col-md-12">
+                    <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.InstructionsOfUse)</label>
+                    <div id="iOfUse1" class="col-md-12">
+                        <div class="typeahead">
+                            @Html.TextAreaFor(model => model.InstructionsOfUse, new { @class = "form-control summernote InstructionsOfUse", @id = "InstructionsOfUse", @name = "InstructionsOfUse", @dir = "ltr" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        <div class="separator"><b>@AdminProductUserResource.ProductInformation</b></div>
+        <div class="form-group row" id="fixedPriceSectionForAllProduct">
+            <div class="col-md-4">
+                <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Currency, new { @id = "CurrencyLable" })</label>
+                <div class="col-md-12">
+                    <div class="typeahead">
+                        @Html.DropDownListFor(m => m.Currency, Model.CurrencyList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_2", @style = "width:100%;" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Price)</label>
+                <div class="col-md-12">
+                    <div class="typeahead">
+                        <div class="input-group mb-3">
+                            @Html.TextBoxFor(model => model.Price, new { @class = "form-control price", @name = "Price", @dir = "ltr", @placeholder = AdminProductUserResource.Price })
+                            <i style="margin-top: 19px; margin-right: 30px;font-size:23px;" class="icon-exclamation-circle"></i>
+                            <div class="input-group-prepend">
+                                <span style="height:38px;" id="currencySign" class="input-group-text"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if ((Model.ProductType == ProductType.Digital && (Model.ProductUserType == ProductUserType.FixedPriceUniqueFile || Model.ProductUserType == ProductUserType.FixedPriceUniqueText)) || Model.ProductType == ProductType.Downloadable)
+            {
+                <div class="col-md-4">
+                    <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Stock)</label>
+                    <div class="col-md-12">
+                        <div class="typeahead">
+                            @Html.TextBoxFor(model => model.Stock, new { @class = "form-control count", @name = "Stock",  @id = "Stock", @type = "number", @readonly = "readonly", @dir = "ltr", @style = "text-align:center" })
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        if (Model.ProductType == ProductType.Digital && (Model.ProductUserType == ProductUserType.FixedPriceUniqueFile || Model.ProductUserType == ProductUserType.FixedPriceUniqueText))
+        {
+            if (Model.ProductUserType == ProductUserType.FixedPriceUniqueText)
+            {
+                <div class="separator"><b> @DGS.Resource.Resource.Admin.BaseResource.UniqueTextProduct</b></div>
+            }
+            else if (Model.ProductUserType == ProductUserType.FixedPriceUniqueFile)
+            {
+                <div class="separator"><b> @DGS.Resource.Resource.Admin.BaseResource.UniqueFileProduct</b></div>
+            }
+            <div class="form-group row">
+                <div style="margin-top:52px;" id="digitalTypeAddProductKey" class="col-md-7">
+                    @if (Model.ProductUserType == ProductUserType.FixedPriceUniqueText)
+                    {
+                        <div class="col-md-12">
+                            <div class="typeahead">
+                                @(Html.Agrin2().JGrid2<AdminProductUserKeyViewModel>("productKeyGrid", isReadOnlyGrid:true))
+                            </div>
+                        </div>
+                    }
+                    else if (Model.ProductUserType == ProductUserType.FixedPriceUniqueFile)
+                    {
+                        <div class="col-md-12">
+                            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ProductKeyFiles)</label>
+                            <div class="col-md-12">
+                                <div class="typeahead">
+                                    @Html.EditorFor(model => model.ProductKeyFiles, new { @class = "form-control", @name = "ProductKeyFiles" })
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="separator"><b>@DGS.Resource.Resource.Admin.BaseResource.SalesStatus</b></div>
+            <div class="form-group row">
+                @if (Model.IsEdit && (Model.ProductUserType == ProductUserType.FixedPriceUniqueFile || Model.ProductUserType == ProductUserType.FixedPriceUniqueText) && Model.HasKey)
+                {
+                    <div class="col-md-12">
+                        <div style="margin-top: 20px; margin-bottom: 20px;" class="col-md-12">
+                            <label class="col-form-label text-left col-lg-12 col-sm-12"><i class="fas fa-shopping-cart"></i> @DGS.Resource.Resource.Admin.BaseResource.Sold</label>
+                            <div class="col-md-12">
+                                <div id="soldDigitalPaymentKeySection" class="typeahead"></div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 20px; margin-bottom: 20px;" class="col-md-12">
+                            <label class="col-form-label text-left col-lg-12 col-sm-12"><i class="fas fa-spinner fa-pulse"></i>  @DGS.Resource.Resource.Admin.BaseResource.WaitingForPayment</label>
+                            <div class="col-md-12">
+                                <div id="waitingForPaymentKeySection" class="typeahead"></div>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div style="margin-top: 20px; margin-bottom: 20px;" class="col-md-12">
+                        <label class="col-form-label text-left col-lg-12 col-sm-12"><i class="fas fa-shopping-cart"></i> @DGS.Resource.Resource.Admin.BaseResource.Sold </label>
+                        <div class="col-md-12">
+                            <div class="typeahead">
+                                @(Html.Agrin2().JGrid2<SoldOtherProductUserViewModel>("soldOtherProductGrid", isReadOnlyGrid: true))
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; margin-bottom: 20px;" class="col-md-12">
+                        <label class="col-form-label text-left col-lg-12 col-sm-12"><i class="fas fa-spinner fa-pulse"></i>  @DGS.Resource.Resource.Admin.BaseResource.WaitingForPayment</label>
+                        <div class="col-md-12">
+                            <div id="soldWaitingVariablePriceProductSection" class="typeahead"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else if (Model.ProductType == ProductType.Digital && Model.ProductUserType == ProductUserType.VariablePriceProduct)
+        {
+            <div class="separator"><b> @DGS.Resource.Resource.Admin.BaseResource.UniqueCodeWithVariablePrice</b></div>
+            <div id="variablePriceProductAdminSection">
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.EnglishVariableItemName)</label>
+                        <div class="col-md-12">
+                            <div class="typeahead">
+                                @Html.TextBoxFor(model => model.EnglishVariableItemName, new { @class = "form-control", @id = "EnglishVariableItemName", @name = "EnglishVariableItemName", @dir = "ltr", @placeholder = SellerProductUserResource.EnglishVariableItemName })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.KurdishVariableItemName)</label>
+                        <div class="col-md-12">
+                            <div class="typeahead">
+                                @Html.TextBoxFor(model => model.KurdishVariableItemName, new { @class = "form-control", @id = "KurdishVariableItemName", @name = "KurdishVariableItemName", @dir = "ltr", @placeholder = SellerProductUserResource.KurdishVariableItemName })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ArabicVariableItemName)</label>
+                        <div class="col-md-12">
+                            <div class="typeahead">
+                                @Html.TextBoxFor(model => model.ArabicVariableItemName, new { @class = "form-control", @id = "ArabicVariableItemName", @name = "ArabicVariableItemName", @dir = "ltr", @placeholder = SellerProductUserResource.ArabicVariableItemName })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.RussianVariableItemName)</label>
+                        <div class="col-md-12">
+                            <div class="typeahead">
+                                @Html.TextBoxFor(model => model.RussianVariableItemName, new { @class = "form-control", @id = "RussianVariableItemName", @name = "RussianVariableItemName", @dir = "ltr", @placeholder = SellerProductUserResource.RussianVariableItemName })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.VariableItemUnit)</label>
+                        <div class="col-md-12">
+                            <div class="typeahead">
+                                @Html.DropDownListFor(model => model.VariableItemUnit, Model.ItemUnitList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_3", @style = "width:100%;" })
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <span class=".hint">e.g. <b>100</b></span>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.VariableUnitName)</label>
+                        <div class="col-md-12">
+                            <div class="typeahead">
+                                @Html.TextBoxFor(model => model.VariableUnitName, new { @class = "form-control", @id = "VariableUnitName", @name = "VariableUnitName", @dir = "ltr", @placeholder = SellerProductUserResource.VariableUnitName })
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <span class=".hint">e.g. <b>credit</b></span>
+                        </div>
+                    </div>
+                    <div class="col-md-1">
+                        <label class="col-form-label text-left col-lg-12 col-sm-12">@DGS.Resource.Resource.Admin.BaseResource.EqualTo</label>
+                        <div class="col-md-12" style=" text-align: center; margin-top: 15px;">
+                            <div class="typeahead">
+                                <span style="font-weight: bold"><i class="fas fa-equals"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Price)</label>
+                        <div class="col-md-12">
+                            <div class="typeahead">
+                                @Html.TextBoxFor(model => model.Price, new { @class = "form-control price", @name = "Price", @id = "VariableUnitPrice", @dir = "ltr", @placeholder = SellerProductUserResource.Price })
+                            </div>
+                        </div>
+                        <div class="col-md-12 mt-5">
+                            <span class="text-danger font-weight-bolder" id="profitRangeVariableMessage"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Currency)</label>
+                        <div class="col-md-12">
+                            <div class="typeahead">
+                                @Html.DropDownListFor(m => m.Currency, Model.CurrencyList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_4", @style = "width:100%;" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="separator"><b>@SellerProductUserResource.Restrictions</b></div>
+                <div class="form-group row">
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-check mt-5">
+                                    @if (!Model.IsEdit || (Model.IsEdit && Model.VariableProductRestrictions == VariableProductRestrictions.WithoutRestrictions))
+                                    {
+                                        <input asp-for="VariableProductRestrictions" value="@VariableProductRestrictions.WithoutRestrictions" class="form-check-input" type="radio" name="VariableProductRestrictions" id="withoutRestrictionsRadio" checked>
+                                    }
+                                    else
+                                    {
+                                        <input asp-for="VariableProductRestrictions" value="@VariableProductRestrictions.WithoutRestrictions" class="form-check-input" type="radio" name="VariableProductRestrictions" id="withoutRestrictionsRadio">
+                                    }
+                                    <label class="form-check-label font-weight-bold ml-7" for="withoutRestrictionsRadio">
+                                        @DGS.Resource.Resource.Admin.BaseResource.WithoutRestrictions
+                                    </label>
+                                </div>
+                                <div class="form-check mt-5">
+                                    @if (Model.IsEdit && Model.VariableProductRestrictions == VariableProductRestrictions.MinimumMaximumRestrictions)
+                                    {
+                                        <input asp-for="VariableProductRestrictions" value="@VariableProductRestrictions.MinimumMaximumRestrictions" class="form-check-input" type="radio" name="VariableProductRestrictions" id="minimumMaximumRestrictionsRadio" checked>
+                                    }
+                                    else
+                                    {
+                                        <input asp-for="VariableProductRestrictions" value="@VariableProductRestrictions.MinimumMaximumRestrictions" class="form-check-input" type="radio" name="VariableProductRestrictions" id="minimumMaximumRestrictionsRadio">
+                                    }
+                                    <label class="form-check-label font-weight-bold ml-7" for="minimumMaximumRestrictionsRadio">
+                                        @DGS.Resource.Resource.Admin.BaseResource.OnMinimumMaximumNumberUnits
+                                    </label>
+                                    <div class="ml-10" id="variableMinimumMaximumPurchaseSection">
+                                        <div class="form-group row mt-4">
+                                            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.VariableMinimumPurchase)</label>
+                                            <div class="col-md-4">
+                                                <div class="typeahead">
+                                                    @Html.TextBoxFor(model => model.VariableMinimumPurchase, new { @class = "form-control", @id = "VariableMinimumPurchase", @name = "VariableMinimumPurchase", @dir = "ltr", @placeholder = SellerProductUserResource.VariableMinimumPurchase })
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 mt-3">
+                                                <span class="text-muted font-weight-bold" id="variableMinimumPurchaseSpan"><i class="fa fa-times"></i> @DGS.Resource.Resource.Admin.BaseResource.OfItemUnits</span>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.VariableMinimumPurchase)</label>
+                                            <div class="col-md-4">
+                                                <div class="typeahead">
+                                                    @Html.TextBoxFor(model => model.VariableMaximumPurchase, new { @class = "form-control", @id = "VariableMaximumPurchase", @name = "VariableMaximumPurchase", @dir = "ltr", @placeholder = SellerProductUserResource.VariableMaximumPurchase })
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 mt-3">
+                                                <span class="text-muted font-weight-bold" id="variableMaximumPurchaseSpan"><i class="fa fa-times"></i> @DGS.Resource.Resource.Admin.BaseResource.OfItemUnits</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-check ml-6">
+                                    <input asp-for="VariableAllowIntegerValues" class="form-check-input" type="checkbox" name="VariableAllowIntegerValues" id="VariableAllowIntegerValues">
+                                    <label class="form-check-label font-weight-bold ml-1" for="VariableAllowIntegerValues">
+                                        @DGS.Resource.Resource.Admin.BaseResource.IOnlyAllowInteger
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="separator"><b>@SellerProductUserResource.NumberOfItems</b></div>
+                <div class="form-group row">
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-check">
+                                    @if (Model.IsEdit && Model.IsUnlimited == true)
+                                    {
+                                        <input asp-for="IsUnlimited" value="1" class="form-check-input" type="radio" name="IsUnlimited" id="IsUnlimited" checked>
+                                    }
+                                    else
+                                    {
+                                        <input asp-for="IsUnlimited" value="1" class="form-check-input" type="radio" name="IsUnlimited" id="IsUnlimited">
+                                    }
+                                    <label class="form-check-label font-weight-bold ml-10" for="IsUnlimited">
+                                        @DGS.Resource.Resource.Admin.BaseResource.IsUnlimited
+                                    </label>
+                                </div>
+
+                                <div class="form-check mt-8" style="@(Model.IsUnlimited == false ? "display: block" : "display: none")">
+                                    @if (!Model.IsEdit || (Model.IsEdit && Model.IsUnlimited == false))
+                                    {
+                                        <input asp-for="IsUnlimited" value="0" class="form-check-input" type="radio" name="IsUnlimited" id="IsLimited" checked>
+                                    }
+                                    else
+                                    {
+                                        <input asp-for="IsUnlimited" value="0" class="form-check-input" type="radio" name="IsUnlimited" id="IsLimited">
+                                    }
+                                    <div class="form-check-label ml-10" for="IsLimited">
+                                        <div class="form-group row" id="isLimitedDivSectionAllEl">
+                                            <div class="col-md-2">
+                                                <div class="input-group mb-3">
+                                                    <div class="input-group-prepend">
+                                                        <button type="button" onclick="minusButton(this)" class="input-group-text minus"><i class="fa fa-minus"></i></button>
+                                                    </div>
+                                                    @Html.TextBoxFor(model => model.Stock, new { @class = "form-control count", @name = "Stock", @id = "VariableStock", @dir = "ltr", @style = "text-align:center" })
+                                                    <div class="input-group-prepend">
+                                                        <button type="button" onclick="plusButton(this)" class="input-group-text plus"><i class="fa fa-plus"></i></button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-8 mt-4">
+                                                <span class="text-muted font-weight-bold" id="isLimitedSpanUnitNumSection"></span> <span class="text-muted font-weight-bold" id="isLimitedSpanUnitNameSection"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 mb-5">
+                @if (Model.HasParameters)
+                {
+                    <div class="separator mt-7 mb-7"><b>@DGS.Resource.Resource.Admin.BaseResource.Parameters</b></div>
+                    <div class="col-md-3"></div>
+                    <div class="col-md-6" style="margin: 0 auto">
+                        <div class="col-md-12">
+                            <h3 class="text-muted text-center font-weight-bold">@DGS.Resource.Resource.Admin.BaseResource.PreviewPaymentForm</h3>
+                        </div>
+                        <div class="col-md-12 previewFormSectionStyle" id="previewFormSection">
+                            @if (Model.IsEdit && Model.HasParameters)
+                            {
+                                foreach (var item in Model.ProductUserParameters)
+                                {
+                                    <div class="col-md-12 mb-5" id="@(item.Id)">
+                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@item.Name</label>
+                                        <div class="col-md-12">
+
+                                            @if (item.Type == "TextField")
+                                            {
+                                                <input type="text" class="form-control" placeholder="@item.Comment" />
+                                            }
+
+                                            else if (item.Type == "TextArea")
+                                            {
+                                                <textarea class="form-control" placeholder="@item.Comment"></textarea>
+                                            }
+
+                                            else if (item.Type == "DropdownList")
+                                            {
+                                                <select class="form-control" id="@(item.Id)-select-id" name="@(item.Id)-select-name">
+                                                    @foreach (var optionItem in item.Items)
+                                                    {
+                                                        <option id="@(optionItem.Id)-option" value="@(optionItem.Id)-optionValue" selected="@(optionItem.IsDefault ? "selected" : "")">@optionItem.Text</option>
+                                                    }
+                                                </select>
+                                            }
+
+                                            else if (item.Type == "Checkboxes")
+                                            {
+                                                <div class="col-md-12 mt-4 mb-4 text-left" id="@(item.Id)-checkitems">
+                                                    @foreach (var optionItem in item.Items)
+                                                    {
+                                                        <div class="form-check text-left ml-10 mb-3 mt-3" id="@(optionItem.Id)-checkFormGroupDiv">
+                                                            @if (optionItem.IsDefault)
+                                                            {
+                                                                <input type="checkbox" class="form-check-input" id="@(optionItem.Id)-check-id" name="@(optionItem.Id)-check-name" checked />
+                                                            }
+                                                            else
+                                                            {
+                                                                <input type="checkbox" class="form-check-input" id="@(optionItem.Id)-check-id" name="@(optionItem.Id)-check-name" />
+                                                            }
+                                                            <label class="form-check-label font-weight-bold ml-1" for="@(optionItem.Id)-check-id">@optionItem.Text</label>
+                                                        </div>
+                                                    }
+                                                </div>
+                                            }
+
+                                            else if (item.Type == "RadioButtons")
+                                            {
+                                                <div id="@(item.Id)-checkitems">
+                                                    @foreach (var optionItem in item.Items)
+                                                    {
+                                                        <div class="form-check text-left ml-10 mb-3 mt-3" id="@(optionItem.Id)-radioFormGroupDivd">
+                                                            @if (optionItem.IsDefault)
+                                                            {
+                                                                <input type="radio" class="form-check-input mt-1" id="@(optionItem.Id)-check-id" name="@(item.Id)-check-name" checked />
+                                                            }
+                                                            else
+                                                            {
+                                                                <input type="radio" class="form-check-input mt-1" id="@(optionItem.Id)-check-id" name="@(item.Id)-check-name" />
+                                                            }
+                                                            <label class="form-check-label font-weight-bold ml-7" for="@(optionItem.Id)-check-id">@optionItem.Text</label>
+                                                        </div>
+                                                    }
+                                                </div>
+                                            }
+                                        </div>
+                                        <hr />
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+                    <div class="col-md-3"></div>
+                }
+            </div>
+
+            @if (Model.IsEdit && Model.ProductUserType == ProductUserType.VariablePriceProduct)
+            {
+                <div class="separator"><b>@DGS.Resource.Resource.Admin.BaseResource.SalesStatus</b></div>
+                <div style="margin-top: 20px; margin-bottom: 20px;" class="col-md-12">
+                    <label class="col-form-label text-left col-lg-12 col-sm-12"><i class="fas fa-shopping-cart"></i> @DGS.Resource.Resource.Admin.BaseResource.Sold </label>
+                    <div class="col-md-12">
+                        <div class="typeahead">
+                            @(Html.Agrin2().JGrid2<SoldOtherProductUserViewModel>("soldOtherProductGrid", isReadOnlyGrid: true))
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top: 20px; margin-bottom: 20px;" class="col-md-12">
+                    <label class="col-form-label text-left col-lg-12 col-sm-12"><i class="fas fa-spinner fa-pulse"></i>  @DGS.Resource.Resource.Admin.BaseResource.WaitingForPayment</label>
+                    <div class="col-md-12">
+                        <div id="soldWaitingVariablePriceProductSection" class="typeahead"></div>
+                    </div>
+                </div>
+            }
+        }
+        else if (Model.ProductType == ProductType.Digital && Model.ProductUserType == ProductUserType.PreOrderProduct)
+        {
+            <div class="separator"><b>@DGS.Resource.Resource.Admin.BaseResource.UniqueCodeWithFixedPrice</b></div>
+            <div class="form-group row">
+                <div class="col-md-5">
+                    <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Stock)</label>
+                    <div class="col-md-12">
+                        <div class="input-group mb-3">
+                            <div class="input-group-prepend">
+                                <button type="button" onclick="minusButton(this)" class="input-group-text minus"><i class="fa fa-minus"></i></button>
+                            </div>
+                            @Html.TextBoxFor(model => model.Stock, new { @class = "form-control count", @name = "Stock", @id = "UniqueCodeStock", @dir = "ltr", @style = "text-align:center" })
+                            <div class="input-group-prepend">
+                                <button type="button" onclick="plusButton(this)" class="input-group-text plus"><i class="fa fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (Model.IsEdit && Model.ProductUserType == ProductUserType.PreOrderProduct)
+            {
+                <div class="separator"><b>@DGS.Resource.Resource.Admin.BaseResource.SalesStatus</b></div>
+                <div style="margin-top: 20px; margin-bottom: 20px;" class="col-md-12">
+                    <label class="col-form-label text-left col-lg-12 col-sm-12"><i class="fas fa-shopping-cart"></i> @DGS.Resource.Resource.Admin.BaseResource.Sold </label>
+                    <div class="col-md-12">
+                        <div class="typeahead">
+                            @(Html.Agrin2().JGrid2<SoldOtherProductUserViewModel>("soldOtherProductGrid", isReadOnlyGrid: true))
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top: 20px; margin-bottom: 20px;" class="col-md-12">
+                    <label class="col-form-label text-left col-lg-12 col-sm-12"><i class="fas fa-spinner fa-pulse"></i>  @DGS.Resource.Resource.Admin.BaseResource.WaitingForPayment</label>
+                    <div class="col-md-12">
+                        <div id="soldWaitingVariablePriceProductSection" class="typeahead"></div>
+                    </div>
+                </div>
+            }
+        }
+        else if (Model.ProductType == ProductType.Physical)
+        {
+            <div class="separator"><b>@AdminProductUserResource.PhysicalProduct</b></div>
+            <div class="form-group row">
+                <div class="col-md-3">
+                    <div class="col-md-12">
+                        <div class="typeahead">
+                            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Stock)</label>
+                            <div class="col-md-12">
+                                <div class="typeahead">
+                                    @Html.TextBoxFor(model => model.Stock, new { @class = "form-control count", @name = "Stock", @dir = "ltr", @style = "text-align:center", @readonly = "readonly" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="col-md-12">
+                        <div class="typeahead">
+                            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.DeliveryTime)</label>
+                            <div class="col-md-12">
+                                <div class="typeahead">
+                                    <div class="input-group mb-3">
+                                        @Html.TextBoxFor(model => model.DeliveryTime, new { @class = "form-control", @name = "DeliveryTime", @dir = "ltr", @readonly = "readonly" })
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text font-weight-bold">@DGS.Resource.Resource.Admin.BaseResource.Day</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @if (Model.IsEdit)
+                {
+                    <div class="separator"><b>@DGS.Resource.Resource.Admin.BaseResource.SalesStatus</b></div>
+                    <div style="margin-top: 20px; margin-bottom: 20px;" class="col-md-12">
+                        <label class="col-form-label text-left col-lg-12 col-sm-12"><i class="fas fa-shopping-cart"></i> @DGS.Resource.Resource.Admin.BaseResource.Sold</label>
+                        <div class="col-md-12">
+                            <div class="typeahead">
+                                @(Html.Agrin2().JGrid2<SoldOtherProductUserViewModel>("soldOtherProductGrid", isReadOnlyGrid: true))
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; margin-bottom: 20px;" class="col-md-12">
+                        <label class="col-form-label text-left col-lg-12 col-sm-12"><i class="fas fa-spinner fa-pulse"></i>  @DGS.Resource.Resource.Admin.BaseResource.WaitingForPayment</label>
+                        <div class="col-md-12">
+                            <div id="soldOtherWaitingForPaymentProductSection" class="typeahead"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else if (Model.ProductType == ProductType.Downloadable)
+        {
+            <div class="separator"><b>@SellerProductUserResource.DownloadableProduct</b></div>
+            <div class="form-group row">
+                <div id="downlaodableTypeChooseFile" class="col-md-7">
+                    <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Attachments)</label>
+                    <div class="col-md-12">
+                        <div class="typeahead">
+                            @Html.EditorFor(model => model.Attachments, new { @class = "form-control", @name = "Attachments" })
+                        </div>
+                    </div>
+                </div>
+                @if (Model.IsEdit)
+                {
+                    <div class="separator"><b>@DGS.Resource.Resource.Admin.BaseResource.SalesStatus</b></div>
+                    <div style="margin-top: 20px; margin-bottom: 20px;" class="col-md-12">
+                        <label class="col-form-label text-left col-lg-12 col-sm-12"><i class="fas fa-shopping-cart"></i> @DGS.Resource.Resource.Admin.BaseResource.Sold</label>
+                        <div class="col-md-12">
+                            <div class="typeahead">
+                                @(Html.Agrin2().JGrid2<SoldOtherProductUserViewModel>("soldOtherProductGrid", isReadOnlyGrid: true))
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; margin-bottom: 20px;" class="col-md-12">
+                        <label class="col-form-label text-left col-lg-12 col-sm-12"><i class="fas fa-spinner fa-pulse"></i> @DGS.Resource.Resource.Admin.BaseResource.WaitingForPayment</label>
+                        <div class="col-md-12">
+                            <div id="soldOtherWaitingForPaymentProductSection" class="typeahead"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        <div class="modal-footer">
+            <button type="button" id="cancelButton" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+            <button type="submit" data-submit="ajax" data-callback="afterSaveProductUser" id="btnSubmit" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+        </div>
+    }
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#kt_select2_2').on('change', currencySignConfiguration);
+        summernoteConfiguration();
+        setRelatedValue();
+        checkProductUserRejected()
+        priceConfiguration();
+        currencySignConfiguration();
+
+        @if (Model.ProductType == ProductType.Digital && (Model.ProductUserType == ProductUserType.FixedPriceUniqueFile || Model.ProductUserType == ProductUserType.FixedPriceUniqueText) && Model.HasKey)
+        {
+            @: initiateProductKeyGrid();
+            @: loadDigitalSoldKey();
+            @: loadSoldWaitingKey();
+        }
+        else if ((Model.ProductType == ProductType.Physical || Model.ProductType == ProductType.Downloadable) || (Model.ProductType == ProductType.Digital && Model.ProductUserType == ProductUserType.VariablePriceProduct) || (Model.ProductType == ProductType.Digital && Model.ProductUserType == ProductUserType.PreOrderProduct) || Model.HasKey == false)
+        {
+            @: initiateSoldOtherProductGrid();
+            @: loadSoldOtherWaitingForPaymentProductList();
+        }
+
+        @if (Model.ProductType == ProductType.Digital && Model.ProductUserType == ProductUserType.VariablePriceProduct)
+        {
+            @: $("#variablePriceProductAdminSection *").prop('disabled', true);
+            @: $("#fixedPriceSectionForAllProduct").hide();
+        }
+    });
+
+    function priceConfiguration() {
+        if ($('.price').val() <= 0) {
+            $('.price').val("");
+        }
+    }
+
+    function currencySignConfiguration() {
+        var value = this.value;
+        if (!value) value = $('#kt_select2_2').val();
+        if (value && value != '') {
+            switch (value) {
+                case 'USD':
+                    $('#currencySign').html('<span style = font-size:15px>$</span');
+                    currentCurrency = '$';
+                    break;
+                case 'IQD':
+                    $('#currencySign').html('<span style = font-size:15px>ع.د</span');
+                    currentCurrency = 'ع.د';
+                    break;
+                case 'EUR':
+                    $('#currencySign').html('<span style = font-size:15px>€</span');
+                    currentCurrency = '€';
+                    break;
+                case 'RUB':
+                    $('#currencySign').html('<span style = font-size:15px>₽</span');
+                    currentCurrency = '₽';
+                    break;
+                case 'GBP':
+                    $('#currencySign').html('<span style = font-size:15px>£</span');
+                    currentCurrency = '£';
+                    break;
+                case 'INR':
+                    $('#currencySign').html('<span style = font-size:15px>₹</span');
+                    currentCurrency = '₹';
+                    break;
+                case 'TL':
+                    $('#currencySign').html('<span style = font-size:15px>₺</span');
+                    currentCurrency = '₺';
+                    break;
+                case 'AED':
+                    $('#currencySign').html('<span style = font-size:15px>د.إ</span');
+                    currentCurrency = 'د.إ';
+                    break;
+                case 'SAR':
+                    $('#currencySign').html('<span style = font-size:15px>ر.س</span');
+                    currentCurrency = 'ر.س';
+                    break;
+                case 'KWD':
+                    $('#currencySign').html('<span style = font-size:15px>د.ك</span');
+                    currentCurrency = 'د.ك';
+                    break;
+            }
+        }
+    }
+
+    function addSellerEditTime() {
+        var currentEndEditDate = '@(Model.EndEditTime)'.toString();
+         var model = {
+         Id : '@(Model.Id)',
+         EndEditTime: $("#kt_datepicker_3_modal").val()
+        }
+        var postUrl = `/Admin/ProductUser/EditSellerEndEditTime`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { model },
+            "Form - Edit Item", "body", "json",
+            '@(AdminProductUserResource.AdminEditProductUserConfirmMessage)',
+            "#3699FF", '@(AdminProductUserResource.YesConfirmButton)', "info");
+
+        return false;
+    }
+
+    function initiateProductKeyGrid(data) {
+        var url = `/Admin/ProductKey/AdminList?productUserId=` + '@(Model.Id)';
+        productKeyGrid = new jGrid2("productKeyGrid", url);
+        if (data) {
+            productKeyGrid.filterParameters = data;
+        }
+        productKeyGrid.intiateJGrid2();
+    }
+
+    function initiateSoldProductKeyGrid(data) {
+         var url = `/Admin/ProductKey/SoldList?productUserId=` + '@(Model.Id)';
+         soldProductKeyGrid = new jGrid2("soldProductKeyGrid", url);
+         if (data) {
+             soldProductKeyGrid.filterParameters = data;
+         }
+         soldProductKeyGrid.intiateJGrid2();
+    }
+
+    function initiateSoldOtherProductGrid(data) {
+        var url = `/Admin/ProductUser/SoldOtherProductList?productUserId=` + '@(Model.Id)';
+        soldOtherProductGrid = new jGrid2("soldOtherProductGrid", url);
+        if (data) {
+            soldOtherProductGrid.filterParameters = data;
+        }
+        soldOtherProductGrid.intiateJGrid2();
+    }
+
+    function summernoteConfiguration() {
+        $('.summernote').summernote({
+            height: 150,
+            disableResizeEditor: true,
+            lineHeights: ['1.6'],
+            toolbar: [
+                ['style', ['bold', 'italic', 'underline', 'clear', 'color', 'fontsize', 'fullscreen', 'codeview', 'undo', 'redo', 'help']],
+                ['font', ['Lato', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans TC', 'Open Sans', 'sans-serif']],
+                ['fontsize', ['14px']],
+                ['para', ['ul', 'ol', 'paragraph', 'height']],
+                ['insert', ['link', 'picture', 'video', 'table', 'hr', 'ltr', 'rtl']],
+            ]
+        });
+
+        $('.summernote').summernote('justifyFull');
+    }
+
+    function setRelatedValue() {
+        $("#rejectAlert").hide();
+        $("#btnShowFiles").prop('disabled', true);
+        $("#deleteFileButton").hide();
+        $("#btnShowFiles").hide();
+    }
+
+    function checkProductUserRejected() {
+        @if (Model.CurrentStatus == Status.Rejected)
+        {
+            <Text>
+                $("#dcacl *").prop('disabled', true);
+                $("#downlaodableTypeChooseFile *").prop('disabled', false);
+                $('#English').summernote('disable');
+                $('#kurdish').summernote('disable');
+                $('#Arabic').summernote('disable');
+                $('#InstructionsOfUse').summernote('disable');
+                $("#rejectAlert").show();
+                $("#cancelButton").prop('disabled', false);
+
+            </Text>
+        }
+    }
+
+    function loadSoldOtherWaitingForPaymentProductList() {
+        var productUserId = '@(Model.Id)';
+        var url = `/Admin/ProductUser/SoldOtherWaitingForPayment?productUserId=${productUserId}`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#soldOtherWaitingForPaymentProductSection").html(data);
+            $("#soldWaitingVariablePriceProductSection").html(data);
+        }, "body");
+    }
+
+    function loadSoldWaitingKey() {
+        var productUserId = '@(Model.Id)';
+        var url = `/Admin/ProductUser/WaitingForPaymentKey?productUserId=${productUserId}`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#waitingForPaymentKeySection").html(data);
+        }, "#waitingForPaymentKeySection");
+    }
+
+    function loadDigitalSoldKey() {
+        var productUserId = '@(Model.Id)';
+        var url = `/Admin/ProductKey/SoldList?productUserId=${productUserId}`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#soldDigitalPaymentKeySection").html(data);
+        }, "#soldDigitalPaymentKeySection");
+    }
+</script>

@@ -1,0 +1,315 @@
+﻿@model CouponViewModel
+@using DGS.Core.DomainModels.Setting
+@using DGS.Core.DomainModels.Sale
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<script src="~/js/bootstrap-datepicker.js?@version"></script>
+<script src="~/js/select2/select2.js?@version"></script>
+
+<div id="dcacl">
+    @using (Html.BeginForm())
+    {
+        @Html.HiddenFor(model => model.Id)
+        @Html.HiddenFor(model => model.UserId)
+        @Html.HiddenFor(model => model.UserType)
+        if (Model.UserType == UserType.Seller && Model.CouponType == CouponType.Discount)
+        {
+            @Html.HiddenFor(model => model.CouponType)
+        }
+
+        @if (Model.HasSale)
+        {
+            <div>
+                <div class="alert alert-danger font-weight-bold" style="text-align:center;" role="alert">
+                    @DGS.Resource.Resource.Admin.BaseResource.CouponIsUsedMessage
+                </div>
+            </div>
+        }
+
+        <div class="form-group row">
+            <div class="col-md-6">
+                <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.CouponCode)</label>
+                <div class="col-md-12">
+                    <div class="typeahead">
+                        <div class="input-group mb-3">
+                            @Html.TextBoxFor(model => model.CouponCode, new { @readonly = "readonly", @id = "couponCode", @class = "form-control", @dir = "ltr", @placeholder = CouponResource.CouponCode })
+                            <i style="margin-top: 19px; margin-right: 35px;font-size:23px;" class="icon-exclamation-circle"></i>
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" onclick="generateCouponCode()"><i style="color:#3699FF;cursor:pointer" class="fa fa-sync"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.CouponName)</label>
+                <div class="col-md-12">
+                    <div class="typeahead">
+                        @Html.TextBoxFor(model => model.CouponName, new { @class = "form-control", @dir = "ltr", @placeholder = CouponResource.CouponName })
+                        <i class="icon-exclamation-circle"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-group row">
+            <div class="col-md-6">
+                <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.AmountOfUses)</label>
+                <div class="col-md-12">
+                    <div class="typeahead">
+                        @Html.TextBoxFor(model => model.AmountOfUses, new { @class = "form-control", @dir = "ltr", @placeholder = CouponResource.AmountOfUses })
+                        <i class="icon-exclamation-circle"></i>
+                    </div>
+                    <span class="text-danger font-weight-bold" id="errmsg"></span>
+                    <br />
+                    <span class="text-danger font-weight-bold" id="errmsgAmountOfUsesVal"></span>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.SpecificUser)</label>
+                <div class="col-md-12">
+                    <div class="typeahead">
+                        @Html.TextBoxFor(model => model.SpecificUser, new { @class = "form-control", @dir = "ltr", @placeholder = CouponResource.UserName })
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-group row">
+            <div class="col-md-6">
+                <div class="col-md-12">
+                    <div class="typeahead">
+                        <div class="switch mt-6">
+                            <label>
+                                <input asp-for="IsPercentage" name="IsPercentage" id="isPercentageSwitch" type="checkbox">
+                                <span class="lever"></span>
+                            </label>
+                            <label id="isPercentageLable" class="font-weight-bold ml-5">@CouponResource.IsPercentage</label>
+                        </div>
+                        <div class="switch mt-3">
+                            <label>
+                                <input asp-for="IsSum" name="IsSum" id="isSumSwitch" type="checkbox">
+                                <span class="lever"></span>
+                            </label>
+                            <label id="isSumLable" class="font-weight-bold ml-5">@CouponResource.IsSum</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6" id="currencySection">
+                <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Currency)</label>
+                <div class="col-md-12">
+                    <div class="typeahead">
+                        @Html.DropDownListFor(model => model.Currency, Model.CurrencyList, htmlAttributes: new { @id = "kt_select2_1", @style = "width:100%;" })
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-group row">
+            <div class="col-md-6">
+                <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Rate)</label>
+                <div class="col-md-12">
+                    <div class="typeahead">
+                        @Html.TextBoxFor(model => model.Rate, new { @class = "form-control", @dir = "ltr", @placeholder = CouponResource.Rate })
+                        <i class="icon-exclamation-circle"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6" id="couponTypeSection">
+                <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.CouponType)</label>
+                <div class="col-md-12">
+                    <div class="typeahead">
+                        @Html.DropDownListFor(model => model.CouponType, Model.CouponTypeList, htmlAttributes: new { @id = "kt_select2_2", @style = "width:100%;" })
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-group row">
+            <div class="col-md-4" style="margin-top:7px">
+                <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ApplyTo)</label>
+                <div class="col-md-12" style="margin-top:-7px;">
+                    <div class="typeahead">
+                        @Html.DropDownListFor(model => model.ApplyTo, Model.ApplyToList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_4", @style = "width:100%;" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-8" id="productUserListDropdown">
+                <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ProductUserIdList)</label>
+                <div class="col-md-12">
+                    <div class="typeahead">
+                        <select asp-for="ProductUserIdList" asp-items="Model.ProductUserList" name="ProductUserIdList" class="form-control js-example-basic-multiple" multiple="multiple" id="kt_select2_3" style="width:100%;"></select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-group row">
+            <div class="col-md-6">
+                <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.FromDate)</label>
+                <div class="col-md-12">
+                    <div class="typeahead">
+                        <div class="input-group date">
+                            <input asp-for="FromDateStr" name="FromDateStr" type="text" class="form-control" id="kt_datepicker_3_modal" />
+                            <i style="margin-top: 19px; margin-right: 35px;font-size:23px;" class="icon-exclamation-circle"></i>
+                            <div class="input-group-append">
+                                <span class="input-group-text">
+                                    <i class="la la-calendar"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ToDate)</label>
+                <div class="col-md-12">
+                    <div class="input-group date">
+                        <input asp-for="ToDateStr" name="ToDateStr" type="text" class="form-control" id="kt_datepicker_3_modal_1" />
+                        <div class="input-group-append">
+                            <span class="input-group-text">
+                                <i class="la la-calendar"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+            <button type="submit" data-submit="ajax" data-callback="afterSaveCoupon" id="btnSubmit" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+        </div>
+    }
+</div>
+
+<script>
+    var amountOfUsesVal;
+
+    $(document).ready(function () {
+
+        @if (Model.HasSale)
+        {
+            <text>
+                $("#dcacl *").prop('disabled', true);
+            </Text>
+        }
+
+        @if (Model.CouponCode == null)
+        {
+            <text>
+                 generateCouponCode();
+            </text>
+        }
+
+        $('input[type="checkbox"]').on('change', function () {
+            $('input[type="checkbox"]').not(this).prop('checked', false);
+        });
+
+        $('#kt_select2_4').on('change', applyToConfiguration);
+
+        $('#isPercentageSwitch').on('change', isPercentageConfiguration);
+        $('#isSumSwitch').on('change', isSumConfiguration);
+
+        $("#AmountOfUses").keypress(function (e) {
+            if (e.which != 8 && e.which != 0 && (e.which < 48 || e.which > 57)) {
+                $("#errmsg").html('@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.DigitsOnly)').show().fadeOut("slow");
+                return false;
+            }
+        });
+
+        $("#AmountOfUses").keyup(function (e) {
+            amountOfUsesVal = this.value;
+            if (amountOfUsesVal && amountOfUsesVal != null && amountOfUsesVal != '' && amountOfUsesVal != 0) {
+                var msg = `@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.EachCustomerCanUseCoupon) (${amountOfUsesVal}) @Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.TimesProductYouHaveSelected)`;
+                $("#errmsgAmountOfUsesVal").html(msg);
+            }
+            else {
+                $("#errmsgAmountOfUsesVal").html("");
+            }
+        });
+
+        applyToConfiguration();
+        isPercentageConfiguration();
+        isSumConfiguration();
+        couponTypeConfiguration();
+    });
+
+    function generateCouponCode() {
+        var postUrl = `/Admin/Coupon/GenerateCouponCode`;
+        var callBack =
+            function (data) {
+                $("#couponCode").val(data.couponCode)
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(
+            postUrl, callBack,
+            "Form - Add Item", "body", "json");
+
+        return false;
+    }
+
+    function applyToConfiguration() {
+        var value = this.value;
+        if (!value) value = $('#kt_select2_4').val();
+        if (value && value != '') {
+            if (value == 0) {
+                $("#productUserListDropdown").hide();
+                unselectProductUser();
+            }
+            else if (value == 1) {
+                $("#productUserListDropdown").show();
+            }
+        }
+        else {
+            $("#productUserListDropdown").hide();
+            unselectProductUser();
+        }
+    }
+
+    function couponTypeConfiguration() {
+        @if (Model.UserType == UserType.Seller)
+        {
+            <text>
+                $("#couponTypeSection").hide();
+            </text>
+        }
+    }
+
+    function unselectProductUser() {
+        $("#kt_select2_3  option").each(function () {
+            if (this.selected) {
+                this.selected = false;
+            }
+        });
+    }
+
+    function isPercentageConfiguration() {
+        if ($('#isPercentageSwitch').is(':checked')) {
+            $('#isSumSwitch').removeAttr('Checked');
+            $("#isPercentageLable").css({ color: "#00c851" });
+            $("#isSumLable").css({ color: "#ff3547" });
+            $("#currencySection").hide();
+        }
+        else if (!($('#isPercentageSwitch').is(':checked')) && (!($('#isSumSwitch').is(':checked')))) {
+            $("#isSumSwitch").prop('checked', true);
+            $("#isSumLable").css({ color: "#00c851" });
+            $("#isPercentageLable").css({ color: "#ff3547" });
+            $("#currencySection").show();
+        }
+    }
+
+    function isSumConfiguration() {
+        if ($('#isSumSwitch').is(':checked')) {
+            $('#isPercentageSwitch').removeAttr('Checked');
+            $("#isSumLable").css({ color: "#00c851" });
+            $("#isPercentageLable").css({ color: "#ff3547" });
+            $("#currencySection").show();
+        }
+        else if (!($('#isPercentageSwitch').is(':checked')) && (!($('#isSumSwitch').is(':checked')))) {
+            $("#isPercentageSwitch").prop('checked', true);
+            $("#isPercentageLable").css({ color: "#00c851" });
+            $("#isSumLable").css({ color: "#ff3547" });
+            $("#currencySection").hide();
+        }
+    }
+</script>

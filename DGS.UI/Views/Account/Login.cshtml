@@ -1,0 +1,64 @@
+﻿@model LoginViewModel
+
+@{
+    Layout = null;
+}
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.ReturnUri)
+
+    <label for="Email" class="form-field">
+        @LoginPageResource.Email
+        @Html.TextBoxFor(model => model.Email, new { @class = "", @dir = "ltr", @placeholder = LoginPageResource.Email })
+        <i class="icon-exclamation-circle"></i>
+    </label>
+    <div class="form-field">
+        <div id="captcha"></div>
+    </div>
+    <button type="submit" data-submit="ajax" data-callback="afterLogin" id="btnSearch" class="btn btn-primary sign-in-button">@LoginPageResource.SignIn</button>
+}
+
+<script>
+    var widgetIdLogin;
+
+    $(function () {
+        createRecaptcha();
+    });
+
+    function createRecaptcha() {
+        widgetIdLogin = grecaptcha.render("captcha", { sitekey: '@(Model.GoogleRecaptchaResponse)', theme: "light" });
+    }
+
+    function afterLogin(data) {
+        if (data.success) {
+            var button = document.getElementById("btnSearch");
+            button.disabled = true;
+            button.style.cursor = "not-allowed";
+            Agrin2.View.CloseModal("newLoginModal");
+
+            if (data.isTwoFactor) {
+                var url = `/Account/VerifyAccount/?id=${data.userId}&returnUri=${data.returnUri}`;
+                Agrin2.View.LoadLoginModal(url, '@Html.Raw(DGS.Resource.Resource.BaseResource.VerifyAccount)', "verifyAccountModal");
+            }
+            else {
+                Agrin2.Notification.Success(data.message);
+
+                setTimeout(function () {
+                    if (!data.error) {
+                        if (data.returnUri == '/') {
+                            location.reload()
+                        }
+                        else {
+                            location.href = data.returnUri;
+                        }
+                    }
+                }, 2000);
+            }
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+            grecaptcha.reset(widgetIdLogin);
+        }
+    }
+</script>

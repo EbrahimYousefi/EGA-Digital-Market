@@ -1,0 +1,1704 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+		<xsd:element name="root" msdata:IsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="metadata">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" />
+							</xsd:sequence>
+							<xsd:attribute name="name" use="required" type="xsd:string" />
+							<xsd:attribute name="type" type="xsd:string" />
+							<xsd:attribute name="mimetype" type="xsd:string" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="assembly">
+						<xsd:complexType>
+							<xsd:attribute name="alias" type="xsd:string" />
+							<xsd:attribute name="name" type="xsd:string" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="AcceptRefund" xml:space="preserve">
+    <value>Принять возврат</value>
+  </data>
+	<data name="Accounting" xml:space="preserve">
+    <value>Бухгалтерский учет</value>
+  </data>
+	<data name="AccountStatus" xml:space="preserve">
+    <value>СТАТУС АККАУНТА</value>
+  </data>
+	<data name="Action" xml:space="preserve">
+    <value>ДЕЙСТВИЕ</value>
+  </data>
+	<data name="Activity" xml:space="preserve">
+    <value>МЕРОПРИЯТИЯ</value>
+  </data>
+	<data name="Add" xml:space="preserve">
+    <value>Добавлять</value>
+  </data>
+	<data name="AddBuyerToBlockListConfirmMessage" xml:space="preserve">
+    <value>Вы хотите добавить этого пользователя в черный список?</value>
+  </data>
+	<data name="AddCategory" xml:space="preserve">
+    <value>Добавить категорию</value>
+  </data>
+	<data name="Added" xml:space="preserve">
+    <value>добавлен</value>
+  </data>
+	<data name="AddEditContactInfo" xml:space="preserve">
+    <value>Добавить / изменить контактную информацию</value>
+  </data>
+	<data name="AddEditProduct" xml:space="preserve">
+    <value>Добавить / изменить продукт</value>
+  </data>
+	<data name="AddItem" xml:space="preserve">
+    <value>Добавьте предмет</value>
+  </data>
+	<data name="AddKeysByLinesFromClipboard" xml:space="preserve">
+    <value>Добавлять ключи по строкам из буфера обмена</value>
+  </data>
+	<data name="AddKeysByTextFile" xml:space="preserve">
+    <value>Добавить ключи по текстовому файлу</value>
+  </data>
+	<data name="AddKeysOneByOne" xml:space="preserve">
+    <value>Добавляйте ключи по одному</value>
+  </data>
+	<data name="AddMore" xml:space="preserve">
+    <value>Добавить больше</value>
+  </data>
+	<data name="AddNewProductPaymentMethod" xml:space="preserve">
+    <value>Добавить новый способ оплаты товара</value>
+  </data>
+	<data name="AddNewSlider" xml:space="preserve">
+    <value>Добавить новый слайдер</value>
+  </data>
+	<data name="AddProductPage" xml:space="preserve">
+    <value>Добавить страницу продукта</value>
+  </data>
+	<data name="AddSbuMenu" xml:space="preserve">
+    <value>Добавить меню СБУ</value>
+  </data>
+	<data name="AddShortDescription" xml:space="preserve">
+    <value>Добавить краткое описание</value>
+  </data>
+	<data name="AddStock" xml:space="preserve">
+    <value>Добавить акции</value>
+  </data>
+	<data name="AddSubNavigation" xml:space="preserve">
+    <value>Добавить дополнительную навигацию</value>
+  </data>
+	<data name="AddUpdateAddress" xml:space="preserve">
+    <value>Добавить/обновить адрес</value>
+  </data>
+	<data name="AdminChatList" xml:space="preserve">
+    <value>Список чатов</value>
+  </data>
+	<data name="Administration" xml:space="preserve">
+    <value>Администрация</value>
+  </data>
+	<data name="AdminProductUser" xml:space="preserve">
+    <value>Список товаров продавцов</value>
+  </data>
+	<data name="AllKeysSuccessfullyRemoved" xml:space="preserve">
+    <value>Все ключи успешно удалены</value>
+  </data>
+	<data name="AllUsers" xml:space="preserve">
+    <value>Все пользователи</value>
+  </data>
+	<data name="AllWithdrawalButton" xml:space="preserve">
+    <value>СНЯТЬ ВСЕ ДОСТУПНЫЕ ПРЕДМЕТЫ</value>
+  </data>
+	<data name="Aminuteago" xml:space="preserve">
+    <value>минуту назад</value>
+  </data>
+	<data name="Anhourago" xml:space="preserve">
+    <value>час назад</value>
+  </data>
+	<data name="Approval" xml:space="preserve">
+    <value>Одобрение</value>
+  </data>
+	<data name="Approved" xml:space="preserve">
+    <value>ОДОБРЕННЫЙ</value>
+  </data>
+	<data name="Arabic" xml:space="preserve">
+    <value>арабский</value>
+  </data>
+	<data name="ArabicComment" xml:space="preserve">
+    <value>Арабский комментарий</value>
+  </data>
+	<data name="ArabicName" xml:space="preserve">
+    <value>арабское имя</value>
+  </data>
+	<data name="AreYouSure" xml:space="preserve">
+    <value>Уверены ли вы?</value>
+  </data>
+	<data name="At" xml:space="preserve">
+    <value>В</value>
+  </data>
+	<data name="Avatar" xml:space="preserve">
+    <value>Аватар</value>
+  </data>
+	<data name="Back" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+	<data name="BecomeToSeller" xml:space="preserve">
+    <value>Стать продавцом</value>
+  </data>
+	<data name="Block" xml:space="preserve">
+    <value>Блокировать</value>
+  </data>
+	<data name="BlockAllCodes" xml:space="preserve">
+    <value>Блокировать все коды</value>
+  </data>
+	<data name="BlockBuyer" xml:space="preserve">
+    <value>Заблокируйте покупателя от совершения покупок в вашем магазине, добавив человека в свой черный список</value>
+  </data>
+	<data name="BlockChosenCodes" xml:space="preserve">
+    <value>Блокировать выбранные коды</value>
+  </data>
+	<data name="BlockCosenCodeConfirmMessage" xml:space="preserve">
+    <value>Вы хотите переместить выбранные коды кошельков в список заблокированных?</value>
+  </data>
+	<data name="BlockHistory" xml:space="preserve">
+    <value>История блоков</value>
+  </data>
+	<data name="BlogList" xml:space="preserve">
+    <value>Список блогов</value>
+  </data>
+	<data name="Blogs" xml:space="preserve">
+    <value>Блоги</value>
+  </data>
+	<data name="BlogTags" xml:space="preserve">
+    <value>Список тегов</value>
+  </data>
+	<data name="BlogYoutubeLinkMessageOne" xml:space="preserve">
+    <value>КАЖДАЯ ССЫЛКА РАЗМЕЩАЕТСЯ С НОВОЙ СТРОКИ!</value>
+  </data>
+	<data name="BlogYoutubeLinkMessageTwo" xml:space="preserve">
+    <value>ВНИМАНИЕ: СИСТЕМА ПРОВЕРЯЕТ И УДАЛЯЕТ ДУБЛИЧНЫЕ ССЫЛКИ.</value>
+  </data>
+	<data name="Buyer" xml:space="preserve">
+    <value>Покупатель</value>
+  </data>
+	<data name="BuyerAccountDetails" xml:space="preserve">
+    <value>Сведения об учетной записи покупателя</value>
+  </data>
+	<data name="BuyerDetail" xml:space="preserve">
+    <value>ИНФОРМАЦИЯ О ПОКУПАТЕЛЕ</value>
+  </data>
+	<data name="BuyerEmail" xml:space="preserve">
+    <value>ЭЛЕКТРОННАЯ ПОЧТА ПОКУПАТЕЛЯ</value>
+  </data>
+	<data name="BuyerParameters" xml:space="preserve">
+    <value>ПАРАМЕТРЫ ПОКУПАТЕЛЯ</value>
+  </data>
+	<data name="BuyerParametersDetails" xml:space="preserve">
+    <value>Параметры покупателя Детали</value>
+  </data>
+	<data name="Buyers" xml:space="preserve">
+    <value>Покупатели</value>
+  </data>
+	<data name="ByYou" xml:space="preserve">
+    <value>Тобой</value>
+  </data>
+	<data name="Calculate" xml:space="preserve">
+    <value>Рассчитать</value>
+  </data>
+	<data name="Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+	<data name="CancelButton" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+	<data name="CanWithdrawalNow" xml:space="preserve">
+    <value>Может вывод сейчас!</value>
+  </data>
+	<data name="CashDelivery" xml:space="preserve">
+    <value>Доставка наличными</value>
+  </data>
+	<data name="Catgory" xml:space="preserve">
+    <value>Категория</value>
+  </data>
+	<data name="ChatAboutProduct" xml:space="preserve">
+    <value>Чат о продукте {0}</value>
+  </data>
+	<data name="ChatList" xml:space="preserve">
+    <value>Список ваших чатов</value>
+  </data>
+	<data name="Chats" xml:space="preserve">
+    <value>Чаты</value>
+  </data>
+	<data name="Check" xml:space="preserve">
+    <value>Проверять</value>
+  </data>
+	<data name="Close" xml:space="preserve">
+    <value>Закрывать</value>
+  </data>
+	<data name="Comment" xml:space="preserve">
+    <value>Комментарии</value>
+  </data>
+	<data name="Complaint" xml:space="preserve">
+    <value>Жалоба</value>
+  </data>
+	<data name="Complaints" xml:space="preserve">
+    <value>Жалобы</value>
+  </data>
+	<data name="Confirm" xml:space="preserve">
+    <value>Подтверждать</value>
+  </data>
+	<data name="ContactInfo" xml:space="preserve">
+    <value>Контактная информация</value>
+  </data>
+	<data name="ContactsList" xml:space="preserve">
+    <value>Список контактов</value>
+  </data>
+	<data name="ConversationMessages" xml:space="preserve">
+    <value>Сообщения в беседе</value>
+  </data>
+	<data name="Correspondent" xml:space="preserve">
+    <value>Корреспондент</value>
+  </data>
+	<data name="CouponCannotBeDeleted" xml:space="preserve">
+    <value>Купоны нельзя удалить, так как они были использованы пользователями</value>
+  </data>
+	<data name="CouponIsUsedMessage" xml:space="preserve">
+    <value>Этот купон был использован. Невозможно редактировать!</value>
+  </data>
+	<data name="Coupons" xml:space="preserve">
+    <value>купоны</value>
+  </data>
+	<data name="CreatedDate" xml:space="preserve">
+    <value>Дата</value>
+  </data>
+	<data name="CurrencyExchange" xml:space="preserve">
+    <value>Обмен валют</value>
+  </data>
+	<data name="Customer" xml:space="preserve">
+    <value>Клиент</value>
+  </data>
+	<data name="CustomerEmail" xml:space="preserve">
+    <value>Электронная почта клиента</value>
+  </data>
+	<data name="CustomerRating" xml:space="preserve">
+    <value>ОЦЕНКА КЛИЕНТА:</value>
+  </data>
+	<data name="Dashboard" xml:space="preserve">
+    <value>Приборная доска</value>
+  </data>
+	<data name="Date" xml:space="preserve">
+    <value>Дата</value>
+  </data>
+	<data name="DateOfInvoice" xml:space="preserve">
+    <value>ДАТА СЧЕТА-ФАКТУРЫ</value>
+  </data>
+	<data name="DateOfPurchase" xml:space="preserve">
+    <value>ДАТА ПОКУПКИ</value>
+  </data>
+	<data name="Day" xml:space="preserve">
+    <value>ДЕНЬ</value>
+  </data>
+	<data name="DayRefunds" xml:space="preserve">
+    <value>Дневные возвраты</value>
+  </data>
+	<data name="Daysago" xml:space="preserve">
+    <value>дней назад</value>
+  </data>
+	<data name="DaySale" xml:space="preserve">
+    <value>Дневная распродажа</value>
+  </data>
+	<data name="DebtAmountMmoreThanProfit" xml:space="preserve">
+    <value>Сумма вашего долга больше, чем прибыль, которую вы можете снять</value>
+  </data>
+	<data name="DebtErrorMessage1" xml:space="preserve">
+    <value>Долги включают в себя стоимость возвращенного товара(ов) администраторами за те товары, которые уже были отозваны продавцом. Сумма долга будет выделена из ваших продаж для следующего процесса вывода средств. Обратите внимание, что если ваших продаж недостаточно для оплаты суммы долга, ваша учетная запись может быть приостановлена.</value>
+  </data>
+	<data name="DebtErrorMessage2" xml:space="preserve">
+    <value>Обратите внимание, что если ваших продаж недостаточно для оплаты суммы долга, ваша учетная запись может быть приостановлена.</value>
+  </data>
+	<data name="DebtErrorMessage3" xml:space="preserve">
+    <value>Сумма вашего долга превышает прибыль, которую вы можете вывести. Вы не можете вывести средства до тех пор, пока прибыль от ваших продаж не превысит сумму вашего долга.</value>
+  </data>
+	<data name="DeleteAll" xml:space="preserve">
+    <value>Удалить все</value>
+  </data>
+	<data name="DeleteCommentConfirmMessage" xml:space="preserve">
+    <value>Удалить этот комментарий?</value>
+  </data>
+	<data name="DeleteItem" xml:space="preserve">
+    <value>Удалить пункт</value>
+  </data>
+	<data name="DeleteKeyConfirmMessage" xml:space="preserve">
+    <value>Вы хотите удалить все ключи?</value>
+  </data>
+	<data name="DeleteLogo" xml:space="preserve">
+    <value>Удалить логотип</value>
+  </data>
+	<data name="DeliveryTime" xml:space="preserve">
+    <value>СРОК ПОСТАВКИ</value>
+  </data>
+	<data name="DigitsOnly" xml:space="preserve">
+    <value>Только цифры</value>
+  </data>
+	<data name="Disable" xml:space="preserve">
+    <value>ЗАПРЕЩАТЬ</value>
+  </data>
+	<data name="DisableBlog" xml:space="preserve">
+    <value>Вы хотите отключить этот блог?</value>
+  </data>
+	<data name="DisablePaymentMethod" xml:space="preserve">
+    <value>Отключить этот способ оплаты?</value>
+  </data>
+	<data name="DisableProduct" xml:space="preserve">
+    <value>Вы хотите отключить этот продукт?</value>
+  </data>
+	<data name="DoYouAcceptIt" xml:space="preserve">
+    <value>Вы принимаете это?</value>
+  </data>
+	<data name="EachCustomerCanUseCoupon" xml:space="preserve">
+    <value>Каждый клиент может использовать этот купон</value>
+  </data>
+	<data name="Edit" xml:space="preserve">
+    <value>Редактировать</value>
+  </data>
+	<data name="EditCommentConfirmMessage" xml:space="preserve">
+    <value>Вы хотите отредактировать этот комментарий?</value>
+  </data>
+	<data name="EditItem" xml:space="preserve">
+    <value>Изменить элемент</value>
+  </data>
+	<data name="EditNewProductPaymentMethod" xml:space="preserve">
+    <value>Изменить новый способ оплаты продукта</value>
+  </data>
+	<data name="EditRequest" xml:space="preserve">
+    <value>Изменить запрос</value>
+  </data>
+	<data name="EditSlider" xml:space="preserve">
+    <value>Редактировать ползунок</value>
+  </data>
+	<data name="Enable" xml:space="preserve">
+    <value>ВКЛЮЧИТЬ</value>
+  </data>
+	<data name="EnableBlog" xml:space="preserve">
+    <value>Вы хотите включить этот блог?</value>
+  </data>
+	<data name="EnablePaymentMethod" xml:space="preserve">
+    <value>Включить этот способ оплаты?</value>
+  </data>
+	<data name="EnableProduct" xml:space="preserve">
+    <value>Вы хотите включить этот продукт?</value>
+  </data>
+	<data name="English" xml:space="preserve">
+    <value>английский</value>
+  </data>
+	<data name="EnglishComment" xml:space="preserve">
+    <value>Английский комментарий</value>
+  </data>
+	<data name="EnglishDescriptionRequired" xml:space="preserve">
+    <value>Требуется описание на английском языке</value>
+  </data>
+	<data name="EnglishName" xml:space="preserve">
+    <value>Английское имя</value>
+  </data>
+	<data name="EnterDate" xml:space="preserve">
+    <value>Введите дату</value>
+  </data>
+	<data name="EnterWalletCode" xml:space="preserve">
+    <value>ВВЕДИТЕ КОД КОШЕЛЬКА</value>
+  </data>
+	<data name="EqualTo" xml:space="preserve">
+    <value>Равно</value>
+  </data>
+	<data name="ExitDate" xml:space="preserve">
+    <value>Дата выхода</value>
+  </data>
+	<data name="ExportAll" xml:space="preserve">
+    <value>Экспортировать все</value>
+  </data>
+	<data name="ExportAllWalletCodeConfirmMessage" xml:space="preserve">
+    <value>Хотите экспортировать все коды кошельков?</value>
+  </data>
+	<data name="ExportCodes" xml:space="preserve">
+    <value>Экспорт кодов</value>
+  </data>
+	<data name="ExportKeyConfirmMessage" xml:space="preserve">
+    <value>Вы хотите экспортировать все ключи?</value>
+  </data>
+	<data name="Failed" xml:space="preserve">
+    <value>Не удалось</value>
+  </data>
+	<data name="Features" xml:space="preserve">
+    <value>Функции</value>
+  </data>
+	<data name="Feedback" xml:space="preserve">
+    <value>Обратная связь</value>
+  </data>
+	<data name="FeedBackMessage1" xml:space="preserve">
+    <value>Убедительно просим Вас оставить отзыв о продавце. Если качество или продукт не
+                                                    соответствует описанию продавца, пожалуйста, оставьте отрицательный отзыв. В противном случае, если у вас есть
+                                                    были удовлетворены, пожалуйста, оставьте «положительный» отзыв».
+                                                    Отзывы содержат ненормативную лексику или плохие слова не будут опубликованы.</value>
+  </data>
+	<data name="FileDownloadLink" xml:space="preserve">
+    <value>Файл - Ссылка для скачивания</value>
+  </data>
+	<data name="FileUploderMessage1" xml:space="preserve">
+    <value>ФОРМАТ ФАЙЛА ДОЛЖЕН БЫТЬ JPG, JPEG, PNG</value>
+  </data>
+	<data name="FileUploderMessage2" xml:space="preserve">
+    <value>РАЗМЕР ФАЙЛА ДОЛЖЕН БЫТЬ МЕНЕЕ 2 МБ</value>
+  </data>
+	<data name="FileUploderMessage3" xml:space="preserve">
+    <value>ФОРМАТ ФАЙЛА ДОЛЖЕН БЫТЬ JPG, JPEG, PNG, TXT, DOCX ИЛИ PDF</value>
+  </data>
+	<data name="FileUploderMessage4" xml:space="preserve">
+    <value>ФОРМАТ ФАЙЛА ДОЛЖЕН БЫТЬ TXT ИЛИ DOCX</value>
+  </data>
+	<data name="FormCreator" xml:space="preserve">
+    <value>Создатель формы</value>
+  </data>
+	<data name="From" xml:space="preserve">
+    <value>От</value>
+  </data>
+	<data name="GeographicalRegion" xml:space="preserve">
+    <value>Географический регион</value>
+  </data>
+	<data name="GoBack" xml:space="preserve">
+    <value>Возвращаться</value>
+  </data>
+	<data name="HappyCustomers" xml:space="preserve">
+    <value>Счастливые клиенты</value>
+  </data>
+	<data name="Help" xml:space="preserve">
+    <value>Помощь</value>
+  </data>
+	<data name="Hi" xml:space="preserve">
+    <value>Привет</value>
+  </data>
+	<data name="Hide" xml:space="preserve">
+    <value>СПРЯТАТЬ</value>
+  </data>
+	<data name="HideSectionMessage" xml:space="preserve">
+    <value>Скрыть этот раздел?</value>
+  </data>
+	<data name="HideSlider" xml:space="preserve">
+    <value>Скрыть этот слайдер?</value>
+  </data>
+	<data name="HomeSectionSetting" xml:space="preserve">
+    <value>Настройка домашнего раздела</value>
+  </data>
+	<data name="Hoursago" xml:space="preserve">
+    <value>часов назад</value>
+  </data>
+	<data name="InBlockList" xml:space="preserve">
+    <value>В ЧЕРНОМ СПИСКЕ</value>
+  </data>
+	<data name="IndividualSeller" xml:space="preserve">
+    <value>(Индивидуальный продавец)</value>
+  </data>
+	<data name="Input" xml:space="preserve">
+    <value>ВХОД</value>
+  </data>
+	<data name="InvalidCode" xml:space="preserve">
+    <value>Неверный код</value>
+  </data>
+	<data name="InvalidCodeTryAgain" xml:space="preserve">
+    <value>Неверный код, попробуйте еще раз</value>
+  </data>
+	<data name="InvalidVerificationAmount" xml:space="preserve">
+    <value>Неверная сумма подтверждения</value>
+  </data>
+	<data name="IOnlyAllowInteger" xml:space="preserve">
+    <value>Я разрешаю только целые значения количества единиц товара</value>
+  </data>
+	<data name="Ip" xml:space="preserve">
+    <value>IP</value>
+  </data>
+	<data name="IReceivedThisOrder" xml:space="preserve">
+    <value>Я получил этот заказ</value>
+  </data>
+	<data name="IsDefault" xml:space="preserve">
+    <value>По умолчанию</value>
+  </data>
+	<data name="IsLoggedIn" xml:space="preserve">
+    <value>ЗАРЕГИСТРИРОВАН</value>
+  </data>
+	<data name="IsRequired" xml:space="preserve">
+    <value>Требуется</value>
+  </data>
+	<data name="IsUnlimited" xml:space="preserve">
+    <value>неограничен</value>
+  </data>
+	<data name="Item" xml:space="preserve">
+    <value>Предметы</value>
+  </data>
+	<data name="Items" xml:space="preserve">
+    <value>ПРЕДМЕТЫ</value>
+  </data>
+	<data name="ItsOn" xml:space="preserve">
+    <value>Это включено</value>
+  </data>
+	<data name="Key" xml:space="preserve">
+    <value>Ключ</value>
+  </data>
+	<data name="KeysAddedSuccessfully" xml:space="preserve">
+    <value>Ключи успешно добавлены</value>
+  </data>
+	<data name="Kurdish" xml:space="preserve">
+    <value>курдский</value>
+  </data>
+	<data name="KurdishComment" xml:space="preserve">
+    <value>Курдский комментарий</value>
+  </data>
+	<data name="KurdishName" xml:space="preserve">
+    <value>Курдское имя</value>
+  </data>
+	<data name="Latest" xml:space="preserve">
+    <value>Последний</value>
+  </data>
+	<data name="LatestNews" xml:space="preserve">
+    <value>Последние новости</value>
+  </data>
+	<data name="LatestPurchases" xml:space="preserve">
+    <value>Последние покупки</value>
+  </data>
+	<data name="Link" xml:space="preserve">
+    <value>Ссылка на сайт</value>
+  </data>
+	<data name="LoginActivity" xml:space="preserve">
+    <value>Вход в систему</value>
+  </data>
+	<data name="Logs" xml:space="preserve">
+    <value>Журналы</value>
+  </data>
+	<data name="MarkAsPaidConfirmMessage" xml:space="preserve">
+    <value>Отметить этот платеж как оплаченный по номерам заказов?</value>
+  </data>
+	<data name="MarkPaid" xml:space="preserve">
+    <value>Отметить как оплаченное</value>
+  </data>
+	<data name="MarkSatisfy" xml:space="preserve">
+    <value>Отметить как удовлетворительный</value>
+  </data>
+	<data name="Message" xml:space="preserve">
+    <value>Сообщение</value>
+  </data>
+	<data name="MessageHistory" xml:space="preserve">
+    <value>ИСТОРИЯ СООБЩЕНИЙ</value>
+  </data>
+	<data name="MessageHistoryWarningMessage" xml:space="preserve">
+    <value>Уважаемый клиент, обратите внимание, что ваше общение с продавцом будет рассмотрено в рамках этого
+                    раздел чата только в случае возникновения спора. Мы не рекомендуем связываться с продавцом за пределами этого
+                    раздел</value>
+  </data>
+	<data name="Messages" xml:space="preserve">
+    <value>Сообщения</value>
+  </data>
+	<data name="MessageTotal" xml:space="preserve">
+    <value>Всего сообщений</value>
+  </data>
+	<data name="MessageTotalNew" xml:space="preserve">
+    <value>Сообщение Всего/Новое</value>
+  </data>
+	<data name="Minutesago" xml:space="preserve">
+    <value>минуту назад</value>
+  </data>
+	<data name="MonthlyAdded" xml:space="preserve">
+    <value>Ежемесячно добавлено</value>
+  </data>
+	<data name="MonthlyRefunds" xml:space="preserve">
+    <value>Ежемесячные возвраты</value>
+  </data>
+	<data name="MonthlySales" xml:space="preserve">
+    <value>Ежемесячные продажи</value>
+  </data>
+	<data name="Monthsago" xml:space="preserve">
+    <value>несколько месяцев назад</value>
+  </data>
+	<data name="More" xml:space="preserve">
+    <value>Более</value>
+  </data>
+	<data name="MoreInfo" xml:space="preserve">
+    <value>Больше информации</value>
+  </data>
+	<data name="NeedToVerification" xml:space="preserve">
+    <value>Нужна проверка?</value>
+  </data>
+	<data name="Negative" xml:space="preserve">
+    <value>Отрицательный</value>
+  </data>
+	<data name="Newest" xml:space="preserve">
+    <value>Новейшие</value>
+  </data>
+	<data name="News" xml:space="preserve">
+    <value>Новости</value>
+  </data>
+	<data name="NewsDetails" xml:space="preserve">
+    <value>Новости Подробности</value>
+  </data>
+	<data name="Newsletter" xml:space="preserve">
+    <value>Новостная рассылка</value>
+  </data>
+	<data name="NewsList" xml:space="preserve">
+    <value>Список новостей</value>
+  </data>
+	<data name="NewUser" xml:space="preserve">
+    <value>Новый пользователь</value>
+  </data>
+	<data name="NewUsersWeek" xml:space="preserve">
+    <value>Новые пользователи недели</value>
+  </data>
+	<data name="NoConfirmYet" xml:space="preserve">
+    <value>НЕ ПОДТВЕРДИТЬ</value>
+  </data>
+	<data name="NoFeedbackYet" xml:space="preserve">
+    <value>ОТЗЫВОВ ПОКА НЕТ</value>
+  </data>
+	<data name="NoItemToDisplay" xml:space="preserve">
+    <value>НЕТ ЭЛЕМЕНТОВ ДЛЯ ОТОБРАЖЕНИЯ</value>
+  </data>
+	<data name="NoLoginActivity" xml:space="preserve">
+    <value>ПОКА НЕТ АКТИВНОСТИ ДЛЯ ВХОДА</value>
+  </data>
+	<data name="NoOrderList" xml:space="preserve">
+    <value>На данный момент нет заказа</value>
+  </data>
+	<data name="NotificationDetail" xml:space="preserve">
+    <value>Сведения об уведомлении</value>
+  </data>
+	<data name="NotificationList" xml:space="preserve">
+    <value>Список ваших уведомлений</value>
+  </data>
+	<data name="Notifications" xml:space="preserve">
+    <value>Уведомление</value>
+  </data>
+	<data name="NotVerified" xml:space="preserve">
+    <value>Not Verified</value>
+  </data>
+	<data name="NotYet" xml:space="preserve">
+    <value>Не подтверждено</value>
+  </data>
+	<data name="Nounreadnotifications" xml:space="preserve">
+    <value>Нет непрочитанных уведомлений</value>
+  </data>
+	<data name="Off" xml:space="preserve">
+    <value>ВЫКЛЮЧЕННЫЙ</value>
+  </data>
+	<data name="OfItemUnits" xml:space="preserve">
+    <value>единиц товара</value>
+  </data>
+	<data name="On" xml:space="preserve">
+    <value>НА</value>
+  </data>
+	<data name="Onemonthago" xml:space="preserve">
+    <value>один месяц назад</value>
+  </data>
+	<data name="Onesecondago" xml:space="preserve">
+    <value>секунду назад</value>
+  </data>
+	<data name="Oneyearago" xml:space="preserve">
+    <value>год назад</value>
+  </data>
+	<data name="OnMinimumMaximumNumberUnits" xml:space="preserve">
+    <value>О минимальном и/или максимальном количестве единиц</value>
+  </data>
+	<data name="OptionsList" xml:space="preserve">
+    <value>Список опций</value>
+  </data>
+	<data name="Or" xml:space="preserve">
+    <value>Или</value>
+  </data>
+	<data name="Order" xml:space="preserve">
+    <value>Заказы</value>
+  </data>
+	<data name="OrderHistory" xml:space="preserve">
+    <value>История заказов</value>
+  </data>
+	<data name="OrderID" xml:space="preserve">
+    <value>Номер заказа</value>
+  </data>
+	<data name="OrderList" xml:space="preserve">
+    <value>Список заказа</value>
+  </data>
+	<data name="OrderNumber" xml:space="preserve">
+    <value>Номер заказа</value>
+  </data>
+	<data name="Orders" xml:space="preserve">
+    <value>Список продаж</value>
+  </data>
+	<data name="OrderStatus" xml:space="preserve">
+    <value>Статус заказа</value>
+  </data>
+	<data name="OutOfStock" xml:space="preserve">
+    <value>Список продуктов, которых нет в наличии</value>
+  </data>
+	<data name="Paid" xml:space="preserve">
+    <value>Оплаченный</value>
+  </data>
+	<data name="Parameters" xml:space="preserve">
+    <value>Параметры</value>
+  </data>
+	<data name="Password" xml:space="preserve">
+    <value>Пароль</value>
+  </data>
+	<data name="PaymentMethod" xml:space="preserve">
+    <value>Способ оплаты</value>
+  </data>
+	<data name="PaymentMethodInfo" xml:space="preserve">
+    <value>ВВЕДИТЕ ИНФОРМАЦИЮ О СПОСОБЕ ОПЛАТЫ</value>
+  </data>
+	<data name="Payments" xml:space="preserve">
+    <value>Платежи</value>
+  </data>
+	<data name="PaymentStatus" xml:space="preserve">
+    <value>СТАТУС ПЛАТЕЖА</value>
+  </data>
+	<data name="PersonalInformation" xml:space="preserve">
+    <value>Персональная информация</value>
+  </data>
+	<data name="PleaseMessageOrSelectFile" xml:space="preserve">
+    <value>Пожалуйста, введите сообщение или выберите файл</value>
+  </data>
+	<data name="Positive" xml:space="preserve">
+    <value>ПОЛОЖИТЕЛЬНО</value>
+  </data>
+	<data name="PreviewPaymentForm" xml:space="preserve">
+    <value>Предварительный просмотр платежной формы</value>
+  </data>
+	<data name="PriceDiscount" xml:space="preserve">
+    <value>Цена со скидкой</value>
+  </data>
+	<data name="PriceIncludesApplicable" xml:space="preserve">
+    <value>Цена включает НДС, если применимо</value>
+  </data>
+	<data name="PriceModifier" xml:space="preserve">
+    <value>Модификатор цены</value>
+  </data>
+	<data name="Private" xml:space="preserve">
+    <value>ЧАСТНЫЙ</value>
+  </data>
+	<data name="PrivateProductList" xml:space="preserve">
+    <value>Частный список продуктов</value>
+  </data>
+	<data name="PrivateProductMessae1" xml:space="preserve">
+    <value>Вы хотите, чтобы этот продукт был частным и отображался только в вашем магазине?</value>
+  </data>
+	<data name="PrivateProductMessae2" xml:space="preserve">
+    <value>Вы хотите, чтобы этот продукт был общедоступным, и все продавцы могли добавлять к нему акции?</value>
+  </data>
+	<data name="PrivateProductMessae3" xml:space="preserve">
+    <value>Вы хотите, чтобы этот продукт был частным и только {0} мог добавлять к нему запасы?</value>
+  </data>
+	<data name="PrivateProductMessae4" xml:space="preserve">
+    <value>ЭТОТ ПРОДУКТ ЯВЛЯЕТСЯ ЛИЧНЫМ ДЛЯ ВАС</value>
+  </data>
+	<data name="PrivateProductMessae5" xml:space="preserve">
+    <value>и было запрошено</value>
+  </data>
+	<data name="PrivateProductMessae6" xml:space="preserve">
+    <value>Этот продукт был запрошен</value>
+  </data>
+	<data name="PrivateProductMessae7" xml:space="preserve">
+    <value>Это частный продукт и отображается во всех разделах сайта. Вы хотите, чтобы отображались только в</value>
+  </data>
+	<data name="PrivateProductMessae8" xml:space="preserve">
+    <value>Это частный продукт и отображается только в</value>
+  </data>
+	<data name="PrivateProductMessae9" xml:space="preserve">
+    <value>Хотите, чтобы вас отображали во всех разделах сайта?</value>
+  </data>
+	<data name="PrivateProductPaymentMethodList" xml:space="preserve">
+    <value>Список способов оплаты частного продукта</value>
+  </data>
+	<data name="PrivateShow" xml:space="preserve">
+    <value>ЧАСТНОЕ ШОУ</value>
+  </data>
+	<data name="Proceed" xml:space="preserve">
+    <value>Продолжить</value>
+  </data>
+	<data name="Product" xml:space="preserve">
+    <value>Продукт</value>
+  </data>
+	<data name="ProductContent" xml:space="preserve">
+    <value>Содержание продукта</value>
+  </data>
+	<data name="ProductKey" xml:space="preserve">
+    <value>КЛЮЧ ПРОДУКТА</value>
+  </data>
+	<data name="ProductKeyContent" xml:space="preserve">
+    <value>КЛЮЧ ПРОДУКТА/СОДЕРЖИМОЕ</value>
+  </data>
+	<data name="ProductLlinkCopiedToClipboard" xml:space="preserve">
+    <value>Ссылка на товар скопирована в буфер обмена</value>
+  </data>
+	<data name="Products" xml:space="preserve">
+    <value>Продукты</value>
+  </data>
+	<data name="ProductsSetting" xml:space="preserve">
+    <value>Настройка продуктов</value>
+  </data>
+	<data name="ProductUserMessage1" xml:space="preserve">
+    <value>Вы можете создать новый продукт (публичный или частный) в</value>
+  </data>
+	<data name="ProductUserMessage10" xml:space="preserve">
+    <value>товары, требующие дополнительного общения между продавцом и покупателем после оплаты.</value>
+  </data>
+	<data name="ProductUserMessage11" xml:space="preserve">
+    <value>после оплаты, когда покупатель получает ваш товар, он заставляет его удовлетворить. После этого вы сможете вывести прибыль.</value>
+  </data>
+	<data name="ProductUserMessage12" xml:space="preserve">
+    <value>отправить вам покупателю после оплаты</value>
+  </data>
+	<data name="ProductUserMessage13" xml:space="preserve">
+    <value>игровая валюта, единица пополнения внутреннего биллинга для вашего ресурса и т.д.</value>
+  </data>
+	<data name="ProductUserMessage14" xml:space="preserve">
+    <value>Вы определяете наименование и стоимость единицы продукции (""шт."", ""кредит"", ""золото"" и т.д.).</value>
+  </data>
+	<data name="ProductUserMessage15" xml:space="preserve">
+    <value>Сумма платежа будет рассчитана для покупателя в момент покупки в зависимости от количества приобретаемых единиц товара.</value>
+  </data>
+	<data name="ProductUserMessage16" xml:space="preserve">
+    <value>ПРЕДУПРЕЖДЕНИЕ!!! ПОЖАЛУЙСТА, НЕ ИСПОЛЬЗУЙТЕ СПЕЦИАЛЬНЫЕ СИМВОЛЫ В ВАШИХ КЛЮЧАХ, ЕСЛИ ВЫ ВИДИТЕ ПРЕДУПРЕЖДАЮЩЕЕ СООБЩЕНИЕ В ВАШИХ КЛЮЧАХ, УДАЛИТЕ ИХ, ПРОВЕРЬТЕ ВАШ КЛЮЧ И ПОПРОБУЙТЕ ЕЩЕ РАЗ. (НАСКОЛЬКО ВОЗМОЖНО, ИСПОЛЬЗУЙТЕ АНГЛИЙСКИЙ В ВАШИХ КЛЮЧАХ ДЛЯ ОПИСАНИЯ)</value>
+  </data>
+	<data name="ProductUserMessage17" xml:space="preserve">
+    <value>СОЗДАЙТЕ TXT-ФАЙЛ, ГДЕ СОДЕРЖАНИЕ КАЖДОГО ЭЛЕМЕНТА ЯВЛЯЕТСЯ ОТДЕЛЬНОЙ СТРОКОЙ. КАЖДЫЙ ПУНКТ СОДЕРЖИМОГО РАЗМЕЩАЕТСЯ С НОВОЙ СТРОКИ!</value>
+  </data>
+	<data name="ProductUserMessage18" xml:space="preserve">
+    <value>WE DO NOT RECOMMEND TO IMPORT MORE THAN 10000 KEYS AT A TIME</value>
+  </data>
+	<data name="ProductUserMessage19" xml:space="preserve">
+    <value>СИСТЕМА ПРОВЕРЯЕТ И УДАЛЯЕТ ДУБЛИКТЫ КЛЮЧЕЙ</value>
+  </data>
+	<data name="ProductUserMessage2" xml:space="preserve">
+    <value>Выберите тип товара из списка и выберите, что вы будете выставлять на продажу</value>
+  </data>
+	<data name="ProductUserMessage20" xml:space="preserve">
+    <value>КАЖДЫЙ ПУНКТ СОДЕРЖИМОГО РАЗМЕЩАЕТСЯ С НОВОЙ СТРОКИ!</value>
+  </data>
+	<data name="ProductUserMessage21" xml:space="preserve">
+    <value>НЕ РЕКОМЕНДУЕМ ИМПОРТИРОВАТЬ БОЛЕЕ 10000 КЛЮЧЕЙ ОДНОВРЕМЕННО</value>
+  </data>
+	<data name="ProductUserMessage22" xml:space="preserve">
+    <value>ЧТОБЫ ЗАГРУЗИТЬ НОВЫЕ КЛЮЧИ, СНАЧАЛА НАЖМИТЕ КНОПКУ ПОДТВЕРЖДЕНИЯ, ЗАТЕМ НАЖМИТЕ КНОПКУ ЗАГРУЗИТЬ ЗДЕСЬ ИЛИ КНОПКУ ОТПРАВИТЬ ВНИЗУ СТРАНИЦЫ.</value>
+  </data>
+	<data name="ProductUserMessage23" xml:space="preserve">
+    <value>Пожалуйста, нажмите кнопку подтверждения, чтобы загрузить ключи</value>
+  </data>
+	<data name="ProductUserMessage24" xml:space="preserve">
+    <value>ПОЛОЖЕНИЕ ПРОЧИТАНО</value>
+  </data>
+	<data name="ProductUserMessage25" xml:space="preserve">
+    <value>ДОБАВЛЕНО УСПЕШНО</value>
+  </data>
+	<data name="ProductUserMessage26" xml:space="preserve">
+    <value>Процент не может быть больше 100</value>
+  </data>
+	<data name="ProductUserMessage27" xml:space="preserve">
+    <value>ПРОДУКТ ВЫПУЩЕН</value>
+  </data>
+	<data name="ProductUserMessage3" xml:space="preserve">
+    <value>коды активации, учетные данные для доступа к чему угодно (имя пользователя и пароль), уникальные текстовые ключи и т. д.</value>
+  </data>
+	<data name="ProductUserMessage4" xml:space="preserve">
+    <value>после предоставления описания вашего продукта вам будет предложено загрузить необходимое количество кодов. В будущем вы сможете добавить больше кодов.</value>
+  </data>
+	<data name="ProductUserMessage5" xml:space="preserve">
+    <value>Товар продается по следующему правилу: один код на человека.</value>
+  </data>
+	<data name="ProductUserMessage6" xml:space="preserve">
+    <value>сканы изображений карт или ключей, текстовые файлы с реквизитами доступа, архивы, содержащие уникальную информацию и т.д.</value>
+  </data>
+	<data name="ProductUserMessage7" xml:space="preserve">
+    <value>Вы можете загружать файлы в форматах jpg, jpeg и png</value>
+  </data>
+	<data name="ProductUserMessage8" xml:space="preserve">
+    <value>после предоставления описания вашего продукта вам будет предложено загрузить необходимое количество файлов. Вы всегда можете добавить больше файлов или удалить их позже.</value>
+  </data>
+	<data name="ProductUserMessage9" xml:space="preserve">
+    <value>товаров (или услуг), влекущих за собой передачу товара (или оказания услуги) заказчику на стороннем сайте, а также</value>
+  </data>
+	<data name="Profile" xml:space="preserve">
+    <value>Профиль</value>
+  </data>
+	<data name="ProfitForWebsite" xml:space="preserve">
+    <value>ПРИБЫЛЬ ДЛЯ САЙТА</value>
+  </data>
+	<data name="ProfitRange" xml:space="preserve">
+    <value>Диапазон прибыли</value>
+  </data>
+	<data name="ProfitRangeDefinedCategory" xml:space="preserve">
+    <value>Диапазон прибыли Определенная категория</value>
+  </data>
+	<data name="ProfitRangeDefinedProduct" xml:space="preserve">
+    <value>ProfitRange Определить продукт</value>
+  </data>
+	<data name="ProfitRangeMessage1" xml:space="preserve">
+    <value>ВЫ МОЖЕТЕ ТОЛЬКО ИЗМЕНЯТЬ СТАВКУ</value>
+  </data>
+	<data name="ProfitRangeMessage2" xml:space="preserve">
+    <value>ПОСЛЕ СОЗДАНИЯ ДИАПАЗОНА ПРИБЫЛИ ВЫ МОЖЕТЕ ТОЛЬКО ИЗМЕНИТЬ ЕГО НОРМА</value>
+  </data>
+	<data name="ProfitRangeMessage3" xml:space="preserve">
+    <value>Введите частное ключевое слово, чтобы найти частные продукты</value>
+  </data>
+	<data name="ProofOfIdentity" xml:space="preserve">
+    <value>Удостоверение личности</value>
+  </data>
+	<data name="Public" xml:space="preserve">
+    <value>ОБЩЕСТВЕННЫЙ</value>
+  </data>
+	<data name="PublicShow" xml:space="preserve">
+    <value>ПУБЛИЧНОЕ ШОУ</value>
+  </data>
+	<data name="PurchaseDate" xml:space="preserve">
+    <value>Дата покупки</value>
+  </data>
+	<data name="Quantity" xml:space="preserve">
+    <value>Количество</value>
+  </data>
+	<data name="Records" xml:space="preserve">
+    <value>Рекорды</value>
+  </data>
+	<data name="RecordsFound" xml:space="preserve">
+    <value>Найдены записи</value>
+  </data>
+	<data name="Redeemed" xml:space="preserve">
+    <value>ИСКУПЛЕН</value>
+  </data>
+	<data name="RedeemingHistory" xml:space="preserve">
+    <value>Искупление истории</value>
+  </data>
+	<data name="Refresh" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+	<data name="RefundAllOrderConfirmMessage" xml:space="preserve">
+    <value>Вы хотите вернуть весь заказ для этого пользователя?</value>
+  </data>
+	<data name="Refunded" xml:space="preserve">
+    <value>Возмещено</value>
+  </data>
+	<data name="RefundOrder" xml:space="preserve">
+    <value>Заказ на возврат</value>
+  </data>
+	<data name="RefundOrderConfirmMessage" xml:space="preserve">
+    <value>Вы хотите вернуть заказ?</value>
+  </data>
+	<data name="RegisteredUsers" xml:space="preserve">
+    <value>Зарегистрированные пользователи</value>
+  </data>
+	<data name="RegistrationDay" xml:space="preserve">
+    <value>День регистрации</value>
+  </data>
+	<data name="Reject" xml:space="preserve">
+    <value>Отклонять</value>
+  </data>
+	<data name="RejectAllBlockingRequests" xml:space="preserve">
+    <value>Отклонить все запросы на блокировку</value>
+  </data>
+	<data name="RejectRefundRequest" xml:space="preserve">
+    <value>Отклонить запрос на возврат</value>
+  </data>
+	<data name="RejectRequestConfirmMessage" xml:space="preserve">
+    <value>Вы хотите отклонить этот запрос?</value>
+  </data>
+	<data name="ReleaseTime" xml:space="preserve">
+    <value>Время выпуска</value>
+  </data>
+	<data name="Releasing" xml:space="preserve">
+    <value>Освобождение...</value>
+  </data>
+	<data name="Remaining Amount" xml:space="preserve">
+    <value>Оставшееся количество</value>
+  </data>
+	<data name="RemainingAmount" xml:space="preserve">
+    <value>ОСТАВШЕЕСЯ КОЛИЧЕСТВО</value>
+  </data>
+	<data name="RemoveBuyerFromBlackList" xml:space="preserve">
+    <value>Удалить покупателя из черного списка вашего магазина</value>
+  </data>
+	<data name="RemoveBuyerFromBlockListConfirmMessage" xml:space="preserve">
+    <value>Вы хотите удалить этого пользователя из черного списка?</value>
+  </data>
+	<data name="RequestRefundListNotVerifiedAccount" xml:space="preserve">
+    <value>Список запросов на возврат средств (не проверенная учетная запись)</value>
+  </data>
+	<data name="RequestRefundListNotVerifiedAccountDetails" xml:space="preserve">
+    <value>ЗАПРОС НА ВОЗВРАТ БЫЛ ОТПРАВЛЕН НЕ ПОДТВЕРЖДЕННЫМ АККАУНТОМ, СО СЛЕДУЮЩИМИ ДЕТАЛЯМИ</value>
+  </data>
+	<data name="RequestRefundListNotVerifiedAccountDetailsAcceptMessage" xml:space="preserve">
+    <value>ПРИ ПРИНЯТИИ ЭТОГО ЗАПРОСА ЗАКАЗЫ ВКЛЮЧАЮТ ПРОЦЕСС ВОЗВРАТА. ОТКЛОНЯЯ ЗАПРОС, ПОЛЬЗОВАТЕЛЬ ДОЛЖЕН ПОВТОРНО ОТПРАВИТЬ СВОЙ ЗАПРОС НА ВОЗВРАТ ИЛИ ПОДТВЕРДИТЬ СВОЮ УЧЕТНУЮ ЗАПИСЬ.</value>
+  </data>
+	<data name="RequestRefundListNotVerifiedAccountDetailsOrderNo" xml:space="preserve">
+    <value>№ ЗАКАЗА. СПИСОК</value>
+  </data>
+	<data name="RequestRefundListNotVerifiedAccountDetailsProducts" xml:space="preserve">
+    <value>ТОВАРЫ, КОТОРЫЕ ОН ПРИОБРЕЛ В ИХ КОЛИЧЕСТВЕ</value>
+  </data>
+	<data name="ResendCode" xml:space="preserve">
+    <value>Отправить код еще раз</value>
+  </data>
+	<data name="Roles" xml:space="preserve">
+    <value>Роли</value>
+  </data>
+	<data name="Row" xml:space="preserve">
+    <value>Ряд</value>
+  </data>
+	<data name="RussianComment" xml:space="preserve">
+    <value>Русский комментарий</value>
+  </data>
+	<data name="RussianName" xml:space="preserve">
+    <value>Русское имя</value>
+  </data>
+	<data name="Sales" xml:space="preserve">
+    <value>Продажи</value>
+  </data>
+	<data name="SalesStatus" xml:space="preserve">
+    <value>Статус продаж</value>
+  </data>
+	<data name="Sample" xml:space="preserve">
+    <value>ОБРАЗЕЦ:</value>
+  </data>
+	<data name="SatisfyConfirmMessage" xml:space="preserve">
+    <value>Вы хотите выполнить этот заказ?</value>
+  </data>
+	<data name="SatisfyOrderSuccessfully" xml:space="preserve">
+    <value>Выполнить этот заказ успешно</value>
+  </data>
+	<data name="SaveChanges" xml:space="preserve">
+    <value>Сохранить изменения</value>
+  </data>
+	<data name="SaveCommentConfirmMessage" xml:space="preserve">
+    <value>Сохранить этот комментарий?</value>
+  </data>
+	<data name="SaveItemConfirmMessage" xml:space="preserve">
+    <value>Вы хотите сохранить этот элемент?</value>
+  </data>
+	<data name="Search" xml:space="preserve">
+    <value>Поиск</value>
+  </data>
+	<data name="SearchEmail" xml:space="preserve">
+    <value>Поиск по электронной почте</value>
+  </data>
+	<data name="SearchPlaceholder" xml:space="preserve">
+    <value>Поиск</value>
+  </data>
+	<data name="SearchProductOrderNo" xml:space="preserve">
+    <value>Поиск по продукту или номеру заказа.</value>
+  </data>
+	<data name="Secondsago" xml:space="preserve">
+    <value>секунд назад</value>
+  </data>
+	<data name="SeeAllPurchases" xml:space="preserve">
+    <value>Просмотреть все покупки</value>
+  </data>
+	<data name="SeeBlockHistory" xml:space="preserve">
+    <value>Посмотреть историю блоков</value>
+  </data>
+	<data name="SeeBuyerParameters" xml:space="preserve">
+    <value>Посмотреть параметры покупателя</value>
+  </data>
+	<data name="SeenByCustomerAt" xml:space="preserve">
+    <value>Увидено клиентом в</value>
+  </data>
+	<data name="SeenBySellerAt" xml:space="preserve">
+    <value>Увидено продавцом на</value>
+  </data>
+	<data name="SelectAnOption" xml:space="preserve">
+    <value>--Выберите вариант--</value>
+  </data>
+	<data name="SelectDateRange" xml:space="preserve">
+    <value>Выберите диапазон дат</value>
+  </data>
+	<data name="SelectPaymentMethod" xml:space="preserve">
+    <value>Выберите способ оплаты</value>
+  </data>
+	<data name="SelectProduct" xml:space="preserve">
+    <value>Выберите продукт</value>
+  </data>
+	<data name="SelectSubCategoryOptional" xml:space="preserve">
+    <value>Выберите подкатегорию (необязательно)</value>
+  </data>
+	<data name="SelectSubMenu" xml:space="preserve">
+    <value>Выберите подменю</value>
+  </data>
+	<data name="SelfieWithProof" xml:space="preserve">
+    <value>Селфи с доказательством</value>
+  </data>
+	<data name="Seller" xml:space="preserve">
+    <value>Продавец</value>
+  </data>
+	<data name="SellerDescription" xml:space="preserve">
+    <value>Описание продавца</value>
+  </data>
+	<data name="SellerName" xml:space="preserve">
+    <value>Имя продавца</value>
+  </data>
+	<data name="SellerProductUser" xml:space="preserve">
+    <value>Продавец Продукты</value>
+  </data>
+	<data name="Sellers" xml:space="preserve">
+    <value>Продавцы</value>
+  </data>
+	<data name="SellersDebetList" xml:space="preserve">
+    <value>Список продавцов Дебет</value>
+  </data>
+	<data name="SellersProfitList" xml:space="preserve">
+    <value>Список прибыли продавцов</value>
+  </data>
+	<data name="SellersSiteProfitList" xml:space="preserve">
+    <value>Список прибыли сайта продавцов</value>
+  </data>
+	<data name="SellersWithdrawalList" xml:space="preserve">
+    <value>Список вывода продавцов</value>
+  </data>
+	<data name="SendNewsletter" xml:space="preserve">
+    <value>Отправить информационный бюллетень</value>
+  </data>
+	<data name="Setting" xml:space="preserve">
+    <value>Параметр</value>
+  </data>
+	<data name="Show" xml:space="preserve">
+    <value>ПОКАЗЫВАТЬ</value>
+  </data>
+	<data name="ShowMore" xml:space="preserve">
+    <value>Показать больше</value>
+  </data>
+	<data name="ShowProductCatgory" xml:space="preserve">
+    <value>Показать категорию продукта</value>
+  </data>
+	<data name="ShowSectionMessage" xml:space="preserve">
+    <value>Вы хотите показать этот раздел?</value>
+  </data>
+	<data name="ShowSlider" xml:space="preserve">
+    <value>Вы хотите показать этот слайдер?</value>
+  </data>
+	<data name="SignOut" xml:space="preserve">
+    <value>Выход</value>
+  </data>
+	<data name="SiteSetting" xml:space="preserve">
+    <value>Настройка сайта</value>
+  </data>
+	<data name="Slider" xml:space="preserve">
+    <value>Слайдер</value>
+  </data>
+	<data name="SliderErrorMessageFour" xml:space="preserve">
+    <value>Загрузите изображение слайдера для просмотра в Интернете и на мобильных устройствах.</value>
+  </data>
+	<data name="SliderErrorMessageOne" xml:space="preserve">
+    <value>Пожалуйста, введите только одну из ссылок или вариантов выбора продукта</value>
+  </data>
+	<data name="SliderErrorMessageThree" xml:space="preserve">
+    <value>Пожалуйста, загрузите только одно изображение для слайдера</value>
+  </data>
+	<data name="SliderErrorMessageTwo" xml:space="preserve">
+    <value>Пожалуйста, введите ссылку на слайдер или выберите продукт</value>
+  </data>
+	<data name="SliderList" xml:space="preserve">
+    <value>Список слайдеров</value>
+  </data>
+	<data name="Sold" xml:space="preserve">
+    <value>Продал</value>
+  </data>
+	<data name="SoldByYou" xml:space="preserve">
+    <value>Продано вами</value>
+  </data>
+	<data name="SortBy" xml:space="preserve">
+    <value>Сортировать по</value>
+  </data>
+	<data name="Store" xml:space="preserve">
+    <value>Магазин</value>
+  </data>
+	<data name="StoreBlackList" xml:space="preserve">
+    <value>Черный список магазинов</value>
+  </data>
+	<data name="String1" xml:space="preserve">
+    <value />
+  </data>
+	<data name="SubmitButton" xml:space="preserve">
+    <value>Представлять на рассмотрение</value>
+  </data>
+	<data name="Success" xml:space="preserve">
+    <value>Успех</value>
+  </data>
+	<data name="SupportHub" xml:space="preserve">
+    <value>Центры поддержки</value>
+  </data>
+	<data name="Suspended" xml:space="preserve">
+    <value>Приостановленный</value>
+  </data>
+	<data name="Tag" xml:space="preserve">
+    <value>Тег</value>
+  </data>
+	<data name="ThisProductIs" xml:space="preserve">
+    <value>Этот продукт</value>
+  </data>
+	<data name="TimesProductYouHaveSelected" xml:space="preserve">
+    <value>раз для продуктов, которые вы выбрали.</value>
+  </data>
+	<data name="Title" xml:space="preserve">
+    <value>Заголовок</value>
+  </data>
+	<data name="TodayAdded" xml:space="preserve">
+    <value>Сегодня добавлено</value>
+  </data>
+	<data name="TodayIncome" xml:space="preserve">
+    <value>Сегодня доход</value>
+  </data>
+	<data name="TodaySale" xml:space="preserve">
+    <value>Сегодня распродажа</value>
+  </data>
+	<data name="TopCustomer" xml:space="preserve">
+    <value>Лучшие клиенты</value>
+  </data>
+	<data name="TopProduct" xml:space="preserve">
+    <value>Лучшие продукты</value>
+  </data>
+	<data name="TopSeller" xml:space="preserve">
+    <value>Лучшие продавцы</value>
+  </data>
+	<data name="TopUp" xml:space="preserve">
+    <value>Пополнить</value>
+  </data>
+	<data name="TopUpWalletConfirmMessage" xml:space="preserve">
+    <value>Вы уверены, что код кошелька правильный?</value>
+  </data>
+	<data name="Total" xml:space="preserve">
+    <value>Всего</value>
+  </data>
+	<data name="TotalOrder" xml:space="preserve">
+    <value>Общий заказ</value>
+  </data>
+	<data name="TotalPaid" xml:space="preserve">
+    <value>Итого</value>
+  </data>
+	<data name="TotalPayed" xml:space="preserve">
+    <value>ИТОГО</value>
+  </data>
+	<data name="TotalPayment" xml:space="preserve">
+    <value>Всего к оплате</value>
+  </data>
+	<data name="TotalRefunds" xml:space="preserve">
+    <value>Всего возвратов</value>
+  </data>
+	<data name="TotalSales" xml:space="preserve">
+    <value>Тотальная распродажа</value>
+  </data>
+	<data name="TransactionInformation" xml:space="preserve">
+    <value>Информация о транзакции</value>
+  </data>
+	<data name="TranslateTo" xml:space="preserve">
+    <value>Перевести на</value>
+  </data>
+	<data name="TurnOff" xml:space="preserve">
+    <value>Выключить</value>
+  </data>
+	<data name="TurnOffTwoFactorConfirmMessage" xml:space="preserve">
+    <value>Вы хотите отключить двухфакторную аутентификацию?</value>
+  </data>
+	<data name="TurnOffWebsiteConfirmMessage" xml:space="preserve">
+    <value>Вы хотите выключить сайт?</value>
+  </data>
+	<data name="TurnOn" xml:space="preserve">
+    <value>Включи</value>
+  </data>
+	<data name="TurnOnTwoFactorConfirmMessage" xml:space="preserve">
+    <value>Вы хотите включить двухфакторную аутентификацию?</value>
+  </data>
+	<data name="TurnOnWebsiteConfirmMessage" xml:space="preserve">
+    <value>Вы хотите включить сайт?</value>
+  </data>
+	<data name="TwoFactorAuthenticationDisabled" xml:space="preserve">
+    <value>Двухфакторная аутентификация отключена</value>
+  </data>
+	<data name="TwoFactorAuthenticationEnabled" xml:space="preserve">
+    <value>Двухфакторная аутентификация включена</value>
+  </data>
+	<data name="TwoFactorAuthenticationIsOn" xml:space="preserve">
+    <value>Двухфакторная аутентификация включена</value>
+  </data>
+	<data name="TwoFactorAuthenticationOff" xml:space="preserve">
+    <value>Двухфакторная аутентификация отключена</value>
+  </data>
+	<data name="TypeOfItem" xml:space="preserve">
+    <value>Тип предмета</value>
+  </data>
+	<data name="UnBlock" xml:space="preserve">
+    <value>Разблокировать</value>
+  </data>
+	<data name="UniqueCode" xml:space="preserve">
+    <value>Уникальный код</value>
+  </data>
+	<data name="UniqueCodeWithFixedPrice" xml:space="preserve">
+    <value>Уникальный код с фиксированной ценой</value>
+  </data>
+	<data name="UniqueCodeWithVariablePrice" xml:space="preserve">
+    <value>Уникальный код с переменной ценой</value>
+  </data>
+	<data name="UniqueContent" xml:space="preserve">
+    <value>Уникальный контент</value>
+  </data>
+	<data name="UniqueFileProduct" xml:space="preserve">
+    <value>Уникальный файловый продукт</value>
+  </data>
+	<data name="UniqueTextProduct" xml:space="preserve">
+    <value>Уникальный текстовый продукт</value>
+  </data>
+	<data name="UnknownMessage" xml:space="preserve">
+    <value>Неизвестное сообщение</value>
+  </data>
+	<data name="Unreadnotifications" xml:space="preserve">
+    <value>непрочитанные уведомления</value>
+  </data>
+	<data name="Update" xml:space="preserve">
+    <value>Обновлять</value>
+  </data>
+	<data name="UpdatePassword" xml:space="preserve">
+    <value>Обновить пароль</value>
+  </data>
+	<data name="UpdateYourPersonalInformaiton" xml:space="preserve">
+    <value>Обновите свою личную информацию</value>
+  </data>
+	<data name="Upload" xml:space="preserve">
+    <value>Загрузить</value>
+  </data>
+	<data name="UploadKeyConfirmMessage" xml:space="preserve">
+    <value>Вы хотите загрузить ключи?</value>
+  </data>
+	<data name="User" xml:space="preserve">
+    <value>Пользователь</value>
+  </data>
+	<data name="UserChatList" xml:space="preserve">
+    <value>Список пользовательских чатов</value>
+  </data>
+	<data name="UserMessage1" xml:space="preserve">
+    <value>Вы хотите отключить двухфакторную аутентификацию для этого пользователя?</value>
+  </data>
+	<data name="UserMessage2" xml:space="preserve">
+    <value>Вы хотите разблокировать учетную запись пользователя?</value>
+  </data>
+	<data name="UserMessage3" xml:space="preserve">
+    <value>Вы хотите, чтобы учетная запись пользователя была приостановлена?</value>
+  </data>
+	<data name="UserMessage4" xml:space="preserve">
+    <value>Прибыль, которую он может получить сейчас</value>
+  </data>
+	<data name="UserNotifications" xml:space="preserve">
+    <value>Уведомления пользователей</value>
+  </data>
+	<data name="Users" xml:space="preserve">
+    <value>Пользователи</value>
+  </data>
+	<data name="UserVerifyMessage1" xml:space="preserve">
+    <value>Пожалуйста, сфотографируйте ваше национальное удостоверение личности, паспорт или водительские права. Фотография должна быть яркой и четкой, а все углы вашего документа должны быть видны.</value>
+  </data>
+	<data name="UserVerifyMessage2" xml:space="preserve">
+    <value>Это однократная проверка, после проверки вашей учетной записи.
+                                                        ваши следующие покупки не будут нуждаться в проверке, и вы получите их напрямую.</value>
+  </data>
+	<data name="UserVerifyMessage3" xml:space="preserve">
+    <value>Пожалуйста, сделайте селфи с документом, чтобы он был хорошо виден и не закрывал ваше лицо.</value>
+  </data>
+	<data name="UserVerifyMessage4" xml:space="preserve">
+    <value>Наш алгоритм сравнит ваше лицо на селфи с фотографией на документ. Обязательно загрузите яркое фото, где весь текст хорошо читается.</value>
+  </data>
+	<data name="UserVerifyMessage5" xml:space="preserve">
+    <value>Пожалуйста, загрузите ваше национальное удостоверение личности, паспорт или водительские права</value>
+  </data>
+	<data name="UserVerifyMessage6" xml:space="preserve">
+    <value>Пожалуйста, загрузите селфи с документом</value>
+  </data>
+	<data name="VariantName" xml:space="preserve">
+    <value>Имя варианта</value>
+  </data>
+	<data name="VerificationCode" xml:space="preserve">
+    <value>Код верификации</value>
+  </data>
+	<data name="VerificationRequest" xml:space="preserve">
+    <value>Запрос подтверждения</value>
+  </data>
+	<data name="Verified" xml:space="preserve">
+    <value>проверено</value>
+  </data>
+	<data name="VerifyAccount" xml:space="preserve">
+    <value>подтвердить учетную запись</value>
+  </data>
+	<data name="VerifyAccountConfirmMessage" xml:space="preserve">
+    <value>Вы хотите подтвердить эту учетную запись пользователя?</value>
+  </data>
+	<data name="VerifyAccountMessage2" xml:space="preserve">
+    <value>ЧТОБЫ ПОДТВЕРДИТЬ УЧЕТНУЮ ЗАПИСЬ, НАЖМИТЕ КНОПКУ ПОДТВЕРЖДЕНИЯ, ЧТОБЫ НАЧАТЬ ПРОЦЕСС ПРОВЕРКИ УЧЕТНОЙ ЗАПИСИ</value>
+  </data>
+	<data name="VerifyAccountMessage3" xml:space="preserve">
+    <value>ИЛИ ВОЗВРАТИТЕ ВАШ ЗАКАЗ, НАЖАВ КНОПКУ ВОЗВРАТ</value>
+  </data>
+	<data name="VerifyAccountMessage4" xml:space="preserve">
+    <value>ВАШ ЗАПРОС НА ПОДТВЕРЖДЕНИЕ АККАУНТА ОТПРАВЛЕН. ПОЖАЛУЙСТА, ПОДОЖДИТЕ 1–24 ЧАСА, ПОКА МЫ ПРОВЕРИМ ВАШ ИДЕНТИФИКАЦИОННЫЙ ИНФОРМАЦИЯ!</value>
+  </data>
+	<data name="VerifyAccountMessage5" xml:space="preserve">
+    <value>ВАШ ЗАПРОС НА ПОДТВЕРЖДЕНИЕ АККАУНТА БЫЛ ОТКЛОНЕН. ПОЖАЛУЙСТА, ОЗНАКОМЬТЕСЬ С ВАШИМИ ТРЕБОВАНИЯМИ И ОТПРАВЬТЕ ЗАПРОС!</value>
+  </data>
+	<data name="VerifyAccountMessage6" xml:space="preserve">
+    <value>ВАШ ЗАПРОС НА ВОЗВРАТ ОТПРАВЛЕН. ПОЖАЛУЙСТА, ПОДОЖДИТЕ...</value>
+  </data>
+	<data name="VerifyAccountMessageOne" xml:space="preserve">
+    <value>ВАШ СЧЕТ ЕЩЕ НЕ ПРОВЕРЕН. ПОЖАЛУЙСТА, ПОДТВЕРДИТЕ СЕБЯ, ЧТОБЫ ЗАВЕРШИТЬ ПОКУПКУ!</value>
+  </data>
+	<data name="VerifyNow" xml:space="preserve">
+    <value>подтвердить сейчас</value>
+  </data>
+	<data name="ViewAllNotification" xml:space="preserve">
+    <value>Просмотреть все уведомления</value>
+  </data>
+	<data name="ViewDetails" xml:space="preserve">
+    <value>Посмотреть детали</value>
+  </data>
+	<data name="ViewSellerWithdrawalHistory" xml:space="preserve">
+    <value>Посмотреть историю вывода средств продавца</value>
+  </data>
+	<data name="WaitingForApproval" xml:space="preserve">
+    <value>ОЖИДАНИЕ ПОДТВЕРЖДЕНИЯ</value>
+  </data>
+	<data name="WaitingForApprovalByAdmin" xml:space="preserve">
+    <value>ЖДЕМ ОДОБРЕНИЯ АДМИНИСТРАТОРОМ</value>
+  </data>
+	<data name="WaitingForBlockByAdmin" xml:space="preserve">
+    <value>ЖДЕМ БЛОКИРОВКИ АДМИНОМ</value>
+  </data>
+	<data name="WaitingForPayment" xml:space="preserve">
+    <value>Ожидается платеж</value>
+  </data>
+	<data name="WalletBalance" xml:space="preserve">
+    <value>БАЛАНС КОШЕЛЬКА</value>
+  </data>
+	<data name="WalletBlockConfirmMessage" xml:space="preserve">
+    <value>Вы хотите переместить все коды кошельков в список заблокированных?</value>
+  </data>
+	<data name="WalletCharged" xml:space="preserve">
+    <value>С вашего кошелька было списано {0} долларов США</value>
+  </data>
+	<data name="WalletCodeSearch" xml:space="preserve">
+    <value>Поиск кода кошелька</value>
+  </data>
+	<data name="WalletConfirmMessage" xml:space="preserve">
+    <value>Вы хотите утвердить этот кошелек?</value>
+  </data>
+	<data name="WalletLog" xml:space="preserve">
+    <value>Журнал кошелька</value>
+  </data>
+	<data name="WalletSingleBlockConfirmMessage" xml:space="preserve">
+    <value>Вы хотите переместить этот код кошелька в список заблокированных?</value>
+  </data>
+	<data name="WarningKeyMessage" xml:space="preserve">
+    <value>Предупреждение!!! Ключ содержит недопустимые символы. Пожалуйста, проверь это. Ключ</value>
+  </data>
+	<data name="WarningText" xml:space="preserve">
+    <value>Есть ли текст предупреждения?</value>
+  </data>
+	<data name="WebsiteActivated" xml:space="preserve">
+    <value>Сайт активирован</value>
+  </data>
+	<data name="WebsiteShutDown" xml:space="preserve">
+    <value>Сайт закрыт</value>
+  </data>
+	<data name="WeeklyAddedChart" xml:space="preserve">
+    <value>Еженедельно добавленный график</value>
+  </data>
+	<data name="WeeklyIncome" xml:space="preserve">
+    <value>Еженедельный доход</value>
+  </data>
+	<data name="WeeklyRefundChart" xml:space="preserve">
+    <value>Еженедельный график возврата</value>
+  </data>
+	<data name="WeeklyRegistration" xml:space="preserve">
+    <value>Еженедельная регистрация</value>
+  </data>
+	<data name="WeeklySale" xml:space="preserve">
+    <value>Еженедельная распродажа</value>
+  </data>
+	<data name="WeeklySaleChart" xml:space="preserve">
+    <value>Еженедельный график продаж</value>
+  </data>
+	<data name="WhatToSell" xml:space="preserve">
+    <value>Что продавать</value>
+  </data>
+	<data name="WhatYouCanSell" xml:space="preserve">
+    <value>Что вы можете продать</value>
+  </data>
+	<data name="WithdrawalMessage1" xml:space="preserve">
+    <value>ТОВАРЫ, КОТОРЫЕ ОН ПРОДАЛ, В ИХ КОЛИЧЕСТВЕ</value>
+  </data>
+	<data name="Withdrawing" xml:space="preserve">
+    <value>Снятие...!</value>
+  </data>
+	<data name="Withdrawn" xml:space="preserve">
+    <value>Снято!</value>
+  </data>
+	<data name="WithoutRestrictions" xml:space="preserve">
+    <value>Без ограничений</value>
+  </data>
+	<data name="WorkOnAllCountery" xml:space="preserve">
+    <value>РАБОТАЕТ ВО ВСЕХ СТРАНАХ</value>
+  </data>
+	<data name="YearlyAdded" xml:space="preserve">
+    <value>Ежегодно добавляется</value>
+  </data>
+	<data name="YearlyAddedChart" xml:space="preserve">
+    <value>Годовая добавленная диаграмма</value>
+  </data>
+	<data name="YearlyRefundChart" xml:space="preserve">
+    <value>Годовой график возврата</value>
+  </data>
+	<data name="YearlyRefunds" xml:space="preserve">
+    <value>Ежегодные возвраты</value>
+  </data>
+	<data name="YearlySaleChart" xml:space="preserve">
+    <value>Годовая диаграмма продаж</value>
+  </data>
+	<data name="YearlySales" xml:space="preserve">
+    <value>Годовые продажи</value>
+  </data>
+	<data name="Yearsago" xml:space="preserve">
+    <value>много лет назад</value>
+  </data>
+	<data name="Yes" xml:space="preserve">
+    <value>да</value>
+  </data>
+	<data name="YesDeleteIt" xml:space="preserve">
+    <value>Да, удалить!</value>
+  </data>
+	<data name="YesSaveIt" xml:space="preserve">
+    <value>Да, спаси!</value>
+  </data>
+	<data name="Yesterday" xml:space="preserve">
+    <value>вчерашний день</value>
+  </data>
+	<data name="YesTurnOff" xml:space="preserve">
+    <value>Да, выключи</value>
+  </data>
+	<data name="YesTurnOn" xml:space="preserve">
+    <value>Да, включи</value>
+  </data>
+	<data name="YouCannotWithdrawalProfit" xml:space="preserve">
+    <value>Вы не можете вывести прибыль</value>
+  </data>
+	<data name="YouNotAllowedEditSection" xml:space="preserve">
+    <value>Вам не разрешено редактировать этот раздел</value>
+  </data>
+	<data name="YourDefaultAddress" xml:space="preserve">
+    <value>Ваш адрес по умолчанию</value>
+  </data>
+	<data name="YourInfo" xml:space="preserve">
+    <value>Ваша информация</value>
+  </data>
+	<data name="YourKeyHasBeenRedeemedBefore" xml:space="preserve">
+    <value>Ваш ключ был погашен ранее</value>
+  </data>
+	<data name="YourProductList" xml:space="preserve">
+    <value>ваш список продуктов</value>
+  </data>
+	<data name="YourSearchHere" xml:space="preserve">
+    <value>Ваш поиск здесь</value>
+  </data>
+	<data name="YouUploadItByYourself" xml:space="preserve">
+    <value>you upload it by yourself</value>
+  </data>
+</root>

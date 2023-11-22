@@ -1,0 +1,46 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<EmailViewModelList>("sellerEmailListGrid", url: Url.Action("EmailList", "User"), gridTitle:UserResource.SellerEmailList,showDelete:false,showEdit:false,showAddButton:false, initiateGrid: false, areaName: "Admin"))
+
+@(Html.Agrin2().Grid<EmailViewModelList>("customerEmailListGrid", url: Url.Action("CustomerEmailList", "User"), gridTitle:UserResource.CustomerEmailList,showDelete:false,showEdit:false,showAddButton:false, initiateGrid: false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        Agrin2.View.Search("#sellerEmailListGrid", "initiateSellerEmailListGrid");
+        Agrin2.View.Search("#customerEmailListGrid", "initiateCustomerEmailListGrid");
+    })
+
+    $(function () {
+        initiateSellerEmailListGrid();
+        initiateCustomerEmailListGrid();
+    })
+
+    function initiateSellerEmailListGrid(data) {
+        if (data) {
+            sellerEmailListGrid.filterParameters = data;
+        }
+        else {
+            sellerEmailListGrid.filterParameters = "";
+        }
+        sellerEmailListGrid.isGetAndInitiateTogether = true;
+        sellerEmailListGrid.PageNumber = 1;
+        sellerEmailListGrid.InitialAndGetCountTogether();
+    }
+
+    function initiateCustomerEmailListGrid(data) {
+        if (data) {
+            customerEmailListGrid.filterParameters = data;
+        }
+        else {
+            customerEmailListGrid.filterParameters = "";
+        }
+        customerEmailListGrid.isGetAndInitiateTogether = true;
+        customerEmailListGrid.PageNumber = 1;
+        customerEmailListGrid.InitialAndGetCountTogether();
+    }
+</script>

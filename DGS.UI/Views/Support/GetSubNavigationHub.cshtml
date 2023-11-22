@@ -1,0 +1,59 @@
+﻿@model IEnumerable<SubHubViewModel>
+
+@{
+    Layout = null;
+}
+
+@if (Model != null)
+{
+    @if (Model.Any())
+    {
+        <div class="row">
+            @foreach (var subHubItem in Model)
+            {
+                <div class="col-12 col-lg-6">
+                    <div class="faq">
+                        <h3 class="faq__title">@subHubItem.EnglishTitle</h3>
+                        @if (subHubItem.ChildrenList.Count() > 0)
+                        {
+                            <ul class="faq__list">
+                                @foreach (var childrenItem in subHubItem.ChildrenList)
+                                {
+                                    string supportTitle = Regex.Replace(childrenItem.EnglishTitle, @"[^\w\d]", "-");
+                                    <li>
+                                        <a href='@Url.Action("HubDescription", "Support",new {supportCode = childrenItem.Code, supportTitle = supportTitle})'>@childrenItem.EnglishTitle</a>
+                                    </li>
+                                }
+                            </ul>
+                        }
+                        else
+                        {
+                            <ul class="faq__list">
+                                <li>
+                                    @SupportPageResource.NoItemeToDisplay
+                                </li>
+                            </ul>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    else
+    {
+        <div class="row">
+            <div class="col-12">
+                <div class="filter">
+                    <div class="filter__group">
+                        <div class="need-contact">
+                            <h6 class="font-weight-bold">@SupportPageResource.NoItemeToDisplay</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}
+
+

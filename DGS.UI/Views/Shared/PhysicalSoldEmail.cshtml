@@ -1,0 +1,189 @@
+﻿@model PurchaseHistoryEmailViewModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html lang="en" xmlns:o="urn:schemas-microsoft-com:office:office">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta name="x-apple-disable-message-reformatting" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta content="telephone=no" name="format-detection" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+    <meta name="author" content="">
+
+    <title>Buy & Sell PC Games, Softwares, Hardwares, Digital Products and More on EGA Digital Market</title>
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,400i,700,700i" rel="stylesheet" />
+
+    <style>
+        * {
+            font-family: Helvetica, Arial, sans-serif !important;
+        }
+
+
+        a {
+            text-decoration: none !important;
+            color: #000000 !important;
+        }
+
+        .wrapper {
+            width: 600px;
+        }
+
+        .order-info-box {
+            padding: 0 10px;
+        }
+
+            .order-info-box p {
+                width: 50%;
+            }
+
+                .order-info-box p span {
+                    font-weight: normal;
+                }
+
+
+        @@media (max-width: 630px) {
+            .wrapper {
+                width: 100%;
+            }
+        }
+
+        @@media (max-width: 500px) {
+            .order-info-box p {
+                width: 100%
+            }
+        }
+
+        .table td:not(:first-child), .table th:not(:first-child) {
+            text-align: center;
+        }
+
+        th {
+            text-align: inherit;
+        }
+    </style>
+</head>
+
+<body style="font-family: 'Helvetica', 'Arial', 'sans-serif'; margin: 0; color: #000">
+    <div class="wrapper" style="background-color: #141414; margin: auto;">
+        <header class="header">
+            <div class="header__wrap">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="header__content">
+                                <a href="https://egadm.com" class="header__logo" style="width: 100%; margin: auto; display: block; text-align: center;">
+                                    <img src="https://res.cloudinary.com/ebrahimyousefi/image/upload/v1645522089/egadm_logo_e9shpd.png" alt="logo" style="width: 60%; margin: auto; padding: 25px 40px;">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section class="section" style="background-color: #fff; border-radius: 10px;border: 1px solid #D9D9D9; padding: 20px;">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12" style="text-align: center;">
+                        <h2 style="color:#000000 !important;margin:0; font-size:32px; font-weight: normal;">Hi (<span class="user-name">@Model.SellerName</span>)</h2>
+                        <p style="color: #000000 !important; margin: 13px 0px 10px; font-size: 14px;">Your product(s) has been sold. Please be sure about the delivery address before shipping your product (You can ask customer vis chatting section)</p>
+                    </div>
+                    <div class="col-12" style="display: inline-block; margin-bottom: 30px;">
+                        <h5 style="border-bottom: 1px solid #7f7f7f; color: #7f7f7f;font-size:13px; padding-bottom: 5px; margin-bottom: 20px; font-weight:bold;margin-top: 16px;">ORDER INFORMATION:</h5>
+                        <div class="order-info-box">
+                            @if (Model.Quantity == 1)
+                            {
+                                <p style="margin: 0;color: black !important;width:100%;padding-bottom: 10px;font-size: 13px;font-weight: bold;">ORDER ID: <span>(<span class="order-id">@Model.OrderNo.</span>)</span></p>
+                            }
+                            <p style="margin: 0;color: black !important;width:100%;padding-bottom: 10px;font-size: 13px;font-weight: bold;">ORDER DATE: <span>(<span class="order-date">@Model.Date.ToShortDateString()</span>)</span></p>
+                            <p style="margin: 0;color: black !important;width:100%;padding-bottom: 10px;font-size: 13px;font-weight: bold;">CUSTOMER NAME: <span>(<span class="bill-to">@Model.CustomerName</span>)</span></p>
+                            <p style="margin: 0;color: black !important;width:100%;padding-bottom: 10px;font-size: 13px;font-weight: bold;">BILL TO: <span>(<span style="text-decoration:none !important" class="bill-to">@Model.CustomerEmail</span>)</span></p>
+                            <p style="margin: 0;color: black !important;width:100%;padding-bottom: 10px;font-size: 13px;font-weight: bold;">SHIPPING CITY: <span>(<span class="order-id">@Model.Address.City</span>)</span></p>
+                            <p style="margin: 0;color: black !important;width:100%;padding-bottom: 10px;font-size: 13px;font-weight: bold;">GOVERNORATE OR STATE: <span>(<span class="order-date">@Model.Address.State</span>)</span></p>
+                            <p style="margin: 0;color: black !important;width:100%;padding-bottom: 10px;font-size: 13px;font-weight: bold;">CUSTOMER PHONE NUMBER: <span>(<span class="bill-to">@Model.CustomerPhoneNumber</span>)</span></p>
+                            <p style="margin: 0;color: black !important;width:100%;padding-bottom: 10px;font-size: 13px;font-weight: bold;">ADDRESS: <span>(<span class="pay-option">@Model.Address.ZipCode, @Model.Address.Street, @Model.Address.HouseNumber</span>)</span></p>
+                            <p style="margin: 0;color: black !important;width:100%;padding-bottom: 10px;font-size: 13px;font-weight: bold;">SELLER NAME: <span>(<span style="text-decoration:none !important" class="bill-to">@Model.SellerName</span>)</span></p>
+                        </div>
+                    </div>
+                    <div class="col-12" style="display: inline-block; margin-bottom: 30px;">
+                        <div style="border: 1px dashed #000; border-radius:5px">
+                            <p style="margin-bottom: 10px;color: black !important;padding: 10px 7px; font-size: 13px; letter-spacing: 0.1px; line-height: 19px; text-align: center;">This order should be delivered within the selected period by the seller, However, this recipient should be <span style="text-decoration: underline !important">printed</span> and gave a hard copy to the customer with the delivery of products!</p>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <h5 style="border-bottom: 1px solid #7f7f7f; color: #7f7f7f; margin-bottom: 0;padding-bottom: 5px; font-size:13px; font-weight:bold;">HERE WHAT YOU CUSTOMER ORDERED:</h5>
+                        <div style="overflow-x: auto;">
+                            <table class="table" style="width: 100%;max-width: 100%; margin-bottom: 1rem; background-color: transparent;border-collapse: collapse;">
+                                <thead>
+                                    <tr>
+                                        <th style="color: #000000 !important; vertical-align: bottom; border-bottom: none; background: #f2f2f2; padding: .4rem .75rem; vertical-align: top; border-top: 1px solid #dee2e6; font-size: 14px;" scope="col">DESCRIPTION:</th>
+                                        <th style="color: #000000 !important; vertical-align: bottom; border-bottom: none; background: #f2f2f2; padding: .4rem .75rem; vertical-align: top; border-top: 1px solid #dee2e6; font-size: 14px;" scope="col">SELLER:</th>
+                                        <th style="color: #000000 !important; vertical-align: bottom; border-bottom: none; background: #f2f2f2; padding: .4rem .75rem; vertical-align: top; border-top: 1px solid #dee2e6; font-size: 14px;" scope="col">Quantity:</th>
+                                        <th style="color: #000000 !important; vertical-align: bottom; border-bottom: none; background: #f2f2f2; padding: .4rem .75rem; vertical-align: top; border-top: 1px solid #dee2e6; font-size: 14px;" scope="col">PRICE:</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.OrderItemList)
+                                    {
+                                        <tr>
+                                            <td style="color: #000000 !important; padding: .4rem .75rem; vertical-align: top; border-top: 1px solid #dee2e6; font-size: 13px;">@item.Title</td>
+                                            <td style="color: #000000 !important; padding: .4rem .75rem; vertical-align: top; border-top: 1px solid #dee2e6; font-size: 13px;">@item.SellerName</td>
+                                            <td style="color: #000000 !important; padding: .4rem .75rem; vertical-align: top; border-top: 1px solid #dee2e6; font-size: 13px;">@item.Quantity</td>
+                                            <td style="color: #000000 !important; padding: .4rem .75rem; vertical-align: top; border-top: 1px solid #dee2e6; font-size: 13px;">@item.Price @item.Currency</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="table-sum" style="border-top: 1px solid #7f7f7f; font-size: 14px; text-align: right; padding-right:50px;margin-bottom: 35px;">
+                            <p style="margin: 15px 0; font-size: 14px;">SUMMATIN (@Model.Currency) = <span>@Model.Total</span></p>
+                            @if (Model.InPersonPayment)
+                            {
+                                <p style="margin: 15px 0; font-size: 14px;">CASH ON DELIVERY COUPON (@Model.Currency) = <span>-@Model.CashDeliveryAmount</span></p>
+                            }
+                            <p style="margin: 15px 0; font-size: 14px;">TOTAL PAID (@Model.Currency) = <span>@Model.AmountPaid</span></p>
+                        </div>
+                        @if (Model.InPersonPayment)
+                        {
+                            <div class="table-sum" style=" font-size: 14px; text-align: center; padding-right:50px;margin-bottom: 35px;">
+                                <p style="margin: 15px 0; font-size: 12px;font-weight:bolder;">IF CASH DELIVERY COUPON USED, THE AMOUNT REMAINING (<span style="color:red !important">@Model.CashDeliveryAmount @Model.Currency</span>) SHOULD BE PAID AS <span style="color:red !important; text-decoration:underline !important">CASH ON DELIVERY</span>!</p>
+                            </div>
+                        }
+                        <div class="col-12" style="border-top: 1px solid #7f7f7f; border-bottom: 1px solid #7f7f7f;">
+                            <p style="color: #000000 !important; padding: 0 7px; font-size: 13px; letter-spacing: 0.1px; line-height: 19px; text-align: center;">Any content or product purchased on EGADM is eligible for refund within a week in case of invalid digital product, damaged content, or any other problems regarding to our terms and conditions. Please submit a ticket or send us an email in case of any problems.</p>
+                        </div>
+                        <div>
+                            <h3 style="color: #000000 !important; text-align: center; margin-bottom: 3px; margin-top: 33px; font-size: 20px; letter-spacing: -0.1px; font-weight: normal;">EGA Digital Market.</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <footer class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="need-contact" style="text-align: center; color: #fff; padding:12px 25px 20px;">
+                            <p style="font-size: 15px; margin-top:0px;">Need Help? <a href="https://mail.google.com/mail/?view=cm&fs=1&to=support@egadm.com" style="color: #ffff00 !important; text-decoration: none; font-size: 15px;">support@egadm.com</a></p>
+                            <p style="color: #fff !important; font-size: 14px; line-height: 18px; letter-spacing: 0.1px;">&#169; 2020-2021 EGA Digital Market. All rights reserved. All trademarks are property of their respective owners. EGA is a Global Digital Market accepting worldwide payment methods, ensures safety of both seller and customer within the platform.</p>
+                            <p style="margin-top:0px; margin-bottom: 10px;">
+                                <a href="http://egadm.com/Terms" style="color:#fff !important; font-size: 14px; text-decoration: none;">Terms and Conditions </a> |
+                                <a href="http://egadm.com/PrivacyAndCookies" style="color:#fff !important;text-decoration: none; font-size: 14px;">Privacy Policy</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,314 @@
+﻿@model IndividualSellerVerificationViewModel
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<script src="~/js/bootstrap-datepicker.js?@version"></script>
+<link href="~/css/bs-stepper/bs-stepper.css?@version" rel="stylesheet" />
+<script src="~/js/bs-stepper/bs-stepper.js?@version"></script>
+<script src="~/js/select2/select2.js?@version"></script>
+
+<div class="bs-stepper">
+    <div id="individualSwitchSteeperButton" class="bs-stepper-header" role="tablist">
+        <div style="cursor:pointer;" onclick="sellerDetailsPart()" class="step" data-target="#seller-detail-part">
+            <button type="button" class="step-trigger" role="tab" aria-controls="seller-detail-part" id="seller-detail-part-trigger">
+                <span id="stepOneCircle" class="bs-stepper-circle">1</span>
+                <span class="bs-stepper-label">
+                    @DGS.Resource.Resource.BaseResource.SellerDetails
+                </span>
+            </button>
+        </div>
+        <div class="line"></div>
+        <div style="cursor:pointer;" onclick="attachmentsPart()" class="step" data-target="#attachments-part">
+            <button type="button" class="step-trigger" role="tab" aria-controls="attachments-part" id="attachments-part-trigger">
+                <span id="stepTwoCircle" class="bs-stepper-circle">2</span>
+                <span class="bs-stepper-label">
+                    @DGS.Resource.Resource.BaseResource.Attachments
+                </span>
+            </button>
+        </div>
+    </div>
+    @using (Html.BeginForm(new { @id = "individualForm" }))
+    {
+        @Html.HiddenFor(model => model.Id)
+        @Html.HiddenFor(model => model.Code)
+        @Html.HiddenFor(model => model.RequestBecomeSellerStatus)
+        @Html.HiddenFor(model => model.Address.Id)
+        <div class="bs-stepper-content individual">
+            <div id="seller-detail-part" class="content" role="tabpanel" aria-labelledby="seller-detail-part-trigger">
+                <p class="card-label font-weight-bolder text-dark" style="font-size:20px">
+                    @DGS.Resource.Resource.BaseResource.SellerDetails
+                </p>
+                <div class="example pageCenter">
+                    <div class="example-preview">
+                        <div class="form-group row">
+                            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.EnglishName)</label>
+                            <div class="col-md-12">
+                                <div class="typeahead">
+                                    @Html.TextBoxFor(model => model.EnglishName, new { @class = "form-control", @dir = "ltr", @placeholder = UserResource.EnglishName, @id = "englishName" })
+                                    <i id="englishNameCircle" class="icon-exclamation-circle"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.FamilyName)</label>
+                            <div class="col-md-12">
+                                <div class="typeahead">
+                                    @Html.TextBoxFor(model => model.FamilyName, new { @class = "form-control", @dir = "ltr", @placeholder = UserResource.FamilyName, @id = "familyName" })
+                                    <i id="familyNameCircle" class="icon-exclamation-circle"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-form-label text-left col-lg-12 col-sm-12 middleline" for="releaseDateCheckbox">@Html.LabelFor(model => model.BirthDate)</label>
+                            <div class="typeahead">
+                                <div class="col-md-12">
+                                    <div class="input-group date">
+                                        @Html.TextBoxFor(model => model.BirthDate, new { @class = "form-control", @dir = "ltr", @placeholder = UserResource.BirthDate, @id = "kt_datepicker_6" })
+                                        <i id="kt_datepicker_6Circle" style="margin-top: 0px; margin-right: 36px; font-size: 24px;" class="icon-exclamation-circle"></i>
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">
+                                                <i class="la la-calendar"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.CountryList)</label>
+                            <div class="col-md-12">
+                                <div class="typeahead">
+                                    @Html.DropDownListFor(m => m.Address.CountryId, Model.CountryList, htmlAttributes: new { @class = "form-control js-example-basic-single countrySelect", @name = "Address.CountryId", @id = "kt_select2_1", @style = "width:100%;" })
+                                    <span id="countryValue" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Address.State)</label>
+                            <div class="col-md-12">
+                                <div class="typeahead">
+                                    @Html.TextBoxFor(model => model.Address.State, new { @class = "form-control", @dir = "ltr", @placeholder = UserResource.State, @id = "state" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Address.City)</label>
+                            <div class="col-md-12">
+                                <div class="typeahead">
+                                    @Html.TextBoxFor(model => model.Address.City, new { @class = "form-control", @dir = "ltr", @placeholder = UserResource.City, @id = "city" })
+                                    <i id="cityCircle" class="icon-exclamation-circle"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Address.ZipCode)</label>
+                            <div class="col-md-6">
+                                <div class="typeahead">
+                                    @Html.TextBoxFor(model => model.Address.ZipCode, new { @class = "form-control", @dir = "ltr", @placeholder = UserResource.ZipCode, @id = "zipCode" })
+                                    <i id="zipCodeCircle" class="icon-exclamation-circle"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Address.Street)</label>
+                            <div class="col-md-12">
+                                <div class="typeahead">
+                                    @Html.TextBoxFor(model => model.Address.Street, new { @class = "form-control", @dir = "ltr", @placeholder = UserResource.Street, @id = "street" })
+                                    <i id="streetCircle" class="icon-exclamation-circle"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Address.HouseNumber)</label>
+                            <div class="col-md-6">
+                                <div class="typeahead">
+                                    @Html.TextBoxFor(model => model.Address.HouseNumber, new { @class = "form-control", @dir = "ltr", @placeholder = UserResource.HouseNumber, @id = "houseNumber" })
+                                    <i id="houseNumberCircle" class="icon-exclamation-circle"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.NationalityId)</label>
+                            <div class="col-md-12">
+                                <div class="typeahead">
+                                    @Html.DropDownListFor(m => m.NationalityId, Model.CountryList, htmlAttributes: new { @class = "form-control js-example-basic-single countrySelect", @id = "kt_select2_2", @style = "width:100%;" })
+                                    <span id="nationalValue" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Mobile)</label>
+                            <div class="col-md-2">
+                                <div class="typeahead">
+                                    @Html.TextBoxFor(model => model.MobileCode, new { @class = "form-control", @dir = "ltr", @placeholder = "+00", @readonly = "readonly" })
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="typeahead">
+                                    @Html.TextBoxFor(model => model.Mobile, new { @class = "form-control", @dir = "ltr", @placeholder = UserResource.Mobile, @readonly = "readonly" })
+                                </div>
+                            </div>
+                        </div>
+                        <p class="card-label font-weight-bolder text-dark mt-10" style="text-align:center">
+                            <button onclick="attachmentsPart()" type="button" class="font-weight-bolder btn btn-outline-primary">
+                                @DGS.Resource.Resource.BaseResource.Next
+                            </button>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div id="attachments-part" class="content" role="tabpanel" aria-labelledby="attachments-part-trigger">
+                <p class="card-label font-weight-bolder text-dark" style="font-size:20px">
+                    @DGS.Resource.Resource.BaseResource.Attachments
+                </p>
+                <div class="example attachmentsPageCenter">
+                    <div class="example-preview">
+                        <div class="form-group row">
+                            <div class="col-md-12">
+                                <label class="col-form-label font-weight-bolder text-left col-lg-12 col-sm-12"><b>@Html.LabelFor(model => model.PersonalAttachments)</b></label>
+                                <div class="col-md-12">
+                                    <p class="text-muted">
+                                        @DGS.Resource.Resource.BaseResource.PersonalAttachmentsMessage
+                                    </p>
+                                </div>
+                                <div class="col-md-12">
+                                    @Html.EditorFor(model => model.PersonalAttachments, new { @class = "form-control" })
+                                </div>
+                                <label id="galleyFirstUploadResultType" style="color:#FF5733;font-size:13px; margin-bottom: 20px;" class="text-danger"></label>
+                                <label id="galleryFirstUploadResultSize" style="color:#FF5733;font-size:13px; margin-bottom: 20px;" class="text-danger"></label>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-12">
+                                <label class="col-form-label font-weight-bolder text-left col-lg-12 col-sm-12"><b>@Html.LabelFor(model => model.AddressAttachments)</b></label>
+                                <div class="col-md-12">
+                                    <p class="text-muted">
+                                        @DGS.Resource.Resource.BaseResource.AcceptableDocuments
+                                        <ul>
+                                            <li class="text-muted">
+                                                @DGS.Resource.Resource.BaseResource.BillForWater
+                                            </li>
+                                            <li class="text-muted">
+                                                @DGS.Resource.Resource.BaseResource.BankStatement
+                                            </li>
+                                            <li class="text-muted">
+                                                @DGS.Resource.Resource.BaseResource.BillForService
+                                            </li>
+                                            <li class="text-muted">
+                                                @DGS.Resource.Resource.BaseResource.DocumentsOfCorrespondence
+                                            </li>
+                                        </ul>
+                                    </p>
+                                </div>
+                                <div class="col-md-12">
+                                    <p class="text-muted" style="text-align:justify">
+                                        @DGS.Resource.Resource.BaseResource.AddressAttachmentsMessage
+                                    </p>
+                                </div>
+                                <div class="col-md-12">
+                                    @Html.EditorFor(model => model.AddressAttachments, new { @class = "form-control" })
+                                </div>
+                                <label id="galleySecondUploadResultType" style="color:#FF5733;font-size:13px; margin-bottom: 20px;" class="text-danger"></label>
+                                <label id="gallerySecondUploadResultSize" style="color:#FF5733;font-size:13px; margin-bottom: 20px;" class="text-danger"></label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="example-preview mt-5">
+                        <p class="card-label font-weight-bolder text-dark mt-10" style="text-align:center">
+                            <button id="previousButton" onclick="sellerDetailsPart()" type="button" class="font-weight-bolder btn btn-outline-primary mr-10">
+                                @DGS.Resource.Resource.BaseResource.Previous
+                            </button>
+                            <button type="submit" data-submit="ajax" data-callback="afterIndividualSellerVerification" id="btnSubmit" class="font-weight-bolder btn btn-outline-primary">
+                                @DGS.Resource.Resource.BaseResource.Submit
+                            </button>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    var stepper = null;
+
+    $(document).ready(function () {
+        $(".countrySelect").select2({
+            placeholder: '@DGS.Resource.Resource.BaseResource.SelectCountry'
+        });
+
+        stepper = new Stepper($('.bs-stepper')[0]);
+    });
+
+    function attachmentsPart() {
+        var name = $("#englishName").val();
+        formValidation(name, "englishName");
+
+        var familyName = $("#familyName").val();
+        formValidation(familyName, "familyName");
+
+        var datepickerVal = $("#kt_datepicker_6").val();
+        formValidation(datepickerVal, "kt_datepicker_6");
+
+        var city = $("#city").val();
+        formValidation(city, "city");
+
+        var zipCode = $("#zipCode").val();
+        formValidation(zipCode, "zipCode");
+
+        var street = $("#street").val();
+        formValidation(street, "street");
+
+        var houseNumber = $("#houseNumber").val();
+        formValidation(houseNumber, "houseNumber");
+
+        var selectCountryVal = $("#kt_select2_1").val();
+        if (selectCountryVal == '') {
+            $("#countryValue").text('@DGS.Resource.Resource.BaseResource.SelectCountry');
+            $("#countryValue").focus();
+        }
+        else {
+            $("#countryValue").text('');
+        }
+
+        var selectNationalVal = $("#kt_select2_2").val();
+        if (selectNationalVal == '') {
+            $("#nationalValue").text('@DGS.Resource.Resource.BaseResource.SelectCountry');
+            $("#nationalValue").focus();
+        }
+        else {
+            $("#nationalValue").text('');
+        }
+
+        if (selectNationalVal != '' && selectCountryVal != '' && houseNumber != '' && street != '' && zipCode != '' && city != '' && datepickerVal != '' && familyName != '' && name != '') {
+            $("#stepOneCircle").html("<i class='fa fa-check' style='color:white' aria-hidden='true'></i>");
+            $("#stepOneCircle").css("background-color", "green");
+            stepper.next();
+        }
+        else {
+            $("#stepOneCircle").html('');
+            $("#stepOneCircle").text('1');
+            $("#stepOneCircle").css("background-color", "##007bff");
+        }
+    }
+
+    function formValidation(value, elementId) {
+        if (value == '') {
+            $("#" + elementId).css("border", "1px solid red");
+            $("#" + elementId + "Circle").css("display", "block");
+            $("#" + elementId).focus();
+        }
+        else {
+            $("#" + elementId).css("border", "1px solid #E4E6EF");
+            $("#" + elementId + "Circle").css("display", "none");
+        }
+    }
+
+    function sellerDetailsPart() {
+        stepper.previous();
+    }
+</script>

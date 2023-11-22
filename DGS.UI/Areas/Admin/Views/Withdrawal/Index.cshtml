@@ -1,0 +1,49 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<WithdrawalViewModelList>("withdrawalGrid", gridTitle:OrderResource.WithdrawalTimeTitle, initiateGrid: false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        bindAddWithdrawalDialog();
+        Agrin2.View.Search("#withdrawalGrid", "initiateWithdrawalGrid");
+        initiateWithdrawalGrid();
+    })
+
+    function bindAddWithdrawalDialog() {
+        $("#withdrawalGrid").find("[name='btnNewRecord']").click(function () {
+            Agrin2.View.LoadModal("/Admin/Withdrawal/Create", '@Html.Raw(OrderResource.AddWithdrawalTime)', "updateWithdrawalModal");
+        });
+    }
+
+    function loadEditWithdrawalDialog(id) {
+        Agrin2.View.LoadModal("/Admin/Withdrawal/Edit/" + id, '@Html.Raw(OrderResource.EditWithdrawalTime)', "updateWithdrawalModal");
+    }
+
+    function afterSaveWithdrawal(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("updateWithdrawalModal");
+            withdrawalGrid.InitialAndGetCountTogether();
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function initiateWithdrawalGrid(data) {
+        if (data) {
+            withdrawalGrid.filterParameters = data;
+        }
+        else {
+            withdrawalGrid.filterParameters = "";
+        }
+        withdrawalGrid.isGetAndInitiateTogether = true;
+        withdrawalGrid.PageNumber = 1;
+        withdrawalGrid.InitialAndGetCountTogether();
+    }
+</script>

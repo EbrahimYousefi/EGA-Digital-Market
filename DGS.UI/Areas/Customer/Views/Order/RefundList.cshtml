@@ -1,0 +1,27 @@
+﻿
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<CustomerRefundViewModelList>("orderItemRefundGrid", url: Url.Action("GetRefundList", "Order"), gridTitle: OrderResource.RefundList, initiateGrid: false,showAddButton:false,showEdit:false,showDelete:false, areaName: "Customer"))
+
+<script>
+    $(function () {
+        Agrin2.View.Search("#orderItemRefundGrid", "initiateOrderItemRefundGrid");
+        initiateOrderItemRefundGrid();
+    })
+
+    function initiateOrderItemRefundGrid(data) {
+        if (data) {
+            orderItemRefundGrid.filterParameters = data;
+        }
+        else {
+            orderItemRefundGrid.filterParameters = "";
+        }
+        orderItemRefundGrid.isGetAndInitiateTogether = true;
+        orderItemRefundGrid.PageNumber = 1;
+        orderItemRefundGrid.InitialAndGetCountTogether();
+    }
+
+    function refundCustmerDetail(id) {
+        Agrin2.View.LoadModal("/Customer/Order/RefundDetali/" + id, '@Html.Raw(OrderResource.RefundDetail)', "refundDetailModal");
+    }
+</script>

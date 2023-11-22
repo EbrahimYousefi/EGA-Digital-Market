@@ -1,0 +1,29 @@
+﻿@using DGS.Core.DomainModels.Sale
+
+@model WithdrawalStatus
+
+@{
+    Layout = null;
+}
+
+<div id="seeAllWithdrawalHistorySection"></div>
+
+<script>
+    $(document).ready(function () {
+
+        @if (Model == WithdrawalStatus.Accepted || Model == WithdrawalStatus.Waiting)
+        {
+            <text>
+                loadWithdrawalHistory();
+            </text>
+        }
+    });
+
+    function loadWithdrawalHistory() {
+        var withdrawalStatus = '@(Model)'
+        var url = `/Admin/WithdrawalHistory/Index?withdrawalStatus=${withdrawalStatus}`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#seeAllWithdrawalHistorySection").html(data);
+        }, "#seeAllWithdrawalHistorySection");
+    }
+</script>

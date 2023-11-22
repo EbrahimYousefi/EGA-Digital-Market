@@ -1,0 +1,1011 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AboutSeller" xml:space="preserve">
+    <value>دەربارەی فرۆشیار</value>
+  </data>
+  <data name="AcceptableDocuments" xml:space="preserve">
+    <value>ئەودۆکیومێنتانەی قبوڵکراون</value>
+  </data>
+  <data name="AcceptButton" xml:space="preserve">
+    <value>قبوڵکردن</value>
+  </data>
+  <data name="AcceptedPaymentMethods" xml:space="preserve">
+    <value>شێوازەکانی پارەدان</value>
+  </data>
+  <data name="AccountVerification" xml:space="preserve">
+    <value>ڤێریفای ئەکاونت</value>
+  </data>
+  <data name="ActivatesIn" xml:space="preserve">
+    <value>ئەکتیڤ دەکری لە</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>زیادکردن</value>
+  </data>
+  <data name="AddNewSection" xml:space="preserve">
+    <value>زیادکردنی بەشی نوێ</value>
+  </data>
+  <data name="AddressAttachmentsMessage" xml:space="preserve">
+    <value>ئەم دۆکیومێنتە دەبێ نوێ بێت و نابێ لە ٣ مانگ کۆنتر بێت، پێویستە ناوت و ئەدرەسەکەتی لەسەر بێت. سکرینشۆت قبوڵکراو نیە. تکایە بە فایلی پیدی ئێف ئەپلۆد بکە یاخود بە شێوەی سکان و ئەم فایلانە بێت بە وێنە PDF JPG PNG JPEG و نابێت لە ٢ مێگابایت زیاتربێت.</value>
+  </data>
+  <data name="AddToWishlist" xml:space="preserve">
+    <value>زیادکردن بۆ بەشی دڵخوازەکان</value>
+  </data>
+  <data name="AddUserToBlackList" xml:space="preserve">
+    <value>بەکارهێنەر بلۆک کرا</value>
+  </data>
+  <data name="AddYourProduct" xml:space="preserve">
+    <value>زیاد کردنی پرۆدەکت</value>
+  </data>
+  <data name="AddYourWishlist" xml:space="preserve">
+    <value>زیادکردن بۆ بەشی دڵخوازەکان</value>
+  </data>
+  <data name="AllCopyrights" xml:space="preserve">
+    <value>هەموو مافەکان، بەرهەمەکان و هەرجوڵەیەکی بازرگانی پارێزراوە بۆ خوی فرۆشیارەکان</value>
+  </data>
+  <data name="AllWalletCodesSuccessfullyExported" xml:space="preserve">
+    <value>هەموو کۆدەکانی جزدان بەسەرکەوتوویی نێردرا</value>
+  </data>
+  <data name="And" xml:space="preserve">
+    <value>و</value>
+  </data>
+  <data name="AnErrorOccurred" xml:space="preserve">
+    <value>هەڵەیەک ڕوویدا</value>
+  </data>
+  <data name="AnnualProfit" xml:space="preserve">
+    <value>قازانجی ساڵانە</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>پێشکەشکردن</value>
+  </data>
+  <data name="Arabic" xml:space="preserve">
+    <value>عربی</value>
+  </data>
+  <data name="Attachments" xml:space="preserve">
+    <value>فایل</value>
+  </data>
+  <data name="AttachmentsTitleMessage" xml:space="preserve">
+    <value>هەموو داتاکانت پارێزراوە لای ئێمە!</value>
+  </data>
+  <data name="AUniqueIdentificationNumber" xml:space="preserve">
+    <value>ژمارەی کۆمپانیا</value>
+  </data>
+  <data name="AUniqueTaxNumberMessage" xml:space="preserve">
+    <value>ژمارەی باجی کۆمپانیا یاخود خوناسی TAX </value>
+  </data>
+  <data name="AvailableProducts" xml:space="preserve">
+    <value>ئەو بەرهەمانەی بەردەستن</value>
+  </data>
+  <data name="BackToTop" xml:space="preserve">
+    <value>گەڕانەوە بۆ سەرەوە</value>
+  </data>
+  <data name="BankStatement" xml:space="preserve">
+    <value>ستەیتمێنتی بانکی کە ئاماژە بە بانکەکەت بکا و ناوەکەتی لەسەربێت</value>
+  </data>
+  <data name="BecomeSeller" xml:space="preserve">
+    <value>دەستبکە بە فرۆشتن</value>
+  </data>
+  <data name="BillForService" xml:space="preserve">
+    <value>باجی مۆبایل یاخود تەلەفۆن </value>
+  </data>
+  <data name="BillForWater" xml:space="preserve">
+    <value>باجی ئاو یاخود کارەبا یاخود کرێ</value>
+  </data>
+  <data name="Blog" xml:space="preserve">
+    <value>بلۆگ</value>
+  </data>
+  <data name="BrowseAll" xml:space="preserve">
+    <value>بینینی هەموو</value>
+  </data>
+  <data name="BusinessAttachmentsMessage" xml:space="preserve">
+    <value>ئەم دۆکیومێنتە پێویستە دوپاتی ئەوە بکاتەوە کە ئەم بزنسە ریگستەر کراوە و تۆمار کراوە و مۆڵەت دارە. ئەم دۆکیومێنتە پێویستە هەڵگری ئەمانە بێت: ناوی کۆمپانیا، ژمارەی کۆمپانیا، ناوی ئەوجێگایەی کە دۆکیومێنتەکەی لێ دەرکراوە، بەرواری تۆمارکردن بەشێوەی PDF JPG JPEG PNG</value>
+  </data>
+  <data name="BusinessDetails" xml:space="preserve">
+    <value>زانیاری بازرگانی</value>
+  </data>
+  <data name="BusinessPersonalAttachmentsMessage" xml:space="preserve">
+    <value>پاسپۆرت یاخود کارتی نشتمانی کە پێویستە ناوی سیانی و زانیاریە کەسیەکانی بە روونی لەسەر نوسرابێت و بە شێوەی PDF JPG JPEG بێت</value>
+  </data>
+  <data name="BusinessSeller" xml:space="preserve">
+    <value>فرۆشیاری بازرگانی</value>
+  </data>
+  <data name="BusinessSellerVerification" xml:space="preserve">
+    <value>بەشی تۆماری بزنس</value>
+  </data>
+  <data name="CannotBePrivateProduct" xml:space="preserve">
+    <value>Stock has been added to this product by other sellers and cannot be private.</value>
+  </data>
+  <data name="CertificateAttachmentsMessage" xml:space="preserve">
+    <value>دۆکیومێنتی تایبەت بە باج کە لەلایەن حکومەتەوە دەرکراوە.</value>
+  </data>
+  <data name="ChangePassword" xml:space="preserve">
+    <value>گۆڕینی پاسۆرد</value>
+  </data>
+  <data name="Chat" xml:space="preserve">
+    <value>چات</value>
+  </data>
+  <data name="ChatHistory" xml:space="preserve">
+    <value>چاتەکانم</value>
+  </data>
+  <data name="CheckAcceptTerms" xml:space="preserve">
+    <value>تکایە سەیری یاسا و ڕێساکان بکەوە</value>
+  </data>
+  <data name="CheckCountryRestrictions" xml:space="preserve">
+    <value>قەدەغەی وڵاتەکان</value>
+  </data>
+  <data name="ChooseCompany" xml:space="preserve">
+    <value>ئەم بەشە هەڵبژێرە ئەگەر خاوەنی کۆمپانیایت </value>
+  </data>
+  <data name="ChooseNoCompany" xml:space="preserve">
+    <value>ئەم بەشە هەڵبژێررە ئەگەر خاوەنی کۆمپانیا نیت</value>
+  </data>
+  <data name="ChooseYourCountry" xml:space="preserve">
+    <value>وڵاتەکەت هەڵبژێرە:</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>سڕینەوە</value>
+  </data>
+  <data name="ClearWishlist" xml:space="preserve">
+    <value>سڕینەوەی دڵخوازەکان</value>
+  </data>
+  <data name="ClickSellerButtonMessage" xml:space="preserve">
+    <value>کلیک بکە تا ببیت بە فرۆشیار</value>
+  </data>
+  <data name="Comments" xml:space="preserve">
+    <value>کۆمێنتەکان</value>
+  </data>
+  <data name="CompanyInformation" xml:space="preserve">
+    <value>زانیاری سەر کۆمپانیا</value>
+  </data>
+  <data name="ConfirmYourEmail" xml:space="preserve">
+    <value>کۆدێک رەوانەی ئیمەیلەکەت کرا، تکایە داخڵی بکە لێرە</value>
+  </data>
+  <data name="ConnectWithUs" xml:space="preserve">
+    <value>لەگەڵمان بە </value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>پەیوەندی</value>
+  </data>
+  <data name="ContactInformation" xml:space="preserve">
+    <value>پەیوەندی</value>
+  </data>
+  <data name="ContactMessageOne" xml:space="preserve">
+    <value>ئەتوانیت راستەوخۆ پەیوەندیمان پێوە بکەی لەرێگەی ئەم پۆرتاڵەوە بە پڕکردنەوەی فۆرمەکە و پێدانی تەواو زانیاری لەسەر کێشەکەت و ڕوونکردنەوە بە وێنە یان فایل ئەگەر پێویست بێت و ئەدمینەکان راستەخۆ هەوڵی چارەسەری کێشەکەت ئەدەن، بۆیە ئاگادی ئیمەیلەکەت بە جونکە راستەخۆ پەیوەندیت پێوەدەکری لەریگەی ئیمەیلەوە.</value>
+  </data>
+  <data name="ContentUs" xml:space="preserve">
+    <value>پەیوەندی</value>
+  </data>
+  <data name="Coupon" xml:space="preserve">
+    <value>کۆبۆن</value>
+  </data>
+  <data name="CouponInvalid" xml:space="preserve">
+    <value>ئەم کۆبۆنەی داخڵکراوە هەڵەیە.</value>
+  </data>
+  <data name="CouponList" xml:space="preserve">
+    <value>لیستی کۆبونەکان</value>
+  </data>
+  <data name="Coupons" xml:space="preserve">
+    <value>کۆبونەکان</value>
+  </data>
+  <data name="CouponSuccessfullyAplly" xml:space="preserve">
+    <value>کۆبۆن بە سەرکەوتووی داخڵ بوو</value>
+  </data>
+  <data name="CreateAccount" xml:space="preserve">
+    <value>دروست کردنی هەژمار</value>
+  </data>
+  <data name="CurrencyNotFound" xml:space="preserve">
+    <value>ئەم جۆری پارەیە نەدۆزرایەوە</value>
+  </data>
+  <data name="CustomerPart" xml:space="preserve">
+    <value>بەشی کڕیار</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>داشبۆرد</value>
+  </data>
+  <data name="DataAnalysis" xml:space="preserve">
+    <value>ئەنەلایزی داتاکان</value>
+  </data>
+  <data name="Discord" xml:space="preserve">
+    <value>دیسکۆرد</value>
+  </data>
+  <data name="DocumentsOfCorrespondence" xml:space="preserve">
+    <value>دۆکیومێنتی دەرکراوە لەلایەن حکومەتەوە یان لایەنی پەیوەندیدارەوە</value>
+  </data>
+  <data name="DoHaveCouponCode" xml:space="preserve">
+    <value>ئایا هیچ کۆبۆنێکت هەیە؟</value>
+  </data>
+  <data name="DoHaveQuestion" xml:space="preserve">
+    <value>ئایا هیچ پرسیارێکت هەیە؟</value>
+  </data>
+  <data name="DownloadLink" xml:space="preserve">
+    <value>لینکی داونلۆکد</value>
+  </data>
+  <data name="DoYouHaveAcount" xml:space="preserve">
+    <value>ئایا هیچ هەژمارێکت هەیە؟</value>
+  </data>
+  <data name="DoYouWantSeller" xml:space="preserve">
+    <value>ئەتەوێ ببیت بە فرۆشیار؟</value>
+  </data>
+  <data name="EditingInformation" xml:space="preserve">
+    <value>دەستکاری کردنی زانیاریەکان</value>
+  </data>
+  <data name="EditRequestButton" xml:space="preserve">
+    <value>دەستکاری ریکوێستەکان</value>
+  </data>
+  <data name="EditWithdrawalTime" xml:space="preserve">
+    <value>گۆڕینی کاتی ویزدراو</value>
+  </data>
+  <data name="EGADMAccessDenied" xml:space="preserve">
+    <value>ڕێگە پێنەدراوە!</value>
+  </data>
+  <data name="EGADMAdminSignIn" xml:space="preserve">
+    <value>پۆڕتاڵی ئەدمین</value>
+  </data>
+  <data name="EGADMResetPassword" xml:space="preserve">
+    <value>گەرانەوەی وشەی نەهێنی</value>
+  </data>
+  <data name="EmailList" xml:space="preserve">
+    <value>لیستی ئیمەیلەکان</value>
+  </data>
+  <data name="English" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="EnterCouponCode" xml:space="preserve">
+    <value>کۆبۆن داخل بکە</value>
+  </data>
+  <data name="EnterVerificationCodeErrorMessage" xml:space="preserve">
+    <value>ئەم کۆدەی داخڵ کراوە هەڵەیە یان بەسەرچووە!</value>
+  </data>
+  <data name="ErrorMessage" xml:space="preserve">
+    <value>پەیامی هەڵە:</value>
+  </data>
+  <data name="ExportCodesButton" xml:space="preserve">
+    <value>هەناردەکردنی کۆدەکان</value>
+  </data>
+  <data name="Facebook" xml:space="preserve">
+    <value>فەیسبووک</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>سەرکەوتوو نەبوو</value>
+  </data>
+  <data name="Favorite" xml:space="preserve">
+    <value>دڵخواز</value>
+  </data>
+  <data name="FinancialInfo" xml:space="preserve">
+    <value>زانیاری دارای</value>
+  </data>
+  <data name="ForceUploadKeyMessage" xml:space="preserve">
+    <value>پێویستە بەلایەنی کەمەوە کلیلەکانی {0} باربکەیت</value>
+  </data>
+  <data name="ForgotPassword" xml:space="preserve">
+    <value>وشەی نهێنیم بیر کردوە</value>
+  </data>
+  <data name="From" xml:space="preserve">
+    <value>لە</value>
+  </data>
+  <data name="GenerateLink" xml:space="preserve">
+    <value>دروستکردنی لینک</value>
+  </data>
+  <data name="GetGreatDeals" xml:space="preserve">
+    <value>لە هەرشوێنێک بیت، ئێمە لەگەلتین لەرێگەی ئەپەکانمان!</value>
+  </data>
+  <data name="HappyCustomers" xml:space="preserve">
+    <value>موشتەریە دڵخۆشەکان</value>
+  </data>
+  <data name="HideFilter" xml:space="preserve">
+    <value>فیلتەر بشارەوە</value>
+  </data>
+  <data name="HomePage" xml:space="preserve">
+    <value>بەشی سەرەکی</value>
+  </data>
+  <data name="HomeSectionSetting" xml:space="preserve">
+    <value>رێکخستنی بەشی سەرەکی</value>
+  </data>
+  <data name="IndividualSeller" xml:space="preserve">
+    <value>فرۆشیاری ئۆنلاین</value>
+  </data>
+  <data name="IndividualSellerVerification" xml:space="preserve">
+    <value>تۆمارکردنی فرۆشیار</value>
+  </data>
+  <data name="Instagram" xml:space="preserve">
+    <value>اسنتاگرام</value>
+  </data>
+  <data name="InvalidDiscountPercentage" xml:space="preserve">
+    <value>هەڵەیە</value>
+  </data>
+  <data name="Invoices" xml:space="preserve">
+    <value>کڕینەکان</value>
+  </data>
+  <data name="ItemDeletedSuccessfully" xml:space="preserve">
+    <value>بڕگە بەسەرکەوتوویی سڕایەوە</value>
+  </data>
+  <data name="ItemEditedSuccessfully" xml:space="preserve">
+    <value>ئایتمەکە بەسەرکەوتوویی دەسکاری کرا</value>
+  </data>
+  <data name="ItemSavedSuccessfully" xml:space="preserve">
+    <value>ئایتم بەسەرکەوتوویی هەڵگیراوە</value>
+  </data>
+  <data name="JustWait" xml:space="preserve">
+    <value>چاوەروان بە</value>
+  </data>
+  <data name="KeepSignIn" xml:space="preserve">
+    <value>لەبیرم مەکە</value>
+  </data>
+  <data name="Kurdish" xml:space="preserve">
+    <value>کوردی</value>
+  </data>
+  <data name="LightTheme" xml:space="preserve">
+    <value>ڕوکاری سپی</value>
+  </data>
+  <data name="List of products for sale" xml:space="preserve">
+    <value>لیستی ئەو بەرهەمانەی بۆ فرۆشتنن</value>
+  </data>
+  <data name="ListOfSellers" xml:space="preserve">
+    <value>لیستی فرۆشیارەکان</value>
+  </data>
+  <data name="LocationNotDetectedCorrectly" xml:space="preserve">
+    <value>ولاتەکەت نەدۆزرایەوە</value>
+  </data>
+  <data name="LoggedInAs" xml:space="preserve">
+    <value>داخڵ بوویتە بە</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>پەیام</value>
+  </data>
+  <data name="MonthlyAdded" xml:space="preserve">
+    <value>زیاد کراوی مانگانە</value>
+  </data>
+  <data name="MyAccount" xml:space="preserve">
+    <value>هەژمارەکەم</value>
+  </data>
+  <data name="MyCart" xml:space="preserve">
+    <value>سەبەتە</value>
+  </data>
+  <data name="MyWishlist" xml:space="preserve">
+    <value>دڵخوازەکانم</value>
+  </data>
+  <data name="NeverMissDeal" xml:space="preserve">
+    <value>هەرگیز ڕێکەوتنێک لە دەست مەدە</value>
+  </data>
+  <data name="NewMessage" xml:space="preserve">
+    <value>نامەی نوێ</value>
+  </data>
+  <data name="Newsletter" xml:space="preserve">
+    <value>هەواڵەکان</value>
+  </data>
+  <data name="NewsRelatedProduct" xml:space="preserve">
+    <value>هەواڵە پەیوەستەکان</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>دواتر</value>
+  </data>
+  <data name="NoCommentYet" xml:space="preserve">
+    <value>هیچ کۆمێنتیك نەکراوە</value>
+  </data>
+  <data name="NoFile" xml:space="preserve">
+    <value>هیچ فایلێک نیە</value>
+  </data>
+  <data name="NoPaymentMethodSelected" xml:space="preserve">
+    <value>هیچ شێوازی پارەدانێک دیاری نەکراوە</value>
+  </data>
+  <data name="NotActivatesIn" xml:space="preserve">
+    <value>بەردەست نیە لە</value>
+  </data>
+  <data name="Notification" xml:space="preserve">
+    <value>ئاگاداریەکان</value>
+  </data>
+  <data name="NotificationsList" xml:space="preserve">
+    <value>لیستی ئاگادیەکان</value>
+  </data>
+  <data name="NotLoggedIn" xml:space="preserve">
+    <value>داخڵ نەبوویتە</value>
+  </data>
+  <data name="NotSet" xml:space="preserve">
+    <value>دانەنراوە</value>
+  </data>
+  <data name="NumberOfComplaint" xml:space="preserve">
+    <value>ژمارەی بە دڵنەبوەکان</value>
+  </data>
+  <data name="NumberOfCustomers" xml:space="preserve">
+    <value>ژمارەی کڕیارەکان</value>
+  </data>
+  <data name="NumberOfSales" xml:space="preserve">
+    <value>ژمارەی فرۆشراوەکان</value>
+  </data>
+  <data name="NumberOfSeller" xml:space="preserve">
+    <value>ژمارەی فرۆشیارەکان</value>
+  </data>
+  <data name="Offered" xml:space="preserve">
+    <value>بەردەستە </value>
+  </data>
+  <data name="Operations" xml:space="preserve">
+    <value>کردارەکان</value>
+  </data>
+  <data name="Order History" xml:space="preserve">
+    <value>داواکاریەکان</value>
+  </data>
+  <data name="OrderHistory" xml:space="preserve">
+    <value>داواکاریەکان</value>
+  </data>
+  <data name="Orders" xml:space="preserve">
+    <value>داواکاریەکان</value>
+  </data>
+  <data name="OutOfStockList" xml:space="preserve">
+    <value>لیستی بەرهەمە تەواوبوەکان</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>پارەدراوە</value>
+  </data>
+  <data name="PaidBy" xml:space="preserve">
+    <value>پارەدراوە لەلایەن</value>
+  </data>
+  <data name="PaymentList" xml:space="preserve">
+    <value>لیستی پارەدانەکان</value>
+  </data>
+  <data name="PaymentMethod" xml:space="preserve">
+    <value>شێوازەکانی پارەدان</value>
+  </data>
+  <data name="PaymentMethodAlreadyExists" xml:space="preserve">
+    <value>شێوازی پارەدان بۆ ئەم بەرهەمە پێشتر بوونی هەیە</value>
+  </data>
+  <data name="PerOrderOrderKeyMessage" xml:space="preserve">
+    <value>ئەمە بەرهەمێکی پێشوەختە. کلیلەکەت لە {0} وەردەگریت.</value>
+  </data>
+  <data name="PersonalAttachmentsMessage" xml:space="preserve">
+    <value>پاسپۆرت یاخود کارتی نشتمانی کە پێویستە ناوی سیانی و زانیاریە کەسیەکانی بە روونی لەسەر نوسرابێت و بە شێوەی PDF JPG JPEG بێت</value>
+  </data>
+  <data name="PersonalInformation" xml:space="preserve">
+    <value>زانیاری کەسی</value>
+  </data>
+  <data name="PleaseCheckNotRobot" xml:space="preserve">
+    <value>تکایە بەشی من رۆبۆت نیم لێ بدە</value>
+  </data>
+  <data name="PostedAt" xml:space="preserve">
+    <value>پۆستکراوە لە</value>
+  </data>
+  <data name="PreOrderProductMessage1" xml:space="preserve">
+    <value>ئەم بەرهەمە بەهەمی پێشوەختەیە. تکایە کۆدەکانت داخڵ بکە  کاتێک بەرهەمەکە بەردەست بوو و  باریان بکە.</value>
+  </data>
+  <data name="PreOrderProductMessage2" xml:space="preserve">
+    <value>تۆ ناتوانیت قازانجی فرۆشتنەکەت بکشێنیتەوە هەتا کلیلەکانت بارنەکەیت</value>
+  </data>
+  <data name="PreOrderProductMessage3" xml:space="preserve">
+    <value>بەرهەمەکە پێشتر داواکراوە. کلیلەکان هێشتا بارنەکراون</value>
+  </data>
+  <data name="PreOrderProductTitle" xml:space="preserve">
+    <value>بەرهەمی پێشوەختە</value>
+  </data>
+  <data name="PreorderReleased" xml:space="preserve">
+    <value>کڕینی پێشوەختە | بەردەست دەبێت </value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>پێشتر</value>
+  </data>
+  <data name="PrivatePublic" xml:space="preserve">
+    <value>تایبەت/گشتی</value>
+  </data>
+  <data name="ProductAnalysis" xml:space="preserve">
+    <value>ئەنەلایزی بەرهەمەکان</value>
+  </data>
+  <data name="ProductCharts" xml:space="preserve">
+    <value>چارتی بەرهەمەکان</value>
+  </data>
+  <data name="ProductCoverSizeMessage" xml:space="preserve">
+    <value>وێنەی کەڤەر پێویستە سایزەکەی 740x740 بێت</value>
+  </data>
+  <data name="ProductForSale" xml:space="preserve">
+    <value>ستۆک زیاد بکە</value>
+  </data>
+  <data name="ProductGallerySizeMessage" xml:space="preserve">
+    <value>ڤ</value>
+  </data>
+  <data name="Products" xml:space="preserve">
+    <value>بەرهەمەکان</value>
+  </data>
+  <data name="ProductSetting" xml:space="preserve">
+    <value>دەستکاری بەرهەم</value>
+  </data>
+  <data name="ProductUserCheckKeyErrorMessage" xml:space="preserve">
+    <value>هەڵەیەک ڕوویدا. تکایە کلیلەکانت بپشکنە، هیچ کلیلێک زیادنەکراوە</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>پرۆفایل</value>
+  </data>
+  <data name="Purchase" xml:space="preserve">
+    <value>کڕین</value>
+  </data>
+  <data name="RefundAnalysis" xml:space="preserve">
+    <value>ئەنەلایزی گەڕێندراوەکان</value>
+  </data>
+  <data name="RefundCharts" xml:space="preserve">
+    <value>چارتی گەڕێندراوەکان</value>
+  </data>
+  <data name="RefundList" xml:space="preserve">
+    <value>لیستی گەڕیندراوەکان</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>تۆمارکردن</value>
+  </data>
+  <data name="RejectButton" xml:space="preserve">
+    <value>رەتکردنەوە</value>
+  </data>
+  <data name="RelatedGames" xml:space="preserve">
+    <value>لەوانەیە ئەمانەشت بە دڵ بێت</value>
+  </data>
+  <data name="Released" xml:space="preserve">
+    <value>بەردەست دەبێت</value>
+  </data>
+  <data name="RemoveFromWishlist" xml:space="preserve">
+    <value>سڕینەوە لە دڵخوازەکان</value>
+  </data>
+  <data name="RemoveUserToBlackList" xml:space="preserve">
+    <value>بکارهێنەر لە لیستی بلۆک سڕایەوە</value>
+  </data>
+  <data name="Representatives" xml:space="preserve">
+    <value>نوێنەرەکان</value>
+  </data>
+  <data name="RepresentativeTitleMessage" xml:space="preserve">
+    <value>نوێنەرێک هەڵبژێرە کە لە جیاتی کۆمپانیا قسەبکات</value>
+  </data>
+  <data name="RequestToBecomeSeller" xml:space="preserve">
+    <value>بون بە فرۆشیار</value>
+  </data>
+  <data name="RequestToRefund" xml:space="preserve">
+    <value>لیستی ریفەند</value>
+  </data>
+  <data name="RequestType" xml:space="preserve">
+    <value>جۆری داواکاری</value>
+  </data>
+  <data name="RequirementsUploadSuccess" xml:space="preserve">
+    <value>بەسەرکەوتووی زانیاریەکانت پرکردەوە، تکایە چاوەروان بە لەماوەی ١ بۆ ٢٤ کاتژمێر جوابت ئەدرێتەوە.</value>
+  </data>
+  <data name="ResendCode" xml:space="preserve">
+    <value>ناردنەوەی کۆد</value>
+  </data>
+  <data name="Reviews" xml:space="preserve">
+    <value>ڕیڤیوەکان</value>
+  </data>
+  <data name="ReviewsOnSeller" xml:space="preserve">
+    <value>ئەوکۆمێنتانەی هەیە لەسەر فرۆشیار</value>
+  </data>
+  <data name="RowIndex" xml:space="preserve">
+    <value>ستونی</value>
+  </data>
+  <data name="Russian" xml:space="preserve">
+    <value>Russian</value>
+  </data>
+  <data name="SaleHistory" xml:space="preserve">
+    <value>فرۆشراوەرکان</value>
+  </data>
+  <data name="Sales" xml:space="preserve">
+    <value>فرۆشراوەکان</value>
+  </data>
+  <data name="SalesAnalysis" xml:space="preserve">
+    <value>ئەنەلایزی فرۆشراوەکان</value>
+  </data>
+  <data name="SalesCharts" xml:space="preserve">
+    <value>چارتی فرۆشراوەکان</value>
+  </data>
+  <data name="SalesHistory" xml:space="preserve">
+    <value>هیستۆری فرۆشراوەکان</value>
+  </data>
+  <data name="SalesList" xml:space="preserve">
+    <value>لیستی فرۆشراوەکان</value>
+  </data>
+  <data name="SaveSettings" xml:space="preserve">
+    <value>پاشەکەوتکردن</value>
+  </data>
+  <data name="See" xml:space="preserve">
+    <value>بینین</value>
+  </data>
+  <data name="SelectAItem" xml:space="preserve">
+    <value>شتێک دیاری بکە</value>
+  </data>
+  <data name="SelectCountry" xml:space="preserve">
+    <value>وڵات دیاری بکە</value>
+  </data>
+  <data name="SelectCountryVerifyActivation" xml:space="preserve">
+    <value>وڵاتێک دیاری بکە کە ئەتەوێ بزانی کۆدەکە ئیش دەکا لێی</value>
+  </data>
+  <data name="SellDigitalItem" xml:space="preserve">
+    <value>دەست بکە بە فرۆشتنی گەیمکۆد و گیفتکارد و بابەتکانی ئۆنلاین</value>
+  </data>
+  <data name="SellerDetails" xml:space="preserve">
+    <value>زانیاری فرۆشیار</value>
+  </data>
+  <data name="SellerList" xml:space="preserve">
+    <value>لیستی فرۆشیارەکان</value>
+  </data>
+  <data name="SellerPart" xml:space="preserve">
+    <value>بەشی فرۆشیارەکان</value>
+  </data>
+  <data name="SellerRating" xml:space="preserve">
+    <value>هەڵسەنگاندەکان فرۆشیار</value>
+  </data>
+  <data name="SellPhysicalItem" xml:space="preserve">
+    <value>هەموو بابەتێکی فیزیکی دەتوانیت بفرۆشیت لەگەل بابەتی ئۆنلاین</value>
+  </data>
+  <data name="Setting" xml:space="preserve">
+    <value>رێکخستن</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>رێکخستن</value>
+  </data>
+  <data name="Share" xml:space="preserve">
+    <value>بڵاوکردن</value>
+  </data>
+  <data name="ShowFilter" xml:space="preserve">
+    <value>فلتەر بکە</value>
+  </data>
+  <data name="Shutdown" xml:space="preserve">
+    <value>وێبسیات بکوژێنەوە</value>
+  </data>
+  <data name="SignIn" xml:space="preserve">
+    <value>جونەژوورەوە</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>چوونەدەرەوە</value>
+  </data>
+  <data name="SiteLogoSizeMessage" xml:space="preserve">
+    <value>لۆگۆی وێبسایت دەبێ 840 بە 840 بێ</value>
+  </data>
+  <data name="SiteProfit" xml:space="preserve">
+    <value>قازانجی وێبسایت</value>
+  </data>
+  <data name="StartSelling" xml:space="preserve">
+    <value>دەست بکە بە فرۆشتن</value>
+  </data>
+  <data name="StartSellingMesseage" xml:space="preserve">
+    <value>دەست بکە بە فرۆشتنی کاڵاکانت!</value>
+  </data>
+  <data name="StartVerification" xml:space="preserve">
+    <value>خۆتۆمارکردن</value>
+  </data>
+  <data name="Statistics" xml:space="preserve">
+    <value>ستاتیکەکان</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>حاڵەت</value>
+  </data>
+  <data name="Steam" xml:space="preserve">
+    <value>Steam</value>
+  </data>
+  <data name="SteamWishlistSync" xml:space="preserve">
+    <value>Steam wishlist sync</value>
+  </data>
+  <data name="Store" xml:space="preserve">
+    <value>فرۆشگا</value>
+  </data>
+  <data name="StoreBlackList" xml:space="preserve">
+    <value>بلۆککراوەکان</value>
+  </data>
+  <data name="Submit" xml:space="preserve">
+    <value>تۆمارکردن</value>
+  </data>
+  <data name="SubmitVerificationSuccessfullyMessage" xml:space="preserve">
+    <value>سوپاس، داواکاریەکەت لەژێر پێداچونەوەیە لەماوەی ٢٤ کاتژمێر وەڵام ئەدرێیتەوە.</value>
+  </data>
+  <data name="Support" xml:space="preserve">
+    <value>سەپۆرت</value>
+  </data>
+  <data name="ThisMonth" xml:space="preserve">
+    <value>ئەم مانگە</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>ئەمڕۆ</value>
+  </data>
+  <data name="TodayAdded" xml:space="preserve">
+    <value>زیادکراوەکانی ئەمرۆ</value>
+  </data>
+  <data name="TopCustomers" xml:space="preserve">
+    <value>موشتەریە تۆپەکان</value>
+  </data>
+  <data name="TopProducts" xml:space="preserve">
+    <value>زۆرترین فرۆشراو</value>
+  </data>
+  <data name="TopSellers" xml:space="preserve">
+    <value>باشترین فرۆشیارەکان</value>
+  </data>
+  <data name="TopUpCredit" xml:space="preserve">
+    <value>پڕکردنەوەی جزدان</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>کۆی گشتی</value>
+  </data>
+  <data name="TurnOn" xml:space="preserve">
+    <value>وێبسیات بکوژێنەوە</value>
+  </data>
+  <data name="Twitter" xml:space="preserve">
+    <value>تویتەر</value>
+  </data>
+  <data name="TwoFactorAuthentication" xml:space="preserve">
+    <value>سەلماندنی دوو-فاکتەر</value>
+  </data>
+  <data name="TwoFactorEnabledEmailMessage" xml:space="preserve">
+    <value>کۆدێک دەنێرین بۆ</value>
+  </data>
+  <data name="TypeYourMessage" xml:space="preserve">
+    <value>پەیامەکەت بنوسە</value>
+  </data>
+  <data name="UniqueTextProduct" xml:space="preserve">
+    <value>بەرهەمی تێکستی (کۆد یان کلیل) بێهاوتا</value>
+  </data>
+  <data name="UploadCoverImageIsRequiredMessage" xml:space="preserve">
+    <value>بارکردنی وێنەی بەرگ پێویستە بۆ دروستکردنی بەرهەمەکە. تکایە بارکردنی بکە</value>
+  </data>
+  <data name="UseOfThisWebSite" xml:space="preserve">
+    <value>بەکارهێنانی ئەم وێبسایتە واتای قبوڵکردنتە بۆ</value>
+  </data>
+  <data name="UserAddress" xml:space="preserve">
+    <value>ناونیشانی بەکارهێنەر</value>
+  </data>
+  <data name="UserBusinessAddress" xml:space="preserve">
+    <value>ئەدرەسی بزنس</value>
+  </data>
+  <data name="UserFile" xml:space="preserve">
+    <value>فایلەکان ئەپلۆد بوون</value>
+  </data>
+  <data name="UserInformation" xml:space="preserve">
+    <value>زانیاری بەکارهێنەر</value>
+  </data>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>نەدۆزرایەوە</value>
+  </data>
+  <data name="UserRegisteredAddress" xml:space="preserve">
+    <value>ئەدرەسی بەکارهێنەر</value>
+  </data>
+  <data name="UserRequestToSellerList" xml:space="preserve">
+    <value>لیستی ئەوانەی داوای پێداجونەوە دەکەن</value>
+  </data>
+  <data name="UserResidentialAddress" xml:space="preserve">
+    <value>ئەدرەسی کەسی</value>
+  </data>
+  <data name="UserSetting" xml:space="preserve">
+    <value>رێکخستنی بەکارهێنەر</value>
+  </data>
+  <data name="UsersList" xml:space="preserve">
+    <value>لیستی بەکارهێنەرەکان</value>
+  </data>
+  <data name="Verification" xml:space="preserve">
+    <value>سەلماندن</value>
+  </data>
+  <data name="VerificationAmount" xml:space="preserve">
+    <value>بڕی دووپاتکردنەوە</value>
+  </data>
+  <data name="VerificationCode" xml:space="preserve">
+    <value>کۆدی سیکیوریتی</value>
+  </data>
+  <data name="VerificationRequestList" xml:space="preserve">
+    <value>لیستی پێداچونەوەکان</value>
+  </data>
+  <data name="VerifyAccount" xml:space="preserve">
+    <value>ڤێرفای ئەکاونت</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>بینین</value>
+  </data>
+  <data name="ViewSellerDescription" xml:space="preserve">
+    <value>پیشاندانی وەسفی فرۆشیار</value>
+  </data>
+  <data name="Waiting" xml:space="preserve">
+    <value>چاوەروانی</value>
+  </data>
+  <data name="Wallet" xml:space="preserve">
+    <value>جزدان</value>
+  </data>
+  <data name="WalletBalance" xml:space="preserve">
+    <value>باڵانسی جزدان</value>
+  </data>
+  <data name="WalletCode" xml:space="preserve">
+    <value>کۆدی جزدان</value>
+  </data>
+  <data name="WalletHistory" xml:space="preserve">
+    <value>لیستی داخڵکراوەکان</value>
+  </data>
+  <data name="WalletList" xml:space="preserve">
+    <value>لیستی واڵت</value>
+  </data>
+  <data name="WeeklyAdded" xml:space="preserve">
+    <value>ئەوانەی ئەم هەفتەیە زیاد کراون</value>
+  </data>
+  <data name="WeeklyRefund" xml:space="preserve">
+    <value>لیستی ریفەند</value>
+  </data>
+  <data name="WeeklySale" xml:space="preserve">
+    <value>فرۆشی هەفتانە</value>
+  </data>
+  <data name="WeeklySales" xml:space="preserve">
+    <value>فرۆشی هەفتانە</value>
+  </data>
+  <data name="WeHaveDetectedIn" xml:space="preserve">
+    <value>وڵاتەکەی تۆ </value>
+  </data>
+  <data name="WillActivateIn" xml:space="preserve">
+    <value>ئەکتیڤ دەبێت لە</value>
+  </data>
+  <data name="WishListMessageOne" xml:space="preserve">
+    <value>دەتوانیت هەموو ئەو شتانەی حەزی پێدەکەیت لە بەشی دڵخوازەکان هەڵی بگریت و هەرکات ئەرەزووت کرد بچیتەوە سەریان.</value>
+  </data>
+  <data name="WishListMessageThree" xml:space="preserve">
+    <value>ناو ویبسایت بگەرێ و شتی زیاتر و زیاتر بدۆزەوە!</value>
+  </data>
+  <data name="WithdrawalCost" xml:space="preserve">
+    <value>نرخی ویزدراو</value>
+  </data>
+  <data name="WithdrawalHistory" xml:space="preserve">
+    <value>لیستی ویزدراوەکان</value>
+  </data>
+  <data name="WithdrawalPaymentType" xml:space="preserve">
+    <value>جۆری ویزدراو</value>
+  </data>
+  <data name="Year" xml:space="preserve">
+    <value>ساڵ</value>
+  </data>
+  <data name="YearlyAdded" xml:space="preserve">
+    <value>زیادکردنی ساڵانە</value>
+  </data>
+  <data name="YearlyRefund" xml:space="preserve">
+    <value>ریفەندی ساڵانە</value>
+  </data>
+  <data name="YearlySale" xml:space="preserve">
+    <value>فرۆشی سالانە</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>بەڵی</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>You</value>
+  </data>
+  <data name="YouDontHaveAccount" xml:space="preserve">
+    <value>ئایا تۆ هەژمارت هەیە؟</value>
+  </data>
+  <data name="YouHaveReceivedNewFile" xml:space="preserve">
+    <value>تۆ فایلێکی نوێت پێگەیشت</value>
+  </data>
+  <data name="YourAccount" xml:space="preserve">
+    <value>هەژمارەکەم</value>
+  </data>
+  <data name="YourDefaultAddress" xml:space="preserve">
+    <value>ناونیشانەکەت</value>
+  </data>
+  <data name="YourFavorite" xml:space="preserve">
+    <value>دڵخوازەکانت</value>
+  </data>
+  <data name="YourInformation" xml:space="preserve">
+    <value>زانیاریەکانت</value>
+  </data>
+  <data name="YourRequestSent" xml:space="preserve">
+    <value>داواکاریەکەت پێشکەش کرا، لەماوەی ٢٤ کاتژمیر جواب وەردەگری</value>
+  </data>
+  <data name="YourRequestSuccessfullySentMessage" xml:space="preserve">
+    <value>داواکاریەکەت پێشکەش کرا، لەماوەی ٢٤ کاتژمیر جواب وەردەگری</value>
+  </data>
+  <data name="YourSearchHere" xml:space="preserve">
+    <value>گەڕان بەدوای....</value>
+  </data>
+  <data name="YourWallet" xml:space="preserve">
+    <value>جزدانەکەت</value>
+  </data>
+  <data name="YouTube" xml:space="preserve">
+    <value>یوتوب</value>
+  </data>
+  <data name="YouTubeVideos" xml:space="preserve">
+    <value>ڤیدۆکانی یوتوب</value>
+  </data>
+</root>

@@ -1,0 +1,302 @@
+﻿@model UserInformationViewModel
+
+@using DGS.Core.DomainModels.Setting
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<style>
+    .not-verified-box {
+        margin-top: 20px;
+        border-radius: 0.42rem;
+        background-color: #FFF;
+        padding: 10px;
+        border: 1px solid #037fff;
+        text-align: center;
+    }
+</style>
+
+<div class="content d-flex flex-column flex-column-fluid">
+    <div class="d-flex flex-column-fluid">
+        <div class="container">
+            @if (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin)
+            {
+                <div class="col-md-12" id="adminStatisticsDetail"></div>
+            }
+
+            else if (Model.UserType == UserType.Seller)
+            {
+                <div id="sellerStatisticsDetail"></div>
+            }
+        </div>
+    </div>
+</div>
+
+@if (Model.UserType == UserType.Seller)
+{
+    @if (Model.NeedToVerification && Model.VerificationStatus == VerificationStatus.Waiting)
+    {
+        <div class="col-md-12 mb-15 not-verified-box">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <span class="text-dark font-weight-bolder">
+                        @DGS.Resource.Resource.Admin.BaseResource.VerifyAccountMessageOne
+                        <br />
+                        @DGS.Resource.Resource.Admin.BaseResource.VerifyAccountMessage2
+                        <br />
+                        @DGS.Resource.Resource.Admin.BaseResource.VerifyAccountMessage3
+                    </span>
+                </div>
+                <div class="col-md-12 mt-10">
+                    <button id="verifyAccountButton" onclick="verifyAccount()" style="color:white" type="button" class="btn btn-bg-success font-weight-bold">
+                        @DGS.Resource.Resource.Admin.BaseResource.VerifyAccount
+                    </button>
+                    <button id="refundFirstOrderButton" onclick="refundFirstOrder()" style="color:white" type="button" class="btn btn-bg-danger font-weight-bold">
+                        @DGS.Resource.Resource.Admin.BaseResource.RefundOrder
+                    </button>
+                </div>
+            </div>
+        </div>
+    }
+    else if (Model.NeedToVerification && Model.VerificationStatus == VerificationStatus.Requested)
+    {
+        <div class="col-md-12 mb-15 not-verified-box">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <span class="text-dark font-weight-bolder">
+                        <i style="color:#037fff" class="fas fa-spinner fa-pulse"></i>
+                        @DGS.Resource.Resource.Admin.BaseResource.VerifyAccountMessage4
+                    </span>
+                </div>
+            </div>
+        </div>
+    }
+    else if (Model.NeedToVerification && Model.VerificationStatus == VerificationStatus.Rejected)
+    {
+        <div class="col-md-12 mb-15 not-verified-box">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <span class="text-dark font-weight-bolder">
+                        @DGS.Resource.Resource.Admin.BaseResource.VerifyAccountMessage5
+                        <br />
+                        @DGS.Resource.Resource.Admin.BaseResource.VerifyAccountMessage3
+                    </span>
+                </div>
+                <div class="col-md-12 mt-10">
+                    <button oid="verifyAccountButton" onclick="verifyAccount()" style="color:white" type="button" class="btn btn-bg-success font-weight-bold">@DGS.Resource.Resource.Admin.BaseResource.EditRequest</button>
+                    <button id="refundFirstOrderButton" onclick="refundFirstOrder()" style="color:white" type="button" class="btn btn-bg-warning font-weight-bold">@DGS.Resource.Resource.Admin.BaseResource.RefundOrder</button>
+                </div>
+            </div>
+        </div>
+    }
+    else if (Model.NeedToVerification && Model.VerificationStatus == VerificationStatus.RequestToRefund)
+    {
+        <div class="col-md-12 mb-15 not-verified-box">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <span class="text-dark font-weight-bolder">
+                        <i style="color:#037fff" class="fas fa-spinner fa-pulse"></i>
+                        @DGS.Resource.Resource.Admin.BaseResource.VerifyAccountMessage6
+                    </span>
+                </div>
+            </div>
+        </div>
+    }
+}
+
+@if (Model.UserType == UserType.Admin)
+{
+    <div class="row">
+        <div class="col-xl-12">
+            <div id="userRequestToSellerList"></div>
+        </div>
+        <div class="col-xl-12">
+            <div id="userVerificationRequestList"></div>
+        </div>
+    </div>
+}
+
+else if (Model.UserType == UserType.SubAdmin)
+{
+    <div class="row">
+        @if (Model.UserRoles.Contains("/Admin/User/RequestToBecomeSeller"))
+        {
+            <div class="col-xl-12">
+                <div id="userRequestToSellerList"></div>
+            </div>
+        }
+        @if (Model.UserRoles.Contains("/Admin/User/VerificationRequest"))
+        {
+            <div class="col-xl-12">
+                <div id="userVerificationRequestList"></div>
+            </div>
+        }
+    </div>
+}
+
+@if (Model.UserType == UserType.Admin || Model.UserType == UserType.Seller)
+{
+    <div id="outOfStockListSection"></div>
+}
+
+else if (Model.UserType == UserType.SubAdmin)
+{
+    if (Model.UserRoles.Contains("/Admin/ProductUser/AdminIndex"))
+    {
+        <div id="outOfStockListSection"></div>
+    }
+}
+
+@if (Model.UserType == UserType.Seller)
+{
+    <div id="customerPurchaseProduct"></div>
+    <div id="userWalletSection"></div>
+}
+
+<script>
+    $(document).ready(function () {
+        @if (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin)
+        {
+            <text>
+                loadAdminStatisticsDetail();
+                loadUserRequestToSellerList();
+                loadUserVerificationRequestList();
+            </text>
+        }
+
+        else if (Model.UserType == UserType.Seller)
+        {
+            <text>
+                 loadUserWallet();
+                 loadSellerStatisticsDetail();
+                 loadCustomerPurchaseProduct();
+            </text>
+        }
+
+        @if (Model.HasNews && Model.UserType == UserType.Seller)
+        {
+            <text>
+                showNewsNotification();
+            </text>
+        }
+
+        @if (Model.UserType == UserType.Admin || Model.UserType == UserType.Seller || Model.UserType == UserType.SubAdmin)
+        {
+            <text>
+                loadOutOfStockProduct();
+            </text>
+        }
+    });
+
+    function loadUserRequestToSellerList() {
+        var url = `/Admin/User/RequestToBecomeSeller?inIndex=${true}`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#userRequestToSellerList").html(data);
+        }, "#userRequestToSellerList");
+    }
+
+    function loadUserVerificationRequestList() {
+        var url = `/Admin/User/VerificationRequest?inIndex=${true}`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#userVerificationRequestList").html(data);
+        }, "#userVerificationRequestList");
+    }
+
+    function loadAdminStatisticsDetail() {
+        var url = `/Admin/Management/Statistics`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#adminStatisticsDetail").html(data);
+        }, "#adminStatisticsDetail");
+    }
+
+    function loadSellerStatisticsDetail() {
+        var url = `/Admin/Management/SellerStatistics`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#sellerStatisticsDetail").html(data);
+        }, "#sellerStatisticsDetail");
+    }
+
+    function addContactInformation(id) {
+        Agrin2.View.LoadModal("/Customer/Account/AddContactInformation/" + id, '@Html.Raw(DGS.Resource.Resource.BaseResource.Contact)', "addContactInformationModal");
+    }
+
+    function afterAddContactInformationUser(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("addContactInformationModal");
+            setTimeout(function () {
+                if (!data.error) {
+                    location.reload();
+                }
+            }, 2000);
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function loadUserWallet() {
+        var url = '@Url.Action("Index", "WalletUser", new { Area = "Customer", inIndex = true })';
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#userWalletSection").html(data);
+        }, "#userWalletSection");
+    }
+
+    function verifyAccount() {
+        window.location.href = "/Customer/Account/Verify"
+    }
+
+    function refundFirstOrder() {
+        var postUrl = `/Customer/Order/SendAccountVerificationRefund`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+
+                    var verifSubmit = document.getElementById("verifyAccountButton");
+                    verifSubmit.disabled = true;
+                    verifSubmit.style.cursor = "not-allowed";
+
+                    var refundSubmit = document.getElementById("refundFirstOrderButton");
+                    refundSubmit.disabled = true;
+                    refundSubmit.style.cursor = "not-allowed";
+
+                    setTimeout(function () {
+                        if (!data.error) {
+                            location.href = "/customer/dashboard";
+                        }
+                    }, 5000);
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, {},
+            "Form - Add Item", "body", "json",
+            '@(@DGS.Resource.Resource.Admin.BaseResource.RefundOrderConfirmMessage)',
+            "#3699FF", '@(@DGS.Resource.Resource.Admin.BaseResource.Yes)', "info");
+
+        return false;
+    }
+
+    function showNewsNotification() {
+        Agrin2.View.LoadModal("/Customer/Notification/ShowNewestNews", '@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.LatestNews)', "showNewestNewsModal");
+    }
+
+    function loadOutOfStockProduct() {
+        var url = `/Admin/ProductUser/OutOfStock`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#outOfStockListSection").html(data);
+        }, "#outOfStockListSection");
+    }
+
+    function loadCustomerPurchaseProduct() {
+        var url = `/Customer/Order/Index?inHome=${true}`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#customerPurchaseProduct").html(data);
+        }, "#customerPurchaseProduct");
+    }
+</script>

@@ -1,0 +1,123 @@
+﻿@model WalletUserViewModel
+
+@{
+    ViewData["Title"] = "Index";
+
+    @if (Model.InIndex)
+    {
+        Layout = null;
+    }
+}
+
+<div class="content d-flex flex-column flex-column-fluid">
+    <div class="d-flex flex-column-fluid">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="flex-row-fluid col-xxl-12">
+                    <div class="card card-custom card-stretch">
+                        <div class="card-header py-3">
+                            <h3 class="card-title align-items-start flex-column">
+                                <span class="card-label font-weight-bolder text-dark">
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="2.5em" height="2.5em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 20 20"><path d="M16 6H3.5v-.5l11-.88v.88H16V4c0-1.1-.891-1.872-1.979-1.717L3.98 3.717C2.891 3.873 2 4.9 2 6v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-1.5 7.006a1.5 1.5 0 1 1 .001-3.001a1.5 1.5 0 0 1-.001 3.001z" fill="#3699FF" /><rect x="0" y="0" width="20" height="20" fill="rgba(0, 0, 0, 0)" /></svg>
+                                    @DGS.Resource.Resource.BaseResource.YourWallet
+                                </span>
+                            </h3>
+                        </div>
+                        <div class="card-body" style=" padding: 25px;">
+                            <div class="form-group row">
+                                <div class="col-md-4">
+                                    <div class="card card-custom bg-custom-green-9 bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 40% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-2.svg)">
+                                        <div class="card-body">
+                                            <div class="card-body-container">
+                                                <span>
+                                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M16 12h2v4h-2z" fill="#FFF" /><path d="M20 7V5c0-1.103-.897-2-2-2H5C3.346 3 2 4.346 2 6v12c0 2.201 1.794 3 3 3h15c1.103 0 2-.897 2-2V9c0-1.103-.897-2-2-2zM5 5h13v2H5a1.001 1.001 0 0 1 0-2zm15 14H5.012C4.55 18.988 4 18.805 4 18V8.815c.314.113.647.185 1 .185h15v10z" fill="#FFF" /></svg>
+                                                </span>
+                                                <span class="card-title font-weight-bolder box-span-text text-white font-size-h2 mb-0 mt-6 d-block" id="currentAmountSection">@Model.CurrentAmount USD</span>
+                                                <span style=" font-size: 14px;" class="font-weight-bold text-white font-size-sm">@DGS.Resource.Resource.BaseResource.WalletBalance</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" style="margin-top: 8px;">
+                                    <div class="typeahead">
+                                        <input type="text" class="form-control codeInput" placeholder="@DGS.Resource.Resource.Admin.BaseResource.EnterWalletCode" id="walletCodeInput" />
+                                    </div>
+                                </div>
+                                <div class="col-md-2" style="margin-top: 8px;">
+                                    <button id="toUpButton" onclick="topUpWalletUserAccount()" style="color:white; width: 100%;" type="button" class="btn btn-success font-weight-bold">@DGS.Resource.Resource.Admin.BaseResource.TopUp</button>
+                                </div>
+                                <div class="col-md-2" style="margin-top: 8px;">
+                                    <button onclick="loadWalletUserLog()" style="color:white;width: 100%;" type="button" class="btn btn-primary font-weight-bold">@DGS.Resource.Resource.Admin.BaseResource.Logs</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var toUpBtn = document.getElementById("toUpButton");
+
+    $(document).ready(function () {
+        toUpBtn.disabled = true;
+        toUpBtn.style.cursor = "not-allowed";
+
+        $("#walletCodeInput").keyup(function (e) {
+            var val = this.value;
+            if (val != '') {
+                toUpBtn.disabled = false;
+                toUpBtn.style.cursor = "pointer";
+            }
+            else {
+                toUpBtn.disabled = true;
+                toUpBtn.style.cursor = "not-allowed";
+            }
+        });
+
+    });
+
+    function topUpWalletUserAccount() {
+        var walletCode = $("#walletCodeInput").val();
+
+        if (walletCode == '' || walletCode == null || !walletCode.replace(/\s/g, '').length) {
+            $("#walletCodeInput").css("border", "1px solid red");
+            $("#walletCodeInput").focus();
+        }
+        else {
+            toUpBtn.disabled = true;
+            toUpBtn.style.cursor = "not-allowed";
+
+            $("#walletCodeInput").css("border", "1px solid #E4E6EF");
+            var postUrl = `/Customer/WalletUser/TopUpUserWallet`;
+            var callBack =
+                function (data) {
+                    toUpBtn.disabled = false;
+                    toUpBtn.style.cursor = "pointer";
+                    document.getElementById("walletCodeInput").val = '';
+
+                    if (data.success) {
+                        Agrin2.Notification.Success(data.message);
+                        $("#currentAmountSection").html(data.currentAmount + " USD");
+                    }
+                    else {
+                        Agrin2.Notification.Error(data.message);
+                    }
+                }
+
+            Agrin2.AjaxManager.GeneralRequestWithConfirm(
+                postUrl, callBack, { 'walletCode': walletCode },
+                "Form - Add Item", "body", "json",
+                '@DGS.Resource.Resource.Admin.BaseResource.TopUpWalletConfirmMessage',
+                "#3699FF", '@DGS.Resource.Resource.Admin.BaseResource.Yes', "info");
+
+            return false;
+        }
+    }
+
+    function loadWalletUserLog() {
+        Agrin2.View.LoadModal("/Customer/WalletUser/WalletLog", '@Html.Raw(DGS.Resource.Resource.Admin.BaseResource.WalletLog)', "walletLogListModal", "xl");
+    }
+</script>

@@ -1,0 +1,57 @@
+﻿@model ReplayContactEmailViewModel
+
+@{
+    Layout = null;
+}
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Name)
+    @Html.HiddenFor(model => model.EmailTo)
+
+    <div class="form-group row my-2">
+        <div class="col-md-12">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.EmailTo)</label>
+            <div class="col-md-12">
+                <span class="form-control-plaintext font-weight-bolder">@Model.EmailTo</span>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row my-2">
+        <div class="col-md-12">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.EmailBody)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextAreaFor(model => model.EmailBody, new { @class = "form-control summernote", @id = "English", @dir = "ltr" })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+        <button type="submit" data-submit="ajax" data-callback="afterReplayContacts" id="btnSubmit" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+    </div>
+}
+
+<script>
+    $(document).ready(function () {
+        setSummernoteAttributes();
+    });
+
+    function setSummernoteAttributes() {
+        $('.summernote').summernote({
+            height: 300,
+            disableResizeEditor: true,
+            lineHeights: ['1.6'],
+            toolbar: [
+                ['style', ['bold', 'italic', 'underline', 'clear', 'color', 'fontsize', 'fullscreen', 'codeview', 'undo', 'redo', 'help']],
+                ['font', ['Lato', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans TC', 'Open Sans', 'sans-serif']],
+                ['fontsize', ['14px']],
+                ['para', ['ul', 'ol', 'paragraph', 'height']],
+                ['insert', ['link', 'picture', 'video', 'table', 'hr']],
+            ]
+        });
+
+        $('.summernote').summernote('justifyFull');
+    }
+</script>

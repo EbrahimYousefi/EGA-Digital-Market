@@ -1,0 +1,70 @@
+﻿@model IEnumerable<CategoryJsTreeViewModel>
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+    int row = 0;
+    int col = 0;
+}
+
+<div class="secondary-navbar">
+    <div class="container">
+        <cache expires-after="TimeSpan.FromDays(5)">
+            <ul class="left-links-container nav-menu">
+                @foreach (var menuItem in Model)
+                {
+                    row = 0;
+                    col = 0;
+                    string menuItemText = Regex.Replace(menuItem.text, @"[^\w\d]", "-").Trim();
+                    menuItemText = Regex.Replace(menuItemText, @"\-+", "-");
+
+                    <li>
+                        <a class="secondary-nav-link" href='@Url.Action("Index", "Products",new {categoryCode = menuItem.code, categoryTitle = menuItemText.ToLower()})'>@menuItem.text.ToUpper()</a>
+                        <div class="megamenu-panel">
+                            <div class="megamenu-tabs">
+                                <ul class="megamenu-tabs-nav">
+                                    @foreach (var categoryItem in menuItem.children)
+                                    {
+                                        row++;
+
+                                        <li class='@(row == 1 ? "active" : "")'>
+                                            <a href="#">@categoryItem.text.ToUpper()</a>
+                                        </li>
+                                    }
+                                </ul>
+                                @foreach (var categoryItem in menuItem.children)
+                                {
+                                    col++;
+                                    string categoryItemText = Regex.Replace(categoryItem.text, @"[^\w\d]", "-");
+                                    categoryItemText = Regex.Replace(categoryItemText, @"\-+", "-");
+
+                                    <div class="megamenu-tabs-pane @(col == 1 ? "active" : "")">
+                                        <div class="pane-title-container"><p class="pane-title">@categoryItem.text.ToUpper()</p></div>
+                                        <div class="browse-icons-container">
+                                            @foreach (var subMenu in categoryItem.children)
+                                            {
+                                                string subMenuText = Regex.Replace(subMenu.text, @"[^\w\d]", "-");
+                                                subMenuText = Regex.Replace(subMenuText, @"\-+", "-");
+
+                                                <a class="browse-link-box genre-link" href='@Url.Action("Index", "Products",new {categoryCode = subMenu.code, categoryTitle = subMenuText.ToLower()})'>
+                                                    <p>@subMenu.text</p>
+                                                </a>
+                                            }
+                                        </div>
+                                        <a class="ml-0 btn btn-outline-primary btn-block" href='@Url.Action("Index", "Products",new {categoryCode = categoryItem.code, categoryTitle = categoryItemText.ToLower()})'>@DGS.Resource.Resource.BaseResource.BrowseAll @categoryItem.text.ToLower()</a>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </li>
+                }
+            </ul>
+        </cache>
+        <div class="right-links-container">
+            <a href="@(Url.Action("Index", "Blog" , new { tag = string.Empty}))" rel="noopener noreferrer" class="secondary-nav-link">@DGS.Resource.Resource.BaseResource.Blog</a>
+            <a href="@(Url.Action("Index", "Support"))" rel="noopener noreferrer" class="secondary-nav-link">@DGS.Resource.Resource.BaseResource.Support</a>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/navigation.js?@version"></script>

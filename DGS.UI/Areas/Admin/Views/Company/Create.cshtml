@@ -1,0 +1,334 @@
+﻿@model CompanyViewModel
+@using DGS.Core.DomainModels.Setting
+
+@{
+    ViewData["Title"] = "Index";
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<script src="~/js/singleFileUploader.js?@version"></script>
+
+<div class="content d-flex flex-column flex-column-fluid">
+    <div class="d-flex flex-column-fluid">
+        <div class="container">
+            <div class="row">
+                <div class="flex-row-fluid col-xxl-12">
+                    <div class="card card-custom">
+                        <div class="card-header py-3">
+                            <div class="card-title align-items-start flex-column">
+                                <h3 class="card-label font-weight-bolder text-dark">
+                                    <span class="card-label font-weight-bolder text-dark">
+                                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="2.5em" height="2.5em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1024 1024"><path d="M574 665.4a8.03 8.03 0 0 0-11.3 0L446.5 781.6c-53.8 53.8-144.6 59.5-204 0c-59.5-59.5-53.8-150.2 0-204l116.2-116.2c3.1-3.1 3.1-8.2 0-11.3l-39.8-39.8a8.03 8.03 0 0 0-11.3 0L191.4 526.5c-84.6 84.6-84.6 221.5 0 306s221.5 84.6 306 0l116.2-116.2c3.1-3.1 3.1-8.2 0-11.3L574 665.4zm258.6-474c-84.6-84.6-221.5-84.6-306 0L410.3 307.6a8.03 8.03 0 0 0 0 11.3l39.7 39.7c3.1 3.1 8.2 3.1 11.3 0l116.2-116.2c53.8-53.8 144.6-59.5 204 0c59.5 59.5 53.8 150.2 0 204L665.3 562.6a8.03 8.03 0 0 0 0 11.3l39.8 39.8c3.1 3.1 8.2 3.1 11.3 0l116.2-116.2c84.5-84.6 84.5-221.5 0-306.1zM610.1 372.3a8.03 8.03 0 0 0-11.3 0L372.3 598.7a8.03 8.03 0 0 0 0 11.3l39.6 39.6c3.1 3.1 8.2 3.1 11.3 0l226.4-226.4c3.1-3.1 3.1-8.2 0-11.3l-39.5-39.6z" fill="#3699FF" /><rect x="0" y="0" width="1024" height="1024" fill="rgba(0, 0, 0, 0)" /></svg>
+                                        @CompanyResource.LinkLogo
+                                    </span>
+                                </h3>
+                            </div>
+                            <div class="card-toolbar">
+                                @if ((Model == null || Model.IsShutdown == false) && Model.UserType == UserType.Admin)
+                                {
+                                    <button onclick="turnOffWebsite()" type="button" class="btn btn-danger mr-2 font-weight-bolder">
+                                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="2em" height="2em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 17 16"><g fill="#FFF" fill-rule="evenodd"><path d="M11.124 1.613v2.349c1.606.887 2.632 2.624 2.632 4.578c0 2.854-2.35 5.169-5.248 5.169c-2.896 0-5.246-2.314-5.246-5.169c0-2.017 1.012-3.749 2.696-4.601V1.611c-2.937.975-4.895 3.693-4.895 6.929c0 4.052 3.334 7.335 7.444 7.335c4.111 0 7.446-3.283 7.446-7.335c.001-3.177-1.973-5.902-4.829-6.927z" /><path d="M8.46 7.873c.778 0 1.412-.48 1.412-1.075V1.115C9.872.521 9.238.04 8.46.04c-.779 0-1.412.481-1.412 1.075v5.683c0 .595.633 1.075 1.412 1.075z" /></g></svg>
+                                        @DGS.Resource.Resource.BaseResource.Shutdown
+                                    </button>
+                                }
+                                else if (Model != null && Model.IsShutdown && Model.UserType == UserType.Admin)
+                                {
+                                    <button onclick="turnOnWebsite()" type="button" class="btn btn-success mr-2 font-weight-bolder">
+                                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="2.5em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 16 16"><g fill="#FFF"><path d="M5 3a5 5 0 0 0 0 10h6a5 5 0 0 0 0-10H5zm6 9a4 4 0 1 1 0-8a4 4 0 0 1 0 8z" /></g></svg>
+                                        @DGS.Resource.Resource.BaseResource.TurnOn
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                        @using (Html.BeginForm())
+                        {
+                            @Html.HiddenFor(model => model.Id)
+                            <div class="card-body">
+                                <div class="card-body">
+                                    <div class="form-group row">
+                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.FacebookLink)</label>
+                                        <div class="col-md-8">
+                                            <div class="typeahead">
+                                                @Html.TextBoxFor(model => model.FacebookLink, new { @class = "form-control", @dir = "ltr", @placeholder = CompanyResource.FacebookLink })
+                                                <i class="icon-exclamation-circle"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.InstagramLink)</label>
+                                        <div class="col-md-8">
+                                            <div class="typeahead">
+                                                @Html.TextBoxFor(model => model.InstagramLink, new { @class = "form-control", @dir = "ltr", @placeholder = CompanyResource.InstagramLink })
+                                                <i class="icon-exclamation-circle"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.TelegramLink)</label>
+                                        <div class="col-md-8">
+                                            <div class="typeahead">
+                                                @Html.TextBoxFor(model => model.TelegramLink, new { @class = "form-control", @dir = "ltr", @placeholder = CompanyResource.TelegramLink })
+                                                <i class="icon-exclamation-circle"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.TwitterLink)</label>
+                                        <div class="col-md-8">
+                                            <div class="typeahead">
+                                                @Html.TextBoxFor(model => model.TwitterLink, new { @class = "form-control", @dir = "ltr", @placeholder = CompanyResource.TwitterLink })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.YoutubeLink)</label>
+                                        <div class="col-md-8">
+                                            <div class="typeahead">
+                                                @Html.TextBoxFor(model => model.YoutubeLink, new { @class = "form-control", @dir = "ltr", @placeholder = CompanyResource.YoutubeLink })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.LinkedinLink)</label>
+                                        <div class="col-md-8">
+                                            <div class="typeahead">
+                                                @Html.TextBoxFor(model => model.LinkedinLink, new { @class = "form-control", @dir = "ltr", @placeholder = CompanyResource.LinkedinLink })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.SteamLink)</label>
+                                        <div class="col-md-8">
+                                            <div class="typeahead">
+                                                @Html.TextBoxFor(model => model.SteamLink, new { @class = "form-control", @dir = "ltr", @placeholder = CompanyResource.SteamLink })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.DiscordLink)</label>
+                                        <div class="col-md-8">
+                                            <div class="typeahead">
+                                                @Html.TextBoxFor(model => model.DiscordLink, new { @class = "form-control", @dir = "ltr", @placeholder = CompanyResource.DiscordLink })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.CompanyPhone)</label>
+                                        <div class="col-md-8">
+                                            <div class="typeahead">
+                                                @Html.TextBoxFor(model => model.CompanyPhone, new { @class = "form-control", @dir = "ltr", @placeholder = CompanyResource.CompanyPhone })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.SiteLogo)</label>
+                                        <div class="col-md-8">
+                                            <div class="typeahead">
+                                                @Html.EditorFor(model => model.SiteLogo, new { @class = "form-control" })
+                                            </div>
+                                            <label id="fileUploadResultType" style="color:#FF5733;font-size:13px; margin-bottom: 20px;" class="text-danger"></label>
+                                            <label id="fileUploadResultSize" style="color:#FF5733;font-size:13px; margin-bottom: 20px;" class="text-danger"></label>
+                                        </div>
+                                        @if (Model.SiteLogo != null)
+                                        {
+                                            if (Model.SiteLogo.FileName != null && Model.SiteLogo.Base64Content != null)
+                                            {
+                                                <div class="col-md-12">
+                                                    <div class="typeahead">
+                                                        <button type="button" onclick="deleteSiteLogo('@(Model.SiteLogo.Id)')" class="btn badge-danger font-weight-bold">@DGS.Resource.Resource.Admin.BaseResource.DeleteLogo</button>
+                                                    </div>
+                                                </div>
+                                            }
+                                        }
+                                    </div>
+                                    <div class="col-md-12 mb-5">
+                                        <span class="text-danger font-weight-bolder">@DGS.Resource.Resource.BaseResource.SiteLogoSizeMessage</span>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <div class="float-right">
+                                            <button type="submit" data-submit="ajax" id="btnSubmit" data-callback="afterSaveCompanyLink" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                    <div class="card card-custom gutter-b example example-compact">
+                        <div class="card-header">
+                            <h3 class="card-title align-items-start flex-column">
+                                <span class="card-label font-weight-bolder text-dark">
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="2.5em" height="2.5em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 20 20"><path d="M4 5H2v13h10v-2H4V5zm13.9-1.6l-1.3-1.3c-.4-.4-1.1-.5-1.6-.1l-1 1H5v12h9V9l4-4c.4-.5.3-1.2-.1-1.6zm-5.7 6l-2.5.9l.9-2.5L15 3.4L16.6 5l-4.4 4.4z" fill="#3699FF" /><rect x="0" y="0" width="20" height="20" fill="rgba(0, 0, 0, 0)" /></svg>
+                                    @CompanyResource.SitePages
+                                </span>
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-body text-center">
+                                <button onclick="addAboutUs()" type="button" class="btn btn-primary font-weight-bold">@CompanyResource.AddAboutUs</button>
+                                <button onclick="addOurCommudity()" type="button" class="btn btn-primary font-weight-bold">@CompanyResource.AddOurCommunity</button>
+                                <button onclick="addNews()" type="button" class="btn btn-primary font-weight-bold">@CompanyResource.AddNews</button>
+                                <button onclick="addPrivacyCookies()" type="button" class="btn btn-primary font-weight-bold">@CompanyResource.AddPrivacyCookies</button>
+                                <button onclick="addTerms()" type="button" class="btn btn-primary font-weight-bold">@CompanyResource.AddTermsConditions</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card card-custom gutter-b example example-compact">
+                        <div class="card-header">
+                            <h3 class="card-title align-items-start flex-column">
+                                <span class="card-label font-weight-bolder text-dark">
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="2.5em" height="2.5em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 16 16"><g fill="#3699FF"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 2L6 3v3h1V3h7v2.453l.207-.16l.793.793V3l-1-1H7zm1 2h2v2H8V4zM5 9H3v2h2V9zM2 7L1 8v5l1 1h7l1-1V8L9 7H2zm0 6V8h7v5H2zm6-3H6v2h2v-2zm5-6h-1v3.864l-1.182-1.182l-.707.707l2.035 2.036h.708l2.035-2.036l-.707-.707L13 7.864V4z" /></g></svg>
+                                    @CompanyResource.PreOrderViewOrderTitle
+                                </span>
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-body text-center">
+                                <button onclick="preOrderViewOrderSetting()" type="button" class="btn btn-info font-weight-bold">@CompanyResource.PreOrderViewOrderButton</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var id = '@(Model.Id)';
+
+    function afterSaveCompanyLink(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("updateCouponModal");
+            setTimeout(function () {
+                if (!data.error) {
+                    location.reload();
+                }
+            }, 3000);
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function addAboutUs() {
+        Agrin2.View.LoadModal("/Admin/Company/AboutUs/" + id, '@Html.Raw(CompanyResource.AddAboutUs)', "companyAboutUsPageModal", "xl");
+    }
+
+    function addOurCommudity() {
+        Agrin2.View.LoadModal("/Admin/Company/OurCommudity/" + id, '@Html.Raw(CompanyResource.AddOurCommunity)', "companyOurCommunityPageModal", "xl");
+    }
+
+    function addNews() {
+        Agrin2.View.LoadModal("/Admin/Company/News/" + id, '@Html.Raw(CompanyResource.AddNews)', "companyNewsPageModal", "xl");
+    }
+
+    function addRefundPolicy() {
+        Agrin2.View.LoadModal("/Admin/Company/RefundPolicy/" + id, '@Html.Raw(CompanyResource.AddRefundPolicy)', "companyRefundPolicyPageModal", "xl");
+    }
+
+    function addPrivacyCookies() {
+        Agrin2.View.LoadModal("/Admin/Company/PrivacyCookies/" + id, '@Html.Raw(CompanyResource.AddPrivacyCookies)', "companyPrivacyCookiesPageModal", "xl");
+    }
+
+    function addTerms() {
+        Agrin2.View.LoadModal("/Admin/Company/Terms/" + id, '@Html.Raw(CompanyResource.AddTermsConditions)', "termsConditionsPageModal", "xl");
+    }
+
+    function afterCompanyPages(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal(data.modalId);
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function deleteSiteLogo(logoId) {
+        var postUrl = `/Admin/Company/RemoveSiteLogo`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    setTimeout(function () {
+                        if (!data.error) {
+                            location.reload();
+                        }
+                    }, 3000);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { 'logoId': logoId},
+            "Form - Add Item", "body", "json",
+            "@(CompanyResource.DeleteLogoConfirmMessage)",
+            "#d33", "@(CompanyResource.YesConfirmButton)", "warning");
+
+        return false;
+    }
+
+    function turnOffWebsite() {
+        var userType = '@Model.UserType';
+
+        if (userType == 'Admin') {
+            var postUrl = `/Admin/Company/TurnOffWebsite`;
+            var callBack =
+                function (data) {
+                    if (data.success) {
+                        Agrin2.Notification.Success(data.message);
+                    }
+                    else {
+                        Agrin2.Notification.Error(data.message);
+                    }
+                }
+
+            Agrin2.AjaxManager.GeneralRequestWithConfirm(
+                postUrl, callBack, { },
+                "Form - Add Item", "body", "json",
+                '@(DGS.Resource.Resource.Admin.BaseResource.TurnOffWebsiteConfirmMessage)',
+                 "#3699FF", '@(DGS.Resource.Resource.Admin.BaseResource.Yes)', "info");
+
+            return false;
+        }
+    }
+
+    function turnOnWebsite() {
+        var userType = '@Model.UserType';
+
+        if (userType == 'Admin') {
+            var postUrl = `/Admin/Company/TurnOnWebsite`;
+            var callBack =
+                function (data) {
+                    if (data.success) {
+                        Agrin2.Notification.Success(data.message);
+                    }
+                    else {
+                        Agrin2.Notification.Error(data.message);
+                    }
+                }
+
+            Agrin2.AjaxManager.GeneralRequestWithConfirm(
+                postUrl, callBack, { },
+                "Form - Add Item", "body", "json",
+                '@(DGS.Resource.Resource.Admin.BaseResource.TurnOnWebsiteConfirmMessage)',
+                 "#3699FF", '@(DGS.Resource.Resource.Admin.BaseResource.Yes)', "info");
+
+            return false;
+        }
+    }
+
+    function preOrderViewOrderSetting() {
+        Agrin2.View.LoadModal("/Admin/Company/PreOrderDesign", '@Html.Raw(CompanyResource.PreOrderViewOrderTitle)', "preOrderDesignModal");
+    }
+
+    function afterSavePreOrderDesign(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("preOrderDesignModal");
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+</script>

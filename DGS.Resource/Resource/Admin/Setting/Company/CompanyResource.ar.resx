@@ -1,0 +1,498 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+		<xsd:element name="root" msdata:IsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="metadata">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" />
+							</xsd:sequence>
+							<xsd:attribute name="name" use="required" type="xsd:string" />
+							<xsd:attribute name="type" type="xsd:string" />
+							<xsd:attribute name="mimetype" type="xsd:string" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="assembly">
+						<xsd:complexType>
+							<xsd:attribute name="alias" type="xsd:string" />
+							<xsd:attribute name="name" type="xsd:string" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="AboutUs" xml:space="preserve">
+    <value>معلومات عنا</value>
+  </data>
+	<data name="AboutUsArabic" xml:space="preserve">
+    <value>من نحن عربي</value>
+  </data>
+	<data name="AboutUsKurdish" xml:space="preserve">
+    <value>من نحن الكردي</value>
+  </data>
+	<data name="AboutUsRussian" xml:space="preserve">
+    <value>من نحن الروسية</value>
+  </data>
+	<data name="AddAboutUs" xml:space="preserve">
+    <value>أضف معلومات عنا</value>
+  </data>
+	<data name="AddNews" xml:space="preserve">
+    <value>أضف أخبار</value>
+  </data>
+	<data name="AddOurCommunity" xml:space="preserve">
+    <value>أضف مجتمعنا</value>
+  </data>
+	<data name="AddPageContent" xml:space="preserve">
+    <value>أضف محتوى الصفحة</value>
+  </data>
+	<data name="AddPrivacyCookies" xml:space="preserve">
+    <value>أضف الخصوصية وملفات تعريف الارتباط</value>
+  </data>
+	<data name="AddRefundPolicy" xml:space="preserve">
+    <value>إضافة سياسة استرداد</value>
+  </data>
+	<data name="AddTermsConditions" xml:space="preserve">
+    <value>أضف الشروط والأحكام</value>
+  </data>
+	<data name="ArabicDescription" xml:space="preserve">
+    <value>الوصف العربي</value>
+  </data>
+	<data name="ArabicTitle" xml:space="preserve">
+    <value>عنوان عربي</value>
+  </data>
+	<data name="asn" xml:space="preserve">
+    <value>ASN</value>
+  </data>
+	<data name="Attachment" xml:space="preserve">
+    <value>مرفق</value>
+  </data>
+	<data name="Attachments" xml:space="preserve">
+    <value>Slider Web / Moblie Image</value>
+  </data>
+	<data name="Categories" xml:space="preserve">
+    <value>اختر الفئة</value>
+  </data>
+	<data name="city" xml:space="preserve">
+    <value>مدينة</value>
+  </data>
+	<data name="CompanyName" xml:space="preserve">
+    <value>اسم الشركة</value>
+  </data>
+	<data name="CompanyPhone" xml:space="preserve">
+    <value>هاتف الشركة</value>
+  </data>
+	<data name="CompanyPhoneRequired" xml:space="preserve">
+    <value>هاتف الشركة مطلوب</value>
+  </data>
+	<data name="CompanyTitle" xml:space="preserve">
+    <value>إعداد الموقع</value>
+  </data>
+	<data name="ContactsDeletedSuccessfully" xml:space="preserve">
+    <value>تم حذف جهات الاتصال بنجاح</value>
+  </data>
+	<data name="ContactsDetail" xml:space="preserve">
+    <value>تفاصيل جهات الاتصال</value>
+  </data>
+	<data name="ContactsTitle" xml:space="preserve">
+    <value>قائمة جهات الاتصال</value>
+  </data>
+	<data name="ContactsUsCode" xml:space="preserve">
+    <value>رقم جهات الاتصال</value>
+  </data>
+	<data name="ContactsUsEmail" xml:space="preserve">
+    <value>بريد الالكتروني</value>
+  </data>
+	<data name="continent_name" xml:space="preserve">
+    <value>القارة</value>
+  </data>
+	<data name="country_capital" xml:space="preserve">
+    <value>عاصمة الدولة</value>
+  </data>
+	<data name="country_name" xml:space="preserve">
+    <value>دولة</value>
+  </data>
+	<data name="DeleteLogoConfirmMessage" xml:space="preserve">
+    <value>هل ترغب في حذف الشعار؟</value>
+  </data>
+	<data name="DeleteSiteLogo" xml:space="preserve">
+    <value>تمت إزالة شعار الموقع بنجاح وتم استبدال الشعار الافتراضي</value>
+  </data>
+	<data name="Detail" xml:space="preserve">
+    <value>التفاصيل</value>
+  </data>
+	<data name="DiscordLink" xml:space="preserve">
+    <value>معرف الخلاف</value>
+  </data>
+	<data name="district" xml:space="preserve">
+    <value>يصرف</value>
+  </data>
+	<data name="Email" xml:space="preserve">
+    <value>بريد الالكتروني</value>
+  </data>
+	<data name="EmailBody" xml:space="preserve">
+    <value>هيئة البريد الإلكتروني</value>
+  </data>
+	<data name="EmailSentSuccessfully" xml:space="preserve">
+    <value>تم إرسال البريد الإلكتروني بنجاح</value>
+  </data>
+	<data name="EnglishDescription" xml:space="preserve">
+    <value>وصف اللغة الإنجليزية</value>
+  </data>
+	<data name="EnglishTitle" xml:space="preserve">
+    <value>العنوان باللغة الإنجليزية</value>
+  </data>
+	<data name="FacebookLink" xml:space="preserve">
+    <value>معرف الفيسبوك</value>
+  </data>
+	<data name="FacebookLinkRequired" xml:space="preserve">
+    <value>رابط الفيسبوك مطلوب</value>
+  </data>
+	<data name="InformationSavedSuccessfully" xml:space="preserve">
+    <value>تم حفظ المعلومات بنجاح</value>
+  </data>
+	<data name="InstagramLink" xml:space="preserve">
+    <value>اسم مستخدم Instagram</value>
+  </data>
+	<data name="InstagramLinkRequired" xml:space="preserve">
+    <value>رابط Instagram مطلوب</value>
+  </data>
+	<data name="ip" xml:space="preserve">
+    <value>Ip</value>
+  </data>
+	<data name="isp" xml:space="preserve">
+    <value>مزود خدمة الإنترنت</value>
+  </data>
+	<data name="KurdishDescription" xml:space="preserve">
+    <value>الوصف الكردي</value>
+  </data>
+	<data name="KurdishTitle" xml:space="preserve">
+    <value>العنوان الكردي</value>
+  </data>
+	<data name="languages" xml:space="preserve">
+    <value>اللغات</value>
+  </data>
+	<data name="Link" xml:space="preserve">
+    <value>وصلة</value>
+  </data>
+	<data name="LinkedinLink" xml:space="preserve">
+    <value>ملف لينكد إن</value>
+  </data>
+	<data name="LinkLogo" xml:space="preserve">
+    <value>الرابط والشعار</value>
+  </data>
+	<data name="Logo" xml:space="preserve">
+    <value>شعار الموقع</value>
+  </data>
+	<data name="Message" xml:space="preserve">
+    <value>رسالة</value>
+  </data>
+	<data name="MessageReply" xml:space="preserve">
+    <value>هيئة البريد الإلكتروني</value>
+  </data>
+	<data name="MobileViewImage" xml:space="preserve">
+    <value>صورة عرض المنزلق المحمول</value>
+  </data>
+	<data name="MobileViewImageSizeMessage" xml:space="preserve">
+    <value>يجب أن تكون صورة العرض المنزلق للجوال بتنسيق PNG أو JPG أو JPEG ويجب أن يكون حجمها 400 × 400 بكسل</value>
+  </data>
+	<data name="Name" xml:space="preserve">
+    <value>اسم</value>
+  </data>
+	<data name="NewNavigation" xml:space="preserve">
+    <value>ملاحة جديدة</value>
+  </data>
+	<data name="News" xml:space="preserve">
+    <value>أخبار</value>
+  </data>
+	<data name="NewsArabic" xml:space="preserve">
+    <value>اخبار عربية</value>
+  </data>
+	<data name="NewsKurdish" xml:space="preserve">
+    <value>اخبار كردية</value>
+  </data>
+	<data name="NewsRussian" xml:space="preserve">
+    <value>أخبار روسية</value>
+  </data>
+	<data name="NewSupportHub" xml:space="preserve">
+    <value>مركز دعم جديد</value>
+  </data>
+	<data name="NoFile" xml:space="preserve">
+    <value>لا يوجد ملف</value>
+  </data>
+	<data name="OrderNumber" xml:space="preserve">
+    <value>رقم الطلب</value>
+  </data>
+	<data name="OurCommudity" xml:space="preserve">
+    <value>مجتمعنا</value>
+  </data>
+	<data name="OurCommudityArabic" xml:space="preserve">
+    <value>جودتنا العربية</value>
+  </data>
+	<data name="OurCommudityKurdish" xml:space="preserve">
+    <value>اجتهادنا الكردي</value>
+  </data>
+	<data name="OurCommudityRussian" xml:space="preserve">
+    <value>سلطتنا الروسية</value>
+  </data>
+	<data name="PleaseSelectSupportType" xml:space="preserve">
+    <value>الرجاء تحديد نوع الدعم</value>
+  </data>
+	<data name="PreOrderViewOrderButton" xml:space="preserve">
+    <value>طلب التصميم المسبق</value>
+  </data>
+	<data name="PreOrderViewOrderTitle" xml:space="preserve">
+    <value>الطلب المسبق قسم عرض الطلب</value>
+  </data>
+	<data name="PrivacyCookies" xml:space="preserve">
+    <value>الخصوصية وملفات تعريف الارتباط</value>
+  </data>
+	<data name="PrivacyCookiesArabic" xml:space="preserve">
+    <value>ملفات تعريف الارتباط للخصوصية العربية</value>
+  </data>
+	<data name="PrivacyCookiesKurdish" xml:space="preserve">
+    <value>ملفات تعريف الارتباط الخصوصية الكردية</value>
+  </data>
+	<data name="PrivacyCookiesRussian" xml:space="preserve">
+    <value>ملفات تعريف الارتباط الخصوصية الروسية</value>
+  </data>
+	<data name="ProductEnglishTitle" xml:space="preserve">
+    <value>عنوان المنتج</value>
+  </data>
+	<data name="ProfileImage" xml:space="preserve">
+    <value>صورة الملف الشخصي</value>
+  </data>
+	<data name="RefundPolicy" xml:space="preserve">
+    <value>سياسة الاسترجاع</value>
+  </data>
+	<data name="RefundPolicyArabic" xml:space="preserve">
+    <value>سياسة الاسترجاع عربي</value>
+  </data>
+	<data name="RefundPolicyKurdish" xml:space="preserve">
+    <value>سياسة الاسترجاع الكردي</value>
+  </data>
+	<data name="RefundPolicyRussian" xml:space="preserve">
+    <value>سياسة الاسترداد الروسية</value>
+  </data>
+	<data name="Replay" xml:space="preserve">
+    <value>اعادتها</value>
+  </data>
+	<data name="ReplayContacts" xml:space="preserve">
+    <value>إعادة الاتصال</value>
+  </data>
+	<data name="ReplayContactsTitle" xml:space="preserve">
+    <value>إعادة قائمة جهات الاتصال</value>
+  </data>
+	<data name="ReplayYourContact" xml:space="preserve">
+    <value>أعد تشغيل جهات الاتصال الخاصة بك</value>
+  </data>
+	<data name="ReplyDate" xml:space="preserve">
+    <value>تاريخ الرد</value>
+  </data>
+	<data name="ReplyDetail" xml:space="preserve">
+    <value>رد التفاصيل</value>
+  </data>
+	<data name="RussianDescription" xml:space="preserve">
+    <value>الوصف الروسي</value>
+  </data>
+	<data name="RussianTitle" xml:space="preserve">
+    <value>العنوان الروسي</value>
+  </data>
+	<data name="SectionAddedSuccessfully" xml:space="preserve">
+    <value>تمت إضافة القسم بنجاح</value>
+  </data>
+	<data name="SectionDeletedSuccessfully" xml:space="preserve">
+    <value>تم حذف المقطع بنجاح</value>
+  </data>
+	<data name="SectionDesign" xml:space="preserve">
+    <value>تصميم القسم</value>
+  </data>
+	<data name="SectionEditedSuccessfully" xml:space="preserve">
+    <value>تم تحرير القسم بنجاح</value>
+  </data>
+	<data name="Show" xml:space="preserve">
+    <value>اظهر المخفي</value>
+  </data>
+	<data name="SiteLogo" xml:space="preserve">
+    <value>شعار الموقع</value>
+  </data>
+	<data name="SitePages" xml:space="preserve">
+    <value>صفحات الموقع</value>
+  </data>
+	<data name="SliderAddedSuccessfully" xml:space="preserve">
+    <value>تمت إضافة شريط التمرير بنجاح</value>
+  </data>
+	<data name="SliderDeletedSuccessfully" xml:space="preserve">
+    <value>تم حذف شريط التمرير بنجاح</value>
+  </data>
+	<data name="SliderEditedSuccessfully" xml:space="preserve">
+    <value>تم تحرير شريط التمرير بنجاح</value>
+  </data>
+	<data name="state_prov" xml:space="preserve">
+    <value>الدولة أمثال</value>
+  </data>
+	<data name="SteamLink" xml:space="preserve">
+    <value>اسم مستخدم Steam</value>
+  </data>
+	<data name="Subject" xml:space="preserve">
+    <value>موضوع</value>
+  </data>
+	<data name="SupportHubDeletedSuccessfully" xml:space="preserve">
+    <value>تم حذف مركز الدعم بنجاح</value>
+  </data>
+	<data name="SupportHubEditedSuccessfully" xml:space="preserve">
+    <value>تم تحرير مركز الدعم بنجاح</value>
+  </data>
+	<data name="SupportHubList" xml:space="preserve">
+    <value>قائمة مركز الدعم</value>
+  </data>
+	<data name="SupportHubSavedSuccessfully" xml:space="preserve">
+    <value>تم حفظ مركز الدعم بنجاح</value>
+  </data>
+	<data name="SupportHubType" xml:space="preserve">
+    <value>نوع الدعم</value>
+  </data>
+	<data name="TelegramLink" xml:space="preserve">
+    <value>اسم مستخدم Telegram</value>
+  </data>
+	<data name="TelegramLinkRequired" xml:space="preserve">
+    <value>رابط Telegram مطلوب</value>
+  </data>
+	<data name="TermsConditions" xml:space="preserve">
+    <value>البنود و الظروف</value>
+  </data>
+	<data name="TermsConditionsArabic" xml:space="preserve">
+    <value>الشروط والأحكام عربي</value>
+  </data>
+	<data name="TermsConditionsKurdish" xml:space="preserve">
+    <value>الشروط والأحكام الكردية</value>
+  </data>
+	<data name="TermsConditionsRussian" xml:space="preserve">
+    <value>الشروط والأحكام الروسية</value>
+  </data>
+	<data name="Title" xml:space="preserve">
+    <value>عنوان</value>
+  </data>
+	<data name="TwitterLink" xml:space="preserve">
+    <value>اسم مستخدم التويتر</value>
+  </data>
+	<data name="TwitterLinkRequired" xml:space="preserve">
+    <value>رابط تويتر مطلوب</value>
+  </data>
+	<data name="ViewOrder" xml:space="preserve">
+    <value>مشاهدة الطلب</value>
+  </data>
+	<data name="WebViewImage" xml:space="preserve">
+    <value>صورة عرض ويب المنزلق</value>
+  </data>
+	<data name="WebViewImageSizeMessage" xml:space="preserve">
+    <value>يجب أن تكون صورة عرض الويب المنزلق بتنسيق PNG أو JPG أو JPEG ويجب أن يكون حجمها 1000 × 360 بكسل</value>
+  </data>
+	<data name="YesConfirmButton" xml:space="preserve">
+    <value>نعم ، احذفها!</value>
+  </data>
+	<data name="YouCanNotDeleteThisItem" xml:space="preserve">
+    <value>لا يمكنك حذف هذا العنصر</value>
+  </data>
+	<data name="YoutubeLink" xml:space="preserve">
+    <value>رابط يوتيوب</value>
+  </data>
+	<data name="zipcode" xml:space="preserve">
+    <value>رمز بريدي</value>
+  </data>
+</root>

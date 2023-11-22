@@ -1,0 +1,50 @@
+﻿@model WalletViewModel
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<script src="~/js/select2/select2.js?@version"></script>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id)
+    @Html.HiddenFor(model => model.Code)
+    @Html.HiddenFor(model => model.CreatorId)
+
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Price)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.DropDownListFor(m => m.Price, Model.PriceList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_1", @style = "width:100%;" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.NumbersOfGenerate)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.NumbersOfGenerate, new { @class = "form-control", @dir = "ltr", @placeholder = BalanceResource.NumbersOfGenerateRangePlace })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-12">
+            <div style="text-align:justify" class="col-md-12">
+                <span class="text-danger font-weight-bolder text-left mb-10">@BalanceResource.CountrySelectMessage</span>
+            </div>
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.CountryIdList)</label>
+            <div class="col-md-6">
+                <select asp-for="CountryIdList" asp-items="Model.CountryList" name="CountryIdList" class="form-control js-example-basic-multiple" multiple="multiple" id="kt_select2_2" style="width:100%;"></select>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+        <button type="submit" data-submit="ajax" data-callback="afterSaveWallet" id="btnSubmit" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+    </div>
+}

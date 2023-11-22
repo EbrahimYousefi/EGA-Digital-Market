@@ -1,0 +1,39 @@
+﻿@model Guid
+
+@{
+    if (Model != null && Model != Guid.Empty)
+    {
+        Layout = null;
+    }
+}
+
+@using Agrin2.Helper.UIHelper
+
+@{ var reolyContactGridUrl = Url.Action("List", "ReplyContact", new { contactsUsId = Model });}
+@(Html.Agrin2().Grid<ReplyContactViewModelList>("replyContactGrid", url: reolyContactGridUrl, gridTitle: CompanyResource.ReplayContactsTitle, initiateGrid: false,showAddButton:false,showEdit:false,showDelete:true, areaName: "Admin"))
+
+<script>
+    $(function () {
+        Agrin2.View.Search("#replyContactGrid", "initiateReplyContactGrid");
+    })
+
+    function replayContactsDetail(id) {
+        Agrin2.View.LoadModal("/Admin/ReplyContact/Detail/" + id, '@Html.Raw(CompanyResource.ReplyDetail)', "reolyContactDetailModal");
+    }
+
+    $(function () {
+        initiateReplyContactGrid();
+    })
+
+    function initiateReplyContactGrid(data) {
+        if (data) {
+            replyContactGrid.filterParameters = data;
+        }
+        else {
+            replyContactGrid.filterParameters = "";
+        }
+        replyContactGrid.isGetAndInitiateTogether = true;
+        replyContactGrid.PageNumber = 1;
+        replyContactGrid.InitialAndGetCountTogether();
+    }
+</script>

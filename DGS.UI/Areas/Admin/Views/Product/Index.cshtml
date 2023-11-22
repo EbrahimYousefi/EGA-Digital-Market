@@ -1,0 +1,196 @@
+﻿@model Guid
+
+@{
+    ViewData["Title"] = "Index";
+
+    if (Model != null && Model != Guid.Empty)
+    {
+        Layout = null;
+    }
+}
+
+@using Agrin2.Helper.UIHelper
+
+@{ var productGetUrl = Url.Action("List", "Product", new { categoryId = Model, isPrivate = false }); }
+@(Html.Agrin2().Grid<ProductViewModelList>("productGrid", url: productGetUrl, gridTitle:ProductResource.ProductTitle, initiateGrid: false, areaName: "Admin"))
+
+@{ var privateProductGetUrl = Url.Action("List", "Product", new { categoryId = Model, isPrivate = true }); }
+@(Html.Agrin2().Grid<ProductViewModelList>("privateProductGrid", url: privateProductGetUrl, gridTitle: DGS.Resource.Resource.Admin.BaseResource.PrivateProductList, initiateGrid: true, areaName: "Admin"))
+
+<script>
+    $(function () {
+        @if (Model == null || Model == Guid.Empty)
+        {
+            <text>
+                addSearchButton();
+            </Text>
+        }
+
+        bindAddProductDialog();
+        Agrin2.View.Search("#productGrid", "initiateProductGrid");
+        Agrin2.View.Search("#privateProductGrid", "initiatePrivateProductGrid");
+        bindReloadGrid();
+        fixGrid();
+    })
+
+    function bindAddProductDialog() {
+        var model = '@Model';
+        $("#productGrid").find("[name='btnNewRecord']").click(function () {
+            var url = `/Admin/Product/Create?categoryId=${model}`;
+            window.location.href = url;
+        });
+
+        $("#privateProductGrid").find("[name='btnNewRecord']").hide();
+    }
+
+    function loadEditProductDialog(id) {
+        var url = `/Admin/Product/Edit?id=${id}`;
+        window.location.href = url;
+    }
+
+    function setProductWithdrawalTime(id) {
+        Agrin2.View.LoadModal("/Admin/Product/SetWithdrawalTime/" + id, '@Html.Raw(ProductResource.WithdrawalTime)', "setProductWithdrawalTimeModal");
+    }
+
+    function afterSetWithdrawalTime(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("setProductWithdrawalTimeModal");
+            productGrid.InitialAndGetCountTogether();
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function seeProductProfitRange(id) {
+
+        var postUrl = `/Admin/Product/ProductProfitRange`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.View.LoadModal("/Admin/ProfitRange/Edit/" + data.id, '@Html.Raw(ProfitRangeResource.EditProfitRange)', "updateProfitRangeModal");
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, {'id' : id}, "Form - Add Item", "body", "json");
+
+        return false;
+    }
+
+    function afterSaveProfitRange(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("updateProfitRangeModal");
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    $(function () {
+        initiateProductGrid();
+        initiatePrivateProductGrid();
+    })
+
+    function initiateProductGrid(data) {
+        if (data) {
+            @if (Model != null && Model != Guid.Empty)
+            {
+                 @: productGrid.Url = `@Html.Raw(productGetUrl)&textSearch=${data}`;
+            }
+            else
+            {
+                 @: productGrid.Url = `@Html.Raw(productGetUrl)&textSearch=${data}`;
+            }
+        }
+        else {
+            productGrid.Url = '@Html.Raw(productGetUrl)';
+        }
+        productGrid.isGetAndInitiateTogether = true;
+        productGrid.PageNumber = 1;
+        productGrid.InitialAndGetCountTogether();
+    }
+
+    function initiatePrivateProductGrid(data) {
+        if (data) {
+            @if (Model != null && Model != Guid.Empty)
+            {
+                 @: privateProductGrid.Url = `@Html.Raw(privateProductGetUrl)&textSearch=${data}`;
+            }
+            else
+            {
+                 @: privateProductGrid.Url = `@Html.Raw(privateProductGetUrl)&textSearch=${data}`;
+            }
+        }
+        else {
+            privateProductGrid.Url = '@Html.Raw(privateProductGetUrl)';
+        }
+        privateProductGrid.isGetAndInitiateTogether = true;
+        privateProductGrid.PageNumber = 1;
+        privateProductGrid.InitialAndGetCountTogether();
+    }
+
+    function addSearchButton() {
+        var button = document.createElement("button");
+        button.innerHTML = "<i class='fas fa-search'></i>";
+        button.className += 'btn btn-primary font-weight-bolder';
+        button.style.marginLeft = '10px';
+        button.style.marginRight = '10px';
+        var productGrid = document.getElementsByClassName("card-toolbar")[0];
+        productGrid.appendChild(button);
+        button.addEventListener("click", function () {
+             Agrin2.View.LoadModal("/Admin/Product/Filter", '@Html.Raw(ProductResource.AdvancedSearch)', "filterProductModal");
+        });
+    }
+
+    function afterProductFilter(data) {
+        if (data) {
+            Agrin2.View.CloseModal("filterProductModal");
+            productGrid.filterParameters = data.result;
+        }
+        else {
+            productGrid.filterParameters = "";
+        }
+        productGrid.isGetAndInitiateTogether = true;
+        productGrid.PageNumber = 1;
+        productGrid.InitialAndGetCountTogether();
+    }
+
+    function bindReloadGrid() {
+        $(document).keypress(function (event) {
+            var keycode = (event.keyCode ? event.keyCode : event.which);
+            if (keycode == '13') {
+                productGrid.filterParameters = "";
+                productGrid.isGetAndInitiateTogether = true;
+                productGrid.PageNumber = 1;
+                productGrid.InitialAndGetCountTogether();
+            }
+        });
+    }
+
+    function viewProductOnPage(englishTitle, code) {
+        var url = "@(Html.Raw(Url.Action("Details", "Products", new { Area = "" , productCode = "-1", productTitle = "-2", store = "product" })))";
+        url = url.replace("-1", code);
+        url = url.replace("-2", englishTitle);
+
+        window.location.href = url;
+    }
+
+    function fixGrid() {
+        var printSection = document.getElementsByClassName("d-flex flex-wrap py-2 mr-3");
+        if (printSection.length > 0) {
+            for (var i = 0; i < printSection.length; i++) {
+                printSection[i].classList.remove("flex-wrap");
+            }
+        }
+
+        var warpSection = document.getElementsByClassName("d-flex justify-content-between align-items-center flex-wrap pt-4 pb-3");
+
+        if (warpSection.length > 0) {
+            for (var i = 0; i < warpSection.length; i++) {
+                warpSection[i].classList.add("px-8");
+            }
+        }
+    }
+</script>

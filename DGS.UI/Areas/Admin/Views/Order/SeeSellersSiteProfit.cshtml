@@ -1,0 +1,19 @@
+﻿
+@{
+    Layout = null;
+}
+
+<div id="seeSellersSiteProfitSection"></div>
+
+<script>
+    $(document).ready(function () {
+        loadSellresSiteProfitList();
+    });
+
+    function loadSellresSiteProfitList() {
+        var url = `/Admin/Order/GetSellersSiteProfit`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#seeSellersSiteProfitSection").html(data);
+        }, "#seeSellersSiteProfitSection");
+    }
+</script>

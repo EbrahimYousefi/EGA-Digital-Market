@@ -1,0 +1,52 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<SliderViewModelList>("sliderGrid",gridTitle: @DGS.Resource.Resource.Admin.BaseResource.SliderList, initiateGrid: false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        bindAddSliderDialog();
+        Agrin2.View.Search("#sliderGrid", "initiateSliderGrid");
+    })
+
+    function bindAddSliderDialog() {
+        $("#sliderGrid").find("[name='btnNewRecord']").click(function () {
+            Agrin2.View.LoadModal("/Admin/Slider/Create", '@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.AddNewSlider)', "updateSliderModal", "xl");
+        });
+    }
+
+    function loadEditSliderDialog(id) {
+        Agrin2.View.LoadModal("/Admin/Slider/Edit/" + id, '@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.EditSlider)', "updateSliderModal", "xl");
+    }
+
+    function afterSaveSlider(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("updateSliderModal");
+            sliderGrid.InitialAndGetCountTogether();
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    $(function () {
+        initiateSliderGrid();
+    })
+
+    function initiateSliderGrid(data) {
+        if (data) {
+            sliderGrid.filterParameters = data;
+        }
+        else {
+            sliderGrid.filterParameters = "";
+        }
+        sliderGrid.isGetAndInitiateTogether = true;
+        sliderGrid.PageNumber = 1;
+        sliderGrid.InitialAndGetCountTogether();
+    }
+</script>

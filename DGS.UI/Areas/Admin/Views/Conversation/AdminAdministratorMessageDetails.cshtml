@@ -1,0 +1,296 @@
+﻿@model BuyersChatListViewModel
+@using DGS.Core.DomainModels.Chat
+@using DGS.Core.DomainModels.Sale
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<script src="~/js/select2/select2.js?@version"></script>
+
+<style>
+    .scroll.scroll-pull {
+        max-height: 600px !important;
+        overflow: auto !important;
+    }
+</style>
+
+<div class="mb-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="card card-custom">
+                <div class="card-header card-header-tabs-line">
+                    <div class="card-toolbar">
+                        <ul class="nav nav-tabs nav-bold nav-tabs-line">
+                            <li class="nav-item">
+                                <a class="nav-link active" data-toggle="tab" href="#tab_pane_14">
+                                    <span class="nav-text">@DGS.Resource.Resource.Admin.BaseResource.Message</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="card-body-container">
+                        <div class="tab-content">
+                            <div class="tab-pane fade show active" id="tab_pane_14" role="tabpanel" aria-labelledby="tab_pane_14">
+                                <div class="flex-row-fluid" id="kt_chat_content">
+                                    <div class="card-body">
+                                        <div id="sllerAdministrationTbScroll" class="scroll scroll-pull" data-mobile-height="350">
+                                            <div id="sllerAdministrationMssageContent" class="messages">
+                                                @if (Model.MessageDetailsList.Count() > 0)
+                                                {
+                                                    foreach (var chatItem in Model.MessageDetailsList)
+                                                    {
+                                                        @if (chatItem.UserId == Model.CurrentUserId)
+                                                        {
+                                                            <div class="d-flex flex-column mb-5 align-items-end">
+                                                                <div class="d-flex align-items-center">
+                                                                    <div>
+                                                                        <span class="text-muted font-size-sm">@chatItem.Date.ToShortTimeString()</span>
+                                                                        <a href="#" class="text-dark-75 text-hover-primary font-weight-bold font-size-h6">@ConversationResource.You</a>
+                                                                    </div>
+                                                                    <div class="symbol symbol-circle symbol-40 ml-3">
+                                                                        <img alt="Pic" src="~/image/user.png" />
+                                                                    </div>
+                                                                </div>
+                                                                @if (chatItem.MessageType == MessageType.Text)
+                                                                {
+                                                                    <div class="mt-2 rounded p-5 bg-light-primary text-dark-50 font-weight-bold font-size-lg text-right max-w-400px">@chatItem.Description</div>
+                                                                    @if (chatItem.IsRead)
+                                                                    {
+                                                                        <div class="text-muted font-size-sm mt-5 seenMessage"><i style="color:#187DE4" class="fa fa-eye mr-2"></i><span style="color:#187DE4">@chatItem.ReadDate</span></div>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <div class="text-muted font-size-sm mt-5 noSeenMessage"><i style="color: red;" class="fa fa-eye-slash"></i></div>
+                                                                    }
+                                                                }
+                                                                else if (chatItem.MessageType == MessageType.File)
+                                                                {
+                                                                    if (chatItem.Attachment != null && chatItem.Attachment.FileName != null)
+                                                                    {
+                                                                        <div class="mt-2 rounded p-5 bg-light-primary text-dark-50 font-weight-bold font-size-lg text-right max-w-400px">
+                                                                            <a style="cursor:pointer" onclick="downloadFile('@(Model.Code)', '@(chatItem.Attachment.EntityName)', '@(chatItem.Attachment.FileName)')" class="text-highlight text-hover-primary mb-1 font-size-md">File - Download Link</a>
+                                                                        </div>
+                                                                        @if (chatItem.IsRead)
+                                                                        {
+                                                                            <div class="text-muted font-size-sm mt-5 seenMessage"><i style="color:#187DE4" class="fa fa-eye mr-2"></i><span style="color:#187DE4">@chatItem.ReadDate</span></div>
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <div class="text-muted font-size-sm mt-5 noSeenMessage"><i style="color: red;" class="fa fa-eye-slash"></i></div>
+                                                                        }
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <div class="mt-2 rounded p-5 bg-light-primary text-dark-50 font-weight-bold font-size-lg text-right max-w-400px">unknown message</div>
+                                                                    }
+                                                                }
+                                                            </div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <div class="d-flex flex-column mb-5 align-items-start">
+                                                                <div class="d-flex align-items-center">
+                                                                    <div class="symbol symbol-circle symbol-40 mr-3">
+                                                                        <img alt="Pic" src="~/image/user.png" />
+                                                                    </div>
+                                                                    <div>
+                                                                        <a href="#" class="text-dark-75 text-hover-primary font-weight-bold font-size-h6">@chatItem.UserUserName</a>
+                                                                        <span class="text-muted font-size-sm">@chatItem.Date.ToShortTimeString()</span>
+                                                                    </div>
+                                                                </div>
+                                                                @if (chatItem.MessageType == MessageType.Text)
+                                                                {
+                                                                    <div class="mt-2 rounded p-5 bg-light-success text-dark-50 font-weight-bold font-size-lg text-left max-w-400px">@chatItem.Description</div>
+                                                                }
+                                                                else if (chatItem.MessageType == MessageType.File)
+                                                                {
+                                                                    if (chatItem.Attachment != null && chatItem.Attachment.FileName != null)
+                                                                    {
+                                                                        <div class="mt-2 rounded p-5 bg-light-success text-dark-50 font-weight-bold font-size-lg text-left max-w-400px">
+                                                                            <a style="cursor:pointer" onclick="downloadFile('@(Model.Code)', '@(chatItem.Attachment.EntityName)', '@(chatItem.Attachment.FileName)')" class="text-highlight text-hover-primary mb-1 font-size-md">File - Download Link</a>
+                                                                        </div>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <div class="mt-2 rounded p-5 bg-light-success text-dark-50 font-weight-bold font-size-lg text-left max-w-400px">unknown message</div>
+                                                                    }
+                                                                }
+                                                            </div>
+                                                        }
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    <div id="sllerAdministrationNossageContentSection" class="card-body">
+                                                        <div class="scroll scroll-pull" data-mobile-height="350">
+                                                            <div class="messages">
+                                                                <div class="d-flex flex-column mb-5 align-items-center">
+                                                                    <div class="mt-30 rounded p-5 bg-light-success text-dark-50 font-weight-bold font-size-lg text-center max-w-400px">@ConversationResource.NoMessage</div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                }
+                                            </div>
+                                            <div class="ps__rail-x" style="left: 0px; bottom: 0px;"><div class="ps__thumb-x" tabindex="0" style="left: 0px; width: 0px;"></div></div><div class="ps__rail-y" style="top: 0px; height: 195px; right: -2px;"><div class="ps__thumb-y" tabindex="0" style="top: 0px; height: 40px;"></div></div>
+                                        </div>
+                                    </div>
+                                    <div id="chatForm" class="card-footer align-items-center">
+                                        <div class="row">
+                                            <div class="col-md-9">
+                                                <textarea style="height: 100px;" id="sllerAdministrationMessageText" class="form-control" rows="2" placeholder="@ConversationResource.Typemessage"></textarea>
+                                            </div>
+                                            <div class="col-md-3 mt-6">
+                                                <label class="col-form-label text-left col-md-12">Translate To</label>
+                                                <div class="col-md-12">
+                                                    <select class="form-control" id="kt_select2_2" style="width:100%" name="param">
+                                                        <option value="en" selected>English</option>
+                                                        <option value="ar">Arabic</option>
+                                                        <option value="ru">Russian</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-10">
+                                            <div class="row">
+                                                <div class="col-md-8">
+                                                    @Html.EditorFor(model => model.Attachment, new { @class = "form-control", @name = "Attachment" })
+                                                </div>
+                                                <div class="col-md-4" style="text-align:right">
+                                                    <button id="sendMessageButton" type="button" class="btn btn-primary btn-md text-uppercase font-weight-bold chat-send py-2 px-6">@ConversationResource.SendButton</button>
+                                                </div>
+                                                <div class="col-md-12">
+                                                    <label id="fileUploadResultType" style="color:#FF5733;font-size:13px; margin-bottom: 20px;" class="text-danger"></label>
+                                                    <label id="fileUploadResultSize" style="color:#FF5733;font-size:13px; margin-bottom: 20px;" class="text-danger"></label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-footer">
+    <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+</div>
+
+<script>
+    $(document).ready(function () {
+        getMessageForSend();
+
+        $('#sllerAdministrationTbScroll').animate({
+            scrollTop: 50000
+        }, 100);
+
+        $('#kt_select2_2').on('change', googleTranslate);
+    });
+
+    function getMessageForSend() {
+        $("#sendMessageButton").click(function () {
+            var description = $("#sllerAdministrationMessageText").val();
+            var attachment = $("#chatForm").find("[name='Attachment']").val();
+
+            if (description == '' && attachment == '') {
+                $("#sllerAdministrationMessageText").css("border", "1px solid red");
+                Agrin2.Notification.Error('@Html.Raw(@DGS.Resource.Resource.Admin.BaseResource.PleaseMessageOrSelectFile)');
+            }
+            else {
+                $("#sllerAdministrationMessageText").css("border", "1px solid #E4E6EF");
+
+                var model = {
+                    Description: description,
+                    Attachment: attachment,
+                    OrderItemId: activeRoomId
+                }
+
+                var postUrl = `/Admin/Conversation/AdminAdministrationAddMessage`;
+                var callBack =
+                    function (data) {
+                        if (data.success) {
+                            updateAdminAdministrationTotalMessage('@(Model.Id)');
+
+                            var noMessage = document.getElementById("sllerAdministrationNossageContentSection");
+                            if (noMessage) {
+                                noMessage.style.display = "none";
+                            }
+                            $("#sllerAdministrationMessageText").val("");
+                            $("#Attachment").val("");
+                            $("#noFile").text("No file chosen...");
+                        }
+                    }
+
+                Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { model }, "Form - Add Item", "body", "json");
+
+                return false;
+            }
+        });
+    }
+
+    function downloadFile(folderCode, entityName, fileName) {
+        var postUrl = '@Url.Action("DownloadFile", "Documents", new { Area = ""})';
+        var callBack =
+            function (data) {
+                var url = `/Documents/ShowFile?fileName=${data.fileName}`;
+                window.location = url;
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack,
+            { 'folderCode': folderCode, 'entityName': entityName, 'fileName': fileName},
+            "Form - Add Item", "body", "json");
+
+        return false;
+    }
+
+    function googleTranslate() {
+        var value = this.value;
+        if (!value) value = $('#kt_select2_2').val();
+        if (value && value != '') {
+            var description = $("#sllerAdministrationMessageText").val();
+            if (description == '') {
+                $("#sllerAdministrationMessageText").css("border", "1px solid red");
+            }
+            else {
+                $("#sllerAdministrationMessageText").css("border", "1px solid #E4E6EF");
+                var postUrl = `/Admin/Conversation/Translate`;
+                var callBack =
+                    function (result) {
+                        if (result.success) {
+                            const textArray = JSON.parse(result.text);
+                            $("#sllerAdministrationMessageText").val("");
+                            $("#sllerAdministrationMessageText").val(textArray.data.translations[0].translatedText);
+                        }
+                    }
+
+                Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { 'message': description, 'targetLanguage': value }, "Form - Add Item", "body", "json");
+
+                return false;
+            }
+        }
+    }
+
+    function setReadMessage(roomId, activeConversationId, isUpdate) {
+        var postUrl = `/Admin/Conversation/UpdateReadMessage`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    if (isUpdate) {
+                        updateMessageNew(activeConversationId);
+                    }
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { 'id' : roomId }, "Form - Add Item", "body", "json");
+
+        return false;
+    }
+</script>

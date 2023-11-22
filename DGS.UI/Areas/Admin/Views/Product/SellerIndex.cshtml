@@ -1,0 +1,80 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+    if (Model != null && Model != Guid.Empty)
+    {
+        Layout = null;
+    }
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<SellerProductViewModelList>("productGrid", url: Url.Action("SellerList", "Product", new { @categoryId = Model }), gridTitle:ProductResource.ProductTitle, initiateGrid: false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        bindAddProductDialog();
+        Agrin2.View.Search("#productGrid", "initiateProductGrid");
+    })
+
+    function bindAddProductDialog() {
+        var model = '@Model';
+        $("#productGrid").find("[name='btnNewRecord']").click(function () {
+            var url = `/Admin/Product/Create?categoryId=${model}`;
+            window.location.href = url;
+        });
+    }
+
+    function loadEditProductDialog(id) {
+        var url = `/Admin/Product/Edit?id=${id}`;
+        window.location.href = url;
+    }
+
+    $(function () {
+        initiateProductGrid();
+    })
+
+    function initiateProductGrid(data) {
+        if (data) {
+            productGrid.filterParameters = data;
+        }
+        else {
+            productGrid.filterParameters = "";
+        }
+        productGrid.isGetAndInitiateTogether = true;
+        productGrid.PageNumber = 1;
+        productGrid.InitialAndGetCountTogether();
+    }
+
+    function viewProductOnPage(englishTitle, code) {
+        var url = "@(Html.Raw(Url.Action("Details", "Products", new { Area = "" , productCode = "-1", productTitle = "-2", store = "product" })))";
+        url = url.replace("-1", code);
+        url = url.replace("-2", englishTitle);
+        window.location.href = url;
+    }
+
+    function copyProductLink(englishTitle, code) {
+        var url = "@(Html.Raw(Url.Action("Details", "Products", new { Area = "" , productCode = "-1", productTitle = "-2", store = "product" })))";
+        url = url.replace("-1", code);
+        url = url.replace("-2", englishTitle);
+
+        var getUrl = window.location;
+        var baseUrl = getUrl.protocol + "//" + getUrl.host;
+
+        url = baseUrl + url;
+
+        copyStringToClipboard(url);
+    }
+
+    function copyStringToClipboard(str) {
+        var el = document.createElement('textarea');
+        el.value = str;
+        el.setAttribute('readonly', '');
+        el.style = { position: 'absolute', left: '-9999px' };
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+        Agrin2.Notification.Success('@Html.Raw(DGS.Resource.Resource.Admin.BaseResource.ProductLlinkCopiedToClipboard)');
+    }
+</script>

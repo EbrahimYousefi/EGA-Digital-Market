@@ -1,0 +1,192 @@
+﻿@model WithdrawalHistoryViewModel
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<script src="~/js/select2/select2.js?@version"></script>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id)
+    @Html.HiddenFor(model => model.WithdrawalNo)
+    @Html.HiddenFor(model => model.UserId)
+    @Html.HiddenFor(model => model.Date)
+
+    @for (int i = 0; i < Model.OrderItemIds.Count; i++)
+    {
+        @Html.HiddenFor(model => Model.OrderItemIds[i])
+    }
+
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.TotalProfit)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.TotalProfit, new { @class = "form-control", @id = "totalProfitAmount", @readonly = "@readonly", @dir = "ltr", @placeholder = OrderResource.TotalProfit })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@OrderResource.SellerDeductedDept</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.ReceiveDebt, new { @class = "form-control", @id = "receiveDebtAmount", @readonly = "@readonly", @dir = "ltr", @placeholder = OrderResource.SellerDeductedDept })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Currency)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.DropDownListFor(model => model.Currency, Model.CurrencyList, htmlAttributes: new { @id = "kt_select2_3", @style = "width:100%;" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@OrderResource.AllWithdrawalReciveAmount</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.Amount, new { @class = "form-control", @id = "withdrawalAmount", @readonly = "@readonly", @dir = "ltr", @placeholder = OrderResource.Amount })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.WithdrawalPaymentTypesId)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.DropDownListFor(model => model.WithdrawalPaymentTypesId, Model.WithdrawalPaymentTypeList, htmlAttributes: new { @id = "kt_select2_2", @style = "width:100%;" })
+                </div>
+            </div>
+            <div style="text-align:justify" class="col-md-12 mt-5">
+                <span style="text-align:justify" class="text-danger font-weight-bolder" id="withdrawalCostMessageSection"></span>
+            </div>
+            <div style="text-align:justify" class="col-md-12 mt-5">
+                <span style="text-align:justify" class="text-success font-weight-bolder" id="sellerWithdrawalCostMessageSection"></span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.PaymentMethodNumber)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.PaymentMethodNumber, new { @class = "form-control", @id = "withdrawalPaymentType", @dir = "ltr", @placeholder = OrderResource.PaymentMethodNumber })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+        <button type="submit" data-submit="ajax" data-callback="afterRequestToWithdrawal" id="btnSubmit" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+    </div>
+}
+
+<script>
+    var orginalCurrency = '@(Model.Currency)';
+    var orginalAmount = '@(Model.Amount)';
+    var orginalTotalAmount = '@(Model.TotalProfit)';
+    var ogrinalDebt = '@(Model.ReceiveDebt)';
+
+    var fromCurrency = '@(Model.Currency)';
+    var currentCurrency = '@(Model.Currency)';
+    var currentPaymentType = null;
+    var currentAmount = '@(Model.Amount)'
+
+    $(document).ready(function () {
+        $('#kt_select2_3').on('change', currencyConfiguration);
+        $('#kt_select2_2').on('change', paymentMethodConfiguration);
+
+        currencyConfiguration();
+        paymentMethodConfiguration();
+    });
+
+    function currencyConfiguration() {
+        var value = this.value;
+        if (!value) value = $('#kt_select2_3').val();
+        if (value && value != '' && value != orginalCurrency) {
+            var amountValue = $("#withdrawalAmount").val();
+            var deptAmount = $("#receiveDebtAmount").val();
+            var totalProfitAmount = $("#totalProfitAmount").val();
+
+            var toCurrency = value;
+            currentCurrency = value;
+            var postUrl = `/Admin/Order/WithdrawalCurrencyExchange`;
+            var callBack =
+                function (data) {
+                    if (data.success) {
+
+                        var total = parseFloat(data.totalProfit);
+                        total = total.toFixed(2);
+
+                        var amount = parseFloat(data.amount);
+                        amount = amount.toFixed(2);
+
+                        var debt = parseFloat(data.sellerDept);
+                        debt = debt.toFixed(2);
+
+                        $('#withdrawalAmount').val(amount);
+                        $('#receiveDebtAmount').val(debt);
+                        $('#totalProfitAmount').val(total);
+                        fromCurrency = toCurrency;
+                        currentAmount = data.amount;
+                        if (currentPaymentType != null) {
+                            checkWithdrawalCost(currentPaymentType)
+                        }
+                    }
+                }
+
+            Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { 'fromCurrency': fromCurrency, 'toCurrency': toCurrency, 'amount': amountValue, 'sellerDept': deptAmount, 'totalProfit': totalProfitAmount  }, "Form - Add Item", "body", "json");
+
+            return false;
+        }
+        else {
+            $('#withdrawalAmount').val(orginalAmount);
+            $('#receiveDebtAmount').val(ogrinalDebt);
+            $('#totalProfitAmount').val(orginalTotalAmount);
+            currentAmount = orginalAmount;
+            currentCurrency = orginalCurrency;
+            fromCurrency = orginalCurrency;
+        }
+    }
+
+    function paymentMethodConfiguration() {
+        var text = $("#kt_select2_2 option:selected").text();
+        var value = this.value;
+        if (!value) value = $('#kt_select2_2').val();
+        if (value && value != '') {
+            currentPaymentType = value;
+            checkWithdrawalCost(value);
+        }
+    }
+
+    function checkWithdrawalCost(value) {
+        var postUrl = `/Admin/Order/CheckWithdrawalCost`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    $("#withdrawalCostMessageSection").text(data.withdrawalCostMessage);
+                    $("#sellerWithdrawalCostMessageSection").text(data.sellerWithdrawalCostMessage);
+                    placeholderConfiguration(data.paymentMethodText);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { 'withdrawalPaymentTypeId': value, 'amount': currentAmount, 'currency': currentCurrency }, "Form - Add Item", "body", "json");
+
+        return false;
+    }
+
+    function placeholderConfiguration(text) {
+        if (text != null) {
+            $('#withdrawalPaymentType').attr('placeholder', text);
+        }
+        else {
+            $('#withdrawalPaymentType').attr('placeholder', '@(DGS.Resource.Resource.Admin.BaseResource.PaymentMethodInfo)');
+        }
+
+    }
+</script>

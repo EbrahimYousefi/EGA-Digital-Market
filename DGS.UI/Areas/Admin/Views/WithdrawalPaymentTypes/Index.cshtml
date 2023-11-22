@@ -1,0 +1,49 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<WithdrawalPaymentTypesViewModelList>("withdrawalPaymentTypeGrid", gridTitle:OrderResource.WithdrawalPaymentTypeTitle, initiateGrid: false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        bindAddWithdrawalPaymentTypeDialog();
+        Agrin2.View.Search("#withdrawalPaymentTypeGrid", "initiateWithdrawalPaymentTypeGrid");
+        initiateWithdrawalPaymentTypeGrid();
+    })
+
+    function bindAddWithdrawalPaymentTypeDialog() {
+        $("#withdrawalPaymentTypeGrid").find("[name='btnNewRecord']").click(function () {
+            Agrin2.View.LoadModal("/Admin/WithdrawalPaymentTypes/Create", '@Html.Raw(OrderResource.AddWithdrawalPaymentType)', "updateWithdrawalPaymentTypeModal");
+        });
+    }
+
+    function loadEditWithdrawalPaymentTypeDialog(id) {
+        Agrin2.View.LoadModal("/Admin/WithdrawalPaymentTypes/Edit/" + id, '@Html.Raw(OrderResource.EditWithdrawalCost)', "updateWithdrawalPaymentTypeModal");
+    }
+
+    function afterSaveWithdrawalPaymentType(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("updateWithdrawalPaymentTypeModal");
+            withdrawalPaymentTypeGrid.InitialAndGetCountTogether();
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function initiateWithdrawalPaymentTypeGrid(data) {
+        if (data) {
+            withdrawalPaymentTypeGrid.filterParameters = data;
+        }
+        else {
+            withdrawalPaymentTypeGrid.filterParameters = "";
+        }
+        withdrawalPaymentTypeGrid.isGetAndInitiateTogether = true;
+        withdrawalPaymentTypeGrid.PageNumber = 1;
+        withdrawalPaymentTypeGrid.InitialAndGetCountTogether();
+    }
+</script>

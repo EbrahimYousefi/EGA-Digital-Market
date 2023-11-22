@@ -1,0 +1,103 @@
+﻿@model IEnumerable<BuyersChatListViewModel>
+
+@{
+    Layout = null;
+}
+
+<style>
+    table td, table th {
+        white-space: nowrap;
+    }
+</style>
+
+<div class="col-md-12">
+    <div class="form-group row">
+        <div class="col-md-4 p-2">
+            <input id="sellerEmailInput" placeholder="Serach by email" type="text" class="form-control" />
+        </div>
+        <div class="col-md-2 p-2">
+            <button onclick="searchSellers()" type="button" class="btn btn-primary">@DGS.Resource.Resource.Admin.BaseResource.SearchEmail</button>
+        </div>
+        <div class="col-md-2 p-2">
+            <button id="searchSellerRefBtn" onclick="loadAdminAdministrationChatList()" type="button" class="btn btn-info">@DGS.Resource.Resource.Admin.BaseResource.Refresh</button>
+        </div>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-head-custom table-vertical-center" id="kt_advance_table_widget_1">
+        <thead>
+            <tr class="text-left">
+                <th>@DGS.Resource.Resource.Admin.BaseResource.Correspondent</th>
+                <th></th>
+                <th>@DGS.Resource.Resource.Admin.BaseResource.MessageTotalNew</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr id='@item.Id'>
+                        <td>
+                            <a data-type="button" data-id="@item.Id" data-title="@item.Buyer" class="text-highlight text-hover-primary mb-1 font-size-md" style="cursor:pointer">@item.Seller</a>
+                            <br />
+                            <span class="text-dark-75 d-block font-size-md">@item.Buyer</span>
+                        </td>
+                        <td>
+                        </td>
+                        <td>
+                            <span class="text-dark-75 d-block font-size-md">@item.MessageTotal/@item.MessageNew</span>
+                        </td>
+                        <td>
+                            <span class="text-dark-75 d-block font-size-md">@item.Date.ToShortDateString()</span>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function updateAdminAdministrationTotalMessage(activeConversationId) {
+        var messegaeCountSection = document.getElementById(activeConversationId);
+
+        if (messegaeCountSection != null) {
+
+            if (messegaeCountSection.childNodes.length <= 4) {
+                countArr = messegaeCountSection.childNodes[2].textContent.split("/");
+            }
+            else {
+                countArr = messegaeCountSection.childNodes[5].innerText.split("/");
+            }
+
+            var messageTotal = parseInt(countArr[0]);
+            var messageNew = parseInt(countArr[1]);
+
+            var newMessageTotal = messageTotal + 1;
+
+            var newInnerText = newMessageTotal + "/" + messageNew;
+
+            if (messegaeCountSection.childNodes.length <= 4) {
+                messegaeCountSection.childNodes[2].textContent = newInnerText;
+            }
+            else {
+                messegaeCountSection.childNodes[5].innerText = newInnerText;
+            }
+        }
+    }
+
+    function searchSellers() {
+        var email = ($.trim($('#sellerEmailInput').val()));
+        if (email && email != null && email != '') {
+            $('#sellerEmailInput').css("border", "1px solid #E4E6EF");
+            $("#adminAdministratorChatListSection").html('');
+            loadAdminAdministrationChatList(email);
+        }
+        else {
+            $('#sellerEmailInput').css("border", "1px solid red");
+        }
+    }
+</script>

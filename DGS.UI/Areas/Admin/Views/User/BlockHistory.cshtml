@@ -1,0 +1,29 @@
+﻿@model Guid
+
+@{
+    Layout = null;
+}
+
+@using Agrin2.Helper.UIHelper
+
+@{ var userBlockHistoryGridUrl = Url.Action("BlockHistoryList", "User", new { userId = Model });}
+@(Html.Agrin2().Grid<BlockHistoryViewModelList>("userBlockHistoryGrid", url: userBlockHistoryGridUrl, gridTitle: DGS.Resource.Resource.Admin.BaseResource.BlockHistory, initiateGrid: false,showAddButton: false, showDelete: false, showEdit: false, showSearchPanel: false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        initiateUserBlockHistoryGrid();
+    })
+
+    function initiateUserBlockHistoryGrid(data) {
+        if (data) {
+            userBlockHistoryGrid.filterParameters = data;
+        }
+        else {
+            userBlockHistoryGrid.filterParameters = "";
+        }
+
+        userBlockHistoryGrid.isGetAndInitiateTogether = true;
+        userBlockHistoryGrid.PageNumber = 1;
+        userBlockHistoryGrid.InitialAndGetCountTogether();
+    }
+</script>

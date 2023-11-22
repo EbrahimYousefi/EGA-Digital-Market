@@ -1,0 +1,465 @@
+﻿@model UserRequestDetailViewModel
+@using DGS.Core.DomainModels.Setting
+
+@{
+    Layout = null;
+}
+
+<style>
+    tr {
+        text-align: center;
+    }
+</style>
+
+<div class="separator"><b>@DGS.Resource.Resource.BaseResource.UserInformation</b></div>
+<div class="form-group row">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserInformation.UserName)</label>
+        <div class="col-md-12">
+            <div class="typeahead">
+                <span class="form-control-plaintext font-weight-bolder">@Model.UserInformation.UserName</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserInformation.EnglishName)</label>
+        <div class="col-md-12">
+            <div class="typeahead">
+                <span class="form-control-plaintext font-weight-bolder">@Model.UserInformation.EnglishName</span>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="form-group row">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserInformation.FamilyName)</label>
+        <div class="col-md-12">
+            <div class="typeahead">
+                <span class="form-control-plaintext font-weight-bolder">@Model.UserInformation.FamilyName</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserInformation.UserType)</label>
+        <div class="col-md-12">
+            <div class="typeahead">
+                <span class="form-control-plaintext font-weight-bolder">@Model.UserInformation.UserType</span>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="form-group row">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserInformation.Email)</label>
+        <div class="col-md-12">
+            <div class="typeahead">
+                <span class="form-control-plaintext font-weight-bolder">@Model.UserInformation.Email</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserInformation.Mobile)</label>
+        <div class="col-md-12">
+            <div class="typeahead">
+                <span class="form-control-plaintext font-weight-bolder">@Model.UserInformation.MobileCode @Model.UserInformation.Mobile</span>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="form-group row">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserInformation.BirthDate)</label>
+        <div class="col-md-12">
+            <div class="typeahead">
+                <span class="form-control-plaintext font-weight-bolder">@Model.UserInformation.BirthDate.ToShortDateString()</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserInformation.Nationality)</label>
+        <div class="col-md-12">
+            <div class="typeahead">
+                <span class="form-control-plaintext font-weight-bolder">@Model.UserInformation.Nationality</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Model.UserInformation.RequestBecomeSellerType == DGS.Core.DomainModels.Setting.SellerType.Business)
+{
+    <div class="separator"><b>@DGS.Resource.Resource.BaseResource.CompanyInformation</b></div>
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserInformation.CompanyName)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    <span class="form-control-plaintext font-weight-bolder">@Model.UserInformation.CompanyName</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserInformation.RegistrationNumber)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    <span class="form-control-plaintext font-weight-bolder">@Model.UserInformation.RegistrationNumber</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserInformation.TaxNumber)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    <span class="form-control-plaintext font-weight-bolder">@Model.UserInformation.TaxNumber</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserInformation.BusinessEntityType)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    <span class="form-control-plaintext font-weight-bolder">@Model.UserInformation.BusinessEntityType</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserInformation.MonthlyTurnover)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    <span class="form-control-plaintext font-weight-bolder">@Model.UserInformation.MonthlyTurnover</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserInformation.PayoutDestination)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    <span class="form-control-plaintext font-weight-bolder">@Model.UserInformation.PayoutDestination</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserInformation.CompanyRole)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    <span class="form-control-plaintext font-weight-bolder">@Model.UserInformation.CompanyRole</span>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="separator"><b>@DGS.Resource.Resource.BaseResource.UserAddress</b></div>
+<div class="form-group row">
+    @if (Model.UserRegisteredAddress != null)
+    {
+        <div class="col-md-12">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.Label(DGS.Resource.Resource.BaseResource.UserRegisteredAddress)</label>
+            <div class="table-responsive">
+                <table class="table table-head-custom table-vertical-center" id="kt_advance_table_widget_1">
+                    <thead>
+                        <tr>
+                            <th>
+                                <span class="text-muted font-weight-bold text-muted d-block">@UserResource.CountryTitle</span>
+                            </th>
+                            <th>
+                                <span class="text-muted font-weight-bold text-muted d-block">@UserResource.State</span>
+                            </th>
+                            <th>
+                                <span class="text-muted font-weight-bold text-muted d-block">@UserResource.City</span>
+                            </th>
+                            <th>
+                                <span class="text-muted font-weight-bold text-muted d-block">@UserResource.ZipCode</span>
+                            </th>
+                            <th>
+                                <span class="text-muted font-weight-bold text-muted d-block">@UserResource.Street</span>
+                            </th>
+                            <th>
+                                <span class="text-muted font-weight-bold text-muted d-block">@UserResource.HouseNumber</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <span class="text-dark-75 font-weight-bolder d-block font-size-lg">@Model.UserRegisteredAddress.CountryTitle</span>
+                            </td>
+                            <td>
+                                <span class="text-dark-75 font-weight-bolder d-block font-size-lg">@Model.UserRegisteredAddress.State</span>
+                            </td>
+                            <td class="pl-0">
+                                <span class="text-dark-75 font-weight-bolder d-block font-size-lg">@Model.UserRegisteredAddress.City</span>
+                            </td>
+                            <td class="pl-0">
+                                <span class="text-dark-75 font-weight-bolder d-block font-size-lg">@Model.UserRegisteredAddress.ZipCode</span>
+                            </td>
+                            <td class="pl-0">
+                                <span class="text-dark-75 font-weight-bolder d-block font-size-lg">@Model.UserRegisteredAddress.Street</span>
+                            </td>
+                            <td class="pl-0">
+                                <br />
+                                <span class="text-dark-75 font-weight-bolder d-block font-size-lg">@Model.UserRegisteredAddress.HouseNumber</span>
+                                <br />
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+
+    @if (Model.UserBusinessAddress != null)
+    {
+        <div class="col-md-12">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.Label(DGS.Resource.Resource.BaseResource.UserBusinessAddress)</label>
+            <div class="table-responsive">
+                <table class="table table-head-custom table-vertical-center" id="kt_advance_table_widget_1">
+                    <thead>
+                        <tr>
+                            <th>
+                                <span class="text-muted font-weight-bold text-muted d-block">@UserResource.CountryTitle</span>
+                            </th>
+                            <th>
+                                <span class="text-muted font-weight-bold text-muted d-block">@UserResource.State</span>
+                            </th>
+                            <th>
+                                <span class="text-muted font-weight-bold text-muted d-block">@UserResource.City</span>
+                            </th>
+                            <th>
+                                <span class="text-muted font-weight-bold text-muted d-block">@UserResource.ZipCode</span>
+                            </th>
+                            <th>
+                                <span class="text-muted font-weight-bold text-muted d-block">@UserResource.Street</span>
+                            </th>
+                            <th>
+                                <span class="text-muted font-weight-bold text-muted d-block">@UserResource.HouseNumber</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <span class="text-dark-75 font-weight-bolder d-block font-size-lg">@Model.UserBusinessAddress.CountryTitle</span>
+                            </td>
+                            <td>
+                                <span class="text-dark-75 font-weight-bolder d-block font-size-lg">@Model.UserBusinessAddress.State</span>
+                            </td>
+                            <td class="pl-0">
+                                <span class="text-dark-75 font-weight-bolder d-block font-size-lg">@Model.UserBusinessAddress.City</span>
+                            </td>
+                            <td class="pl-0">
+                                <span class="text-dark-75 font-weight-bolder d-block font-size-lg">@Model.UserBusinessAddress.ZipCode</span>
+                            </td>
+                            <td class="pl-0">
+                                <span class="text-dark-75 font-weight-bolder d-block font-size-lg">@Model.UserBusinessAddress.Street</span>
+                            </td>
+                            <td class="pl-0">
+                                <br />
+                                <span class="text-dark-75 font-weight-bolder d-block font-size-lg">@Model.UserBusinessAddress.HouseNumber</span>
+                                <br />
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+
+    @if (Model.UserResidentialAddress != null)
+    {
+        <div class="col-md-12">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.Label(DGS.Resource.Resource.BaseResource.UserResidentialAddress)</label>
+            <div class="table-responsive">
+                <table class="table table-head-custom table-vertical-center" id="kt_advance_table_widget_1">
+                    <thead>
+                        <tr>
+                            <th>
+                                <span class="text-muted font-weight-bold text-muted d-block">@UserResource.CountryTitle</span>
+                            </th>
+                            <th>
+                                <span class="text-muted font-weight-bold text-muted d-block">@UserResource.State</span>
+                            </th>
+                            <th>
+                                <span class="text-muted font-weight-bold text-muted d-block">@UserResource.City</span>
+                            </th>
+                            <th>
+                                <span class="text-muted font-weight-bold text-muted d-block">@UserResource.ZipCode</span>
+                            </th>
+                            <th>
+                                <span class="text-muted font-weight-bold text-muted d-block">@UserResource.Street</span>
+                            </th>
+                            <th>
+                                <span class="text-muted font-weight-bold text-muted d-block">@UserResource.HouseNumber</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <span class="text-dark-75 font-weight-bolder d-block font-size-lg">@Model.UserResidentialAddress.CountryTitle</span>
+                            </td>
+                            <td>
+                                <span class="text-dark-75 font-weight-bolder d-block font-size-lg">@Model.UserResidentialAddress.State</span>
+                            </td>
+                            <td class="pl-0">
+                                <span class="text-dark-75 font-weight-bolder d-block font-size-lg">@Model.UserResidentialAddress.City</span>
+                            </td>
+                            <td class="pl-0">
+                                <span class="text-dark-75 font-weight-bolder d-block font-size-lg">@Model.UserResidentialAddress.ZipCode</span>
+                            </td>
+                            <td class="pl-0">
+                                <span class="text-dark-75 font-weight-bolder d-block font-size-lg">@Model.UserResidentialAddress.Street</span>
+                            </td>
+                            <td class="pl-0">
+                                <br />
+                                <span class="text-dark-75 font-weight-bolder d-block font-size-lg">@Model.UserResidentialAddress.HouseNumber</span>
+                                <br />
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>
+<div class="separator"><b>@DGS.Resource.Resource.BaseResource.UserFile</b></div>
+<div class="form-group row">
+    <div class="col-md-12">
+        @if (Model.UserPersonalFile.Count() > 0)
+        {
+            int i = 0;
+            if (Model.UserInformation.RequestBecomeSellerType == DGS.Core.DomainModels.Setting.SellerType.Individual)
+            {
+                <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.Label(UserResource.PersonalAttachments)</label>
+            }
+            else if (Model.UserInformation.RequestBecomeSellerType == DGS.Core.DomainModels.Setting.SellerType.Business)
+            {
+                <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.Label(UserResource.BusinessPersonalAttachments)</label>
+            }
+            <div class="col-md-12">
+                @foreach (var personalAttachmentsItem in Model.UserPersonalFile)
+                {
+                    i++;
+                    <a onclick="downloadFile('@(Model.UserInformation.Code)', '@(personalAttachmentsItem.EntityName)', '@(personalAttachmentsItem.FileName)')" style="cursor:pointer; color:#3699FF" class="font-weight-bold text-dark-60 text-hover-primary font-size-lg mb-1">@DGS.Resource.Resource.BaseResource.DownloadLink @i</a>
+                    <br />
+                }
+            </div>
+        }
+    </div>
+    <div class="col-md-12">
+        @if (Model.UserAddressFile.Count() > 0)
+        {
+            int i = 0;
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.Label(UserResource.AddressAttachments)</label>
+            <div class="col-md-12">
+                @foreach (var personalAttachmentsItem in Model.UserAddressFile)
+                {
+                    i++;
+                    <a onclick="downloadFile('@(Model.UserInformation.Code)', '@(personalAttachmentsItem.EntityName)', '@(personalAttachmentsItem.FileName)')" style="cursor:pointer; color:#3699FF" class="font-weight-bold text-dark-60 text-hover-primary font-size-lg mb-1">@DGS.Resource.Resource.BaseResource.DownloadLink @i</a>
+                    <br />
+                }
+            </div>
+        }
+    </div>
+    <div class="col-md-12">
+        @if (Model.UserBusinessFile.Count() > 0)
+        {
+            int i = 0;
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.Label(UserResource.BusinessAttachments)</label>
+            <div class="col-md-12">
+
+                @foreach (var personalAttachmentsItem in Model.UserBusinessFile)
+                {
+                    i++;
+                    <a onclick="downloadFile('@(Model.UserInformation.Code)', '@(personalAttachmentsItem.EntityName)', '@(personalAttachmentsItem.FileName)')" style="cursor:pointer; color:#3699FF" class="font-weight-bold text-dark-60 text-hover-primary font-size-lg mb-1">@DGS.Resource.Resource.BaseResource.DownloadLink @i</a>
+                    <br />
+                }
+            </div>
+        }
+    </div>
+    <div class="col-md-12">
+        @if (Model.UserCertificateBusinessFile.Count() > 0)
+        {
+            int i = 0;
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.Label(UserResource.CertificateAttachments)</label>
+            <div class="col-md-12">
+
+                @foreach (var personalAttachmentsItem in Model.UserCertificateBusinessFile)
+                {
+                    i++;
+                    <a onclick="downloadFile('@(Model.UserInformation.Code)', '@(personalAttachmentsItem.EntityName)', '@(personalAttachmentsItem.FileName)')" style="cursor:pointer; color:#3699FF" class="font-weight-bold text-dark-60 text-hover-primary font-size-lg mb-1">@DGS.Resource.Resource.BaseResource.DownloadLink @i</a>
+                    <br />
+                }
+            </div>
+        }
+    </div>
+</div>
+<div class="separator"><b>@DGS.Resource.Resource.BaseResource.Operations</b></div>
+@if (Model.UserInformation.RequestBecomeSellerStatus == RequestBecomeSellerStatus.Requested)
+{
+    <div class="form-group row">
+        <div class="col-md-12 mb-5">
+            <p class="text-muted">@DGS.Resource.Resource.BaseResource.Status: </p>
+            <b style="font-size:13px;" class="badge badge-light">@Model.UserInformation.RequestBecomeSellerStatus</b>
+            <i style="color:#3699FF" class="fas fa-spinner fa-pulse"></i>
+        </div>
+        <div class="col-md-12">
+            <button onclick="acceptUserRequest('@(Model.UserInformation.Id)')" style="color:white" type="button" class="btn btn-bg-success font-weight-bold">@DGS.Resource.Resource.BaseResource.AcceptButton</button>
+            <button onclick="rejectUserRequestDetail('@(Model.UserInformation.Id)')" style="color:white" type="button" class="btn btn-danger font-weight-bold">@DGS.Resource.Resource.BaseResource.RejectButton</button>
+        </div>
+    </div>
+}
+
+else if (Model.UserInformation.RequestBecomeSellerStatus == RequestBecomeSellerStatus.Rejected)
+{
+    <div class="form-group row">
+        <div class="col-md-12 mb-5">
+            <p class="text-muted">@DGS.Resource.Resource.BaseResource.Status: </p>
+            <b style="font-size:13px;" class="badge badge-warning">@Model.UserInformation.RequestBecomeSellerStatus</b>
+            <i style="color:red" class="fas fa-ban"></i>
+        </div>
+        <div class="col-md-12">
+            <button onclick="acceptUserRequest('@(Model.UserInformation.Id)')" style="color:white" type="button" class="btn btn-bg-success font-weight-bold">@DGS.Resource.Resource.BaseResource.AcceptButton</button>
+        </div>
+    </div>
+}
+
+else if (Model.UserInformation.RequestBecomeSellerStatus == RequestBecomeSellerStatus.Accepted)
+{
+    <div class="form-group row">
+        <div class="col-md-12 mb-5">
+            <p class="text-muted">@DGS.Resource.Resource.BaseResource.Status: </p>
+            <b style="font-size:13px;" class="badge badge-success">@Model.UserInformation.RequestBecomeSellerStatus</b>
+            <i style="color:forestgreen" class="fa fa-check-circle" aria-hidden="true"></i>
+        </div>
+        <div class="col-md-6">
+
+        </div>
+    </div>
+}
+
+<div class="modal-footer">
+    <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+</div>
+
+<script>
+    function downloadFile(folderCode, entityName, fileName) {
+        var postUrl = '@Url.Action("DownloadFile", "Documents", new { Area = ""})';
+        var callBack =
+            function (data) {
+                var url = `/Documents/ShowFile?fileName=${data.fileName}`;
+                window.location = url;
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack,
+            { 'folderCode': folderCode, 'entityName': entityName, 'fileName': fileName},
+            "Form - Add Item", "body", "json");
+
+        return false;
+    }
+</script>

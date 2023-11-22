@@ -1,0 +1,129 @@
+﻿@using DGS.Core.DomainModels.Setting
+@model UserType
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="content d-flex flex-column flex-column-fluid">
+    <div class="d-flex flex-column-fluid">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="flex-row-fluid col-xxl-12">
+                    <div class="card card-custom card-stretch">
+                        <div class="card-header py-3">
+                            <div class="card-title align-items-start flex-column">
+                                <h3 class="card-label font-weight-bolder text-dark">@DGS.Resource.Resource.Admin.BaseResource.PersonalInformation</h3>
+                                <span class="text-muted font-weight-bold font-size-sm mt-1">@DGS.Resource.Resource.Admin.BaseResource.UpdateYourPersonalInformaiton</span>
+                            </div>
+                            @*<div class="card-toolbar">
+                                <button onclick="customerTwoFactorAuthentication()" type="button" class="btn btn-danger mr-2 font-weight-bolder">
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="2em" height="2em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M16.6 10.88l-1.42-1.42l-4.24 4.25l-2.12-2.13L7.4 13l3.54 3.54z" fill="#FFF" /><path d="M19 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6a2 2 0 0 0-2-2zm0 14H5V8h14v10z" fill="#FFF" /><rect x="0" y="0" width="24" height="24" fill="rgba(0, 0, 0, 0)" /></svg>
+                                    @DGS.Resource.Resource.BaseResource.TwoFactorAuthentication
+                                </button>
+                            </div>*@
+                        </div>
+                        <div>
+                            <div class="form">
+                                <div class="card-body">
+                                    @if (Model == UserType.Seller)
+                                    {
+                                        <div id="userContactInformationSection"></div>
+                                    }
+
+                                    <div id="userInfoSection"></div>
+
+                                    <div id="userAddressSection"></div>
+
+                                    <div id="userPasswordSection"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        updateUserInfo();
+        //changeUserPassword();
+        editUserAddress();
+        addSellerContactInformation();
+    });
+
+    function updateUserInfo() {
+        var url = `/Customer/Account/EditInformation`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $('#userInfoSection').html(data);
+        }, "#userInfoSection");
+    }
+
+    function changeUserPassword() {
+        var url = `/Customer/Account/ChangePassword`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $('#userPasswordSection').html(data);
+        }, "#userPasswordSection");
+    }
+
+    function editUserAddress() {
+        var url = `/Customer/Account/EditUserAddress`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $('#userAddressSection').html(data);
+        }, "#userAddressSection");
+    }
+
+    function addSellerContactInformation() {
+        var url = `/Customer/Account/AddContactInformation`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $('#userContactInformationSection').html(data);
+        }, "#userContactInformationSection");
+    }
+
+    function afterEditUser(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function afterChangePassword(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            setTimeout(function () {
+                if (!data.error) {
+                    location.href = "/Account/SignOut";
+                }
+            }, 2000);
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function afterEditUserAddress(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function afterAddSellerContactInformation(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function customerTwoFactorAuthentication() {
+        Agrin2.View.LoadModal("/Customer/Account/TwoFactorAuthentication", '@Html.Raw(DGS.Resource.Resource.BaseResource.TwoFactorAuthentication)', "twoFactorAuthenticationModal");
+    }
+</script>

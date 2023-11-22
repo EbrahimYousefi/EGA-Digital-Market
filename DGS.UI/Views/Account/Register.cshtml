@@ -1,0 +1,63 @@
+﻿@model RegisterViewModel
+
+@{
+    Layout = null;
+}
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id)
+    @Html.HiddenFor(model => model.Code)
+
+    <label for="UserName" class="form-field">
+        @RegisterPageResource.UserName
+        @Html.TextBoxFor(model => model.UserName, new { @class = "", @dir = "ltr", @placeholder = @RegisterPageResource.UserName })
+        <i class="icon-exclamation-circle"></i>
+    </label>
+    <label for="Email" class="form-field">
+        @RegisterPageResource.Email
+        @Html.TextBoxFor(model => model.Email, new { @class = "", @dir = "ltr", @placeholder = RegisterPageResource.Email })
+        <i class="icon-exclamation-circle"></i>
+    </label>
+    <label for="Password" class="form-field">
+        @RegisterPageResource.Password
+        @Html.PasswordFor(model => model.Password, new { @class = "", @dir = "ltr", @placeholder = RegisterPageResource.Password })
+        <i class="icon-exclamation-circle"></i>
+    </label>
+    <div class="form-field">
+        <div id="captchaRegister"></div>
+    </div>
+    <button type="submit" data-submit="ajax" data-callback="afterRegister" id="btnSearch" class="btn btn-primary sign-in-button">@LoginPageResource.Signup</button>
+}
+
+<div class="sign-in-with">
+    <p><span>@DGS.Resource.Resource.BaseResource.DoYouHaveAcount</span></p>
+</div>
+
+<div class=""><button class="btn auth-btn-secondary" onclick="loadLoginModal()">@LoginPageResource.SignIn</button></div>
+
+<script>
+    var widgetIdRegister;
+
+    $(function () {
+        createRecaptcha();
+    });
+
+    function createRecaptcha() {
+        widgetIdRegister =  grecaptcha.render("captchaRegister", { sitekey: '@(Model.GoogleRecaptchaResponse)', theme: "light" });
+    }
+
+    function afterRegister(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            var button = document.getElementById("btnSearch");
+            button.disabled = true;
+            button.style.cursor = "not-allowed";
+            Agrin2.View.CloseModal("newRegisterModal");
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+            grecaptcha.reset(widgetIdRegister);
+        }
+    }
+</script>

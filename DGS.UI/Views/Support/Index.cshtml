@@ -1,0 +1,141 @@
+﻿@model IEnumerable<SupportHubViewModel>
+@using DGS.Core.DomainModels.Setting
+
+@{
+    ViewData["Title"] = "Buy & Sell PC Games, Softwares, Hardwares, Digital Products and More on EGA Digital Market";
+    ViewData["Description"] = "Find articles that answered most of questions.";
+}
+
+<div class="content">
+    <div class="new-checkout pt-5 container">
+        <h1 class="checkout-title">
+            @BaseResource.SupportHub
+        </h1>
+        <div class="checkout-upsell-container"></div>
+        <div class="checkout-main-area-container">
+            <div class="side-container other-page-section">
+                <div class="new-basket">
+                    <div class="row support">
+                        <div class="col-12 col-xl-8 text-center m-auto">
+                            <div class="row mb-4">
+                                <div class="col-6 col-lg-4 text-center">
+                                    @if (Model.Where(a => a.SupportHubType == SupportHubType.GeneralAssistance).FirstOrDefault() != null)
+                                    {
+                                        string generalAssistanceTitle = Regex.Replace(SupportPageResource.GeneralAssistance, @"[^\w\d]", "-").ToLower();
+                                        <a href='@Url.Action("Hubs", "Support",new {supportCode = Model.Where(a => a.SupportHubType == SupportHubType.GeneralAssistance).Select(a => a.Code).FirstOrDefault(), supportTitle = generalAssistanceTitle})'>
+                                            <img src="~/image/support/1.svg" width="186" alt="@SupportPageResource.GeneralAssistance">
+                                            <p>@SupportPageResource.GeneralAssistance</p>
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        string generalAssistanceTitle = Regex.Replace(SupportPageResource.GeneralAssistance, @"[^\w\d]", "-").ToLower();
+                                        <a href='@Url.Action("Hubs", "Support",new {supportCode = 0, supportTitle = generalAssistanceTitle})'>
+                                            <img src="~/image/support/1.svg" width="186" alt="@SupportPageResource.GeneralAssistance">
+                                            <p>@SupportPageResource.GeneralAssistance</p>
+                                        </a>
+
+                                    }
+                                </div>
+                                <div class="col-6 col-lg-4 text-center">
+                                    @if (Model.Where(a => a.SupportHubType == SupportHubType.TopFAQs).FirstOrDefault() != null)
+                                    {
+                                        string topFAQsTitle = Regex.Replace(SupportPageResource.TopFAQs, @"[^\w\d]", "-").ToLower();
+                                        <a href='@Url.Action("Hubs", "Support",new {supportCode = Model.Where(a => a.SupportHubType == SupportHubType.TopFAQs).Select(a => a.Code).FirstOrDefault(), supportTitle = topFAQsTitle})'>
+                                            <img src="~/image/support/2.svg" width="186" alt="@SupportPageResource.TopFAQs">
+                                            <p>@SupportPageResource.TopFAQs</p>
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        string topFAQsTitle = Regex.Replace(SupportPageResource.TopFAQs, @"[^\w\d]", "-").ToLower();
+                                        <a href='@Url.Action("Hubs", "Support",new {supportCode = 0, supportTitle = topFAQsTitle})'>
+                                            <img src="~/image/support/2.svg" width="186" alt="@SupportPageResource.TopFAQs">
+                                            <p>@SupportPageResource.TopFAQs</p>
+                                        </a>
+
+                                    }
+                                </div>
+                                <div class="col-6 col-lg-4 text-center">
+                                    @if (Model.Where(a => a.SupportHubType == SupportHubType.TechnicalHelp).FirstOrDefault() != null)
+                                    {
+                                        string technicalHelpTitle = Regex.Replace(SupportPageResource.TechnicalHelp, @"[^\w\d]", "-").ToLower();
+                                        <a href='@Url.Action("Hubs", "Support",new {supportCode = Model.Where(a => a.SupportHubType == SupportHubType.TechnicalHelp).Select(a => a.Code).FirstOrDefault(), supportTitle = technicalHelpTitle})'>
+                                            <img src="~/image/support/3.svg" width="186" alt="@SupportPageResource.TechnicalHelp">
+                                            <p>@SupportPageResource.TechnicalHelp</p>
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        string technicalHelpTitle = Regex.Replace(SupportPageResource.TechnicalHelp, @"[^\w\d]", "-").ToLower();
+                                        <a href='@Url.Action("Hubs", "Support",new {supportCode = 0, supportTitle = technicalHelpTitle})'>
+                                            <img src="~/image/support/3.svg" width="186" alt="@SupportPageResource.TechnicalHelp">
+                                            <p>@SupportPageResource.TechnicalHelp</p>
+                                        </a>
+
+                                    }
+                                </div>
+                                <div class="col-6 col-lg-4 text-center">
+                                    @if (Model.Where(a => a.SupportHubType == SupportHubType.OrdersAndPayments).FirstOrDefault() != null)
+                                    {
+                                        string ordersAndPaymentsTitle = Regex.Replace(SupportPageResource.OrdersPayments, @"[^\w\d]", "-").ToLower();
+                                        <a href='@Url.Action("Hubs", "Support",new {supportCode = Model.Where(a => a.SupportHubType == SupportHubType.OrdersAndPayments).Select(a => a.Code).FirstOrDefault(), supportTitle = ordersAndPaymentsTitle})'>
+                                            <img src="~/image/support/4.svg" width="186" alt="@SupportPageResource.OrdersPayments">
+                                            <p>@SupportPageResource.OrdersPayments</p>
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        string ordersAndPaymentsTitle = Regex.Replace(SupportPageResource.OrdersPayments, @"[^\w\d]", "-").ToLower();
+                                        <a href='@Url.Action("Hubs", "Support",new {supportCode = 0, supportTitle = ordersAndPaymentsTitle})'>
+                                            <img src="~/image/support/4.svg" width="186" alt="@SupportPageResource.OrdersPayments">
+                                            <p>@SupportPageResource.OrdersPayments</p>
+                                        </a>
+
+                                    }
+                                </div>
+                                <div class="col-6 col-lg-4 text-center">
+                                    @if (Model.Where(a => a.SupportHubType == SupportHubType.ProductQuestions).FirstOrDefault() != null)
+                                    {
+                                        string productQuestionsTitle = Regex.Replace(SupportPageResource.ProductQuestions, @"[^\w\d]", "-").ToLower();
+                                        <a href='@Url.Action("Hubs", "Support",new {supportCode = Model.Where(a => a.SupportHubType == SupportHubType.ProductQuestions).Select(a => a.Code).FirstOrDefault(), supportTitle = productQuestionsTitle})'>
+                                            <img src="~/image/support/5.svg" width="186" alt="@SupportPageResource.ProductQuestions">
+                                            <p>@SupportPageResource.ProductQuestions</p>
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        string productQuestionsTitle = Regex.Replace(SupportPageResource.ProductQuestions, @"[^\w\d]", "-").ToLower();
+                                        <a href='@Url.Action("Hubs", "Support",new {supportCode = 0, supportTitle = productQuestionsTitle})'>
+                                            <img src="~/image/support/5.svg" width="186" alt="@SupportPageResource.ProductQuestions">
+                                            <p>@SupportPageResource.ProductQuestions</p>
+                                        </a>
+                                    }
+                                </div>
+                                <div class="col-6 col-lg-4 text-center">
+                                    @if (Model.Where(a => a.SupportHubType == SupportHubType.EgadmAssistant).FirstOrDefault() != null)
+                                    {
+                                        string egadmAssistantTitle = Regex.Replace(SupportPageResource.EGADMAssistant, @"[^\w\d]", "-").ToLower();
+                                        <a href='@Url.Action("Hubs", "Support",new {supportCode = Model.Where(a => a.SupportHubType == SupportHubType.EgadmAssistant).Select(a => a.Code).FirstOrDefault(), supportTitle = egadmAssistantTitle})'>
+                                            <img src="~/image/support/6.svg" width="186" alt="@SupportPageResource.EGADMAssistant">
+                                            <p>@SupportPageResource.EGADMAssistant</p>
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        string egadmAssistantTitle = Regex.Replace(SupportPageResource.EGADMAssistant, @"[^\w\d]", "-").ToLower();
+                                        <a href='@Url.Action("Hubs", "Support",new {supportCode = 0, supportTitle = egadmAssistantTitle})'>
+                                            <img src="~/image/support/6.svg" width="186" alt="@SupportPageResource.EGADMAssistant">
+                                            <p>@SupportPageResource.EGADMAssistant</p>
+                                        </a>
+
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

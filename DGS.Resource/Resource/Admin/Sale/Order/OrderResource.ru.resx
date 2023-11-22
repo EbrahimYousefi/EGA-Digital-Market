@@ -1,0 +1,627 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+		<xsd:element name="root" msdata:IsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="metadata">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" />
+							</xsd:sequence>
+							<xsd:attribute name="name" use="required" type="xsd:string" />
+							<xsd:attribute name="type" type="xsd:string" />
+							<xsd:attribute name="mimetype" type="xsd:string" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="assembly">
+						<xsd:complexType>
+							<xsd:attribute name="alias" type="xsd:string" />
+							<xsd:attribute name="name" type="xsd:string" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="AcceptRefundEmailSubject" xml:space="preserve">
+    <value>Произведен возврат купленного товара</value>
+  </data>
+	<data name="AcceptWithdrawalHistory" xml:space="preserve">
+    <value>Принять вывод продавца</value>
+  </data>
+	<data name="AdditionalPriceValue" xml:space="preserve">
+    <value>Дополнительная цена</value>
+  </data>
+	<data name="AddWithdrawalCost" xml:space="preserve">
+    <value>Добавить стоимость вывода</value>
+  </data>
+	<data name="AddWithdrawalPaymentType" xml:space="preserve">
+    <value>Добавить тип платежа для снятия средств</value>
+  </data>
+	<data name="AddWithdrawalTime" xml:space="preserve">
+    <value>Добавить время вывода</value>
+  </data>
+	<data name="AdvancedSearch" xml:space="preserve">
+    <value>Расширенный поиск</value>
+  </data>
+	<data name="AllAvailableWithdrawals" xml:space="preserve">
+    <value>Все доступные выводы</value>
+  </data>
+	<data name="AllWithdrawalReciveAmount" xml:space="preserve">
+    <value>Сумма прибыли, которую вы выведете</value>
+  </data>
+	<data name="Amount" xml:space="preserve">
+    <value>Количество</value>
+  </data>
+	<data name="AmountToPaid" xml:space="preserve">
+    <value>Необходимая к оплате сумма</value>
+  </data>
+	<data name="ApplyTo" xml:space="preserve">
+    <value>Применить к</value>
+  </data>
+	<data name="AsiaHawalaNumber" xml:space="preserve">
+    <value>ВВЕДИТЕ НОМЕР АЗИАХВАЛА</value>
+  </data>
+	<data name="CanNotWithdrawal" xml:space="preserve">
+    <value>ВЫ НЕ МОЖЕТЕ ОТКАЗАТЬСЯ ДЛЯ ЭТОГО ЗАКАЗА. ВАША ПРИБЫЛЬ ОТ ЭТОГО ЗАКАЗА БУДЕТ НАЛИЧНЫМИ.</value>
+  </data>
+	<data name="CategoryEnglishName" xml:space="preserve">
+    <value>Название категории</value>
+  </data>
+	<data name="CategoryId" xml:space="preserve">
+    <value>Идентификатор категории</value>
+  </data>
+	<data name="CouponCode" xml:space="preserve">
+    <value>код купона</value>
+  </data>
+	<data name="CouponRate" xml:space="preserve">
+    <value>Купонная ставка</value>
+  </data>
+	<data name="CreatedDate" xml:space="preserve">
+    <value>Дата</value>
+  </data>
+	<data name="Currency" xml:space="preserve">
+    <value>Валюта</value>
+  </data>
+	<data name="CustomerEmail" xml:space="preserve">
+    <value>Электронная почта клиента</value>
+  </data>
+	<data name="CustomerEmails" xml:space="preserve">
+    <value>Покупатель</value>
+  </data>
+	<data name="Date" xml:space="preserve">
+    <value>Дата</value>
+  </data>
+	<data name="DeptMessage" xml:space="preserve">
+    <value>Долг включает в себя стоимость возврата вашего продукта покупателем или возврата вашего продукта покупателем после того, как вы сняли прибыль с этого продукта. Мы вычтем эту сумму долга из вашей прибыли при первом запросе на вывод средств.</value>
+  </data>
+	<data name="Description" xml:space="preserve">
+    <value>Описание</value>
+  </data>
+	<data name="Detail" xml:space="preserve">
+    <value>Деталь</value>
+  </data>
+	<data name="DiscountPrice" xml:space="preserve">
+    <value>Сумма скидки</value>
+  </data>
+	<data name="EditWithdrawalCost" xml:space="preserve">
+    <value>Изменить стоимость вывода</value>
+  </data>
+	<data name="EditWithdrawalTime" xml:space="preserve">
+    <value>Изменить время вывода</value>
+  </data>
+	<data name="Email" xml:space="preserve">
+    <value>Электронная почта клиента</value>
+  </data>
+	<data name="EmailBillTo" xml:space="preserve">
+    <value>ЗАКОНОПРОЕКТ О</value>
+  </data>
+	<data name="EmailCurrency" xml:space="preserve">
+    <value>ВАЛЮТА</value>
+  </data>
+	<data name="EmailDescription" xml:space="preserve">
+    <value>ОПИСАНИЕ</value>
+  </data>
+	<data name="EmailExchangeRate" xml:space="preserve">
+    <value>КУРС ОБМЕНА</value>
+  </data>
+	<data name="EmailHereWhatYouOrdered" xml:space="preserve">
+    <value>ВОТ ЧТО ВЫ ЗАКАЗАЛИ</value>
+  </data>
+	<data name="EmailPaymentOption" xml:space="preserve">
+    <value>ВАРИАНТ ОПЛАТЫ</value>
+  </data>
+	<data name="EmailProfit" xml:space="preserve">
+    <value>ВЫГОДА</value>
+  </data>
+	<data name="EmailRequestDate" xml:space="preserve">
+    <value>ДАТА ЗАКАЗА</value>
+  </data>
+	<data name="EmailRequestType" xml:space="preserve">
+    <value>ТИП ЗАПРОСА</value>
+  </data>
+	<data name="EmailRequestTypeMultiMessage" xml:space="preserve">
+    <value>ВСЕ ДОСТУПНЫЕ ПУНКТЫ</value>
+  </data>
+	<data name="EmailRequestTypeSingleMessage" xml:space="preserve">
+    <value>ОДИН ПУНКТ</value>
+  </data>
+	<data name="EmailTotal" xml:space="preserve">
+    <value>ВСЕГО</value>
+  </data>
+	<data name="EmailTotalReceived" xml:space="preserve">
+    <value>ВСЕГО ПОЛУЧЕНО</value>
+  </data>
+	<data name="EmailTransactionId" xml:space="preserve">
+    <value>НОМЕР ТРАНЗАКЦИИ</value>
+  </data>
+	<data name="EmailWithdrawalDoneMessage" xml:space="preserve">
+    <value>Ваш запрос на вывод средств выполнен!</value>
+  </data>
+	<data name="EmailWithdrawalNo" xml:space="preserve">
+    <value>ВЫВОД №</value>
+  </data>
+	<data name="EmailWithdrawalTo" xml:space="preserve">
+    <value>ВЫХОД НА</value>
+  </data>
+	<data name="EmailWithdrawalToMessage" xml:space="preserve">
+    <value>USDT, LTC, FASTPAY и т. д., адрес или номер</value>
+  </data>
+	<data name="EnglishTitle" xml:space="preserve">
+    <value>Название продукта</value>
+  </data>
+	<data name="EnterTransactionId" xml:space="preserve">
+    <value>ВВЕДИТЕ ИДЕНТИФИКАТОР ТРАНЗАКЦИИ</value>
+  </data>
+	<data name="EnterWithdrawalCost" xml:space="preserve">
+    <value>ВВЕДИТЕ СТОИМОСТЬ ВЫВОДА</value>
+  </data>
+	<data name="ExchangeRate" xml:space="preserve">
+    <value>Курс обмена</value>
+  </data>
+	<data name="ExchangeRateMessage" xml:space="preserve">
+    <value>Для введенной суммы введите соответствующий обменный курс</value>
+  </data>
+	<data name="FastPayNumber" xml:space="preserve">
+    <value>ВВЕДИТЕ НОМЕР FASTPAY</value>
+  </data>
+	<data name="FromCreateDate" xml:space="preserve">
+    <value>С даты заказа</value>
+  </data>
+	<data name="FromPrice" xml:space="preserve">
+    <value>От цены</value>
+  </data>
+	<data name="InvalidRefund" xml:space="preserve">
+    <value>Недействительный возврат</value>
+  </data>
+	<data name="InvalidWithdrawal" xml:space="preserve">
+    <value>НЕДЕЙСТВИТЕЛЬНЫЙ ВЫВОД</value>
+  </data>
+	<data name="InvoiceEmailSendSuccessfully" xml:space="preserve">
+    <value>Электронное письмо со счетом успешно отправлено продавцу.</value>
+  </data>
+	<data name="InvoiceId" xml:space="preserve">
+    <value>ИДЕНТИФИКАТОР СЧЕТА</value>
+  </data>
+	<data name="Ip" xml:space="preserve">
+    <value>Ip</value>
+  </data>
+	<data name="LTCNumber" xml:space="preserve">
+    <value>ВВЕДИТЕ СВОЙ АДРЕС LTC</value>
+  </data>
+	<data name="Message" xml:space="preserve">
+    <value>Сообщение</value>
+  </data>
+	<data name="OrderList" xml:space="preserve">
+    <value>Список заказов</value>
+  </data>
+	<data name="OrderNo" xml:space="preserve">
+    <value>№ заказа</value>
+  </data>
+	<data name="OrderOrderNo" xml:space="preserve">
+    <value>№ заказа.</value>
+  </data>
+	<data name="OrginalAmount" xml:space="preserve">
+    <value>Исходная сумма</value>
+  </data>
+	<data name="PaidAmount" xml:space="preserve">
+    <value>Выплаченная сумма</value>
+  </data>
+	<data name="PayedAmount" xml:space="preserve">
+    <value>Выплаченная сумма</value>
+  </data>
+	<data name="PaymentMethodCommission" xml:space="preserve">
+    <value>Комиссия шлюза</value>
+  </data>
+	<data name="PaymentMethodCommissionAmount" xml:space="preserve">
+    <value>Сумма комиссии шлюза</value>
+  </data>
+	<data name="PaymentMethodNumber" xml:space="preserve">
+    <value>Платежная информация</value>
+  </data>
+	<data name="PaymentStatus" xml:space="preserve">
+    <value>Статус платежа</value>
+  </data>
+	<data name="PaymentType" xml:space="preserve">
+    <value>Способ оплаты</value>
+  </data>
+	<data name="PaymentTypeDefaultMessage" xml:space="preserve">
+    <value>ВВЕДИТЕ НОМЕР ВАШЕГО ТИПА ОПЛАТЫ</value>
+  </data>
+	<data name="PleaseRememberReceipt" xml:space="preserve">
+    <value>Не забудьте сохранить копию квитанции</value>
+  </data>
+	<data name="Price" xml:space="preserve">
+    <value>Цена</value>
+  </data>
+	<data name="ProductEnglishName" xml:space="preserve">
+    <value>наименование товара</value>
+  </data>
+	<data name="ProductId" xml:space="preserve">
+    <value>Выберите продукт</value>
+  </data>
+	<data name="ProductTitle" xml:space="preserve">
+    <value>Содержание продукта</value>
+  </data>
+	<data name="PurchaseDate" xml:space="preserve">
+    <value>Дата покупки</value>
+  </data>
+	<data name="Quantity" xml:space="preserve">
+    <value>Количество</value>
+  </data>
+	<data name="ReceiveDebt" xml:space="preserve">
+    <value>Получить долг</value>
+  </data>
+	<data name="Refund" xml:space="preserve">
+    <value>Возвращать деньги</value>
+  </data>
+	<data name="RefundAcceptMessage" xml:space="preserve">
+    <value>Вы хотите принять этот возврат?</value>
+  </data>
+	<data name="RefundAcceptSuccessfully" xml:space="preserve">
+    <value>Возврат был успешно подтвержден</value>
+  </data>
+	<data name="RefundDetail" xml:space="preserve">
+    <value>Детали возврата</value>
+  </data>
+	<data name="RefundFee" xml:space="preserve">
+    <value>Плата за возврат</value>
+  </data>
+	<data name="RefundList" xml:space="preserve">
+    <value>Список возврата</value>
+  </data>
+	<data name="RefundMessage" xml:space="preserve">
+    <value>Вы хотите вернуть этот заказ?</value>
+  </data>
+	<data name="RefundPurchasedProductRequested" xml:space="preserve">
+    <value>Запрошен возврат купленного товара</value>
+  </data>
+	<data name="RefundRequsetSent" xml:space="preserve">
+    <value>Запрос на возврат средств для этого заказа уже отправлен.</value>
+  </data>
+	<data name="RefundStatus" xml:space="preserve">
+    <value>Статус возврата</value>
+  </data>
+	<data name="RefunsSubmitSuccessfully" xml:space="preserve">
+    <value>Запрос на возврат был успешно отправлен</value>
+  </data>
+	<data name="RejectWithdrawalHistory" xml:space="preserve">
+    <value>Отклонить вывод продавца</value>
+  </data>
+	<data name="RemainingPrice" xml:space="preserve">
+    <value>Оставшееся количество</value>
+  </data>
+	<data name="RemainingWithdrawalTime" xml:space="preserve">
+    <value>Оставшееся время вывода</value>
+  </data>
+	<data name="SatisfyOrder" xml:space="preserve">
+    <value>Отметить как удовлетворительный</value>
+  </data>
+	<data name="SellerAddPaymentType" xml:space="preserve">
+    <value>Добавьте свой тип оплаты</value>
+  </data>
+	<data name="SellerAllProfitCanWithdrawal" xml:space="preserve">
+    <value>Вся прибыль, которую продавцы могут вывести</value>
+  </data>
+	<data name="SellerDebt" xml:space="preserve">
+    <value>Долг продавца</value>
+  </data>
+	<data name="SellerDeductedDept" xml:space="preserve">
+    <value>Сумма долга вычитается из вашей прибыли</value>
+  </data>
+	<data name="SellerEmail" xml:space="preserve">
+    <value>Электронная почта продавца</value>
+  </data>
+	<data name="SellerEmails" xml:space="preserve">
+    <value>Продавец</value>
+  </data>
+	<data name="SellerProfit" xml:space="preserve">
+    <value>Общая прибыль продавца</value>
+  </data>
+	<data name="SellerRefundFee" xml:space="preserve">
+    <value>Комиссия продавца за возврат</value>
+  </data>
+	<data name="SellerTotalDept" xml:space="preserve">
+    <value>Общий долг продавцов</value>
+  </data>
+	<data name="SellerWithdrawalCost" xml:space="preserve">
+    <value>СТОИМОСТЬ ВЫВОДА ВАШИХ ДЕНЕГ НА СУММУ {0} ({1}) РАВНА {2} ({3})</value>
+  </data>
+	<data name="SellerWithdrawalRefunded" xml:space="preserve">
+    <value>Вы сняли прибыль с продажи вашего товара, но покупатель вернул ее.</value>
+  </data>
+	<data name="SentRefundRequest" xml:space="preserve">
+    <value>Запрос на возврат отправлен</value>
+  </data>
+	<data name="SiteProfit" xml:space="preserve">
+    <value>Общая прибыль сайта</value>
+  </data>
+	<data name="SuccessOrder" xml:space="preserve">
+    <value>Отметить как оплаченное</value>
+  </data>
+	<data name="ThisSellerProfit" xml:space="preserve">
+    <value>Прибыль этого продавца</value>
+  </data>
+	<data name="ThisSellerRefundFee" xml:space="preserve">
+    <value>Плата за возврат для этого продавца</value>
+  </data>
+	<data name="ThisSellerSiteProfitTotalSales" xml:space="preserve">
+    <value>Прибыль сайта от продажи этого продавца</value>
+  </data>
+	<data name="ThisSellerTotalSales" xml:space="preserve">
+    <value>Общий объем продаж этого продавца</value>
+  </data>
+	<data name="Title" xml:space="preserve">
+    <value>Заголовок</value>
+  </data>
+	<data name="ToCreateDate" xml:space="preserve">
+    <value>Дата заказа</value>
+  </data>
+	<data name="ToPrice" xml:space="preserve">
+    <value>Цена</value>
+  </data>
+	<data name="TotalProfit" xml:space="preserve">
+    <value>Общая прибыль</value>
+  </data>
+	<data name="TotalSale" xml:space="preserve">
+    <value>Тотальная распродажа</value>
+  </data>
+	<data name="TotalWithdrawalsPrevious" xml:space="preserve">
+    <value>Общий вывод предыдущий</value>
+  </data>
+	<data name="TotalWithdrawalsPreviousCost" xml:space="preserve">
+    <value>Общая предыдущая стоимость вывода средств</value>
+  </data>
+	<data name="TransactionId" xml:space="preserve">
+    <value>Номер транзакции</value>
+  </data>
+	<data name="TransactionInformation" xml:space="preserve">
+    <value>Информация о транзакции</value>
+  </data>
+	<data name="TypeMessageForSeller" xml:space="preserve">
+    <value>НАПИШИТЕ СООБЩЕНИЕ ДЛЯ ПРОДАВЦА</value>
+  </data>
+	<data name="USDTNumber" xml:space="preserve">
+    <value>ВВЕДИТЕ СВОЙ АДРЕС USDT</value>
+  </data>
+	<data name="UserEmail" xml:space="preserve">
+    <value>Электронное письмо</value>
+  </data>
+	<data name="WaitingWithdrawalConfirmation" xml:space="preserve">
+    <value>Ожидание подтверждения о снятии наличных</value>
+  </data>
+	<data name="WebMoneyNumber" xml:space="preserve">
+    <value>ВВЕДИТЕ СВОЙ WMZ ID</value>
+  </data>
+	<data name="WebSiteProfit" xml:space="preserve">
+    <value>Прибыль веб-сайта</value>
+  </data>
+	<data name="Withdrawal" xml:space="preserve">
+    <value>Снятие</value>
+  </data>
+	<data name="WithdrawalAcceptSuccessfully" xml:space="preserve">
+    <value>Вывод был успешно подтвержден</value>
+  </data>
+	<data name="WithdrawalAllItem" xml:space="preserve">
+    <value>СНЯТЬ ВСЕ ДОСТУПНЫЕ ПРЕДМЕТЫ</value>
+  </data>
+	<data name="WithdrawalCost" xml:space="preserve">
+    <value>Расходы</value>
+  </data>
+	<data name="WithdrawalCostDeletedSuccessfully" xml:space="preserve">
+    <value>Стоимость вывода успешно удалена</value>
+  </data>
+	<data name="WithdrawalCostEditedSuccessfully" xml:space="preserve">
+    <value>Стоимость вывода успешно изменена</value>
+  </data>
+	<data name="WithdrawalCostPaymentType" xml:space="preserve">
+    <value>КУРС ОБМЕНА ВЫВОДА ДЕНЕГ СПОСОБОМ ОПЛАТЫ {0} ЗА {1} ({2}) РАВЕН {3} ({4})</value>
+  </data>
+	<data name="WithdrawalCostSavedSuccessfully" xml:space="preserve">
+    <value>Стоимость вывода успешно сохранена</value>
+  </data>
+	<data name="WithdrawalCostTitle" xml:space="preserve">
+    <value>Список затрат на снятие средств</value>
+  </data>
+	<data name="WithdrawalCurrency" xml:space="preserve">
+    <value>Выберите валюту для вывода</value>
+  </data>
+	<data name="WithdrawalDeletedSuccessfully" xml:space="preserve">
+    <value>Снятие успешно удалено</value>
+  </data>
+	<data name="WithdrawalEditedSuccessfully" xml:space="preserve">
+    <value>Снятие успешно изменено</value>
+  </data>
+	<data name="WithdrawalHistoryTitle" xml:space="preserve">
+    <value>Список истории вывода средств</value>
+  </data>
+	<data name="WithdrawalInvoice" xml:space="preserve">
+    <value>Счет на снятие средств</value>
+  </data>
+	<data name="WithdrawalMoney" xml:space="preserve">
+    <value>Вывод денег</value>
+  </data>
+	<data name="WithdrawalNo" xml:space="preserve">
+    <value>Номер вывода</value>
+  </data>
+	<data name="WithdrawalPaymentMethodNumber" xml:space="preserve">
+    <value>Платежная информация</value>
+  </data>
+	<data name="WithdrawalPaymentType" xml:space="preserve">
+    <value>Способ оплаты</value>
+  </data>
+	<data name="WithdrawalPaymentTypeDeletedSuccessfully" xml:space="preserve">
+    <value>Тип платежа успешно удален</value>
+  </data>
+	<data name="WithdrawalPaymentTypeEditedSuccessfully" xml:space="preserve">
+    <value>Тип платежа успешно изменен</value>
+  </data>
+	<data name="WithdrawalPaymentTypeSavedSuccessfully" xml:space="preserve">
+    <value>Тип платежа успешно сохранен</value>
+  </data>
+	<data name="WithdrawalPaymentTypesId" xml:space="preserve">
+    <value>Выберите тип платежа</value>
+  </data>
+	<data name="WithdrawalPaymentTypesTitle" xml:space="preserve">
+    <value>Способ оплаты</value>
+  </data>
+	<data name="WithdrawalPaymentTypeTitle" xml:space="preserve">
+    <value>Список типов платежей на вывод средств</value>
+  </data>
+	<data name="WithdrawalRejectSuccessfully" xml:space="preserve">
+    <value>Снятие было успешно отклонено</value>
+  </data>
+	<data name="WithdrawalStatus" xml:space="preserve">
+    <value>Статус</value>
+  </data>
+	<data name="WithdrawalTime" xml:space="preserve">
+    <value>Время вывода</value>
+  </data>
+	<data name="WithdrawalTimeSavedSuccessfully" xml:space="preserve">
+    <value>Время вывода успешно сохранено</value>
+  </data>
+	<data name="WithdrawalTimeTitle" xml:space="preserve">
+    <value>Список времени вывода средств</value>
+  </data>
+	<data name="WithdrawaSuccessMessage" xml:space="preserve">
+    <value>ГОТОВО, ВАШ ЗАПРОС ОТПРАВЛЕН. ВЫ ПОЛУЧИТЕ СВОИ СРЕДСТВА В ТЕЧЕНИЕ 24 ЧАСОВ. В СЛУЧАЕ ДАЛЬНЕЙШИХ ЗАДЕРЖЕК, ПОЖАЛУЙСТА, СВЯЖИТЕСЬ С НАМИ.</value>
+  </data>
+	<data name="YesAcceptRefundButton" xml:space="preserve">
+    <value>Да, прими это!</value>
+  </data>
+	<data name="YesRefundButton" xml:space="preserve">
+    <value>Да, вернуть!</value>
+  </data>
+	<data name="YouAllProfitCanWithdrawal" xml:space="preserve">
+    <value>Всю прибыль вы можете вывести</value>
+  </data>
+	<data name="YourProfit" xml:space="preserve">
+    <value>Ваша прибыль</value>
+  </data>
+	<data name="YourRefundFee" xml:space="preserve">
+    <value>Комиссия за возврат</value>
+  </data>
+	<data name="YourTotalDept" xml:space="preserve">
+    <value>Ваш общий долг</value>
+  </data>
+	<data name="YourWithdrawalInformation" xml:space="preserve">
+    <value>ВАША ИНФОРМАЦИЯ ДЛЯ ВЫВОДА:</value>
+  </data>
+	<data name="ZainCashNumber" xml:space="preserve">
+    <value>ВВЕДИТЕ ВАШ НОМЕР ZAIN CASH</value>
+  </data>
+</root>

@@ -1,0 +1,583 @@
+﻿@model CartViewModel
+@using DGS.Core.DomainModels.Commudity
+
+@{
+    ViewData["Title"] = CartPageResource.YourSecureCart;
+    ViewData["Description"] = "You are in the right place! check out our deals, pre-order games, cheap game keys, PC accessories, gaming consoles and more.";
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<style>
+    @@media only screen and (max-width: 500px) {
+        .pay-in-cash-btn {
+            width: unset !important;
+        }
+    }
+</style>
+
+<div class="content">
+    <div class="new-checkout pt-5 container">
+        @if (Model.AllCartCount > 0)
+        {
+            <h1 class="checkout-title">
+                <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="lock" class="svg-inline--fa fa-lock fa-w-14 lock-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"> <path fill="currentColor" d="M400 224h-24v-72C376 68.2 307.8 0 224 0S72 68.2 72 152v72H48c-26.5 0-48 21.5-48 48v192c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V272c0-26.5-21.5-48-48-48zm-104 0H152v-72c0-39.7 32.3-72 72-72s72 32.3 72 72v72z"></path></svg>
+                @CartPageResource.YourSecureCart
+            </h1>
+            <div class="checkout-upsell-container"></div>
+            <div class="checkout-main-area-container" id="checkoutSection">
+                <div class="main-container">
+                    <div class="notifications"></div>
+                    <div class="checkout-items">
+                        @{ int quantityClassIndex = 0;}
+                        @foreach (var item in Model.ProductCartList)
+                        {
+                            quantityClassIndex++;
+                            string productTitle = Regex.Replace(item.ProductEnglishTitle, @"[^\w\d]", "-");
+                            productTitle = Regex.Replace(productTitle, @"\-+", "-").ToUpper();
+
+                            <div>
+                                <div class="checkout-item game">
+                                    <div class="item-image">
+                                        <div class="responsive-image-island">
+                                            <div class="responsive-image responsive-image--16by9">
+                                                @if (item.IsPreorder)
+                                                {
+                                                    <div class="hitCardLabel pre-order-date">
+                                                        <div class="d-flex label-preorder-container">
+                                                            <div class="label-content">Pre-order</div>
+                                                            <div class="label-slash"></div>
+                                                        </div>
+                                                        <div class="label-triangle triangle-preorder"></div>
+                                                    </div>
+                                                }
+                                                <a href='@Url.Action("Details", "Products",new {productCode = item.ProductCode, productTitle = productTitle, store = "product"})'>
+                                                    @if (item.DefaultDocument != null)
+                                                    {
+                                                        <img alt="@item.ProductEnglishTitle" src="@Context.Request.PathBase/File/Images/Product/@item.ProductCode/Cover/@item.DefaultDocument.FileName?@version" class="img-fluid img-full img-force-full" />
+                                                    }
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="item-container">
+                                        <div class="details-container">
+                                            <div class="name-container">
+                                                <a href='@Url.Action("Details", "Products",new {productCode = item.ProductCode, productTitle = productTitle, store = "product"})'>@item.ProductEnglishTitle</a>
+
+                                                <p class="m-0">@DGS.Resource.Resource.BaseResource.From <a style="color: #007bff; font-weight: bold" href='@Url.Action("Store", "Products",new {userName = item.UserName.ToLower()})'> @item.UserName</a></p>
+                                            </div>
+                                            <div class="icons-labels-container">
+                                                <div class="icons-container">
+                                                    <div class="drm-container drm-container-steam mr-3">
+                                                        @if (item.PlatformIcon != null)
+                                                        {
+                                                            <img style="width: auto !important;max-width: 125% !important" height="100%" width="100%" alt="@item.ProductEnglishTitle" src="@Context.Request.PathBase/File/Images/Tag/@item.PlatformCode/Orginal/@item.PlatformIcon.FileName?@version" />
+                                                        }
+                                                    </div>
+                                                </div>
+                                                <div class="badges-container"></div>
+                                            </div>
+                                        </div>
+                                        <div class="quantity-price-delete-container">
+                                            <div class="quantity-container">
+                                                <div id="SKU_quantity">
+                                                    <div id="quantity">
+                                                        @if (item.ProductUserType == ProductUserType.VariablePriceProduct)
+                                                        {
+                                                            <label style="font-size: 1.25em; margin: 0 0 4px; color: #007bff">
+                                                                <span class="font-weight-bold">@item.CartCount x @item.VariablePriceProductUnitValue @item.VariableUnitName</span>
+                                                                <span class="remove-button-container">
+                                                                    <a href='@Url.Action("Details", "Products",new {productCode = item.ProductCode, productTitle = productTitle, store = "product"})' style="cursor:pointer">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1.25em" height="1.25em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><g fill="none"><path d="M16.474 5.408l2.118 2.117m-.756-3.982L12.109 9.27a2.118 2.118 0 0 0-.58 1.082L11 13l2.648-.53c.41-.082.786-.283 1.082-.579l5.727-5.727a1.853 1.853 0 1 0-2.621-2.621z" stroke="#007bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M19 15v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3" stroke="#007bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></g></svg>
+                                                                    </a>
+                                                                </span>
+                                                            </label>
+                                                        }
+                                                        else
+                                                        {
+                                                            <label class="cpt-quantity">
+                                                                <input id="buyAmountInput" style="width: 100%;" type="number" min="1" max="@item.Stock" step="1" name="buy_amount" class="count@(quantityClassIndex)" value="@item.CartCount" data-buy-amount-old="@item.CartCount" readonly="readonly">
+                                                                @if (item.PriceDiscountRate != 0)
+                                                                {
+                                                                    <a href="javascript:void(0)" class="btw minus" color="transparent" title="minus" id="btnMinus@(quantityClassIndex)" onclick="minusCartCount('@(item.Code)', 'count@(quantityClassIndex)', '@(item.CartCount)', this, '@(item.DiscountPrice)')"><span icon-only="remove"></span></a>
+                                                                    <a href="javascript:void(0)" class="btw plus" color="transparent" title="plus" id="btnPlus@(quantityClassIndex)" onclick="plusCartCount('@(item.Code)', 'count@(quantityClassIndex)', '@(item.CartCount)', this, @(item.DiscountPrice), '@(item.Stock)')"><span icon-only="add" style="margin-right: 4px;"></span></a>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <a href="javascript:void(0)" class="btw minus" color="transparent" title="minus" id="btnMinus@(quantityClassIndex)" onclick="minusCartCount('@(item.Code)', 'count@(quantityClassIndex)', '@(item.CartCount)', this, '@(item.Price)')"><span icon-only="remove"></span></a>
+                                                                    <a href="javascript:void(0)" class="btw plus" color="transparent" title="plus" id="btnPlus@(quantityClassIndex)" onclick="plusCartCount('@(item.Code)', 'count@(quantityClassIndex)', '@(item.CartCount)', this, @(item.Price), '@(item.Stock)')"><span icon-only="add" style="margin-right: 4px;"></span></a>
+                                                                }
+                                                            </label>
+                                                        }
+                                                    </div>
+                                                </div>
+                                                @if (item.ProductUserType != ProductUserType.VariablePriceProduct)
+                                                {
+                                                    @if (!item.HasProductCoupon)
+                                                    {
+                                                        @if (item.PriceDiscountRate != 0)
+                                                        {
+                                                            <button id="couponMobileBtn@(quantityClassIndex)" onclick="mobileCartCouponBtn('@(item.Code)', '@(item.DiscountPrice)','@(quantityClassIndex)')" class="btn btn-primary coupon-btn">Coupon</button>
+                                                        }
+                                                        else
+                                                        {
+                                                            <button id="couponMobileBtn@(quantityClassIndex)" onclick="mobileCartCouponBtn('@(item.Code)', '@(item.Price)','@(quantityClassIndex)')" class="btn btn-primary coupon-btn">Coupon</button>
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                        if (item.UsedInCashPay)
+                                                        {
+                                                            <button disabled class="btn btn-primary coupon-btn">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1.3em" height="1.3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 33l6 2s15-3 17-3s2 2 0 4s-9 8-15 8s-10-3-14-3H4" /><path d="M4 29c2-2 6-5 10-5s13.5 4 15 6s-3 5-3 5" /><path d="M16 18v-8a2 2 0 0 1 2-2h24a2 2 0 0 1 2 2v16" /><path d="M25 8h10v9H25z" /></g></svg>
+                                                            </button>
+                                                        }
+                                                        else
+                                                        {
+                                                            <button disabled class="btn btn-primary coupon-btn">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1.5em" height="1.5em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><g fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11s11-4.925 11-11S18.075 1 12 1zm4.768 9.14a1 1 0 1 0-1.536-1.28l-4.3 5.159l-2.225-2.226a1 1 0 0 0-1.414 1.414l3 3a1 1 0 0 0 1.475-.067l5-6z" fill="currentColor" /></g></svg>
+                                                            </button>
+                                                        }
+                                                    }
+
+                                                    <button style="display:none" id="noCouponMobileBtn@(quantityClassIndex)" disabled class="btn btn-primary coupon-btn">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1.5em" height="1.5em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><g fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11s11-4.925 11-11S18.075 1 12 1zm4.768 9.14a1 1 0 1 0-1.536-1.28l-4.3 5.159l-2.225-2.226a1 1 0 0 0-1.414 1.414l3 3a1 1 0 0 0 1.475-.067l5-6z" fill="currentColor" /></g></svg>
+                                                    </button>
+
+                                                    <button style="display:none" id="noPayInCashCouponMobileBtn@(quantityClassIndex)" disabled class="btn btn-primary coupon-btn">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1.3em" height="1.3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 33l6 2s15-3 17-3s2 2 0 4s-9 8-15 8s-10-3-14-3H4" /><path d="M4 29c2-2 6-5 10-5s13.5 4 15 6s-3 5-3 5" /><path d="M16 18v-8a2 2 0 0 1 2-2h24a2 2 0 0 1 2 2v16" /><path d="M25 8h10v9H25z" /></g></svg>
+                                                    </button>
+
+                                                    <div class="input-group coupons-input">
+                                                        @if (!item.HasProductCoupon)
+                                                        {
+                                                            <input name="code" type="text" id="coupon@(quantityClassIndex)" class="form-control" placeholder="@CartPageResource.EnterCouponCode" autocomplete="off" value="">
+                                                        }
+                                                        else
+                                                        {
+                                                            if (item.UsedInCashPay)
+                                                            {
+                                                                <input readonly="readonly" type="text" class="form-control" value="@CartPageResource.PayInCash">
+                                                            }
+                                                            else
+                                                            {
+                                                                <input readonly="readonly" type="text" class="form-control" value="@CartPageResource.CouponApplied">
+                                                            }
+                                                        }
+
+                                                        <input style="display:none" id="noCoupon@(quantityClassIndex)" readonly="readonly" type="text" class="form-control" value="@CartPageResource.CouponApplied">
+                                                        <input style="display:none" id="noPayInCashCoupon@(quantityClassIndex)" readonly="readonly" type="text" class="form-control" value="@CartPageResource.PayInCash">
+
+                                                        <div class="input-group-append">
+                                                            @if (!item.HasProductCoupon)
+                                                            {
+                                                                @if (item.PriceDiscountRate != 0)
+                                                                {
+                                                                    <button id="couponBtn@(quantityClassIndex)" onclick="applyCoupons('@(item.Code)', '@(item.FinalPrice)','@(quantityClassIndex)')" type="button" class="btn-voucher-apply btn btn-primary">@DGS.Resource.Resource.BaseResource.Apply</button>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <button id="couponBtn@(quantityClassIndex)" onclick="applyCoupons('@(item.Code)', '@(item.Price)','@(quantityClassIndex)')" type="button" class="btn-voucher-apply btn btn-primary">@DGS.Resource.Resource.BaseResource.Apply</button>
+                                                                }
+                                                            }
+                                                            else
+                                                            {
+                                                                if (item.UsedInCashPay)
+                                                                {
+                                                                    <button disabled type="button" class="btn-voucher-apply btn btn-primary">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1.3em" height="1.3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 33l6 2s15-3 17-3s2 2 0 4s-9 8-15 8s-10-3-14-3H4" /><path d="M4 29c2-2 6-5 10-5s13.5 4 15 6s-3 5-3 5" /><path d="M16 18v-8a2 2 0 0 1 2-2h24a2 2 0 0 1 2 2v16" /><path d="M25 8h10v9H25z" /></g></svg>
+                                                                    </button>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <button disabled type="button" class="btn-voucher-apply btn btn-primary">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1.5em" height="1.5em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><g fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11s11-4.925 11-11S18.075 1 12 1zm4.768 9.14a1 1 0 1 0-1.536-1.28l-4.3 5.159l-2.225-2.226a1 1 0 0 0-1.414 1.414l3 3a1 1 0 0 0 1.475-.067l5-6z" fill="currentColor" /></g></svg>
+                                                                    </button>
+                                                                }
+                                                            }
+
+                                                            <button style="display:none" id="noCouponBtn@(quantityClassIndex)" disabled type="button" class="btn-voucher-apply btn btn-primary">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1.5em" height="1.5em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><g fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11s11-4.925 11-11S18.075 1 12 1zm4.768 9.14a1 1 0 1 0-1.536-1.28l-4.3 5.159l-2.225-2.226a1 1 0 0 0-1.414 1.414l3 3a1 1 0 0 0 1.475-.067l5-6z" fill="currentColor" /></g></svg>
+                                                            </button>
+
+                                                            <button style="display:none" id="noPayInCashCouponBtn@(quantityClassIndex)" disabled type="button" class="btn-voucher-apply btn btn-primary">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1.3em" height="1.3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 33l6 2s15-3 17-3s2 2 0 4s-9 8-15 8s-10-3-14-3H4" /><path d="M4 29c2-2 6-5 10-5s13.5 4 15 6s-3 5-3 5" /><path d="M16 18v-8a2 2 0 0 1 2-2h24a2 2 0 0 1 2 2v16" /><path d="M25 8h10v9H25z" /></g></svg>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                    @if (item.IsInPersonPayment && !item.HasProductCoupon)
+                                                    {
+                                                        @if (item.PriceDiscountRate != 0)
+                                                        {
+                                                            <div class="input-group coupons-input" style="display: block !important; margin-top: 5px; margin-left: -16px;">
+                                                                <button onclick="applyPayInCashCoupon('@(item.Code)', '@(item.FinalPrice)','@(quantityClassIndex)', '@(item.CouponCode)')" type="button" style="width: 93%;" class="btn-voucher-apply btn btn-primary ml-3 pay-in-cash-btn">
+                                                                    @CartPageResource.PayInCash
+                                                                </button>
+                                                            </div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <div class="input-group coupons-input" style="display: block !important; margin-top: 5px; margin-left: -16px;">
+                                                                <button onclick="applyPayInCashCoupon('@(item.Code)', '@(item.Price)','@(quantityClassIndex)', '@(item.CouponCode)')" type="button" style="width: 93%;" class="btn-voucher-apply btn btn-primary ml-3 pay-in-cash-btn">
+                                                                    @CartPageResource.PayInCash
+                                                                </button>
+                                                            </div>
+                                                        }
+                                                    }
+                                                }
+                                            </div>
+                                            <div class="discount-price-container">
+                                                @if (item.PriceDiscountRate != 0)
+                                                {
+                                                    <div class="discount-container">@item.PriceDiscountRate%</div>
+                                                    <div class="price-was-price-container">
+                                                        <div class="was-price-container"><span>@item.Price @item.Currency</span></div>
+                                                        <div class="price-container"><span>@item.DiscountPrice @Model.CartCurrency</span></div>
+                                                    </div>
+                                                }
+                                                else
+                                                {
+                                                    <div class="price-was-price-container">
+                                                        <div class="price-container"><span>@item.Price @Model.CartCurrency</span></div>
+                                                    </div>
+                                                }
+                                            </div>
+                                            <div class="remove-button-container">
+                                                <a onclick="removeFromCart('@(item.Code)', '@(item.CartCount)', this)" style="cursor:pointer">
+                                                    <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="times-circle" class="svg-inline--fa fa-times-circle fa-w-16 fa-lg cart-remove" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"> <path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm121.6 313.1c4.7 4.7 4.7 12.3 0 17L338 377.6c-4.7 4.7-12.3 4.7-17 0L256 312l-65.1 65.6c-4.7 4.7-12.3 4.7-17 0L134.4 338c-4.7-4.7-4.7-12.3 0-17l65.6-65-65.6-65.1c-4.7-4.7-4.7-12.3 0-17l39.6-39.6c4.7-4.7 12.3-4.7 17 0l65 65.7 65.1-65.6c4.7-4.7 12.3-4.7 17 0l39.6 39.6c4.7 4.7 4.7 12.3 0 17L312 256l65.6 65.1z"></path> </svg>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        <div class="d-flex justify-content-end">
+                            <button onclick="location.reload()" class="btn btn-link">@CartPageResource.UpdateCart</button>
+                        </div>
+                    </div>
+                    <div class="d-lg-block" style="text-align:justify;">
+                        <div class="checkout-smallprint">
+                            <p class="cart-smallprint font-weight-bold">
+                                @CartPageResource.CartMessageOne
+                            </p>
+                            <p class="cart-smallprint font-weight-bold">
+                                @CartPageResource.CartMessageTwo
+                            </p>
+                            @if (Model.IsPhysical)
+                            {
+                                <p class="cart-smallprint font-weight-bold">
+                                    * @Html.Raw(CartPageResource.HavePhysicalProduct)
+                                </p>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="side-container">
+                    <div class="basket-summary new-basket">
+                        <h4>@CartPageResource.CartSummary</h4>
+                        <div>
+                            <div class="summary-line-container checkout-full-price">
+                                <div class="summary-text">@CartPageResource.FullPrice:</div>
+                                <div class="summary-number"><span id="cart-full-price-section">@Model.SumPrice</span> @Model.CartCurrency</div>
+                            </div>
+                            <div class="summary-line-container checkout-saving">
+                                <div class="summary-text">@CartPageResource.YourSaving:</div>
+                                <div class="summary-number"><span id="cart-save-price-section">@Model.SavePrice</span> @Model.CartCurrency</div>
+                            </div>
+                            <div class="summary-line-container line-breaker checkout-total">
+                                <div class="summary-text">@CartPageResource.Total:</div>
+                                <div class="summary-number"><span id="cart-total-price-section">@Model.TotalPrice</span></div>
+                            </div>
+                            <div class="summary-line-container small-print">
+                                <div class="summary-text"><div>@CartPageResource.PricesDisplayed @Model.CartCurrency</div></div>
+                            </div>
+                        </div>
+                        @if (Model.CheckUser.IsLogin == false)
+                        {
+                            <div class="mt-3">
+                                <a onclick="loadLoginModal('/checkout')" id="api-button" class="btn-payment btn btn-primary btn-lg btn-block">
+                                    <div class="text-icon-container">
+                                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.3em" height="1.3em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M11 7L9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5l-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z" fill="currentColor" /><rect x="0" y="0" width="24" height="24" fill="rgba(0, 0, 0, 0)" /></svg>
+                                        <div class="btn-text">@CartPageResource.SignInToCheckout</div>
+                                    </div>
+                                </a>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="mt-3">
+                                <a onclick="checkout()" id="api-button" class="btn-payment btn btn-primary btn-lg btn-block">
+                                    <div class="text-icon-container">
+                                        <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="lock" class="svg-inline--fa fa-lock fa-w-14 fa-1x lock-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M400 224h-24v-72C376 68.2 307.8 0 224 0S72 68.2 72 152v72H48c-26.5 0-48 21.5-48 48v192c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V272c0-26.5-21.5-48-48-48zm-104 0H152v-72c0-39.7 32.3-72 72-72s72 32.3 72 72v72z"></path></svg>
+                                        <div class="btn-text">@CartPageResource.ProceedToCheckout</div>
+                                    </div>
+                                </a>
+                            </div>
+                            @if (Model.CheckUser.IsLogin)
+                            {
+                                <div class="summary-line-container small-print">
+                                    <div class="summary-text"><div>@CartPageResource.CheckoutTo <span style="font-weight:bold"> @Model.CheckUser.Email </span></div></div>
+                                </div>
+                            }
+                        }
+                    </div>
+                    <div class="guarantee-safe-secure-container">
+                        <div class="money-back-guarantee">
+                            <div class="icon-title-container">
+                                <div class="title-container">@CartPageResource.MoneyBackGuarantee</div>
+                            </div>
+                            <div class="message-container">@CartPageResource.MoneyBackGuaranteeMessage.</div>
+                        </div>
+                    </div>
+                    <div class="coupon-section">
+                        <div>
+                            <div class="coupon-toggle-button open">
+                                <div class="coupon-toggle">
+                                    <div><h4 class="d-flex p-0 m-0">Coupons</h4></div>
+                                    <div class="close-coupon-toggle d-flex justify-content-center align-items-center pl-0">
+                                        <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="times-circle" class="svg-inline--fa fa-times-circle fa-w-16 fa-lg cart-remove" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm121.6 313.1c4.7 4.7 4.7 12.3 0 17L338 377.6c-4.7 4.7-12.3 4.7-17 0L256 312l-65.1 65.6c-4.7 4.7-12.3 4.7-17 0L134.4 338c-4.7-4.7-4.7-12.3 0-17l65.6-65-65.6-65.1c-4.7-4.7-4.7-12.3 0-17l39.6-39.6c4.7-4.7 12.3-4.7 17 0l65 65.7 65.1-65.6c4.7-4.7 12.3-4.7 17 0l39.6 39.6c4.7 4.7 4.7 12.3 0 17L312 256l65.6 65.1z"></path></svg>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="collapse show">
+                                <form class="voucher-form">
+                                    <div class="coupon-input">
+                                        <p>@DGS.Resource.Resource.BaseResource.DoHaveCouponCode</p>
+                                        <div class="input-group">
+                                            <input name="code" id="mobileCouponCodeInput" type="text" class="form-control" placeholder="@CartPageResource.EnterCouponCode" autocomplete="off" value="" />
+                                            <div class="input-group-append">
+                                                <button onclick="mobileApplyCoupons()" type="button" class="btn-voucher-apply btn btn-primary">@DGS.Resource.Resource.BaseResource.Apply</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        else
+        {
+            <div class="empty-cart">
+                <h3 style=" font-weight: bold;" class="pb-3">@CartPageResource.YourCartEmpty</h3>
+                <a style=" font-weight: bold;" class="btn btn-primary btn-lg" href='@Url.Action("Index", "Products",new {categoryCode = 0, categoryTitle = "all-categories"})'>@CartPageResource.ViewAllDeals</a>
+            </div>
+        }
+
+        <div id="relatedGamesSection"></div>
+    </div>
+</div>
+
+<script>
+    var totalPayAmount = parseFloat(@(Model.SumPrice));
+
+    var savePrice = parseFloat('@(Model.SavePrice)');
+
+    var cartModelPriceArr = [];
+
+    var mobileCouponProductCode, mobileCouponPrice, mobileCouponQuantityClass;
+
+    var cartModelJson = '@Html.Raw(Json.Serialize(Model.ProductCartList))';
+
+    var cartModelObj = $.parseJSON(cartModelJson);
+
+    var payInCashCodeCoupon = null;
+
+    for (var i = 0; i < cartModelObj.length; i++) {
+        cartModelPriceArr.push(cartModelObj[i].finalPrice);
+    }
+
+    $(document).ready(function () {
+        loadRelatedGames();
+
+        @if (Model.HasCoupon)
+        {
+            <Text>
+                localStorage.setItem("cartHasCouponItem", "true");
+            </Text>
+        }
+        else
+        {
+            <Text>
+                localStorage.setItem("cartHasCouponItem", "false");
+            </Text>
+        }
+
+        if (localStorage.getItem("cartHasCouponItem") && localStorage.getItem("cartHasCouponItem") == "false") {
+            if (!localStorage.getItem("reloadCartPage")) {
+                localStorage.setItem("reloadCartPage", "true");
+                location.reload();
+            }
+            else {
+                localStorage.removeItem("reloadCartPage");
+            }
+        }
+    });
+
+    function clearCart() {
+        var postUrl = `/Cart/ClearCart`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    location.reload();
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, "Form - Add Item", "body", "json");
+    }
+
+    function loadRelatedGames() {
+        var url = `/Products/CartRelatedGames`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $('#relatedGamesSection').html(data);
+        }, "none");
+    }
+
+    function checkout() {
+        @if (Model.IsPhysical)
+        {
+            <Text>
+                var url = `/Account/AddUserAddress`;
+                Agrin2.View.LoadLoginModal(url, '@Html.Raw(CartPageResource.AddYourAddress)', "cartAddUserAddressModal");
+            </Text>
+        }
+        else
+        {
+            <Text>
+                var mobile = '@(Model.CheckUser.Mobile)';
+                if (mobile) {
+                    location.href = '/checkout';
+                }
+                else {
+                    var url = `/Account/AddUserMobile`;
+                    Agrin2.View.LoadLoginModal(url, '@Html.Raw(CartPageResource.AddYourPhone)', "cartAddPhoneNumberModal");
+                }
+            </Text>
+        }
+    }
+
+    function applyPayInCashCoupon(code, price, quantityClass, payInCashCode) {
+
+        payInCashCodeCoupon = payInCashCode;
+        applyCoupons(code, price, quantityClass);
+    }
+
+    function applyCoupons(code, price, quantityClass) {
+        var coupouCode = ($.trim($('#' + "coupon" + quantityClass).val()));
+
+        if (coupouCode == null || coupouCode == '') {
+            coupouCode = payInCashCodeCoupon
+        }
+
+        var discountPrice = parseFloat(cartModelPriceArr[quantityClass - 1]).toFixed(2);
+
+        if (coupouCode && coupouCode != null && coupouCode != '') {
+            $('#' + "coupon" + quantityClass).css("border", "");
+
+            var quantity = (parseInt($('.' + "count" + quantityClass).val()));
+
+            var postUrl = `/Cart/ApplyCoupons`;
+            var callBack =
+                function (data) {
+                    if (data.success) {
+                        var newDiscount = parseFloat(discountPrice - data.newPrice);
+                        newDiscount = parseFloat(newDiscount).toFixed(2);
+                        savePrice = parseFloat(newDiscount) + parseFloat(savePrice);
+                        var newSavePrice = savePrice.toFixed(2);
+                        $("#cart-save-price-section").text(newSavePrice);
+
+                        var currentTotal = $("#cart-total-price-section").text();
+
+                        totalPayAmount = parseFloat(currentTotal);
+
+                        totalPayAmount = parseFloat((totalPayAmount - discountPrice) + data.newPrice).toFixed(2);
+                        $("#cart-total-price-section").text(totalPayAmount);
+
+                        Agrin2.Notification.Success(data.message);
+                        localStorage.setItem("cartHasCouponItem", "true");
+                        cartModelPriceArr[quantityClass - 1] = data.newPrice;
+
+                        $('#' + "coupon" + quantityClass).hide();
+                        $('#' + "noCoupon" + quantityClass).show();
+
+                        $('#' + "couponBtn" + quantityClass).hide();
+                        $('#' + "noCouponBtn" + quantityClass).show();
+
+                        $("#checkoutSection").load(location.href + " #checkoutSection");
+
+                        payInCashCodeCoupon = null;
+                    }
+                    else {
+                        Agrin2.Notification.Error(data.message);
+                    }
+                }
+
+            Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { 'productUserCode': code, 'couponCode': coupouCode, 'quantity': quantity, 'finalPrice': price, 'discountPrice': discountPrice }, "Form - Add Item", "body", "json");
+            return false;
+
+        }
+        else {
+            $('#' + "coupon" + quantityClass).css("border", "1px solid red");
+        }
+    }
+
+    function mobileCartCouponBtn(code, price, quantityClass) {
+        mobileCouponProductCode = code;
+        mobileCouponPrice = price;
+        mobileCouponQuantityClass = quantityClass;
+    }
+
+    function mobileApplyCoupons() {
+        var coupouCode = ($.trim($('#mobileCouponCodeInput').val()));
+
+        var discountPrice = cartModelPriceArr[mobileCouponQuantityClass - 1];
+
+        if (coupouCode && coupouCode != null && coupouCode != '') {
+            $('#mobileCouponCodeInput').css("border", "");
+
+            var quantity = (parseInt($('.' + "count" + mobileCouponQuantityClass).val()));
+
+            var postUrl = `/Cart/ApplyCoupons`;
+            var callBack =
+                function (data) {
+                    if (data.success) {
+                        var newDiscount = parseFloat(discountPrice - data.newPrice).toFixed(2);
+                        savePrice += newDiscount;
+                        $("#cart-save-price-section").text(savePrice);
+
+                        var currentTotal = $("#cart-total-price-section").text();
+
+                        totalPayAmount = parseFloat(currentTotal);
+
+                        totalPayAmount = parseFloat((totalPayAmount - discountPrice) + data.newPrice).toFixed(2);
+                        $("#cart-total-price-section").text(totalPayAmount);
+
+                        Agrin2.Notification.Success(data.message);
+                        localStorage.setItem("cartHasCouponItem", "true");
+                        cartModelPriceArr[mobileCouponQuantityClass - 1] = data.newPrice;
+                        $(".coupon-section").removeClass("show");
+
+
+                        $('#' + "couponMobileBtn" + mobileCouponQuantityClass).hide();
+                        $('#' + "noCouponMobileBtn" + mobileCouponQuantityClass).show();
+
+                        $("#checkoutSection").load(location.href + " #checkoutSection");
+                    }
+                    else {
+                        localStorage.setItem("cartHasCouponItem", "false");
+                        Agrin2.Notification.Error(data.message);
+                    }
+                }
+
+            Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { 'productUserCode': mobileCouponProductCode, 'couponCode': coupouCode, 'quantity': quantity, 'finalPrice': mobileCouponPrice, 'discountPrice': discountPrice }, "Form - Add Item", "body", "json");
+            return false;
+
+        }
+        else {
+            $('#mobileCouponCodeInput').css("border", "1px solid red");
+        }
+    }
+</script>

@@ -1,0 +1,75 @@
+﻿@model IEnumerable<BlogListViewModel>
+
+@{
+    var currentCulture = _entityHelper.GetCurrentCulture();
+    var version = _entityHelper.GetStaticFileVersion();
+    Layout = null;
+}
+
+<div class="mb-4">
+    <div class="blog-page-related p-3">
+        <h3 class="pb-3">@BlogPageResource.RelatedPosts</h3>
+        @if (Model.Any())
+        {
+            <div>
+                @foreach (var blogItem in Model)
+                {
+                    string blogTitle = Regex.Replace(blogItem.EnglishTitle, @"[^\w\d]", "-").ToUpper();
+                    blogTitle = Regex.Replace(blogTitle, @"\-+", "-");
+
+                    <a class="faux-block-link__overlay-link" href='@Url.Action("Details", "Blog",new {blogCode = blogItem.Code, blogTitle = blogTitle})'>
+                        <div class="blog-posts-list">
+                            <div class="responsive-image-island blog-list-img mr-3">
+                                <div class="responsive-image responsive-image--16by9">
+                                    @if (blogItem.Document != null)
+                                    {
+                                        <img alt="@blogItem.EnglishTitle" src="@Context.Request.PathBase/File/Images/Blog/@blogItem.Code/Cover/@blogItem.Document.FileName?@version" />
+                                    }
+                                </div>
+                            </div>
+                            <div class="media-body">
+                                @if (currentCulture == "en")
+                                {
+                                    <h5 class="blog-list-title">@blogItem.EnglishTitle</h5>
+                                }
+                                else if (currentCulture == "ru" && !string.IsNullOrEmpty(blogItem.RussianTitle))
+                                {
+                                    <h5 class="blog-list-title">@blogItem.RussianTitle</h5>
+                                }
+                                else if (currentCulture == "ru" && string.IsNullOrEmpty(blogItem.RussianTitle))
+                                {
+                                    <h5 class="blog-list-title">@blogItem.EnglishTitle</h5>
+                                }
+                                else if (currentCulture == "ar" && !string.IsNullOrEmpty(blogItem.ArabicTitle))
+                                {
+                                    <h5 class="blog-list-title">@blogItem.ArabicTitle</h5>
+                                }
+                                else if (currentCulture == "ar" && string.IsNullOrEmpty(blogItem.ArabicTitle))
+                                {
+                                    <h5 class="blog-list-title">@blogItem.EnglishTitle</h5>
+                                }
+                                else if (currentCulture == "ku" && !string.IsNullOrEmpty(blogItem.KurdishTitle))
+                                {
+                                    <h5 class="blog-list-title">@blogItem.KurdishTitle</h5>
+                                }
+                                else if (currentCulture == "ku" && string.IsNullOrEmpty(blogItem.KurdishTitle))
+                                {
+                                    <h5 class="blog-list-title">@blogItem.EnglishTitle</h5>
+                                }
+                                <p class="blog-meta">@DGS.Resource.Resource.BaseResource.PostedAt @Convert.ToDateTime(blogItem.CreatedDate).ToString("MMMM dd")</p>
+                            </div>
+                        </div>
+                    </a>
+
+                }
+            </div>
+        }
+        else
+        {
+            <div style="text-align:center">
+                <div class="no-blog-related-item" style="text-align:center">@BlogPageResource.NoItemsToDisplay</div>
+            </div>
+        }
+    </div>
+    <a class="related-button" href="@(Url.Action("Index", "Blog" , new { tag = string.Empty}))">@BlogPageResource.ViewMore</a>
+</div>

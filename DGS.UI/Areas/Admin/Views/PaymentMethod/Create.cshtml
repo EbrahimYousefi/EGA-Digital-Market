@@ -1,0 +1,127 @@
+﻿@model PaymentMethodViewModel
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<script src="~/js/select2/select2.js?@version"></script>
+
+<style>
+    .switch input:checked ~ span:after {
+        opacity: 1;
+        color: #ffffff;
+        background-color: #ff3547 !important;
+    }
+
+    .switch input:empty ~ span:after {
+        background-color: #00c851;
+        opacity: 0.7;
+    }
+</style>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id)
+    @Html.HiddenFor(model => model.CurrentPaymentType)
+
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Title)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.Title, new { @class = "form-control", @dir = "ltr", @placeholder = PaymentResource.Title })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.PaymentType)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.DropDownListFor(model => model.PaymentType, Model.PaymentTypeList, htmlAttributes: new { @id = "kt_select2_2", @style = "width:100%;" })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Commission)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    <div class="input-group mb-3">
+                        @Html.TextBoxFor(model => model.Commission, new { @class = "form-control", @dir = "ltr", @placeholder = PaymentResource.Commission })
+                        <div class="input-group-prepend">
+                            <span style="height:38px;" class="input-group-text"><i class="fa fa-percent" aria-hidden="true"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.VerificationAmount)</label>
+            <div class="col-md-12">
+                <div class="switch">
+                    <label class="font-weight-bold mr-5">@DGS.Resource.Resource.Admin.BaseResource.NeedToVerification</label>
+                    <label class="font-weight-bolder mr-2" style="color:#00c851">@DGS.Resource.Resource.Admin.BaseResource.Off</label>
+                    <label>
+                        <input asp-for="NeedVerificationAmount" name="NeedVerificationAmount" id="NeedVerificationAmount" type="checkbox">
+                        <span class="lever"></span>
+                    </label>
+                    <label class="font-weight-bolder mr-5" style="color:#ff3547">@DGS.Resource.Resource.Admin.BaseResource.On</label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-6" id="needVerificationSection">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.VerificationAmount)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    <div class="input-group mb-3">
+                        @Html.TextBoxFor(model => model.VerificationAmount, new { @class = "form-control", @dir = "ltr", @placeholder = PaymentResource.VerificationAmount })
+                        <div class="input-group-prepend">
+                            <span style="height:38px;" class="input-group-text font-weight-bold">USD</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="switch">
+            @if (Model.IsDeleted)
+            {
+                <label class="font-weight-bold mr-5">@DGS.Resource.Resource.Admin.BaseResource.EnablePaymentMethod</label>
+            }
+            else
+            {
+                <label class="font-weight-bold mr-5">@DGS.Resource.Resource.Admin.BaseResource.DisablePaymentMethod</label>
+            }
+            <label class="font-weight-bolder mr-2" style="color:#00c851">@DGS.Resource.Resource.Admin.BaseResource.Enable</label>
+            <label>
+                <input asp-for="IsDeleted" name="IsDeleted" id="IsDeleted" type="checkbox">
+                <span class="lever"></span>
+            </label>
+            <label class="font-weight-bolder mr-5" style="color:#ff3547">@DGS.Resource.Resource.Admin.BaseResource.Disable</label>
+        </div>
+        <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+        <button type="submit" data-submit="ajax" data-callback="afterSavePaymentMethod" id="btnSubmit" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+    </div>
+}
+
+<script>
+    $("#needVerificationSection").hide();
+
+    $('#NeedVerificationAmount').on('change', applyNeedVerificationAmount);
+    applyNeedVerificationAmount();
+
+    function applyNeedVerificationAmount() {
+        if ($("#NeedVerificationAmount").is(':checked')) {
+            $("#needVerificationSection").show();
+        }
+        else {
+            $("#needVerificationSection").hide();
+        }
+    }
+</script>

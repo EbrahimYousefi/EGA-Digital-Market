@@ -1,0 +1,78 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<NotificationViewModelList>("notificationGrid",gridTitle:NotificationViewModelResource.NotificationTitle, initiateGrid: false,showAddButton:false, showDelete:false, showEdit:false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        Agrin2.View.Search("#notificationGrid", "initiateNotificationGrid");
+    })
+
+    function notificationDetail(id) {
+        Agrin2.View.LoadModal("/Admin/Notification/Detail/" + id, '@Html.Raw(BaseResource.NotificationDetail)', "notificationDetailModal");
+    }
+
+    $(function () {
+        initiateNotificationGrid();
+    })
+
+    function initiateNotificationGrid(data) {
+        if (data) {
+            notificationGrid.filterParameters = data;
+        }
+        else {
+            notificationGrid.filterParameters = "";
+        }
+        notificationGrid.isGetAndInitiateTogether = true;
+        notificationGrid.PageNumber = 1;
+        notificationGrid.InitialAndGetCountTogether();
+    }
+
+    function acceptUserVerificationRefundRequest(id) {
+        var postUrl = "/Admin/Order/AcceptVerificationRefundRequest";
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    Agrin2.View.CloseModal("notificationDetailModal");
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { id },
+            "Form - Add Item", "body", "json",
+            '@(DGS.Resource.Resource.Admin.BaseResource.RefundAllOrderConfirmMessage)',
+            "#3699FF", '@(DGS.Resource.Resource.Admin.BaseResource.Yes)', "info");
+
+        return false;
+    }
+
+    function rejectUserVerificationRefundRequest(id) {
+        var postUrl = "/Admin/Order/RejectVerificationRefundRequest";
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    Agrin2.View.CloseModal("notificationDetailModal");
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { id },
+            "Form - Add Item", "body", "json",
+            '@(DGS.Resource.Resource.Admin.BaseResource.RejectRequestConfirmMessage)',
+            "#d33", '@(DGS.Resource.Resource.Admin.BaseResource.Yes)', "warning");
+
+        return false;
+    }
+</script>

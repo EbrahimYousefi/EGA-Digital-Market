@@ -1,0 +1,537 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+		<xsd:element name="root" msdata:IsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="metadata">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" />
+							</xsd:sequence>
+							<xsd:attribute name="name" use="required" type="xsd:string" />
+							<xsd:attribute name="type" type="xsd:string" />
+							<xsd:attribute name="mimetype" type="xsd:string" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="assembly">
+						<xsd:complexType>
+							<xsd:attribute name="alias" type="xsd:string" />
+							<xsd:attribute name="name" type="xsd:string" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="Accept" xml:space="preserve">
+    <value>قبول</value>
+  </data>
+	<data name="AccepteUserSellerReqestEmailSubject" xml:space="preserve">
+    <value>طلب أن تصبح بائعًا</value>
+  </data>
+	<data name="AcceptMessage" xml:space="preserve">
+    <value>هل تقبل مع هذا المستخدم طلب أن تصبح بائعًا؟</value>
+  </data>
+	<data name="AcceptTerms" xml:space="preserve">
+    <value>أقبل</value>
+  </data>
+	<data name="AcceptTermsRequired" xml:space="preserve">
+    <value>قبول الشروط مطلوب</value>
+  </data>
+	<data name="Address" xml:space="preserve">
+    <value>تبوك</value>
+  </data>
+	<data name="AddressAttachments" xml:space="preserve">
+    <value>إثبات عنوان السكن (اختياري)</value>
+  </data>
+	<data name="AddressChangedSuccessfully" xml:space="preserve">
+    <value>تم تغيير العنوان بنجاح</value>
+  </data>
+	<data name="AddRoleButton" xml:space="preserve">
+    <value>أضف الأدوار</value>
+  </data>
+	<data name="AdminUserRoles" xml:space="preserve">
+    <value>سيعطي هذا حق الوصول إلى جميع أقسام المسؤول. لتقييد المستخدم المسؤول ، يرجى تغيير نوع المستخدم إلى المسؤول الفرعي وتحديد أدواره.</value>
+  </data>
+	<data name="AdvancedSearch" xml:space="preserve">
+    <value>البحث المتقدم</value>
+  </data>
+	<data name="ArabicName" xml:space="preserve">
+    <value>الاسم العربي</value>
+  </data>
+	<data name="AvailableProducts" xml:space="preserve">
+    <value>المنتجات المتاحة</value>
+  </data>
+	<data name="BirthDate" xml:space="preserve">
+    <value>تاريخ الولادة</value>
+  </data>
+	<data name="BirthDateRequired" xml:space="preserve">
+    <value>تاريخ الميلاد مطلوب</value>
+  </data>
+	<data name="BlockDate" xml:space="preserve">
+    <value>تاريخ الحظر</value>
+  </data>
+	<data name="BlockHistory" xml:space="preserve">
+    <value>كتلة التاريخ</value>
+  </data>
+	<data name="BockReason" xml:space="preserve">
+    <value>سبب بوك</value>
+  </data>
+	<data name="BusinessAttachments" xml:space="preserve">
+    <value>شهادة التأسيس / التسجيل التجاري (مطلوب)</value>
+  </data>
+	<data name="BusinessAttachmentsRequired" xml:space="preserve">
+    <value>مطلوب مرفقات العمل (شهادة التأسيس / التسجيل التجاري)</value>
+  </data>
+	<data name="BusinessEntityType" xml:space="preserve">
+    <value>نوع الكيان التجاري</value>
+  </data>
+	<data name="BusinessEntityTypeRequired" xml:space="preserve">
+    <value>نوع الكيان التجاري مطلوب</value>
+  </data>
+	<data name="BusinessPersonalAttachments" xml:space="preserve">
+    <value>وثيقة تعريف شخصية تؤكد هوية التاجر الوحيد (مطلوب)</value>
+  </data>
+	<data name="BusinessPersonalAttachmentsRequired" xml:space="preserve">
+    <value>مطلوب مرفقات شخصية للعمل</value>
+  </data>
+	<data name="CertificateAttachments" xml:space="preserve">
+    <value>شهادة رقم ضريبة القيمة المضافة أو ضريبة القيمة المضافة (اختياري)</value>
+  </data>
+	<data name="City" xml:space="preserve">
+    <value>مدينة</value>
+  </data>
+	<data name="CityRequired" xml:space="preserve">
+    <value>المدينة مطلوبة</value>
+  </data>
+	<data name="CompanyName" xml:space="preserve">
+    <value>اسم الشركة</value>
+  </data>
+	<data name="CompanyNameRequired" xml:space="preserve">
+    <value>اسم الشركة مطلوب</value>
+  </data>
+	<data name="CompanyRole" xml:space="preserve">
+    <value>الدور في الشركة</value>
+  </data>
+	<data name="CompanyRoleRequired" xml:space="preserve">
+    <value>دور الشركة مطلوب</value>
+  </data>
+	<data name="ConfirmNewPassword" xml:space="preserve">
+    <value>تأكيد كلمة المرور الجديدة</value>
+  </data>
+	<data name="ConfirmNewPasswordRequired" xml:space="preserve">
+    <value>مطلوب تأكيد كلمة المرور الجديدة</value>
+  </data>
+	<data name="ConfirmPassword" xml:space="preserve">
+    <value>تأكيد كلمة المرور</value>
+  </data>
+	<data name="ConfirmPasswordRequired" xml:space="preserve">
+    <value>تأكيد كلمة المرور مطلوب</value>
+  </data>
+	<data name="Countries" xml:space="preserve">
+    <value>بلد الإقامة</value>
+  </data>
+	<data name="CountriesRequired" xml:space="preserve">
+    <value>اختر دولة</value>
+  </data>
+	<data name="CountryTitle" xml:space="preserve">
+    <value>دولة</value>
+  </data>
+	<data name="CustomerEmailList" xml:space="preserve">
+    <value>قائمة البريد الإلكتروني للعملاء</value>
+  </data>
+	<data name="Detail" xml:space="preserve">
+    <value>التفاصيل</value>
+  </data>
+	<data name="DuplicateEmail" xml:space="preserve">
+    <value>البريد الإلكتروني موجود بالفعل</value>
+  </data>
+	<data name="DuplicateMobile" xml:space="preserve">
+    <value>الهاتف المحمول موجود بالفعل</value>
+  </data>
+	<data name="DuplicateUserName" xml:space="preserve">
+    <value>اسم المستخدم موجود بالفعل</value>
+  </data>
+	<data name="EditAddress" xml:space="preserve">
+    <value>تعديل العنوان</value>
+  </data>
+	<data name="EditUser" xml:space="preserve">
+    <value>تحرير العضو</value>
+  </data>
+	<data name="Email" xml:space="preserve">
+    <value>بريد الالكتروني</value>
+  </data>
+	<data name="EmailList" xml:space="preserve">
+    <value>قائمة الايميلات</value>
+  </data>
+	<data name="EmailRequired" xml:space="preserve">
+    <value>قائمة الايميلات</value>
+  </data>
+	<data name="EnglishName" xml:space="preserve">
+    <value>الاسم الانجليزي</value>
+  </data>
+	<data name="EnglishNameRequired" xml:space="preserve">
+    <value>مطلوب الاسم الانجليزي</value>
+  </data>
+	<data name="EqualNewOldPassword" xml:space="preserve">
+    <value>كلمة المرور الجديدة هي نفسها كلمة المرور القديمة</value>
+  </data>
+	<data name="FamilyName" xml:space="preserve">
+    <value>اسم العائلة</value>
+  </data>
+	<data name="FamilyNameRequired" xml:space="preserve">
+    <value>اسم العائلة مطلوب</value>
+  </data>
+	<data name="FirstName" xml:space="preserve">
+    <value>الاسم الاول</value>
+  </data>
+	<data name="FirstNameRequired" xml:space="preserve">
+    <value>الإسم الأول مطلوب</value>
+  </data>
+	<data name="HouseNumber" xml:space="preserve">
+    <value>رقم الدار</value>
+  </data>
+	<data name="HouseNumberRequired" xml:space="preserve">
+    <value>رقم المنزل مطلوب</value>
+  </data>
+	<data name="IncorrectOldPassword" xml:space="preserve">
+    <value>كلمة المرور القديمة غير صحيحة</value>
+  </data>
+	<data name="InvalidUser" xml:space="preserve">
+    <value>مستخدم غير صالح</value>
+  </data>
+	<data name="IsSuspended" xml:space="preserve">
+    <value>تعليق المستخدم</value>
+  </data>
+	<data name="KurdishName" xml:space="preserve">
+    <value>الاسم الكردي</value>
+  </data>
+	<data name="LastName" xml:space="preserve">
+    <value>الكنية</value>
+  </data>
+	<data name="LoginActivity" xml:space="preserve">
+    <value>نشاط تسجيل الدخول</value>
+  </data>
+	<data name="Message" xml:space="preserve">
+    <value>أدخل رسالتك</value>
+  </data>
+	<data name="Mobile" xml:space="preserve">
+    <value>متحرك</value>
+  </data>
+	<data name="MobileCode" xml:space="preserve">
+    <value>كود الهاتف المحمول</value>
+  </data>
+	<data name="MobileRequired" xml:space="preserve">
+    <value>الجوال مطلوب</value>
+  </data>
+	<data name="MonthlyTurnover" xml:space="preserve">
+    <value>يتوقع دوران شهري</value>
+  </data>
+	<data name="MonthlyTurnoverRequired" xml:space="preserve">
+    <value>معدل دوران شهري مطلوب</value>
+  </data>
+	<data name="Nationality" xml:space="preserve">
+    <value>جنسية</value>
+  </data>
+	<data name="NationalityRequired" xml:space="preserve">
+    <value>الجنسية مطلوبة</value>
+  </data>
+	<data name="NewPassword" xml:space="preserve">
+    <value>كلمة السر الجديدة</value>
+  </data>
+	<data name="NewPasswordRequired" xml:space="preserve">
+    <value>مطلوب كلمة مرور جديدة</value>
+  </data>
+	<data name="NewUser" xml:space="preserve">
+    <value>مستخدم جديد</value>
+  </data>
+	<data name="NumberOfComplaint" xml:space="preserve">
+    <value>رقم الشكوى</value>
+  </data>
+	<data name="NumberOfLike" xml:space="preserve">
+    <value>عدد الاعجاب</value>
+  </data>
+	<data name="NumberOfSales" xml:space="preserve">
+    <value>عدد المبيعات</value>
+  </data>
+	<data name="OldPassword" xml:space="preserve">
+    <value>كلمة سر قديمة</value>
+  </data>
+	<data name="OldPasswordRequired" xml:space="preserve">
+    <value>كلمة المرور القديمة مطلوبة</value>
+  </data>
+	<data name="oo" xml:space="preserve">
+    <value />
+  </data>
+	<data name="PassportAttachments" xml:space="preserve">
+    <value>الهوية الوطنية أو جواز السفر أو رخصة القيادة</value>
+  </data>
+	<data name="Password" xml:space="preserve">
+    <value>كلمة المرور</value>
+  </data>
+	<data name="PasswordChangedSuccessfully" xml:space="preserve">
+    <value>تم تغيير الرقم السري بنجاح</value>
+  </data>
+	<data name="PasswordComplexity" xml:space="preserve">
+    <value>يجب أن تتكون كلمة المرور من 8 أحرف على الأقل وتحتوي على حرف واحد على الأقل ورقم واحد وحرف خاص واحد (على سبيل المثال. @ $!٪ * #؟ &amp;)</value>
+  </data>
+	<data name="PasswordDoesNotMatch" xml:space="preserve">
+    <value>كلمة المرور غير متطابقة</value>
+  </data>
+	<data name="PasswordRequired" xml:space="preserve">
+    <value>كلمة المرور مطلوبة</value>
+  </data>
+	<data name="PayoutDestination" xml:space="preserve">
+    <value>وجهة الدفع المتوقعة</value>
+  </data>
+	<data name="PayoutDestinationRequired" xml:space="preserve">
+    <value>وجهة الدفع مطلوبة</value>
+  </data>
+	<data name="PersonalAttachments" xml:space="preserve">
+    <value>الهوية / جواز السفر / رخصة القيادة (مطلوب)</value>
+  </data>
+	<data name="PersonalAttachmentsRequired" xml:space="preserve">
+    <value>المرفقات الشخصية مطلوبة (الهوية / جواز السفر / رخصة القيادة)</value>
+  </data>
+	<data name="PhotoAttachments" xml:space="preserve">
+    <value>صورة سيلفي</value>
+  </data>
+	<data name="PleaseUploadAllRequirements" xml:space="preserve">
+    <value>يرجى تحميل جميع المتطلبات</value>
+  </data>
+	<data name="PurchasesNumber" xml:space="preserve">
+    <value>عدد المشتريات</value>
+  </data>
+	<data name="RegistrationNumber" xml:space="preserve">
+    <value>رقم التسجيل</value>
+  </data>
+	<data name="RegistrationNumberRequired" xml:space="preserve">
+    <value>رقم التسجيل مطلوب</value>
+  </data>
+	<data name="Reject" xml:space="preserve">
+    <value>يرفض</value>
+  </data>
+	<data name="RejectDetail" xml:space="preserve">
+    <value>رفض التفاصيل</value>
+  </data>
+	<data name="RejectMessage" xml:space="preserve">
+    <value>هل ترفض هذا الطلب؟</value>
+  </data>
+	<data name="RejectUserRequestMessage" xml:space="preserve">
+    <value>اكتب سبب رفض طلب المستخدم عن طريق البريد الإلكتروني {0}</value>
+  </data>
+	<data name="RequestBecomeSellerStatus" xml:space="preserve">
+    <value>حالة الطلب</value>
+  </data>
+	<data name="RequestBecomeSellerType" xml:space="preserve">
+    <value>نوع الطلب</value>
+  </data>
+	<data name="RequestDetail" xml:space="preserve">
+    <value>طلب التفاصيل</value>
+  </data>
+	<data name="RequsestAccept" xml:space="preserve">
+    <value>تم قبول الطلب بنجاح</value>
+  </data>
+	<data name="RequsestReject" xml:space="preserve">
+    <value>تم رفض الطلب بنجاح</value>
+  </data>
+	<data name="SalesNumber" xml:space="preserve">
+    <value>عدد المبيعات</value>
+  </data>
+	<data name="SecondName" xml:space="preserve">
+    <value>الاسم الثاني</value>
+  </data>
+	<data name="SellerEmailList" xml:space="preserve">
+    <value>قائمة البريد الإلكتروني للبائع</value>
+  </data>
+	<data name="SellerTitle" xml:space="preserve">
+    <value>قائمة البائعين</value>
+  </data>
+	<data name="SellerType" xml:space="preserve">
+    <value>نوع البائع</value>
+  </data>
+	<data name="SetDefaultAddress" xml:space="preserve">
+    <value>تعيين الافتراضي dddress</value>
+  </data>
+	<data name="State" xml:space="preserve">
+    <value>ولاية</value>
+  </data>
+	<data name="StateRequired" xml:space="preserve">
+    <value>الدولة مطلوبة</value>
+  </data>
+	<data name="Street" xml:space="preserve">
+    <value>شارع</value>
+  </data>
+	<data name="StreetRequired" xml:space="preserve">
+    <value>مطلوب شارع</value>
+  </data>
+	<data name="TaxNumber" xml:space="preserve">
+    <value>الرقم الضريبي</value>
+  </data>
+	<data name="TaxNumberRequired" xml:space="preserve">
+    <value>الرقم الضريبي مطلوب</value>
+  </data>
+	<data name="Tell" xml:space="preserve">
+    <value>رقم التليفون</value>
+  </data>
+	<data name="TermsConditions" xml:space="preserve">
+    <value>البنود و الظروف</value>
+  </data>
+	<data name="ThirdName" xml:space="preserve">
+    <value>الاسم الثالث</value>
+  </data>
+	<data name="TopCustomerList" xml:space="preserve">
+    <value>أفضل 5 عملاء</value>
+  </data>
+	<data name="TopSellersList" xml:space="preserve">
+    <value>أعلى 5 البائعين</value>
+  </data>
+	<data name="TotalAmount" xml:space="preserve">
+    <value>المبلغ الإجمالي للمبيعات</value>
+  </data>
+	<data name="UploadeOneFile" xml:space="preserve">
+    <value>يرجى تحميل ملف واحد فقط لكل متطلب</value>
+  </data>
+	<data name="UserDeletedSuccessfully" xml:space="preserve">
+    <value>تم حذف المستخدم بنجاح</value>
+  </data>
+	<data name="UserDetail" xml:space="preserve">
+    <value>تفاصيل المستخدم</value>
+  </data>
+	<data name="UserEditedSuccessfully" xml:space="preserve">
+    <value>تم تحرير المستخدم بنجاح</value>
+  </data>
+	<data name="UserName" xml:space="preserve">
+    <value>اسم المستخدم</value>
+  </data>
+	<data name="UserNameRequired" xml:space="preserve">
+    <value>اسم المستخدم مطلوب</value>
+  </data>
+	<data name="UserRoles" xml:space="preserve">
+    <value>حدد الدور</value>
+  </data>
+	<data name="UserSavedSuccessfully" xml:space="preserve">
+    <value>تم حفظ المستخدم بنجاح</value>
+  </data>
+	<data name="UserTitle" xml:space="preserve">
+    <value>قائمة المستخدم</value>
+  </data>
+	<data name="UserType" xml:space="preserve">
+    <value>حدد نوع المستخدم</value>
+  </data>
+	<data name="UserTypeView" xml:space="preserve">
+    <value>نوع المستخدم</value>
+  </data>
+	<data name="VerificationStatus" xml:space="preserve">
+    <value>حالة التحقق</value>
+  </data>
+	<data name="VerifyAccount" xml:space="preserve">
+    <value>حالة الحساب</value>
+  </data>
+	<data name="YourAccountSuspended" xml:space="preserve">
+    <value>تم تعليق حسابك</value>
+  </data>
+	<data name="YourAccountUnlocked" xml:space="preserve">
+    <value>تم فتح حسابك</value>
+  </data>
+	<data name="ZipCode" xml:space="preserve">
+    <value>رمز بريدي</value>
+  </data>
+	<data name="ZipCodeRequired" xml:space="preserve">
+    <value>الرمز البريدي مطلوب</value>
+  </data>
+</root>

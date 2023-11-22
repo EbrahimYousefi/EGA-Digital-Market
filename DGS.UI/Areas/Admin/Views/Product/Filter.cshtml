@@ -1,0 +1,160 @@
+﻿@model AdminProductFilterViewModel
+
+@{
+    Layout = null;
+    Guid viewId = Guid.NewGuid();
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<script src="~/js/select2/select2.js?@version"></script>
+<script src="~/js/bootstrap-datepicker.js?@version"></script>
+
+@using (Html.BeginForm())
+{
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Status)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.DropDownListFor(m => m.Status, Model.StatusList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_8", @style = "width:100%;" })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.EnglishTitle)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    <div class="input-group mb-3">
+                        @Html.TextBoxFor(model => model.EnglishTitle, new { @class = "form-control", @dir = "ltr", @placeholder = ProductResource.EnglishTitle })
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.KurdishTitle)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    <div class="input-group mb-3">
+                        @Html.TextBoxFor(model => model.KurdishTitle, new { @class = "form-control", @dir = "ltr", @placeholder = ProductResource.KurdishTitle })
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ArabicTitle)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    <div class="input-group mb-3">
+                        @Html.TextBoxFor(model => model.ArabicTitle, new { @class = "form-control", @dir = "ltr", @placeholder = ProductResource.ArabicTitle })
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.RussianTitle)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    <div class="input-group mb-3">
+                        @Html.TextBoxFor(model => model.RussianTitle, new { @class = "form-control", @dir = "ltr", @placeholder = ProductResource.RussianTitle })
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ProductType)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.DropDownListFor(m => m.ProductType, Model.ProductTypeList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_9", @style = "width:100%;" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.CategoryId)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.DropDownListFor(m => m.CategoryId, Model.CategoryList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_3", @style = "width:100%;" })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.PlatformId)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.DropDownListFor(m => m.PlatformId, Model.PlatformList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_10", @style = "width:100%;" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.LanguageId)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.DropDownListFor(m => m.LanguageId, Model.LanguageList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_6", @style = "width:100%;" })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.AvailableOnId)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.DropDownListFor(m => m.AvailableOnId, Model.AvailableOnList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_11", @style = "width:100%;" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Developer)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    <div class="input-group mb-3">
+                        @Html.TextBoxFor(model => model.Developer, new { @class = "form-control", @dir = "ltr", @placeholder = ProductResource.Developer })
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.FromCreateDate)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    <div class="input-group date">
+                        <input asp-for="FromCreateDate" name="FromCreateDate" type="text" class="form-control" id="kt_datepicker_3_modal_1" />
+                        <div class="input-group-append">
+                            <span class="input-group-text">
+                                <i class="la la-calendar"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ToCreateDate)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    <div class="input-group date">
+                        <input asp-for="ToCreateDate" name="ToCreateDate" type="text" class="form-control" id="kt_datepicker_3_modal_2" />
+                        <div class="input-group-append">
+                            <span class="input-group-text">
+                                <i class="la la-calendar"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+        <button type="submit" data-submit="ajax" data-callback="afterProductFilter" id="btnSearch" class="btn btn-primary font-weight-bold">@BaseResource.SearchPlaceholder</button>
+    </div>
+}

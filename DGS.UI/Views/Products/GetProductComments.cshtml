@@ -1,0 +1,74 @@
+﻿@model ProductOffersViewModel
+@using DGS.Core.DomainModels.Review
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+@if (Model != null)
+{
+    <div name="reviews" class="page-section-margin product-reviews">
+        <div class="product-reviews">
+            <div class="reviews-container">
+                <div class="title-container">
+                    <div class="section-title pr-2">@DGS.Resource.Resource.BaseResource.ReviewsOnSeller:</div>
+                    <div class="review-text-container">
+                        <b>
+                            <a style="font-weight:bold;font-size: 17px;" href='@Url.Action("Store", "Products",new {userName = Model.UserName.ToLower()})'>
+                                @Model.UserName
+                            </a>
+                        </b>&nbsp;&nbsp;
+                    </div>
+                    <div class="text-muted">(@Model.Comments.Count()&nbsp;@DGS.Resource.Resource.BaseResource.Reviews)</div>
+                </div>
+                <div class="text-muted">
+                    <a style="font-weight:bold; color:#007ffb" href='@Url.Action("Store", "Products",new {userName = Model.UserName.ToLower()})' rel="noopener noreferrer nofollow">
+                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1.5em" height="1.5em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M19.148 2.971A2.008 2.008 0 0 0 17.434 2H6.566c-.698 0-1.355.372-1.714.971L2.143 7.485A.995.995 0 0 0 2 8a3.97 3.97 0 0 0 1 2.618V19c0 1.103.897 2 2 2h14c1.103 0 2-.897 2-2v-8.382A3.97 3.97 0 0 0 22 8a.995.995 0 0 0-.143-.515l-2.709-4.514zm.836 5.28A2.003 2.003 0 0 1 18 10c-1.103 0-2-.897-2-2c0-.068-.025-.128-.039-.192l.02-.004L15.22 4h2.214l2.55 4.251zM10.819 4h2.361l.813 4.065C13.958 9.137 13.08 10 12 10s-1.958-.863-1.993-1.935L10.819 4zM6.566 4H8.78l-.76 3.804l.02.004C8.025 7.872 8 7.932 8 8c0 1.103-.897 2-2 2a2.003 2.003 0 0 1-1.984-1.749L6.566 4zM10 19v-3h4v3h-4zm6 0v-3c0-1.103-.897-2-2-2h-4c-1.103 0-2 .897-2 2v3H5v-7.142c.321.083.652.142 1 .142a3.99 3.99 0 0 0 3-1.357c.733.832 1.807 1.357 3 1.357s2.267-.525 3-1.357A3.99 3.99 0 0 0 18 12c.348 0 .679-.059 1-.142V19h-3z" fill="#007ffb" /></svg>
+                        @DGS.Resource.Resource.BaseResource.See @Model.UserName @DGS.Resource.Resource.BaseResource.Store
+                    </a>
+                </div>
+            </div>
+            @if (Model.Comments.Count() > 0)
+            {
+                <div class="container owl-carousel section__carousel comments-carousel product-critic-slider" id="">
+                    @foreach (var commentItem in Model.Comments)
+                    {
+                        <div class="critic-review-container" tabindex="-1">
+                            <div class="outlet-container">
+                                <div class="outlet-name-container">
+                                    <div>@commentItem.UserUserName</div>
+                                    <div class="full-review-link">
+                                        <a>@ProductDetailsPageResource.purchased @Model.ProductEnglishTitle</a>
+                                    </div>
+                                </div>
+                                <div class="outlet-image-container">
+                                    <img src="~/image/agent.png?auto=compress,format&amp;fit=fillmax&amp;w=46" alt="@commentItem.UserUserName" class="">
+                                </div>
+                            </div>
+                            <div class="outlet-underline"></div>
+                            @if (commentItem.CommentTypes == CommentType.Like)
+                            {
+                                <img style=" width: 20%; height: 12%;" src="~/image/like.svg" alt="like" class="positive">
+                            }
+                            else if (commentItem.CommentTypes == CommentType.Dislike)
+                            {
+                                <img style=" width: 20%; height: 12%;" src="~/image/dislike.svg" alt="like" class="negative">
+                            }
+
+                            <div class="review-text">"@commentItem.Description"</div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div style="text-align:center;" class="offer-provider mb-3 mt-3">
+                    <h4 style="color:#626262;font-weight: bold;" class="offfer-provider-title ml-2">@ProductDetailsPageResource.Nofeedbackyet</h4>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+<script src="~/js/custom/detail-comments-carousel.js?@version"></script>

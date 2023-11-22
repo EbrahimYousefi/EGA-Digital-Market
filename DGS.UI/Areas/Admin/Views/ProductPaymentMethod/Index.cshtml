@@ -1,0 +1,51 @@
+﻿@{
+    ViewData["Title"] = "Index";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<ProductPaymentMethodViewModelList>("productPaymentMethodGrid",gridTitle: DGS.Resource.Resource.Admin.BaseResource.PrivateProductPaymentMethodList, initiateGrid: false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        bindAddProductPaymentMethodDialog();
+        Agrin2.View.Search("#productPaymentMethodGrid", "initiateProductPaymentMethodGrid");
+    })
+
+    function bindAddProductPaymentMethodDialog() {
+        $("#productPaymentMethodGrid").find("[name='btnNewRecord']").click(function () {
+            Agrin2.View.LoadModal("/Admin/ProductPaymentMethod/Create", '@Html.Raw(DGS.Resource.Resource.Admin.BaseResource.AddNewProductPaymentMethod)', "updateProductPaymentMethodModal");
+        });
+    }
+
+    function loadEditProductPaymentMethodDialog(id) {
+        Agrin2.View.LoadModal("/Admin/ProductPaymentMethod/Edit/" + id, '@Html.Raw(DGS.Resource.Resource.Admin.BaseResource.EditNewProductPaymentMethod)', "updateProductPaymentMethodModal");
+    }
+
+    function afterSaveProductPaymentMethod(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("updateProductPaymentMethodModal");
+            productPaymentMethodGrid.InitialAndGetCountTogether();
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    $(function () {
+        initiateProductPaymentMethodGrid();
+    })
+
+    function initiateProductPaymentMethodGrid(data) {
+        if (data) {
+            productPaymentMethodGrid.filterParameters = data;
+        }
+        else {
+            productPaymentMethodGrid.filterParameters = "";
+        }
+        productPaymentMethodGrid.isGetAndInitiateTogether = true;
+        productPaymentMethodGrid.PageNumber = 1;
+        productPaymentMethodGrid.InitialAndGetCountTogether();
+    }
+</script>

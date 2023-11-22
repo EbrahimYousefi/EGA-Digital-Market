@@ -1,0 +1,627 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+		<xsd:element name="root" msdata:IsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="metadata">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" />
+							</xsd:sequence>
+							<xsd:attribute name="name" use="required" type="xsd:string" />
+							<xsd:attribute name="type" type="xsd:string" />
+							<xsd:attribute name="mimetype" type="xsd:string" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="assembly">
+						<xsd:complexType>
+							<xsd:attribute name="alias" type="xsd:string" />
+							<xsd:attribute name="name" type="xsd:string" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="AcceptRefundEmailSubject" xml:space="preserve">
+    <value>تم استرداد المنتج الذي تم شراؤه</value>
+  </data>
+	<data name="AcceptWithdrawalHistory" xml:space="preserve">
+    <value>قبول انسحاب البائع</value>
+  </data>
+	<data name="AdditionalPriceValue" xml:space="preserve">
+    <value>سعر إضافي</value>
+  </data>
+	<data name="AddWithdrawalCost" xml:space="preserve">
+    <value>إضافة تكلفة السحب</value>
+  </data>
+	<data name="AddWithdrawalPaymentType" xml:space="preserve">
+    <value>إضافة نوع الدفع المنسحب</value>
+  </data>
+	<data name="AddWithdrawalTime" xml:space="preserve">
+    <value>أضف وقت السحب</value>
+  </data>
+	<data name="AdvancedSearch" xml:space="preserve">
+    <value>البحث المتقدم</value>
+  </data>
+	<data name="AllAvailableWithdrawals" xml:space="preserve">
+    <value>جميع عمليات السحب المتاحة</value>
+  </data>
+	<data name="AllWithdrawalReciveAmount" xml:space="preserve">
+    <value>مقدار الربح الذي سوف تسحبه</value>
+  </data>
+	<data name="Amount" xml:space="preserve">
+    <value>مقدار</value>
+  </data>
+	<data name="AmountToPaid" xml:space="preserve">
+    <value>المبلغ الواجب دفعه</value>
+  </data>
+	<data name="ApplyTo" xml:space="preserve">
+    <value>تنطبق على</value>
+  </data>
+	<data name="AsiaHawalaNumber" xml:space="preserve">
+    <value>أدخل رقم ASIAHWALA الخاص بك</value>
+  </data>
+	<data name="CanNotWithdrawal" xml:space="preserve">
+    <value>لا يمكنك الانسحاب من هذا الأمر. ستكون أرباحك من هذا الطلب نقدًا.</value>
+  </data>
+	<data name="CategoryEnglishName" xml:space="preserve">
+    <value>اسم التصنيف</value>
+  </data>
+	<data name="CategoryId" xml:space="preserve">
+    <value>معرف الفئة</value>
+  </data>
+	<data name="CouponCode" xml:space="preserve">
+    <value>رمز الكوبون</value>
+  </data>
+	<data name="CouponRate" xml:space="preserve">
+    <value>سعر القسيمة</value>
+  </data>
+	<data name="CreatedDate" xml:space="preserve">
+    <value>تاريخ</value>
+  </data>
+	<data name="Currency" xml:space="preserve">
+    <value>عملة</value>
+  </data>
+	<data name="CustomerEmail" xml:space="preserve">
+    <value>البريد الإلكتروني للعميل</value>
+  </data>
+	<data name="CustomerEmails" xml:space="preserve">
+    <value>مشتر</value>
+  </data>
+	<data name="Date" xml:space="preserve">
+    <value>تاريخ</value>
+  </data>
+	<data name="DeptMessage" xml:space="preserve">
+    <value>يشمل الدين تكلفة استرداد المنتج الخاص بك من قبل المشتري أو استرداد المنتج الخاص بك من قبل المشتري بعد سحب أرباح هذا المنتج. سنقوم بخصم هذا المبلغ من الديون من أرباحك في أول طلب سحب</value>
+  </data>
+	<data name="Description" xml:space="preserve">
+    <value>وصف</value>
+  </data>
+	<data name="Detail" xml:space="preserve">
+    <value>التفاصيل</value>
+  </data>
+	<data name="DiscountPrice" xml:space="preserve">
+    <value>مقدار الخصم</value>
+  </data>
+	<data name="EditWithdrawalCost" xml:space="preserve">
+    <value>تحرير تكلفة السحب</value>
+  </data>
+	<data name="EditWithdrawalTime" xml:space="preserve">
+    <value>تحرير وقت الانسحاب</value>
+  </data>
+	<data name="Email" xml:space="preserve">
+    <value>البريد الإلكتروني للعميل</value>
+  </data>
+	<data name="EmailBillTo" xml:space="preserve">
+    <value>مشروع قانون ل</value>
+  </data>
+	<data name="EmailCurrency" xml:space="preserve">
+    <value>عملة</value>
+  </data>
+	<data name="EmailDescription" xml:space="preserve">
+    <value>وصف</value>
+  </data>
+	<data name="EmailExchangeRate" xml:space="preserve">
+    <value>سعر الصرف</value>
+  </data>
+	<data name="EmailHereWhatYouOrdered" xml:space="preserve">
+    <value>هنا ما طلبت</value>
+  </data>
+	<data name="EmailPaymentOption" xml:space="preserve">
+    <value>خيار الدفع</value>
+  </data>
+	<data name="EmailProfit" xml:space="preserve">
+    <value>ربح</value>
+  </data>
+	<data name="EmailRequestDate" xml:space="preserve">
+    <value>تاريخ الطلب</value>
+  </data>
+	<data name="EmailRequestType" xml:space="preserve">
+    <value>نوع الطلب</value>
+  </data>
+	<data name="EmailRequestTypeMultiMessage" xml:space="preserve">
+    <value>كل العناصر المتاحة</value>
+  </data>
+	<data name="EmailRequestTypeSingleMessage" xml:space="preserve">
+    <value>عنصر واحد</value>
+  </data>
+	<data name="EmailTotal" xml:space="preserve">
+    <value>مجموع</value>
+  </data>
+	<data name="EmailTotalReceived" xml:space="preserve">
+    <value>تم استلام المبلغ الإجمالي</value>
+  </data>
+	<data name="EmailTransactionId" xml:space="preserve">
+    <value>رقم المعاملة</value>
+  </data>
+	<data name="EmailWithdrawalDoneMessage" xml:space="preserve">
+    <value>تم طلب الانسحاب الخاص بك!</value>
+  </data>
+	<data name="EmailWithdrawalNo" xml:space="preserve">
+    <value>رقم الانسحاب.</value>
+  </data>
+	<data name="EmailWithdrawalTo" xml:space="preserve">
+    <value>الانسحاب إلى</value>
+  </data>
+	<data name="EmailWithdrawalToMessage" xml:space="preserve">
+    <value>USDT ، LTC ، FASTPAY ، إلخ ، العنوان أو الرقم</value>
+  </data>
+	<data name="EnglishTitle" xml:space="preserve">
+    <value>عنوان المنتج</value>
+  </data>
+	<data name="EnterTransactionId" xml:space="preserve">
+    <value>أدخل معرف المعاملة</value>
+  </data>
+	<data name="EnterWithdrawalCost" xml:space="preserve">
+    <value>أدخل تكلفة الانسحاب</value>
+  </data>
+	<data name="ExchangeRate" xml:space="preserve">
+    <value>سعر الصرف</value>
+  </data>
+	<data name="ExchangeRateMessage" xml:space="preserve">
+    <value>للمبلغ الذي تم إدخاله ، أدخل سعر الصرف المقابل</value>
+  </data>
+	<data name="FastPayNumber" xml:space="preserve">
+    <value>أدخل رقم الدفع السريع الخاص بك</value>
+  </data>
+	<data name="FromCreateDate" xml:space="preserve">
+    <value>من تاريخ الطلب</value>
+  </data>
+	<data name="FromPrice" xml:space="preserve">
+    <value>من السعر</value>
+  </data>
+	<data name="InvalidRefund" xml:space="preserve">
+    <value>استرداد غير صالح</value>
+  </data>
+	<data name="InvalidWithdrawal" xml:space="preserve">
+    <value>سحب غير صالح</value>
+  </data>
+	<data name="InvoiceEmailSendSuccessfully" xml:space="preserve">
+    <value>تم إرسال الفاتورة بالبريد الإلكتروني إلى البائع بنجاح.</value>
+  </data>
+	<data name="InvoiceId" xml:space="preserve">
+    <value>هوية صوتية</value>
+  </data>
+	<data name="Ip" xml:space="preserve">
+    <value>Ip</value>
+  </data>
+	<data name="LTCNumber" xml:space="preserve">
+    <value>أدخل عنوان LTC الخاص بك</value>
+  </data>
+	<data name="Message" xml:space="preserve">
+    <value>رسالة</value>
+  </data>
+	<data name="OrderList" xml:space="preserve">
+    <value>قائمة الطلبات</value>
+  </data>
+	<data name="OrderNo" xml:space="preserve">
+    <value>رقم الطلب</value>
+  </data>
+	<data name="OrderOrderNo" xml:space="preserve">
+    <value>رقم الطلب</value>
+  </data>
+	<data name="OrginalAmount" xml:space="preserve">
+    <value>المبلغ الأصلي</value>
+  </data>
+	<data name="PaidAmount" xml:space="preserve">
+    <value>المبلغ المدفوع</value>
+  </data>
+	<data name="PayedAmount" xml:space="preserve">
+    <value>المبلغ المدفوع</value>
+  </data>
+	<data name="PaymentMethodCommission" xml:space="preserve">
+    <value>لجنة البوابة</value>
+  </data>
+	<data name="PaymentMethodCommissionAmount" xml:space="preserve">
+    <value>مبلغ عمولة البوابة</value>
+  </data>
+	<data name="PaymentMethodNumber" xml:space="preserve">
+    <value>معلومات الدفع</value>
+  </data>
+	<data name="PaymentStatus" xml:space="preserve">
+    <value>حالة السداد</value>
+  </data>
+	<data name="PaymentType" xml:space="preserve">
+    <value>نوع الدفع</value>
+  </data>
+	<data name="PaymentTypeDefaultMessage" xml:space="preserve">
+    <value>أدخل رقم نوع الدفع الخاص بك</value>
+  </data>
+	<data name="PleaseRememberReceipt" xml:space="preserve">
+    <value>يرجى تذكر الاحتفاظ بنسخة من إيصالك</value>
+  </data>
+	<data name="Price" xml:space="preserve">
+    <value>السعر</value>
+  </data>
+	<data name="ProductEnglishName" xml:space="preserve">
+    <value>اسم المنتج</value>
+  </data>
+	<data name="ProductId" xml:space="preserve">
+    <value>اختر المنتج</value>
+  </data>
+	<data name="ProductTitle" xml:space="preserve">
+    <value>محتوى المنتج</value>
+  </data>
+	<data name="PurchaseDate" xml:space="preserve">
+    <value>تاريخ الشراء</value>
+  </data>
+	<data name="Quantity" xml:space="preserve">
+    <value>كمية</value>
+  </data>
+	<data name="ReceiveDebt" xml:space="preserve">
+    <value>تلقي الديون</value>
+  </data>
+	<data name="Refund" xml:space="preserve">
+    <value>استرداد</value>
+  </data>
+	<data name="RefundAcceptMessage" xml:space="preserve">
+    <value>هل ترغب في قبول هذا المبلغ؟</value>
+  </data>
+	<data name="RefundAcceptSuccessfully" xml:space="preserve">
+    <value>تم تأكيد الاسترداد بنجاح</value>
+  </data>
+	<data name="RefundDetail" xml:space="preserve">
+    <value>تفاصيل رد الأموال</value>
+  </data>
+	<data name="RefundFee" xml:space="preserve">
+    <value>استرداد رسوم</value>
+  </data>
+	<data name="RefundList" xml:space="preserve">
+    <value>قائمة الاسترداد</value>
+  </data>
+	<data name="RefundMessage" xml:space="preserve">
+    <value>هل ترغب في استرداد هذا الطلب؟</value>
+  </data>
+	<data name="RefundPurchasedProductRequested" xml:space="preserve">
+    <value>تم طلب استرداد المنتج الذي تم شراؤه</value>
+  </data>
+	<data name="RefundRequsetSent" xml:space="preserve">
+    <value>تم بالفعل إرسال طلب استرداد لهذا الطلب</value>
+  </data>
+	<data name="RefundStatus" xml:space="preserve">
+    <value>حالة الاسترداد</value>
+  </data>
+	<data name="RefunsSubmitSuccessfully" xml:space="preserve">
+    <value>تم تقديم طلب الاسترداد بنجاح</value>
+  </data>
+	<data name="RejectWithdrawalHistory" xml:space="preserve">
+    <value>رفض انسحاب البائع</value>
+  </data>
+	<data name="RemainingPrice" xml:space="preserve">
+    <value>الكمية المتبقية</value>
+  </data>
+	<data name="RemainingWithdrawalTime" xml:space="preserve">
+    <value>وقت السحب المتبقي</value>
+  </data>
+	<data name="SatisfyOrder" xml:space="preserve">
+    <value>وضع علامة "مرضي"</value>
+  </data>
+	<data name="SellerAddPaymentType" xml:space="preserve">
+    <value>أضف نوع الدفع الخاص بك</value>
+  </data>
+	<data name="SellerAllProfitCanWithdrawal" xml:space="preserve">
+    <value>كل الأرباح التي يمكن للبائعين سحبها</value>
+  </data>
+	<data name="SellerDebt" xml:space="preserve">
+    <value>ديون البائع</value>
+  </data>
+	<data name="SellerDeductedDept" xml:space="preserve">
+    <value>مبلغ الدين المقتطع من ربحك</value>
+  </data>
+	<data name="SellerEmail" xml:space="preserve">
+    <value>البريد الإلكتروني للبائع</value>
+  </data>
+	<data name="SellerEmails" xml:space="preserve">
+    <value>تاجر</value>
+  </data>
+	<data name="SellerProfit" xml:space="preserve">
+    <value>إجمالي ربح البائع</value>
+  </data>
+	<data name="SellerRefundFee" xml:space="preserve">
+    <value>رسوم استرداد البائع</value>
+  </data>
+	<data name="SellerTotalDept" xml:space="preserve">
+    <value>إجمالي ديون البائعين</value>
+  </data>
+	<data name="SellerWithdrawalCost" xml:space="preserve">
+    <value>تكلفة سحب أموالك لمبلغ {0} ({1}) تساوي {2} ({3})</value>
+  </data>
+	<data name="SellerWithdrawalRefunded" xml:space="preserve">
+    <value>لقد قمت بسحب الأرباح من بيع منتجك ولكن المشتري قام بردها</value>
+  </data>
+	<data name="SentRefundRequest" xml:space="preserve">
+    <value>تم إرسال طلب استرداد</value>
+  </data>
+	<data name="SiteProfit" xml:space="preserve">
+    <value>إجمالي ربح الموقع</value>
+  </data>
+	<data name="SuccessOrder" xml:space="preserve">
+    <value>وضع علامة كمدفوع</value>
+  </data>
+	<data name="ThisSellerProfit" xml:space="preserve">
+    <value>ربح هذا البائع</value>
+  </data>
+	<data name="ThisSellerRefundFee" xml:space="preserve">
+    <value>رسوم الاسترداد لهذا البائع</value>
+  </data>
+	<data name="ThisSellerSiteProfitTotalSales" xml:space="preserve">
+    <value>ربح الموقع من بيع هذا البائع</value>
+  </data>
+	<data name="ThisSellerTotalSales" xml:space="preserve">
+    <value>إجمالي مبيعات هذا البائع</value>
+  </data>
+	<data name="Title" xml:space="preserve">
+    <value>عنوان</value>
+  </data>
+	<data name="ToCreateDate" xml:space="preserve">
+    <value>تاريخ الطلب</value>
+  </data>
+	<data name="ToPrice" xml:space="preserve">
+    <value>إلى السعر</value>
+  </data>
+	<data name="TotalProfit" xml:space="preserve">
+    <value>اجمالي الربح</value>
+  </data>
+	<data name="TotalSale" xml:space="preserve">
+    <value>إجمالي المبيعات</value>
+  </data>
+	<data name="TotalWithdrawalsPrevious" xml:space="preserve">
+    <value>إجمالي الانسحاب السابق</value>
+  </data>
+	<data name="TotalWithdrawalsPreviousCost" xml:space="preserve">
+    <value>إجمالي التكلفة السابقة للسحب</value>
+  </data>
+	<data name="TransactionId" xml:space="preserve">
+    <value>رقم المعاملة</value>
+  </data>
+	<data name="TransactionInformation" xml:space="preserve">
+    <value>معلومات عملية</value>
+  </data>
+	<data name="TypeMessageForSeller" xml:space="preserve">
+    <value>اكتب رسالة للبائع</value>
+  </data>
+	<data name="USDTNumber" xml:space="preserve">
+    <value>أدخل عنوان USDT الخاص بك</value>
+  </data>
+	<data name="UserEmail" xml:space="preserve">
+    <value>بريد الالكتروني</value>
+  </data>
+	<data name="WaitingWithdrawalConfirmation" xml:space="preserve">
+    <value>في انتظار تأكيد السحب النقدي</value>
+  </data>
+	<data name="WebMoneyNumber" xml:space="preserve">
+    <value>أدخل معرف WMZ الخاص بك</value>
+  </data>
+	<data name="WebSiteProfit" xml:space="preserve">
+    <value>ربح موقع الويب</value>
+  </data>
+	<data name="Withdrawal" xml:space="preserve">
+    <value>انسحاب</value>
+  </data>
+	<data name="WithdrawalAcceptSuccessfully" xml:space="preserve">
+    <value>تم تأكيد الانسحاب بنجاح</value>
+  </data>
+	<data name="WithdrawalAllItem" xml:space="preserve">
+    <value>سحب جميع العناصر المتاحة</value>
+  </data>
+	<data name="WithdrawalCost" xml:space="preserve">
+    <value>كلفة</value>
+  </data>
+	<data name="WithdrawalCostDeletedSuccessfully" xml:space="preserve">
+    <value>تم حذف تكلفة السحب بنجاح</value>
+  </data>
+	<data name="WithdrawalCostEditedSuccessfully" xml:space="preserve">
+    <value>تم تحرير تكلفة السحب بنجاح</value>
+  </data>
+	<data name="WithdrawalCostPaymentType" xml:space="preserve">
+    <value>معدل الصرف لسحب الأموال بطريقة الدفع {0} لكل {1} ({2}) يساوي {3} ({4})</value>
+  </data>
+	<data name="WithdrawalCostSavedSuccessfully" xml:space="preserve">
+    <value>تم حفظ تكلفة السحب بنجاح</value>
+  </data>
+	<data name="WithdrawalCostTitle" xml:space="preserve">
+    <value>قائمة تكاليف السحب</value>
+  </data>
+	<data name="WithdrawalCurrency" xml:space="preserve">
+    <value>اختر عملتك للسحب</value>
+  </data>
+	<data name="WithdrawalDeletedSuccessfully" xml:space="preserve">
+    <value>تم حذف السحب بنجاح</value>
+  </data>
+	<data name="WithdrawalEditedSuccessfully" xml:space="preserve">
+    <value>تم تحرير السحب بنجاح</value>
+  </data>
+	<data name="WithdrawalHistoryTitle" xml:space="preserve">
+    <value>قائمة تاريخ الانسحاب</value>
+  </data>
+	<data name="WithdrawalInvoice" xml:space="preserve">
+    <value>فاتورة السحب</value>
+  </data>
+	<data name="WithdrawalMoney" xml:space="preserve">
+    <value>سحب الأموال</value>
+  </data>
+	<data name="WithdrawalNo" xml:space="preserve">
+    <value>رقم الانسحاب</value>
+  </data>
+	<data name="WithdrawalPaymentMethodNumber" xml:space="preserve">
+    <value>معلومات الدفع</value>
+  </data>
+	<data name="WithdrawalPaymentType" xml:space="preserve">
+    <value>نوع الدفع</value>
+  </data>
+	<data name="WithdrawalPaymentTypeDeletedSuccessfully" xml:space="preserve">
+    <value>تم حذف نوع الدفع بنجاح</value>
+  </data>
+	<data name="WithdrawalPaymentTypeEditedSuccessfully" xml:space="preserve">
+    <value>تم تحرير نوع الدفع بنجاح</value>
+  </data>
+	<data name="WithdrawalPaymentTypeSavedSuccessfully" xml:space="preserve">
+    <value>تم حفظ نوع الدفع بنجاح</value>
+  </data>
+	<data name="WithdrawalPaymentTypesId" xml:space="preserve">
+    <value>اختر طريقة الدفع</value>
+  </data>
+	<data name="WithdrawalPaymentTypesTitle" xml:space="preserve">
+    <value>نوع الدفع</value>
+  </data>
+	<data name="WithdrawalPaymentTypeTitle" xml:space="preserve">
+    <value>قائمة أنواع المدفوعات المسحوبة</value>
+  </data>
+	<data name="WithdrawalRejectSuccessfully" xml:space="preserve">
+    <value>تم رفض الانسحاب بنجاح</value>
+  </data>
+	<data name="WithdrawalStatus" xml:space="preserve">
+    <value>حالة</value>
+  </data>
+	<data name="WithdrawalTime" xml:space="preserve">
+    <value>وقت الانسحاب</value>
+  </data>
+	<data name="WithdrawalTimeSavedSuccessfully" xml:space="preserve">
+    <value>تم حفظ وقت السحب بنجاح</value>
+  </data>
+	<data name="WithdrawalTimeTitle" xml:space="preserve">
+    <value>قائمة الانسحاب</value>
+  </data>
+	<data name="WithdrawaSuccessMessage" xml:space="preserve">
+    <value>تم ، تم تقديم طلبك. ستحصل على أموالك في غضون 24 ساعة. في حالة حدوث مزيد من التأخير ، يرجى الاتصال بنا.</value>
+  </data>
+	<data name="YesAcceptRefundButton" xml:space="preserve">
+    <value>نعم ، اقبلها!</value>
+  </data>
+	<data name="YesRefundButton" xml:space="preserve">
+    <value>نعم ، بردها!</value>
+  </data>
+	<data name="YouAllProfitCanWithdrawal" xml:space="preserve">
+    <value>كل الأرباح التي يمكنك سحبها</value>
+  </data>
+	<data name="YourProfit" xml:space="preserve">
+    <value>الربح الخاص بك</value>
+  </data>
+	<data name="YourRefundFee" xml:space="preserve">
+    <value>Your refund fee</value>
+  </data>
+	<data name="YourTotalDept" xml:space="preserve">
+    <value>Your total debt</value>
+  </data>
+	<data name="YourWithdrawalInformation" xml:space="preserve">
+    <value>YOUR WITHDRAWAL INFORMATION:</value>
+  </data>
+	<data name="ZainCashNumber" xml:space="preserve">
+    <value>ENTER YOUR ZAIN CASH NUMBER</value>
+  </data>
+</root>

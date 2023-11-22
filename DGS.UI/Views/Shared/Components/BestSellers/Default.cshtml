@@ -1,0 +1,234 @@
+﻿@model IEnumerable<ProductShowViewModel>
+
+@{
+    Layout = null;
+}
+
+<script>
+        var loop = true;
+        $(document).ready(function () {
+            var model = '@Model.Count()';
+            if (model > 4) {
+                loop = true;
+                $('.section__carousel--catalog').owlCarousel({
+                    mouseDrag: true,
+                    touchDrag: true,
+                    dots: false,
+                    loop: loop,
+                    autoplay: true,
+                    smartSpeed: 700,
+                    margin: 20,
+                    autoHeight: true,
+                    autoWidth: true,
+                    responsive: {
+                        0: {
+                            items: 2,
+                        },
+                        576: {
+                            items: 3,
+                        },
+                        768: {
+                            items: 3,
+                            margin: 30,
+                            autoWidth: false,
+                        },
+                        992: {
+                            items: 4,
+                            margin: 30,
+                            autoWidth: false,
+                        },
+                        1200: {
+                            items: 5,
+                            margin: 30,
+                            autoWidth: false,
+                            mouseDrag: false,
+                            touchDrag: false,
+                        },
+                    }
+                });
+            }
+            else {
+                loop = false;
+                $('.section__carousel--catalog').owlCarousel({
+                    mouseDrag: true,
+                    touchDrag: true,
+                    dots: false,
+                    loop: loop,
+                    autoplay: true,
+                    smartSpeed: 700,
+                    margin: 20,
+                    autoHeight: true,
+                    autoWidth: true,
+                    responsive: {
+                        0: {
+                            items: 2,
+                        },
+                        576: {
+                            items: 3,
+                        },
+                        768: {
+                            items: 3,
+                            margin: 30,
+                            autoWidth: false,
+                        },
+                        992: {
+                            items: 4,
+                            margin: 30,
+                            autoWidth: false,
+                        },
+                        1200: {
+                            items: 5,
+                            margin: 30,
+                            autoWidth: false,
+                            mouseDrag: false,
+                            touchDrag: false,
+                        },
+                    }
+                });
+
+            }
+        });
+</script>
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="section__title-wrap">
+                <h2 class="section__title">@MainPageResource.BestSellers</h2>
+
+                <div class="section__nav-wrap">
+                    <a href='@Url.Action("Index", "Products",new {categoryCode = 0, categoryTitle = "all-categories"})' class="section__view">@MainPageResource.ViewAll</a>
+
+                    <button class="section__nav section__nav--prev" type="button" data-nav="#carousel1">
+                        <svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'><polyline points='328 112 184 256 328 400' style='fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:48px' /></svg>
+                    </button>
+
+                    <button class="section__nav section__nav--next" type="button" data-nav="#carousel1">
+                        <svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'><polyline points='184 112 328 256 184 400' style='fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:48px' /></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Model.Any() && Model.Count() > 4)
+{
+    <div class="owl-carousel section__carousel section__carousel--catalog" id="carousel1">
+        @foreach (var productItem in Model)
+        {
+            string productTitle = Regex.Replace(productItem.EnglishTitle, @"[^\w\d]", "-");
+            <div class="card">
+                <a href='@Url.Action("Details", "Products",new {productCode = productItem.Code, productTitle = productTitle, store = "product"})' class="card__cover">
+                    @if (productItem.Document != null)
+                    {
+                        <img alt="@productItem.EnglishTitle" src="@Url.Action("ShowProductImage","Documents",new {fileName = productItem.Document.FileName ,entityName = "Product", productCode = productItem.Code, typeFolder = "Cover" })" />
+                    }
+                    else
+                    {
+                        <img src="~/image/NoImage.png" />
+                    }
+                </a>
+
+                <ul class="card__platforms">
+                    @if (productItem.PlatformIcon != null)
+                    {
+                        <li>
+                            <img src="@Url.Action("ShowProductImage","Documents",new {fileName = productItem.PlatformIcon.FileName, entityName = "Tag", productCode = productItem.PlatformIconCode, typeFolder = "Orginal" })" />
+                        </li>
+                    }
+                </ul>
+
+                <div class="card__title">
+                    <h3><a href='@Url.Action("Details", "Products",new {productCode = productItem.Code, productTitle = productTitle, store = "product"})'>@productItem.EnglishTitle</a></h3>
+                </div>
+
+                @if (productItem.ProductOffers != null)
+                {
+                    if (productItem.ProductOffers.Stock > 0)
+                    {
+                        <div class="card__title">
+                            @if (productItem.ProductOffers.PriceDiscountRate != 0)
+                            {
+                                <span>@productItem.ProductOffers.DiscountPrice <sup>@productItem.ProductOffers.Currency</sup></span><span style="color:#fd6060; font-size:12px;margin-top:10px;">@productItem.ProductOffers.PriceDiscountRate% OFF</span>
+                            }
+                            else
+                            {
+                                <span style="margin-top:-4px;">@productItem.ProductOffers.Price <sup>@productItem.ProductOffers.Currency</sup></span>
+                                <br />
+                            }
+                        </div>
+                        <div class="card__actions">
+                            <button onclick="addToCart('@(productItem.ProductOffers.Code)', this)" class="card__buy" type="button">@MainPageResource.Buy</button>
+                            @if (productItem.IsFavorite)
+                            {
+                                <button onclick="remove('@(productItem.Code)', this)" class="card__favorite" type="button">
+                                    <svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'><path class="@(productItem.Code)" d='M352.92,80C288,80,256,144,256,144s-32-64-96.92-64C106.32,80,64.54,124.14,64,176.81c-1.1,109.33,86.73,187.08,183,252.42a16,16,0,0,0,18,0c96.26-65.34,184.09-143.09,183-252.42C447.46,124.14,405.68,80,352.92,80Z' style='fill:#fd6060;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px' /></svg>
+                                </button>
+                            }
+                            else
+                            {
+                                <button onclick="add('@(productItem.Code)', this)" class="card__favorite" type="button">
+                                    <svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'><path class="@(productItem.Code)" d='M352.92,80C288,80,256,144,256,144s-32-64-96.92-64C106.32,80,64.54,124.14,64,176.81c-1.1,109.33,86.73,187.08,183,252.42a16,16,0,0,0,18,0c96.26-65.34,184.09-143.09,183-252.42C447.46,124.14,405.68,80,352.92,80Z' style='fill:#1b1b1b;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px' /></svg>
+                                </button>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="card__title">
+                            <span style="color:#fd6060;margin-top:20px;">@MainPageResource.OutOfStock</span>
+                        </div>
+                        <div class="card__actions">
+                            @if (productItem.IsFavorite)
+                            {
+                                <button onclick="remove('@(productItem.Code)', this)" class="card__favorite remove@(productItem.Code)" type="button">
+                                    <svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'><path class="@(productItem.Code)" d='M352.92,80C288,80,256,144,256,144s-32-64-96.92-64C106.32,80,64.54,124.14,64,176.81c-1.1,109.33,86.73,187.08,183,252.42a16,16,0,0,0,18,0c96.26-65.34,184.09-143.09,183-252.42C447.46,124.14,405.68,80,352.92,80Z' style='fill:#fd6060;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px' /></svg>
+                                </button>
+                            }
+                            else
+                            {
+                                <button onclick="add('@(productItem.Code)', this)" class="card__favorite" type="button">
+                                    <svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'><path class="@(productItem.Code)" d='M352.92,80C288,80,256,144,256,144s-32-64-96.92-64C106.32,80,64.54,124.14,64,176.81c-1.1,109.33,86.73,187.08,183,252.42a16,16,0,0,0,18,0c96.26-65.34,184.09-143.09,183-252.42C447.46,124.14,405.68,80,352.92,80Z' style='fill:#1b1b1b;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px' /></svg>
+                                </button>
+                            }
+                        </div>
+                    }
+
+                }
+                else
+                {
+                    <div class="card__title">
+                        <span style="color:#fd6060;margin-top:20px;">@MainPageResource.Nooffer</span>
+                    </div>
+                    <div class="card__actions">
+                        @if (productItem.IsFavorite)
+                        {
+                            <button onclick="remove('@(productItem.Code)', this)" class="card__favorite remove@(productItem.Code)" type="button">
+                                <svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'><path class="@(productItem.Code)" d='M352.92,80C288,80,256,144,256,144s-32-64-96.92-64C106.32,80,64.54,124.14,64,176.81c-1.1,109.33,86.73,187.08,183,252.42a16,16,0,0,0,18,0c96.26-65.34,184.09-143.09,183-252.42C447.46,124.14,405.68,80,352.92,80Z' style='fill:#fd6060;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px' /></svg>
+                            </button>
+                        }
+                        else
+                        {
+                            <button onclick="add('@(productItem.Code)', this)" class="card__favorite" type="button">
+                                <svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'><path class="@(productItem.Code)" d='M352.92,80C288,80,256,144,256,144s-32-64-96.92-64C106.32,80,64.54,124.14,64,176.81c-1.1,109.33,86.73,187.08,183,252.42a16,16,0,0,0,18,0c96.26-65.34,184.09-143.09,183-252.42C447.46,124.14,405.68,80,352.92,80Z' style='fill:#1b1b1b;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px' /></svg>
+                            </button>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    </div>
+}
+
+else
+{
+    <div style="padding:55px;" class="col-12 col-lg-80">
+        <div class="row">
+            <div class="col-12 empty-fav">
+                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="0.99em" height="1em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 472 480"><path d="M43 91v341h341v43H43q-18 0-30.5-12.5T0 432V91h43zM427 5q17 0 29.5 12.5T469 48v299q0 17-12.5 29.5T427 389H128q-18 0-30.5-12.5T85 347V48q0-18 12.5-30.5T128 5h299zm0 342V48H128v299h299z" fill="#ff9800" /><rect x="0" y="0" width="472" height="480" fill="rgba(0, 0, 0, 0)" /></svg>
+                <span style="color:aliceblue;" class="description">@MainPageResource.Noitemstodisplay</span>
+            </div>
+        </div>
+    </div>
+}

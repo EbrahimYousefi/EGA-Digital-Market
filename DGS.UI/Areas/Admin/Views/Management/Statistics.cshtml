@@ -1,0 +1,413 @@
+﻿@model StatisticsViewModel
+@using DGS.Core.DomainModels.Setting 
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<script src="~/js/bootstrap-switchc3e8.js?@version"></script>
+<script src="~/js/widgetsc3e8.js?@version"></script>
+<script src="~/js/apexchartsc3e8.js?@version"></script>
+
+<div class="row">
+    @if (Model.UserType == UserType.Admin || Model.UserRoles.Contains("/Admin/ProductUser/AdminIndex"))
+    {
+        <div class="col-xl-3">
+            <div class="card card-custom bg-secondary bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 30% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-1.svg)">
+                <div class="card-body">
+                    <div class="card-body-container">
+                        <span>
+                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 32 32"><path d="M16 3C8.832 3 3 8.832 3 16s5.832 13 13 13s13-5.832 13-13S23.168 3 16 3zm0 2c6.065 0 11 4.935 11 11s-4.935 11-11 11S5 22.065 5 16S9.935 5 16 5zm-3 6v11h2v-4h2.5c1.931 0 3.5-1.569 3.5-3.5S19.431 11 17.5 11H13zm2 2h2.5c.827 0 1.5.673 1.5 1.5s-.673 1.5-1.5 1.5H15v-3z" fill="#8950FC" /></svg>
+                        </span>
+                        <span class="card-title font-weight-bolder box-span-text font-size-h2 mb-0 mt-6 d-block">@Model.AvailableProducts</span>
+                        <span style=" font-size: 15px;" class="font-weight-bold box-span-text font-size-sm">@DGS.Resource.Resource.Admin.BaseResource.Product</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    @if (Model.UserType == UserType.Admin || Model.UserRoles.Contains("/Admin/User/Index"))
+    {
+        <div class="col-xl-3">
+            <div class="card card-custom bg-custom-green bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 30% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-1.svg)">
+                <div class="card-body">
+                    <div class="card-body-container">
+                        <span>
+                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 36 36"><path class="clr-i-solid clr-i-solid-path-1" d="M28 30H16v-8h-2v8H8v-8H6v8a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2v-8h-2z" fill="#8950FC" /><path class="clr-i-solid clr-i-solid-path-2" d="M33.79 13.27l-4.08-8.16A2 2 0 0 0 27.92 4H8.08a2 2 0 0 0-1.79 1.11l-4.08 8.16a2 2 0 0 0-.21.9v3.08a2 2 0 0 0 .46 1.28A4.67 4.67 0 0 0 6 20.13a4.72 4.72 0 0 0 3-1.07a4.73 4.73 0 0 0 6 0a4.73 4.73 0 0 0 6 0a4.73 4.73 0 0 0 6 0a4.72 4.72 0 0 0 6.53-.52a2 2 0 0 0 .47-1.28v-3.09a2 2 0 0 0-.21-.9zM15 14.4v1.52L14.18 17a2.71 2.71 0 0 1-4.37 0L9 15.88V14.4L11.59 6H16zm12 1.48L26.19 17a2.71 2.71 0 0 1-4.37 0L21 15.88V14.4L20 6h4.45L27 14.4z" fill="#8950FC" /></svg>
+                        </span>
+                        <span class="card-title font-weight-bolder box-span-text font-size-h2 mb-0 mt-6 d-block">@Model.NumberOfSeller</span>
+                        <span style=" font-size: 15px;" class="font-weight-bold box-span-text font-size-sm">@DGS.Resource.Resource.Admin.BaseResource.Seller</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3">
+            <div class="card card-custom bg-custom-green-2 bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 30% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-1.svg)">
+                <div class="card-body">
+                    <div class="card-body-container">
+                        <span>
+                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 256"><path d="M116.543 158.46a58 58 0 1 0-57.085 0a94.227 94.227 0 0 0-48.368 35.482a6 6 0 1 0 9.812 6.909a82.018 82.018 0 0 1 134.193-.005a6 6 0 1 0 9.811-6.91a94.228 94.228 0 0 0-48.363-35.476zM42 108a46 46 0 1 1 46 46a46.052 46.052 0 0 1-46-46zm202.977 94.297a5.999 5.999 0 0 1-8.36-1.451A82.171 82.171 0 0 0 169.522 166a6 6 0 0 1 0-12a46 46 0 1 0-12.484-90.287a6 6 0 0 1-3.25-11.552a57.991 57.991 0 0 1 44.277 106.3a94.23 94.23 0 0 1 48.363 35.476a6 6 0 0 1-1.451 8.36z" fill="#8950FC" /></svg>
+                        </span>
+                        <span class="card-title font-weight-bolder box-span-text font-size-h2 mb-0 mt-6 d-block">@Model.NumberOfCustomers</span>
+                        <span style=" font-size: 15px;" class="font-weight-bold box-span-text font-size-sm">@DGS.Resource.Resource.Admin.BaseResource.Customer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    @if (Model.UserType == UserType.Admin || Model.UserRoles.Contains("/Admin/Order/Index"))
+    {
+        <div class="col-xl-3">
+            <div class="card card-custom bg-custom-green-1 bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 30% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-1.svg)">
+                <div class="card-body">
+                    <div class="card-body-container">
+                        <span>
+                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 32 32"><circle cx="10" cy="28" r="2" fill="#8950FC" /><circle cx="24" cy="28" r="2" fill="#8950FC" /><path d="M4.98 2.804A1 1 0 0 0 4 2H0v2h3.18l3.84 19.196A1 1 0 0 0 8 24h18v-2H8.82l-.8-4H26a1 1 0 0 0 .976-.783L29.244 7h-2.047l-1.999 9H7.62z" fill="#8950FC" /><path d="M21.586 6.586L18 10.172V2h-2v8.172l-3.586-3.586L11 8l6 6l6-6l-1.414-1.414z" fill="#8950FC" /></svg>
+                        </span>
+                        <span class="card-title font-weight-bolder box-span-text font-size-h2 mb-0 mt-6 d-block">@Model.NumberOfSales</span>
+                        <span style=" font-size: 15px;" class="font-weight-bold box-span-text font-size-sm">@DGS.Resource.Resource.Admin.BaseResource.TotalSales</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 small-box-custom">
+            <div class="row">
+                <div class="col-xl-6">
+                    <div class="card card-custom bg-custom-green-3 bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 40% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-2.svg)">
+                        <div class="card-body">
+                            <div class="card-body-container">
+                                <span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M19 4h-3V2h-2v2h-4V2H8v2H5c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2h14c1.103 0 2-.897 2-2V6c0-1.103-.897-2-2-2zM5 20V7h14V6l.002 14H5z" fill="#8950FC" /><path d="M7 10v2h10V9H7z" fill="#8950FC" /></svg>
+                                </span>
+                                <span class="card-title font-weight-bolder box-span-text font-size-h2 mb-0 mt-6 d-block">@Model.WeekSales</span>
+                                <span style=" font-size: 15px;" class="font-weight-bold box-span-text font-size-sm">@DGS.Resource.Resource.Admin.BaseResource.WeeklySale</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6">
+                    <div class="card card-custom bg-custom-green-4 bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 40% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-2.svg)">
+                        <div class="card-body">
+                            <div class="card-body-container">
+                                <span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 640 512"><path d="M433.46 165.94l101.2-111.87C554.61 34.12 540.48 0 512.26 0H31.74C3.52 0-10.61 34.12 9.34 54.07L192 256v155.92c0 12.59 5.93 24.44 16 32l79.99 60c20.86 15.64 48.47 6.97 59.22-13.57C310.8 455.38 288 406.35 288 352c0-89.79 62.05-165.17 145.46-186.06zM480 192c-88.37 0-160 71.63-160 160s71.63 160 160 160s160-71.63 160-160s-71.63-160-160-160zm16 239.88V448c0 4.42-3.58 8-8 8h-16c-4.42 0-8-3.58-8-8v-16.29c-11.29-.58-22.27-4.52-31.37-11.35c-3.9-2.93-4.1-8.77-.57-12.14l11.75-11.21c2.77-2.64 6.89-2.76 10.13-.73c3.87 2.42 8.26 3.72 12.82 3.72h28.11c6.5 0 11.8-5.92 11.8-13.19c0-5.95-3.61-11.19-8.77-12.73l-45-13.5c-18.59-5.58-31.58-23.42-31.58-43.39c0-24.52 19.05-44.44 42.67-45.07V256c0-4.42 3.58-8 8-8h16c4.42 0 8 3.58 8 8v16.29c11.29.58 22.27 4.51 31.37 11.35c3.9 2.93 4.1 8.77.57 12.14l-11.75 11.21c-2.77 2.64-6.89 2.76-10.13.73c-3.87-2.43-8.26-3.72-12.82-3.72h-28.11c-6.5 0-11.8 5.92-11.8 13.19c0 5.95 3.61 11.19 8.77 12.73l45 13.5c18.59 5.58 31.58 23.42 31.58 43.39c0 24.53-19.04 44.44-42.67 45.07z" fill="#8950FC" /></svg>
+                                </span>
+                                <span class="card-title font-weight-bolder box-span-text font-size-h2 mb-0 mt-6 d-block">@Model.WeekIncome USD</span>
+                                <span style=" font-size: 15px;" class="font-weight-bold box-span-text font-size-sm">@DGS.Resource.Resource.Admin.BaseResource.WeeklyIncome</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xl-6">
+                    <div class="card card-custom bg-custom-green-5 bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 40% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-2.svg)">
+                        <div class="card-body">
+                            <div class="card-body-container">
+                                <span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><g fill="#8950FC"><path d="M21 6.25A3.25 3.25 0 0 0 17.75 3H6.25A3.25 3.25 0 0 0 3 6.25v11.5A3.25 3.25 0 0 0 6.25 21h4v-1.5h-4a1.75 1.75 0 0 1-1.75-1.75V8.5h15v9.25a1.75 1.75 0 0 1-1.75 1.75h-4V21h4A3.25 3.25 0 0 0 21 17.75V6.25zM6.25 4.5h11.5c.966 0 1.75.784 1.75 1.75V7h-15v-.75c0-.966.784-1.75 1.75-1.75z" fill="#8950FC" /><path d="M13.25 11.75a1.25 1.25 0 1 1-2.5 0a1.25 1.25 0 0 1 2.5 0z" fill="#8950FC" /><path d="M13.752 18.31a.75.75 0 0 0 .996-1.12l-2.25-2a.75.75 0 0 0-.996 0l-2.25 2a.75.75 0 0 0 .996 1.12l1.002-.89v3.83a.75.75 0 1 0 1.5 0v-3.83l1.002.89z" fill="#8950FC" /></g></svg>
+                                </span>
+                                <span class="card-title font-weight-bolder box-span-text font-size-h2 mb-0 mt-6 d-block">@Model.DaySales</span>
+                                <span style=" font-size: 15px;" class="font-weight-bold box-span-text font-size-sm">@DGS.Resource.Resource.Admin.BaseResource.TodaySale</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6">
+                    <div class="card card-custom bg-custom-green-6 bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 40% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-2.svg)">
+                        <div class="card-body">
+                            <div class="card-body-container">
+                                <span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 640 512"><path d="M433.46 165.94l101.2-111.87C554.61 34.12 540.48 0 512.26 0H31.74C3.52 0-10.61 34.12 9.34 54.07L192 256v155.92c0 12.59 5.93 24.44 16 32l79.99 60c20.86 15.64 48.47 6.97 59.22-13.57C310.8 455.38 288 406.35 288 352c0-89.79 62.05-165.17 145.46-186.06zM480 192c-88.37 0-160 71.63-160 160s71.63 160 160 160s160-71.63 160-160s-71.63-160-160-160zm16 239.88V448c0 4.42-3.58 8-8 8h-16c-4.42 0-8-3.58-8-8v-16.29c-11.29-.58-22.27-4.52-31.37-11.35c-3.9-2.93-4.1-8.77-.57-12.14l11.75-11.21c2.77-2.64 6.89-2.76 10.13-.73c3.87 2.42 8.26 3.72 12.82 3.72h28.11c6.5 0 11.8-5.92 11.8-13.19c0-5.95-3.61-11.19-8.77-12.73l-45-13.5c-18.59-5.58-31.58-23.42-31.58-43.39c0-24.52 19.05-44.44 42.67-45.07V256c0-4.42 3.58-8 8-8h16c4.42 0 8 3.58 8 8v16.29c11.29.58 22.27 4.51 31.37 11.35c3.9 2.93 4.1 8.77.57 12.14l-11.75 11.21c-2.77 2.64-6.89 2.76-10.13.73c-3.87-2.43-8.26-3.72-12.82-3.72h-28.11c-6.5 0-11.8 5.92-11.8 13.19c0 5.95 3.61 11.19 8.77 12.73l45 13.5c18.59 5.58 31.58 23.42 31.58 43.39c0 24.53-19.04 44.44-42.67 45.07z" fill="#8950FC" /></svg>
+                                </span>
+                                <span class="card-title font-weight-bolder box-span-text font-size-h2 mb-0 mt-6 d-block">@Model.DayIncome USD</span>
+                                <span style=" font-size: 15px;" class="font-weight-bold box-span-text font-size-sm">@DGS.Resource.Resource.Admin.BaseResource.TodayIncome</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="col-lg-12" style="padding:0;">
+                <div class="card card-custom gutter-b">
+                    <div class="card-header h-auto">
+                        <div class="card-title py-5">
+                            <h3 class="card-label">@DGS.Resource.Resource.Admin.BaseResource.WeeklySaleChart</h3>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="weekly_chart_1"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    @if (Model.UserType == UserType.Admin || Model.UserRoles.Contains("/Admin/User/Index"))
+    {
+        <div class="col-md-7">
+            <div class="card card-custom card-stretch card-stretch-half gutter-b">
+                <div class="card-body p-0">
+                    <div class="d-flex align-items-center justify-content-between card-spacer flex-grow-1">
+                        <span class="symbol symbol-50 symbol-light-primary-blue mr-2">
+                            <span class="symbol-label">
+                                <span class="svg-icon svg-icon-xl svg-icon-primary">
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                        <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                            <polygon points="0 0 24 0 24 24 0 24" />
+                                            <path d="M18,14 C16.3431458,14 15,12.6568542 15,11 C15,9.34314575 16.3431458,8 18,8 C19.6568542,8 21,9.34314575 21,11 C21,12.6568542 19.6568542,14 18,14 Z M9,11 C6.790861,11 5,9.209139 5,7 C5,4.790861 6.790861,3 9,3 C11.209139,3 13,4.790861 13,7 C13,9.209139 11.209139,11 9,11 Z" fill="#000000" fill-rule="nonzero" opacity="0.3" />
+                                            <path d="M17.6011961,15.0006174 C21.0077043,15.0378534 23.7891749,16.7601418 23.9984937,20.4 C24.0069246,20.5466056 23.9984937,21 23.4559499,21 L19.6,21 C19.6,18.7490654 18.8562935,16.6718327 17.6011961,15.0006174 Z M0.00065168429,20.1992055 C0.388258525,15.4265159 4.26191235,13 8.98334134,13 C13.7712164,13 17.7048837,15.2931929 17.9979143,20.2 C18.0095879,20.3954741 17.9979143,21 17.2466999,21 C13.541124,21 8.03472472,21 0.727502227,21 C0.476712155,21 -0.0204617505,20.45918 0.00065168429,20.1992055 Z" fill="#000000" fill-rule="nonzero" />
+                                        </g>
+                                    </svg>
+                                </span>
+                            </span>
+                        </span>
+                        <div class="d-flex flex-column text-right">
+                            <span class="text-dark-75 font-weight-bolder font-size-h3">@Model.WeeklyRegistration</span>
+                            <span class="text-muted font-weight-bold mt-2">@DGS.Resource.Resource.Admin.BaseResource.NewUsersWeek</span>
+                        </div>
+                    </div>
+                    <div id="user_added_widget_chart" class="card-rounded-bottom" data-color="primary" style="height: 150px"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-5">
+            <div class="row">
+                <div class="col-xl-6">
+                    <div class="card card-custom bg-custom-green-7 bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 40% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-2.svg)">
+                        <div class="card-body">
+                            <div class="card-body-container">
+                                <span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1024 1024"><path d="M678.3 642.4c24.2-13 51.9-20.4 81.4-20.4h.1c3 0 4.4-3.6 2.2-5.6a371.67 371.67 0 0 0-103.7-65.8c-.4-.2-.8-.3-1.2-.5C719.2 505 759.6 431.7 759.6 349c0-137-110.8-248-247.5-248S264.7 212 264.7 349c0 82.7 40.4 156 102.6 201.1c-.4.2-.8.3-1.2.5c-44.7 18.9-84.8 46-119.3 80.6a373.42 373.42 0 0 0-80.4 119.5A373.6 373.6 0 0 0 137 888.8a8 8 0 0 0 8 8.2h59.9c4.3 0 7.9-3.5 8-7.8c2-77.2 32.9-149.5 87.6-204.3C357 628.2 432.2 597 512.2 597c56.7 0 111.1 15.7 158 45.1a8.1 8.1 0 0 0 8.1.3zM512.2 521c-45.8 0-88.9-17.9-121.4-50.4A171.2 171.2 0 0 1 340.5 349c0-45.9 17.9-89.1 50.3-121.6S466.3 177 512.2 177s88.9 17.9 121.4 50.4A171.2 171.2 0 0 1 683.9 349c0 45.9-17.9 89.1-50.3 121.6C601.1 503.1 558 521 512.2 521zM880 759h-84v-84c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v84h-84c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h84v84c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-84h84c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8z" fill="#8950FC" /></svg>
+                                </span>
+                                <span class="card-title font-weight-bolder box-span-text font-size-h2 mb-0 mt-6 d-block">@Model.WeeklyRegistration @DGS.Resource.Resource.Admin.BaseResource.User</span>
+                                <span style=" font-size: 14px;" class="font-weight-bold box-span-text font-size-sm">@DGS.Resource.Resource.Admin.BaseResource.WeeklyRegistration</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6">
+                    <div class="card card-custom bg-custom-green-8 bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 40% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-2.svg)">
+                        <div class="card-body">
+                            <div class="card-body-container">
+                                <span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1024 1024"><path d="M678.3 642.4c24.2-13 51.9-20.4 81.4-20.4h.1c3 0 4.4-3.6 2.2-5.6a371.67 371.67 0 0 0-103.7-65.8c-.4-.2-.8-.3-1.2-.5C719.2 505 759.6 431.7 759.6 349c0-137-110.8-248-247.5-248S264.7 212 264.7 349c0 82.7 40.4 156 102.6 201.1c-.4.2-.8.3-1.2.5c-44.7 18.9-84.8 46-119.3 80.6a373.42 373.42 0 0 0-80.4 119.5A373.6 373.6 0 0 0 137 888.8a8 8 0 0 0 8 8.2h59.9c4.3 0 7.9-3.5 8-7.8c2-77.2 32.9-149.5 87.6-204.3C357 628.2 432.2 597 512.2 597c56.7 0 111.1 15.7 158 45.1a8.1 8.1 0 0 0 8.1.3zM512.2 521c-45.8 0-88.9-17.9-121.4-50.4A171.2 171.2 0 0 1 340.5 349c0-45.9 17.9-89.1 50.3-121.6S466.3 177 512.2 177s88.9 17.9 121.4 50.4A171.2 171.2 0 0 1 683.9 349c0 45.9-17.9 89.1-50.3 121.6C601.1 503.1 558 521 512.2 521zM880 759h-84v-84c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v84h-84c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h84v84c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-84h84c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8z" fill="#8950FC" /></svg>
+                                </span>
+                                <span class="card-title font-weight-bolder box-span-text font-size-h2 mb-0 mt-6 d-block">@Model.RegistrationDay @DGS.Resource.Resource.Admin.BaseResource.User</span>
+                                <span style=" font-size: 15px;" class="font-weight-bold box-span-text font-size-sm">@DGS.Resource.Resource.Admin.BaseResource.RegistrationDay</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    var primary = '#6993FF';
+
+    var dayOfWeekArrays = '@Html.Raw(Json.Serialize(Model.DayOfWeek))';
+    var dayOfWeekArraysData = JSON.parse(dayOfWeekArrays);
+
+    var dayOfWeekSaleArrays = '@Html.Raw(Json.Serialize(Model.DayOfWeekSale))';
+    var dayOfWeekSaleArraysData = JSON.parse(dayOfWeekSaleArrays);
+
+    var dayOfWeekAddArrays = '@Html.Raw(Json.Serialize(Model.DayOfWeekAdd))';
+    var dayOfWeekAddArraysData = JSON.parse(dayOfWeekAddArrays);
+
+    jQuery(document).ready(function () {
+        WeeklySalesCharts.init();
+        UserAddedWidgets.init();
+    });
+
+    var WeeklySalesCharts = function () {
+        var _weeklySale = function () {
+            const apexChart = "#weekly_chart_1";
+            var options = {
+                series: [{
+                    name: '@(@DGS.Resource.Resource.Admin.BaseResource.DaySale)',
+                    data: dayOfWeekSaleArraysData
+                }],
+                chart: {
+                    height: 350,
+                    type: 'line',
+                    zoom: {
+                        enabled: false
+                    }
+                },
+                dataLabels: {
+                    enabled: false
+                },
+                stroke: {
+                    curve: 'straight'
+                },
+                grid: {
+                    row: {
+                        colors: ['#f3f3f3', 'transparent'],
+                        opacity: 0.5
+                    },
+                },
+                xaxis: {
+                    categories: dayOfWeekArraysData,
+                },
+                colors: [primary]
+            };
+
+            var chart = new ApexCharts(document.querySelector(apexChart), options);
+            chart.render();
+        }
+
+        return {
+            init: function () {
+                _weeklySale();
+            }
+        };
+    }();
+
+    var UserAddedWidgets = function () {
+
+        var _userAddedWidget = function () {
+            var element = document.getElementById("user_added_widget_chart");
+
+            var height = parseInt(KTUtil.css(element, 'height'));
+            var color = KTUtil.hasAttr(element, 'data-color') ? KTUtil.attr(element, 'data-color') : 'primary';
+
+            if (!element) {
+                return;
+            }
+
+            var options = {
+                series: [{
+                    name: '@(@DGS.Resource.Resource.Admin.BaseResource.NewUser)',
+                    data: dayOfWeekAddArraysData
+                }],
+                chart: {
+                    type: 'area',
+                    height: height,
+                    toolbar: {
+                        show: false
+                    },
+                    zoom: {
+                        enabled: false
+                    },
+                    sparkline: {
+                        enabled: true
+                    }
+                },
+                plotOptions: {},
+                legend: {
+                    show: false
+                },
+                dataLabels: {
+                    enabled: false
+                },
+                fill: {
+                    type: 'solid',
+                    opacity: 1
+                },
+                stroke: {
+                    curve: 'smooth',
+                    show: true,
+                    width: 3,
+                    colors: [KTApp.getSettings()['colors']['theme']['base'][color]]
+                },
+                xaxis: {
+                    categories: dayOfWeekArraysData,
+                    axisBorder: {
+                        show: false,
+                    },
+                    axisTicks: {
+                        show: false
+                    },
+                    labels: {
+                        show: false,
+                        style: {
+                            colors: KTApp.getSettings()['colors']['gray']['gray-500'],
+                            fontSize: '12px',
+                            fontFamily: KTApp.getSettings()['font-family']
+                        }
+                    },
+                    crosshairs: {
+                        show: false,
+                        position: 'front',
+                        stroke: {
+                            color: KTApp.getSettings()['colors']['gray']['gray-300'],
+                            width: 1,
+                            dashArray: 3
+                        }
+                    },
+                    tooltip: {
+                        enabled: true,
+                        formatter: undefined,
+                        offsetY: 0,
+                        style: {
+                            fontSize: '12px',
+                            fontFamily: KTApp.getSettings()['font-family']
+                        }
+                    }
+                },
+                yaxis: {
+                    min: 0,
+                    max: 55,
+                    labels: {
+                        show: false,
+                        style: {
+                            colors: KTApp.getSettings()['colors']['gray']['gray-500'],
+                            fontSize: '12px',
+                            fontFamily: KTApp.getSettings()['font-family']
+                        }
+                    }
+                },
+                states: {
+                    normal: {
+                        filter: {
+                            type: 'none',
+                            value: 0
+                        }
+                    },
+                    hover: {
+                        filter: {
+                            type: 'none',
+                            value: 0
+                        }
+                    },
+                    active: {
+                        allowMultipleDataPointsSelection: false,
+                        filter: {
+                            type: 'none',
+                            value: 0
+                        }
+                    }
+                },
+                tooltip: {
+                    style: {
+                        fontSize: '12px',
+                        fontFamily: KTApp.getSettings()['font-family']
+                    },
+                    y: {
+                        formatter: function (val) {
+                            return val + '@(@DGS.Resource.Resource.Admin.BaseResource.RegisteredUsers)'
+                        }
+                    }
+                },
+                colors: [KTApp.getSettings()['colors']['theme']['light'][color]],
+                markers: {
+                    colors: [KTApp.getSettings()['colors']['theme']['light'][color]],
+                    strokeColor: [KTApp.getSettings()['colors']['theme']['base'][color]],
+                    strokeWidth: 3
+                }
+            };
+
+            var chart = new ApexCharts(element, options);
+            chart.render();
+        }
+
+        return {
+            init: function () {
+                _userAddedWidget();
+            }
+        }
+    }();
+</script>

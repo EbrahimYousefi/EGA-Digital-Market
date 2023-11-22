@@ -1,0 +1,49 @@
+﻿@model HubsViewModel
+
+@{
+    Layout = null;
+}
+
+@if (Model.SupportList.Count() > 0)
+{
+    <div class="row">
+        <div class="col-12">
+            <div class="filter">
+                <div class="filter__group">
+                    <label class="filter__label">@SupportPageResource.Navigation:</label>
+                    <ul class="filter__nav">
+                        @if (Model.SupportList.Count() > 0)
+                        {
+                            foreach (var item in Model.SupportList)
+                            {
+                                if (item.Code == Model.CurrentSupportCode)
+                                {
+                                    <li><a class="active">@item.EnglishTitle</a></li>
+                                }
+                                else
+                                {
+                                    <li><a href="#" onclick="getSupportTitle('@(item.Code)')">@item.EnglishTitle</a></li>
+                                }
+                            }
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+else
+{
+    <div class="row">
+        <div class="col-12">
+            <div class="filter">
+                <div class="filter__group">
+                    <div class="need-contact">
+                        <h6 class="font-weight-bold">@SupportPageResource.NoItemeToDisplay</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,608 @@
+﻿@model SellerDetailCommentViewModel
+
+@using DGS.Core.DomainModels.Review
+
+@{
+    Layout = null;
+    int index = 0;
+    int textAreaIndex = 1000001;
+}
+
+<style>
+    .comms-tab-wrapper .comments__autor .replybutton {
+        stroke: #1e90ff  !important;
+    }
+
+    .reply__textarea {
+        border: 1px solid #d4d4d4;
+        border-radius: 6px;
+        height: 100px;
+        position: relative;
+        color: #000;
+        font-size: 14px;
+        letter-spacing: 0.4px;
+        width: 100%;
+        padding: 15px 20px;
+        resize: none;
+        margin-bottom: 20px;
+    }
+
+    .swal2-container:not(.swal2-top):not(.swal2-top-start):not(.swal2-top-end):not(.swal2-top-left):not(.swal2-top-right):not(.swal2-center-start):not(.swal2-center-end):not(.swal2-center-left):not(.swal2-center-right):not(.swal2-bottom):not(.swal2-bottom-start):not(.swal2-bottom-end):not(.swal2-bottom-left):not(.swal2-bottom-right):not(.swal2-grow-fullscreen) > .swal2-modal {
+        width: 370px !important;
+        height: 290px !important;
+    }
+
+    .swal2-styled.swal2-cancel {
+        font-size: .9em !important;
+        font-weight:bold;
+    }
+
+    .swal2-styled.swal2-confirm {
+        font-size: .9em !important;
+        font-weight:bold;
+    }
+</style>
+
+<div class="comms-tab-wrapper">
+    <div>
+        <ul class="nav nav-tabs seller-comments-nav" role="tablist">
+            <li class="mr-1 mb-0 nav-item">
+                <a href="#tab-first" class="active text-capitalize px-4 py-2 nav-link" data-toggle="tab" role="tab" aria-controls="tab-first" aria-selected="true">
+                    <div>
+                        @ProductDetailsPageResource.AllRating
+                    </div>
+                </a>
+            </li>
+            <li class="mr-1 mb-0 nav-item">
+                <a href="#tab-second" class="text-capitalize px-4 py-2 nav-link" data-toggle="tab" role="tab" aria-controls="tab-second" aria-selected="true">
+                    <div>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><path d="M320,458.16S304,464,256,464s-74-16-96-32H96a64,64,0,0,1-64-64V320a64,64,0,0,1,64-64h30a32.34,32.34,0,0,0,27.37-15.4S162,221.81,188,176.78,264,64,272,48c29,0,43,22,34,47.71-10.28,29.39-23.71,54.38-27.46,87.09-.54,4.78,3.14,12,7.95,12L416,205" style="fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px"></path><path d="M416,271l-80-2c-20-1.84-32-12.4-32-30h0c0-17.6,14-28.84,32-30l80-4c17.6,0,32,16.4,32,34v.17A32,32,0,0,1,416,271Z" style="fill:none;stroke-miterlimit:10;stroke-width:32px"></path><path d="M448,336l-112-2c-18-.84-32-12.41-32-30h0c0-17.61,14-28.86,32-30l112-2a32.1,32.1,0,0,1,32,32h0A32.1,32.1,0,0,1,448,336Z" style="fill:none;stroke-miterlimit:10;stroke-width:32px"></path><path d="M400,464l-64-3c-21-1.84-32-11.4-32-29h0c0-17.6,14.4-30,32-30l64-2a32.09,32.09,0,0,1,32,32h0A32.09,32.09,0,0,1,400,464Z" style="fill:none;stroke-miterlimit:10;stroke-width:32px"></path><path d="M432,400l-96-2c-19-.84-32-12.4-32-30h0c0-17.6,13-28.84,32-30l96-2a32.09,32.09,0,0,1,32,32h0A32.09,32.09,0,0,1,432,400Z" style="fill:none;stroke-miterlimit:10;stroke-width:32px"></path></svg>
+                        @ProductDetailsPageResource.Possitive
+                    </div>
+                </a>
+            </li>
+            <li class="mr-1 mb-0 nav-item">
+                <a href="#tab-third" class="text-capitalize px-4 py-2 nav-link" data-toggle="tab" role="tab" aria-controls="tab-third" aria-selected="true">
+                    <div>
+                        <svg style="stroke: #b42929;" xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><path d="M192,53.84S208,48,256,48s74,16,96,32h64a64,64,0,0,1,64,64v48a64,64,0,0,1-64,64H386a32.34,32.34,0,0,0-27.37,15.4S350,290.19,324,335.22,248,448,240,464c-29,0-43-22-34-47.71,10.28-29.39,23.71-54.38,27.46-87.09.54-4.78-3.14-12-8-12L96,307" style="fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px"></path><path d="M96,241l80,2c20,1.84,32,12.4,32,30h0c0,17.6-14,28.84-32,30l-80,4c-17.6,0-32-16.4-32-34v-.17A32,32,0,0,1,96,241Z" style="fill:none;stroke-miterlimit:10;stroke-width:32px"></path><path d="M64,176l112,2c18,.84,32,12.41,32,30h0c0,17.61-14,28.86-32,30L64,240a32.1,32.1,0,0,1-32-32h0A32.1,32.1,0,0,1,64,176Z" style="fill:none;stroke-miterlimit:10;stroke-width:32px"></path><path d="M112,48l64,3c21,1.84,32,11.4,32,29h0c0,17.6-14.4,30-32,30l-64,2A32.09,32.09,0,0,1,80,80h0A32.09,32.09,0,0,1,112,48Z" style="fill:none;stroke-miterlimit:10;stroke-width:32px"></path><path d="M80,112l96,2c19,.84,32,12.4,32,30h0c0,17.6-13,28.84-32,30l-96,2a32.09,32.09,0,0,1-32-32h0A32.09,32.09,0,0,1,80,112Z" style="fill:none;stroke-miterlimit:10;stroke-width:32px"></path></svg>
+                        @ProductDetailsPageResource.Negative
+                    </div>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="tab-content comment-box-wrapp">
+        <div class="tab-pane fade active show" id="tab-first" role="tabpanel">
+            <div class="row">
+                <div class="col-12">
+                    <ul class="comments__list">
+                        @if (Model.Comments.Count() > 0)
+                        {
+                            foreach (var allCommentItem in Model.Comments)
+                            {
+                                if (allCommentItem.CommentTypes == CommentType.Like)
+                                {
+                                    index++;
+                                    textAreaIndex++;
+                                    <li style="margin-top:10px;" class="positive">
+                                        @if (Model.IsSeller && allCommentItem.ReplyComment == null)
+                                        {
+                                            <div style="direction:rtl;" class="comments__autor">
+                                                <span class="comments__time">@ProductDetailsPageResource.Reply</span>
+                                                <svg onclick="replyComment('@(textAreaIndex)')" class="replybutton" stroke="#1e90ff " xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1em" height="1em" style="cursor:pointer; -ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 16 16"><g fill="#1e90ff "><path fill-rule="evenodd" d="M9.502 5.013a.144.144 0 0 0-.202.134V6.3a.5.5 0 0 1-.5.5c-.667 0-2.013.005-3.3.822c-.984.624-1.99 1.76-2.595 3.876C3.925 10.515 5.09 9.982 6.11 9.7a8.741 8.741 0 0 1 1.921-.306a7.403 7.403 0 0 1 .798.008h.013l.005.001h.001L8.8 9.9l.05-.498a.5.5 0 0 1 .45.498v1.153c0 .108.11.176.202.134l3.984-2.933a.494.494 0 0 1 .042-.028a.147.147 0 0 0 0-.252a.494.494 0 0 1-.042-.028L9.502 5.013zM8.3 10.386a7.745 7.745 0 0 0-1.923.277c-1.326.368-2.896 1.201-3.94 3.08a.5.5 0 0 1-.933-.305c.464-3.71 1.886-5.662 3.46-6.66c1.245-.79 2.527-.942 3.336-.971v-.66a1.144 1.144 0 0 1 1.767-.96l3.994 2.94a1.147 1.147 0 0 1 0 1.946l-3.994 2.94a1.144 1.144 0 0 1-1.767-.96v-.667z" /></g><rect x="0" y="20" width="20" height="20" fill="rgba(0, 0, 0, 0)" /></svg>
+                                            </div>
+                                            <div style="margin-top:-26px;" class="comments__autor">
+                                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.2em" height="1.2em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1024 1024"><path d="M858.5 763.6a374 374 0 0 0-80.6-119.5a375.63 375.63 0 0 0-119.5-80.6c-.4-.2-.8-.3-1.2-.5C719.5 518 760 444.7 760 362c0-137-111-248-248-248S264 225 264 362c0 82.7 40.5 156 102.8 201.1c-.4.2-.8.3-1.2.5c-44.8 18.9-85 46-119.5 80.6a375.63 375.63 0 0 0-80.6 119.5A371.7 371.7 0 0 0 136 901.8a8 8 0 0 0 8 8.2h60c4.4 0 7.9-3.5 8-7.8c2-77.2 33-149.5 87.8-204.3c56.7-56.7 132-87.9 212.2-87.9s155.5 31.2 212.2 87.9C779 752.7 810 825 812 902.2c.1 4.4 3.6 7.8 8 7.8h60a8 8 0 0 0 8-8.2c-1-47.8-10.9-94.3-29.5-138.2zM512 534c-45.9 0-89.1-17.9-121.6-50.4S340 407.9 340 362c0-45.9 17.9-89.1 50.4-121.6S466.1 190 512 190s89.1 17.9 121.6 50.4S684 316.1 684 362c0 45.9-17.9 89.1-50.4 121.6S557.9 534 512 534z" fill="#1e90ff " /><rect x="0" y="0" width="1024" height="1024" fill="rgba(0, 0, 0, 0)" /></svg>
+                                                <span style="color:black;" class="comments__time">@allCommentItem.UserUserName @ProductDetailsPageResource.purchased @allCommentItem.ProductUserProductEnglishTitle</span>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="comments__autor">
+                                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.2em" height="1.2em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1024 1024"><path d="M858.5 763.6a374 374 0 0 0-80.6-119.5a375.63 375.63 0 0 0-119.5-80.6c-.4-.2-.8-.3-1.2-.5C719.5 518 760 444.7 760 362c0-137-111-248-248-248S264 225 264 362c0 82.7 40.5 156 102.8 201.1c-.4.2-.8.3-1.2.5c-44.8 18.9-85 46-119.5 80.6a375.63 375.63 0 0 0-80.6 119.5A371.7 371.7 0 0 0 136 901.8a8 8 0 0 0 8 8.2h60c4.4 0 7.9-3.5 8-7.8c2-77.2 33-149.5 87.8-204.3c56.7-56.7 132-87.9 212.2-87.9s155.5 31.2 212.2 87.9C779 752.7 810 825 812 902.2c.1 4.4 3.6 7.8 8 7.8h60a8 8 0 0 0 8-8.2c-1-47.8-10.9-94.3-29.5-138.2zM512 534c-45.9 0-89.1-17.9-121.6-50.4S340 407.9 340 362c0-45.9 17.9-89.1 50.4-121.6S466.1 190 512 190s89.1 17.9 121.6 50.4S684 316.1 684 362c0 45.9-17.9 89.1-50.4 121.6S557.9 534 512 534z" fill="#1e90ff " /><rect x="0" y="0" width="1024" height="1024" fill="rgba(0, 0, 0, 0)" /></svg>
+                                                <span style="color:black;" class="comments__time">@allCommentItem.UserUserName @ProductDetailsPageResource.purchased @allCommentItem.ProductUserProductEnglishTitle</span>
+                                            </div>
+                                        }
+                                    </li>
+                                    @if (allCommentItem.ReplyComment == null)
+                                    {
+                                        <li class="comments__item positive">
+                                            <div class="comments__autor">
+                                                <svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'><path d='M320,458.16S304,464,256,464s-74-16-96-32H96a64,64,0,0,1-64-64V320a64,64,0,0,1,64-64h30a32.34,32.34,0,0,0,27.37-15.4S162,221.81,188,176.78,264,64,272,48c29,0,43,22,34,47.71-10.28,29.39-23.71,54.38-27.46,87.09-.54,4.78,3.14,12,7.95,12L416,205' style='fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px' /><path d='M416,271l-80-2c-20-1.84-32-12.4-32-30h0c0-17.6,14-28.84,32-30l80-4c17.6,0,32,16.4,32,34v.17A32,32,0,0,1,416,271Z' style='fill:none;stroke-miterlimit:10;stroke-width:32px' /><path d='M448,336l-112-2c-18-.84-32-12.41-32-30h0c0-17.61,14-28.86,32-30l112-2a32.1,32.1,0,0,1,32,32h0A32.1,32.1,0,0,1,448,336Z' style='fill:none;stroke-miterlimit:10;stroke-width:32px' /><path d='M400,464l-64-3c-21-1.84-32-11.4-32-29h0c0-17.6,14.4-30,32-30l64-2a32.09,32.09,0,0,1,32,32h0A32.09,32.09,0,0,1,400,464Z' style='fill:none;stroke-miterlimit:10;stroke-width:32px' /><path d='M432,400l-96-2c-19-.84-32-12.4-32-30h0c0-17.6,13-28.84,32-30l96-2a32.09,32.09,0,0,1,32,32h0A32.09,32.09,0,0,1,432,400Z' style='fill:none;stroke-miterlimit:10;stroke-width:32px' /></svg>
+                                                <span class="comments__time">@allCommentItem.Date.ToShortDateString()</span>
+                                            </div>
+                                            <p class="comments__text">@allCommentItem.Description.</p>
+                                        </li>
+                                    }
+                                    else
+                                    {
+                                        <li style="display:block;margin-top:15px;" class="positive">
+                                            <div class="comments__autor">
+                                                <svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'><path d='M320,458.16S304,464,256,464s-74-16-96-32H96a64,64,0,0,1-64-64V320a64,64,0,0,1,64-64h30a32.34,32.34,0,0,0,27.37-15.4S162,221.81,188,176.78,264,64,272,48c29,0,43,22,34,47.71-10.28,29.39-23.71,54.38-27.46,87.09-.54,4.78,3.14,12,7.95,12L416,205' style='fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px' /><path d='M416,271l-80-2c-20-1.84-32-12.4-32-30h0c0-17.6,14-28.84,32-30l80-4c17.6,0,32,16.4,32,34v.17A32,32,0,0,1,416,271Z' style='fill:none;stroke-miterlimit:10;stroke-width:32px' /><path d='M448,336l-112-2c-18-.84-32-12.41-32-30h0c0-17.61,14-28.86,32-30l112-2a32.1,32.1,0,0,1,32,32h0A32.1,32.1,0,0,1,448,336Z' style='fill:none;stroke-miterlimit:10;stroke-width:32px' /><path d='M400,464l-64-3c-21-1.84-32-11.4-32-29h0c0-17.6,14.4-30,32-30l64-2a32.09,32.09,0,0,1,32,32h0A32.09,32.09,0,0,1,400,464Z' style='fill:none;stroke-miterlimit:10;stroke-width:32px' /><path d='M432,400l-96-2c-19-.84-32-12.4-32-30h0c0-17.6,13-28.84,32-30l96-2a32.09,32.09,0,0,1,32,32h0A32.09,32.09,0,0,1,432,400Z' style='fill:none;stroke-miterlimit:10;stroke-width:32px' /></svg>
+                                                <span class="comments__time">@allCommentItem.Date.ToShortDateString()</span>
+                                                &nbsp;&nbsp;
+                                                <p class="comments__text">@allCommentItem.Description.</p>
+                                            </div>
+                                        </li>
+                                        <li style="padding:30px;margin-top:20px;" class="positive">
+                                            @if (Model.IsSeller)
+                                            {
+                                                <div style="direction:rtl;margin-right:-8px;" class="comments__autor">
+                                                    <span style="margin-top:-24px;" class="comments__time">@ProductDetailsPageResource.Edit</span>
+                                                    <svg onclick="editReplyComment('@(textAreaIndex)', '@(allCommentItem.ReplyComment.Description)', '@(index)')" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="replybutton" stroke="#1e90ff " aria-hidden="true" focusable="false" width="1em" height="1em" style="margin-top:-31px; cursor: pointer; -ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M7 17.013l4.413-.015l9.632-9.54c.378-.378.586-.88.586-1.414s-.208-1.036-.586-1.414l-1.586-1.586c-.756-.756-2.075-.752-2.825-.003L7 12.583v4.43zM18.045 4.458l1.589 1.583l-1.597 1.582l-1.586-1.585l1.594-1.58zM9 13.417l6.03-5.973l1.586 1.586l-6.029 5.971L9 15.006v-1.589z" fill="#1e90ff " /><path d="M5 21h14c1.103 0 2-.897 2-2v-8.668l-2 2V19H8.158c-.026 0-.053.01-.079.01c-.033 0-.066-.009-.1-.01H5V5h6.847l2-2H5c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2z" fill="#1e90ff " /><rect x="0" y="30" width="30" height="30" fill="rgba(0, 0, 0, 0)" /></svg>
+                                                    <span style="margin-top:-24px;margin-right:10px;" class="comments__time">@ProductDetailsPageResource.Delete</span>
+                                                    <svg onclick="deleteComment('@(allCommentItem.ReplyComment.Id)')" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" class="replybutton" stroke="#1e90ff " width="1em" height="1em" style="margin-top: -31px; cursor: pointer; -ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM8 9h8v10H8V9zm7.5-5l-1-1h-5l-1 1H5v2h14V4z" fill="#1e90ff " /><rect x="0" y="30" width="30" height="30" fill="rgba(0, 0, 0, 0)" /></svg>
+                                                </div>
+                                                <div style="margin-top:-35px;" class="comments__autor">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.2em" height="1.2em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1024 1024"><path d="M858.5 763.6a374 374 0 0 0-80.6-119.5a375.63 375.63 0 0 0-119.5-80.6c-.4-.2-.8-.3-1.2-.5C719.5 518 760 444.7 760 362c0-137-111-248-248-248S264 225 264 362c0 82.7 40.5 156 102.8 201.1c-.4.2-.8.3-1.2.5c-44.8 18.9-85 46-119.5 80.6a375.63 375.63 0 0 0-80.6 119.5A371.7 371.7 0 0 0 136 901.8a8 8 0 0 0 8 8.2h60c4.4 0 7.9-3.5 8-7.8c2-77.2 33-149.5 87.8-204.3c56.7-56.7 132-87.9 212.2-87.9s155.5 31.2 212.2 87.9C779 752.7 810 825 812 902.2c.1 4.4 3.6 7.8 8 7.8h60a8 8 0 0 0 8-8.2c-1-47.8-10.9-94.3-29.5-138.2zM512 534c-45.9 0-89.1-17.9-121.6-50.4S340 407.9 340 362c0-45.9 17.9-89.1 50.4-121.6S466.1 190 512 190s89.1 17.9 121.6 50.4S684 316.1 684 362c0 45.9-17.9 89.1-50.4 121.6S557.9 534 512 534z" fill="#1e90ff " /><rect x="0" y="0" width="1024" height="1024" fill="rgba(0, 0, 0, 0)" /></svg>
+                                                    <span style="color:black;" class="comments__time">@ProductDetailsPageResource.You @ProductDetailsPageResource.replyed @allCommentItem.UserUserName</span>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div style="margin-top:-30px;" class="comments__autor">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.2em" height="1.2em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1024 1024"><path d="M858.5 763.6a374 374 0 0 0-80.6-119.5a375.63 375.63 0 0 0-119.5-80.6c-.4-.2-.8-.3-1.2-.5C719.5 518 760 444.7 760 362c0-137-111-248-248-248S264 225 264 362c0 82.7 40.5 156 102.8 201.1c-.4.2-.8.3-1.2.5c-44.8 18.9-85 46-119.5 80.6a375.63 375.63 0 0 0-80.6 119.5A371.7 371.7 0 0 0 136 901.8a8 8 0 0 0 8 8.2h60c4.4 0 7.9-3.5 8-7.8c2-77.2 33-149.5 87.8-204.3c56.7-56.7 132-87.9 212.2-87.9s155.5 31.2 212.2 87.9C779 752.7 810 825 812 902.2c.1 4.4 3.6 7.8 8 7.8h60a8 8 0 0 0 8-8.2c-1-47.8-10.9-94.3-29.5-138.2zM512 534c-45.9 0-89.1-17.9-121.6-50.4S340 407.9 340 362c0-45.9 17.9-89.1 50.4-121.6S466.1 190 512 190s89.1 17.9 121.6 50.4S684 316.1 684 362c0 45.9-17.9 89.1-50.4 121.6S557.9 534 512 534z" fill="#1e90ff " /><rect x="0" y="0" width="1024" height="1024" fill="rgba(0, 0, 0, 0)" /></svg>
+                                                    <span style="color:black;" class="comments__time">@allCommentItem.ReplyComment.UserUserName @ProductDetailsPageResource.replyed @allCommentItem.UserUserName</span>
+                                                </div>
+                                            }
+                                        </li>
+                                        <li style="padding:-1px; margin-top:-55px !important;" class="comments__item positive">
+                                            <div class="comments__autor" style="margin-left:48px;">
+                                                <svg class="replybutton" stroke="#1e90ff " xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1em" height="1em" style="cursor:pointer; -ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 16 16"><g fill="#1e90ff "><path fill-rule="evenodd" d="M9.502 5.013a.144.144 0 0 0-.202.134V6.3a.5.5 0 0 1-.5.5c-.667 0-2.013.005-3.3.822c-.984.624-1.99 1.76-2.595 3.876C3.925 10.515 5.09 9.982 6.11 9.7a8.741 8.741 0 0 1 1.921-.306a7.403 7.403 0 0 1 .798.008h.013l.005.001h.001L8.8 9.9l.05-.498a.5.5 0 0 1 .45.498v1.153c0 .108.11.176.202.134l3.984-2.933a.494.494 0 0 1 .042-.028a.147.147 0 0 0 0-.252a.494.494 0 0 1-.042-.028L9.502 5.013zM8.3 10.386a7.745 7.745 0 0 0-1.923.277c-1.326.368-2.896 1.201-3.94 3.08a.5.5 0 0 1-.933-.305c.464-3.71 1.886-5.662 3.46-6.66c1.245-.79 2.527-.942 3.336-.971v-.66a1.144 1.144 0 0 1 1.767-.96l3.994 2.94a1.147 1.147 0 0 1 0 1.946l-3.994 2.94a1.144 1.144 0 0 1-1.767-.96v-.667z" /></g><rect x="0" y="20" width="20" height="20" fill="rgba(0, 0, 0, 0)" /></svg>
+                                                <span class="comments__time">@allCommentItem.ReplyComment.Date.ToShortDateString()</span>
+                                            </div>
+                                            <p class="comments__text">@allCommentItem.ReplyComment.Description.</p>
+                                        </li>
+                                    }
+                                    <li id="@(textAreaIndex)" style="margin-top:-5px;display:block;" class="comments__item positive replyTextArea @allCommentItem.Id">
+                                        <textarea required name="text" class="reply__textarea @(index)" placeholder="@ProductDetailsPageResource.Writeyourreplyfor @allCommentItem.UserUserName.ToLower()"></textarea>
+                                        <div style="direction:rtl;cursor:pointer;margin-top:-20px;" class="comments__autor">
+                                            <span class="comments__time">@ProductDetailsPageResource.Save</span>
+                                            @if (allCommentItem.ReplyComment == null)
+                                            {
+                                                <svg onclick="saveComment('@(allCommentItem.Id)', '@(index)')" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="replybutton" stroke="#1e90ff " aria-hidden="true" focusable="false" width="0.88em" height="1em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 448 512"><path d="M433.941 129.941l-83.882-83.882A48 48 0 0 0 316.118 32H48C21.49 32 0 53.49 0 80v352c0 26.51 21.49 48 48 48h352c26.51 0 48-21.49 48-48V163.882a48 48 0 0 0-14.059-33.941zM224 416c-35.346 0-64-28.654-64-64c0-35.346 28.654-64 64-64s64 28.654 64 64c0 35.346-28.654 64-64 64zm96-304.52V212c0 6.627-5.373 12-12 12H76c-6.627 0-12-5.373-12-12V108c0-6.627 5.373-12 12-12h228.52c3.183 0 6.235 1.264 8.485 3.515l3.48 3.48A11.996 11.996 0 0 1 320 111.48z" fill="#1e90ff " /><rect x="0" y="0" width="448" height="512" fill="rgba(0, 0, 0, 0)" /></svg>
+                                            }
+                                            else
+                                            {
+                                                <svg onclick="editComment('@(allCommentItem.ReplyComment.Id)', '@(index)')" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="replybutton" stroke="#1e90ff " aria-hidden="true" focusable="false" width="0.88em" height="1em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 448 512"><path d="M433.941 129.941l-83.882-83.882A48 48 0 0 0 316.118 32H48C21.49 32 0 53.49 0 80v352c0 26.51 21.49 48 48 48h352c26.51 0 48-21.49 48-48V163.882a48 48 0 0 0-14.059-33.941zM224 416c-35.346 0-64-28.654-64-64c0-35.346 28.654-64 64-64s64 28.654 64 64c0 35.346-28.654 64-64 64zm96-304.52V212c0 6.627-5.373 12-12 12H76c-6.627 0-12-5.373-12-12V108c0-6.627 5.373-12 12-12h228.52c3.183 0 6.235 1.264 8.485 3.515l3.48 3.48A11.996 11.996 0 0 1 320 111.48z" fill="#1e90ff " /><rect x="0" y="0" width="448" height="512" fill="rgba(0, 0, 0, 0)" /></svg>
+                                            }
+                                            <span style="margin-right:10px;" class="comments__time">@ProductDetailsPageResource.Cancel</span>
+                                            <svg onclick="cancelComment('@(allCommentItem.Id)')" class="replybutton" stroke="#1e90ff " xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1em" height="1em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8s8 3.59 8 8s-3.59 8-8 8zm3.59-13L12 10.59L8.41 7L7 8.41L10.59 12L7 15.59L8.41 17L12 13.41L15.59 17L17 15.59L13.41 12L17 8.41z" fill="#1e90ff " /><rect x="0" y="30" width="30" height="30" fill="rgba(0, 0, 0, 0)" /></svg>
+                                        </div>
+                                    </li>
+                                }
+                                else
+                                {
+                                    index++;
+                                    textAreaIndex++;
+                                    <li style="margin-top:10px;" class="negative">
+                                        @if (Model.IsSeller && allCommentItem.ReplyComment == null)
+                                        {
+                                            <div style="direction:rtl;" class="comments__autor">
+                                                <span class="comments__time">@ProductDetailsPageResource.Reply</span>
+                                                <svg onclick="replyComment('@(textAreaIndex)')" class="replybutton" stroke="#1e90ff " xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1em" height="1em" style="cursor:pointer; -ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 16 16"><g fill="#1e90ff "><path fill-rule="evenodd" d="M9.502 5.013a.144.144 0 0 0-.202.134V6.3a.5.5 0 0 1-.5.5c-.667 0-2.013.005-3.3.822c-.984.624-1.99 1.76-2.595 3.876C3.925 10.515 5.09 9.982 6.11 9.7a8.741 8.741 0 0 1 1.921-.306a7.403 7.403 0 0 1 .798.008h.013l.005.001h.001L8.8 9.9l.05-.498a.5.5 0 0 1 .45.498v1.153c0 .108.11.176.202.134l3.984-2.933a.494.494 0 0 1 .042-.028a.147.147 0 0 0 0-.252a.494.494 0 0 1-.042-.028L9.502 5.013zM8.3 10.386a7.745 7.745 0 0 0-1.923.277c-1.326.368-2.896 1.201-3.94 3.08a.5.5 0 0 1-.933-.305c.464-3.71 1.886-5.662 3.46-6.66c1.245-.79 2.527-.942 3.336-.971v-.66a1.144 1.144 0 0 1 1.767-.96l3.994 2.94a1.147 1.147 0 0 1 0 1.946l-3.994 2.94a1.144 1.144 0 0 1-1.767-.96v-.667z" /></g><rect x="0" y="20" width="20" height="20" fill="rgba(0, 0, 0, 0)" /></svg>
+                                            </div>
+                                            <div style="margin-top:-26px;" class="comments__autor">
+                                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.2em" height="1.2em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1024 1024"><path d="M858.5 763.6a374 374 0 0 0-80.6-119.5a375.63 375.63 0 0 0-119.5-80.6c-.4-.2-.8-.3-1.2-.5C719.5 518 760 444.7 760 362c0-137-111-248-248-248S264 225 264 362c0 82.7 40.5 156 102.8 201.1c-.4.2-.8.3-1.2.5c-44.8 18.9-85 46-119.5 80.6a375.63 375.63 0 0 0-80.6 119.5A371.7 371.7 0 0 0 136 901.8a8 8 0 0 0 8 8.2h60c4.4 0 7.9-3.5 8-7.8c2-77.2 33-149.5 87.8-204.3c56.7-56.7 132-87.9 212.2-87.9s155.5 31.2 212.2 87.9C779 752.7 810 825 812 902.2c.1 4.4 3.6 7.8 8 7.8h60a8 8 0 0 0 8-8.2c-1-47.8-10.9-94.3-29.5-138.2zM512 534c-45.9 0-89.1-17.9-121.6-50.4S340 407.9 340 362c0-45.9 17.9-89.1 50.4-121.6S466.1 190 512 190s89.1 17.9 121.6 50.4S684 316.1 684 362c0 45.9-17.9 89.1-50.4 121.6S557.9 534 512 534z" fill="#1e90ff " /><rect x="0" y="0" width="1024" height="1024" fill="rgba(0, 0, 0, 0)" /></svg>
+                                                <span style="color:black;" class="comments__time">@allCommentItem.UserUserName @ProductDetailsPageResource.purchased @allCommentItem.ProductUserProductEnglishTitle</span>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="comments__autor">
+                                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.2em" height="1.2em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1024 1024"><path d="M858.5 763.6a374 374 0 0 0-80.6-119.5a375.63 375.63 0 0 0-119.5-80.6c-.4-.2-.8-.3-1.2-.5C719.5 518 760 444.7 760 362c0-137-111-248-248-248S264 225 264 362c0 82.7 40.5 156 102.8 201.1c-.4.2-.8.3-1.2.5c-44.8 18.9-85 46-119.5 80.6a375.63 375.63 0 0 0-80.6 119.5A371.7 371.7 0 0 0 136 901.8a8 8 0 0 0 8 8.2h60c4.4 0 7.9-3.5 8-7.8c2-77.2 33-149.5 87.8-204.3c56.7-56.7 132-87.9 212.2-87.9s155.5 31.2 212.2 87.9C779 752.7 810 825 812 902.2c.1 4.4 3.6 7.8 8 7.8h60a8 8 0 0 0 8-8.2c-1-47.8-10.9-94.3-29.5-138.2zM512 534c-45.9 0-89.1-17.9-121.6-50.4S340 407.9 340 362c0-45.9 17.9-89.1 50.4-121.6S466.1 190 512 190s89.1 17.9 121.6 50.4S684 316.1 684 362c0 45.9-17.9 89.1-50.4 121.6S557.9 534 512 534z" fill="#1e90ff " /><rect x="0" y="0" width="1024" height="1024" fill="rgba(0, 0, 0, 0)" /></svg>
+                                                <span style="color:black;" class="comments__time">@allCommentItem.UserUserName @ProductDetailsPageResource.purchased @allCommentItem.ProductUserProductEnglishTitle</span>
+                                            </div>
+                                        }
+                                    </li>
+                                    @if (allCommentItem.ReplyComment == null)
+                                    {
+                                        <li class="comments__item negative">
+                                            <div class="comments__autor">
+                                                <svg class="negative" xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><path d="M192,53.84S208,48,256,48s74,16,96,32h64a64,64,0,0,1,64,64v48a64,64,0,0,1-64,64H386a32.34,32.34,0,0,0-27.37,15.4S350,290.19,324,335.22,248,448,240,464c-29,0-43-22-34-47.71,10.28-29.39,23.71-54.38,27.46-87.09.54-4.78-3.14-12-8-12L96,307" style="fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px"></path><path d="M96,241l80,2c20,1.84,32,12.4,32,30h0c0,17.6-14,28.84-32,30l-80,4c-17.6,0-32-16.4-32-34v-.17A32,32,0,0,1,96,241Z" style="fill:none;stroke-miterlimit:10;stroke-width:32px"></path><path d="M64,176l112,2c18,.84,32,12.41,32,30h0c0,17.61-14,28.86-32,30L64,240a32.1,32.1,0,0,1-32-32h0A32.1,32.1,0,0,1,64,176Z" style="fill:none;stroke-miterlimit:10;stroke-width:32px"></path><path d="M112,48l64,3c21,1.84,32,11.4,32,29h0c0,17.6-14.4,30-32,30l-64,2A32.09,32.09,0,0,1,80,80h0A32.09,32.09,0,0,1,112,48Z" style="fill:none;stroke-miterlimit:10;stroke-width:32px"></path><path d="M80,112l96,2c19,.84,32,12.4,32,30h0c0,17.6-13,28.84-32,30l-96,2a32.09,32.09,0,0,1-32-32h0A32.09,32.09,0,0,1,80,112Z" style="fill:none;stroke-miterlimit:10;stroke-width:32px"></path></svg>
+                                                <span class="comments__time">@allCommentItem.Date.ToShortDateString()</span>
+                                            </div>
+                                            <p class="comments__text">@allCommentItem.Description.</p>
+                                        </li>
+                                    }
+                                    else
+                                    {
+                                        <li style="display:block;margin-top:15px;" class="negative">
+                                            <div class="comments__autor">
+                                                <svg class="negative" xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><path d="M192,53.84S208,48,256,48s74,16,96,32h64a64,64,0,0,1,64,64v48a64,64,0,0,1-64,64H386a32.34,32.34,0,0,0-27.37,15.4S350,290.19,324,335.22,248,448,240,464c-29,0-43-22-34-47.71,10.28-29.39,23.71-54.38,27.46-87.09.54-4.78-3.14-12-8-12L96,307" style="fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px"></path><path d="M96,241l80,2c20,1.84,32,12.4,32,30h0c0,17.6-14,28.84-32,30l-80,4c-17.6,0-32-16.4-32-34v-.17A32,32,0,0,1,96,241Z" style="fill:none;stroke-miterlimit:10;stroke-width:32px"></path><path d="M64,176l112,2c18,.84,32,12.41,32,30h0c0,17.61-14,28.86-32,30L64,240a32.1,32.1,0,0,1-32-32h0A32.1,32.1,0,0,1,64,176Z" style="fill:none;stroke-miterlimit:10;stroke-width:32px"></path><path d="M112,48l64,3c21,1.84,32,11.4,32,29h0c0,17.6-14.4,30-32,30l-64,2A32.09,32.09,0,0,1,80,80h0A32.09,32.09,0,0,1,112,48Z" style="fill:none;stroke-miterlimit:10;stroke-width:32px"></path><path d="M80,112l96,2c19,.84,32,12.4,32,30h0c0,17.6-13,28.84-32,30l-96,2a32.09,32.09,0,0,1-32-32h0A32.09,32.09,0,0,1,80,112Z" style="fill:none;stroke-miterlimit:10;stroke-width:32px"></path></svg>
+                                                <span class="comments__time">@allCommentItem.Date.ToShortDateString()</span>
+                                                &nbsp;&nbsp;
+                                                <p class="comments__text">@allCommentItem.Description.</p>
+                                            </div>
+                                        </li>
+                                        <li style="padding:30px;margin-top:20px;" class="negative">
+                                            @if (Model.IsSeller)
+                                            {
+                                                <div style="direction:rtl;margin-right:-8px;" class="comments__autor">
+                                                    <span style="margin-top:-24px;" class="comments__time">@ProductDetailsPageResource.Edit</span>
+                                                    <svg onclick="editReplyComment('@(textAreaIndex)', '@(allCommentItem.ReplyComment.Description)', '@(index)')" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="replybutton" stroke="#1e90ff " aria-hidden="true" focusable="false" width="1em" height="1em" style="margin-top:-31px; cursor: pointer; -ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M7 17.013l4.413-.015l9.632-9.54c.378-.378.586-.88.586-1.414s-.208-1.036-.586-1.414l-1.586-1.586c-.756-.756-2.075-.752-2.825-.003L7 12.583v4.43zM18.045 4.458l1.589 1.583l-1.597 1.582l-1.586-1.585l1.594-1.58zM9 13.417l6.03-5.973l1.586 1.586l-6.029 5.971L9 15.006v-1.589z" fill="#1e90ff " /><path d="M5 21h14c1.103 0 2-.897 2-2v-8.668l-2 2V19H8.158c-.026 0-.053.01-.079.01c-.033 0-.066-.009-.1-.01H5V5h6.847l2-2H5c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2z" fill="#1e90ff " /><rect x="0" y="30" width="30" height="30" fill="rgba(0, 0, 0, 0)" /></svg>
+                                                    <span style="margin-top:-24px;margin-right:10px;" class="comments__time">@ProductDetailsPageResource.Delete</span>
+                                                    <svg onclick="deleteComment('@(allCommentItem.ReplyComment.Id)')" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" class="replybutton" stroke="#1e90ff " width="1em" height="1em" style="margin-top: -31px; cursor: pointer; -ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM8 9h8v10H8V9zm7.5-5l-1-1h-5l-1 1H5v2h14V4z" fill="#1e90ff " /><rect x="0" y="30" width="30" height="30" fill="rgba(0, 0, 0, 0)" /></svg>
+                                                </div>
+                                                <div style="margin-top:-35px;" class="comments__autor">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.2em" height="1.2em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1024 1024"><path d="M858.5 763.6a374 374 0 0 0-80.6-119.5a375.63 375.63 0 0 0-119.5-80.6c-.4-.2-.8-.3-1.2-.5C719.5 518 760 444.7 760 362c0-137-111-248-248-248S264 225 264 362c0 82.7 40.5 156 102.8 201.1c-.4.2-.8.3-1.2.5c-44.8 18.9-85 46-119.5 80.6a375.63 375.63 0 0 0-80.6 119.5A371.7 371.7 0 0 0 136 901.8a8 8 0 0 0 8 8.2h60c4.4 0 7.9-3.5 8-7.8c2-77.2 33-149.5 87.8-204.3c56.7-56.7 132-87.9 212.2-87.9s155.5 31.2 212.2 87.9C779 752.7 810 825 812 902.2c.1 4.4 3.6 7.8 8 7.8h60a8 8 0 0 0 8-8.2c-1-47.8-10.9-94.3-29.5-138.2zM512 534c-45.9 0-89.1-17.9-121.6-50.4S340 407.9 340 362c0-45.9 17.9-89.1 50.4-121.6S466.1 190 512 190s89.1 17.9 121.6 50.4S684 316.1 684 362c0 45.9-17.9 89.1-50.4 121.6S557.9 534 512 534z" fill="#1e90ff " /><rect x="0" y="0" width="1024" height="1024" fill="rgba(0, 0, 0, 0)" /></svg>
+                                                    <span style="color:black;" class="comments__time">@ProductDetailsPageResource.You @ProductDetailsPageResource.replyed @allCommentItem.UserUserName</span>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div style="margin-top:-30px;" class="comments__autor">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.2em" height="1.2em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1024 1024"><path d="M858.5 763.6a374 374 0 0 0-80.6-119.5a375.63 375.63 0 0 0-119.5-80.6c-.4-.2-.8-.3-1.2-.5C719.5 518 760 444.7 760 362c0-137-111-248-248-248S264 225 264 362c0 82.7 40.5 156 102.8 201.1c-.4.2-.8.3-1.2.5c-44.8 18.9-85 46-119.5 80.6a375.63 375.63 0 0 0-80.6 119.5A371.7 371.7 0 0 0 136 901.8a8 8 0 0 0 8 8.2h60c4.4 0 7.9-3.5 8-7.8c2-77.2 33-149.5 87.8-204.3c56.7-56.7 132-87.9 212.2-87.9s155.5 31.2 212.2 87.9C779 752.7 810 825 812 902.2c.1 4.4 3.6 7.8 8 7.8h60a8 8 0 0 0 8-8.2c-1-47.8-10.9-94.3-29.5-138.2zM512 534c-45.9 0-89.1-17.9-121.6-50.4S340 407.9 340 362c0-45.9 17.9-89.1 50.4-121.6S466.1 190 512 190s89.1 17.9 121.6 50.4S684 316.1 684 362c0 45.9-17.9 89.1-50.4 121.6S557.9 534 512 534z" fill="#1e90ff " /><rect x="0" y="0" width="1024" height="1024" fill="rgba(0, 0, 0, 0)" /></svg>
+                                                    <span style="color:black;" class="comments__time">@allCommentItem.ReplyComment.UserUserName @ProductDetailsPageResource.replyed @allCommentItem.UserUserName</span>
+                                                </div>
+                                            }
+                                        </li>
+                                        <li style="padding:-1px; margin-top:-55px !important;" class="comments__item negative">
+                                            <div class="comments__autor" style="margin-left:48px;">
+                                                <svg class="replybutton" stroke="#1e90ff " xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1em" height="1em" style="cursor:pointer; -ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 16 16"><g fill="#1e90ff "><path fill-rule="evenodd" d="M9.502 5.013a.144.144 0 0 0-.202.134V6.3a.5.5 0 0 1-.5.5c-.667 0-2.013.005-3.3.822c-.984.624-1.99 1.76-2.595 3.876C3.925 10.515 5.09 9.982 6.11 9.7a8.741 8.741 0 0 1 1.921-.306a7.403 7.403 0 0 1 .798.008h.013l.005.001h.001L8.8 9.9l.05-.498a.5.5 0 0 1 .45.498v1.153c0 .108.11.176.202.134l3.984-2.933a.494.494 0 0 1 .042-.028a.147.147 0 0 0 0-.252a.494.494 0 0 1-.042-.028L9.502 5.013zM8.3 10.386a7.745 7.745 0 0 0-1.923.277c-1.326.368-2.896 1.201-3.94 3.08a.5.5 0 0 1-.933-.305c.464-3.71 1.886-5.662 3.46-6.66c1.245-.79 2.527-.942 3.336-.971v-.66a1.144 1.144 0 0 1 1.767-.96l3.994 2.94a1.147 1.147 0 0 1 0 1.946l-3.994 2.94a1.144 1.144 0 0 1-1.767-.96v-.667z" /></g><rect x="0" y="20" width="20" height="20" fill="rgba(0, 0, 0, 0)" /></svg>
+                                                <span class="comments__time">@allCommentItem.ReplyComment.Date.ToShortDateString()</span>
+                                            </div>
+                                            <p class="comments__text">@allCommentItem.ReplyComment.Description.</p>
+                                        </li>
+                                    }
+                                    <li id="@(textAreaIndex)" style="margin-top:-5px;display:block;" class="comments__item negative replyTextArea @allCommentItem.Id">
+                                        <textarea required name="text" class="reply__textarea @(index)" placeholder="@ProductDetailsPageResource.Writeyourreplyfor @allCommentItem.UserUserName.ToLower()"></textarea>
+                                        <div style="direction:rtl;cursor:pointer;margin-top:-20px;" class="comments__autor">
+                                            <span class="comments__time">@ProductDetailsPageResource.Save</span>
+                                            @if (allCommentItem.ReplyComment == null)
+                                            {
+                                                <svg onclick="saveComment('@(allCommentItem.Id)', '@(index)')" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="replybutton" stroke="#1e90ff " aria-hidden="true" focusable="false" width="0.88em" height="1em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 448 512"><path d="M433.941 129.941l-83.882-83.882A48 48 0 0 0 316.118 32H48C21.49 32 0 53.49 0 80v352c0 26.51 21.49 48 48 48h352c26.51 0 48-21.49 48-48V163.882a48 48 0 0 0-14.059-33.941zM224 416c-35.346 0-64-28.654-64-64c0-35.346 28.654-64 64-64s64 28.654 64 64c0 35.346-28.654 64-64 64zm96-304.52V212c0 6.627-5.373 12-12 12H76c-6.627 0-12-5.373-12-12V108c0-6.627 5.373-12 12-12h228.52c3.183 0 6.235 1.264 8.485 3.515l3.48 3.48A11.996 11.996 0 0 1 320 111.48z" fill="#1e90ff " /><rect x="0" y="0" width="448" height="512" fill="rgba(0, 0, 0, 0)" /></svg>
+                                            }
+                                            else
+                                            {
+                                                <svg onclick="editComment('@(allCommentItem.ReplyComment.Id)', '@(index)')" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="replybutton" stroke="#1e90ff " aria-hidden="true" focusable="false" width="0.88em" height="1em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 448 512"><path d="M433.941 129.941l-83.882-83.882A48 48 0 0 0 316.118 32H48C21.49 32 0 53.49 0 80v352c0 26.51 21.49 48 48 48h352c26.51 0 48-21.49 48-48V163.882a48 48 0 0 0-14.059-33.941zM224 416c-35.346 0-64-28.654-64-64c0-35.346 28.654-64 64-64s64 28.654 64 64c0 35.346-28.654 64-64 64zm96-304.52V212c0 6.627-5.373 12-12 12H76c-6.627 0-12-5.373-12-12V108c0-6.627 5.373-12 12-12h228.52c3.183 0 6.235 1.264 8.485 3.515l3.48 3.48A11.996 11.996 0 0 1 320 111.48z" fill="#1e90ff " /><rect x="0" y="0" width="448" height="512" fill="rgba(0, 0, 0, 0)" /></svg>
+                                            }
+                                            <span style="margin-right:10px;" class="comments__time">@ProductDetailsPageResource.Cancel</span>
+                                            <svg onclick="cancelComment('@(allCommentItem.Id)')" class="replybutton" stroke="#1e90ff " xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1em" height="1em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8s8 3.59 8 8s-3.59 8-8 8zm3.59-13L12 10.59L8.41 7L7 8.41L10.59 12L7 15.59L8.41 17L12 13.41L15.59 17L17 15.59L13.41 12L17 8.41z" fill="#1e90ff " /><rect x="0" y="30" width="30" height="30" fill="rgba(0, 0, 0, 0)" /></svg>
+                                        </div>
+                                    </li>
+                                }
+                            }
+                        }
+                        else
+                        {
+                            <li>
+                                <div class="text-center my-5">
+                                    <p>
+                                    </p><h3 style="color:#626262"><b>@DGS.Resource.Resource.BaseResource.NoCommentYet</b></h3>
+                                    <p></p>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="tab-second" role="tabpanel">
+            <div class="row">
+                <div class="col-12">
+                    <ul class="comments__list">
+                        @if (Model.Comments.Where(a => a.CommentTypes == CommentType.Like).Count() > 0)
+                        {
+                            foreach (var positiveCommentItem in Model.Comments.Where(a => a.CommentTypes == CommentType.Like))
+                            {
+                                index++;
+                                textAreaIndex++;
+                                <li style="margin-top:10px;" class="positive">
+                                    @if (Model.IsSeller && positiveCommentItem.ReplyComment == null)
+                                    {
+                                        <div style="direction:rtl;" class="comments__autor">
+                                            <span class="comments__time">@ProductDetailsPageResource.Reply</span>
+                                            <svg onclick="replyComment('@(textAreaIndex)')" class="replybutton" stroke="#1e90ff " xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1em" height="1em" style="cursor:pointer; -ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 16 16"><g fill="#1e90ff "><path fill-rule="evenodd" d="M9.502 5.013a.144.144 0 0 0-.202.134V6.3a.5.5 0 0 1-.5.5c-.667 0-2.013.005-3.3.822c-.984.624-1.99 1.76-2.595 3.876C3.925 10.515 5.09 9.982 6.11 9.7a8.741 8.741 0 0 1 1.921-.306a7.403 7.403 0 0 1 .798.008h.013l.005.001h.001L8.8 9.9l.05-.498a.5.5 0 0 1 .45.498v1.153c0 .108.11.176.202.134l3.984-2.933a.494.494 0 0 1 .042-.028a.147.147 0 0 0 0-.252a.494.494 0 0 1-.042-.028L9.502 5.013zM8.3 10.386a7.745 7.745 0 0 0-1.923.277c-1.326.368-2.896 1.201-3.94 3.08a.5.5 0 0 1-.933-.305c.464-3.71 1.886-5.662 3.46-6.66c1.245-.79 2.527-.942 3.336-.971v-.66a1.144 1.144 0 0 1 1.767-.96l3.994 2.94a1.147 1.147 0 0 1 0 1.946l-3.994 2.94a1.144 1.144 0 0 1-1.767-.96v-.667z" /></g><rect x="0" y="20" width="20" height="20" fill="rgba(0, 0, 0, 0)" /></svg>
+                                        </div>
+                                        <div style="margin-top:-26px;" class="comments__autor">
+                                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.2em" height="1.2em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1024 1024"><path d="M858.5 763.6a374 374 0 0 0-80.6-119.5a375.63 375.63 0 0 0-119.5-80.6c-.4-.2-.8-.3-1.2-.5C719.5 518 760 444.7 760 362c0-137-111-248-248-248S264 225 264 362c0 82.7 40.5 156 102.8 201.1c-.4.2-.8.3-1.2.5c-44.8 18.9-85 46-119.5 80.6a375.63 375.63 0 0 0-80.6 119.5A371.7 371.7 0 0 0 136 901.8a8 8 0 0 0 8 8.2h60c4.4 0 7.9-3.5 8-7.8c2-77.2 33-149.5 87.8-204.3c56.7-56.7 132-87.9 212.2-87.9s155.5 31.2 212.2 87.9C779 752.7 810 825 812 902.2c.1 4.4 3.6 7.8 8 7.8h60a8 8 0 0 0 8-8.2c-1-47.8-10.9-94.3-29.5-138.2zM512 534c-45.9 0-89.1-17.9-121.6-50.4S340 407.9 340 362c0-45.9 17.9-89.1 50.4-121.6S466.1 190 512 190s89.1 17.9 121.6 50.4S684 316.1 684 362c0 45.9-17.9 89.1-50.4 121.6S557.9 534 512 534z" fill="#1e90ff " /><rect x="0" y="0" width="1024" height="1024" fill="rgba(0, 0, 0, 0)" /></svg>
+                                            <span style="color:black;" class="comments__time">@positiveCommentItem.UserUserName @ProductDetailsPageResource.purchased @positiveCommentItem.ProductUserProductEnglishTitle</span>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="comments__autor">
+                                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.2em" height="1.2em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1024 1024"><path d="M858.5 763.6a374 374 0 0 0-80.6-119.5a375.63 375.63 0 0 0-119.5-80.6c-.4-.2-.8-.3-1.2-.5C719.5 518 760 444.7 760 362c0-137-111-248-248-248S264 225 264 362c0 82.7 40.5 156 102.8 201.1c-.4.2-.8.3-1.2.5c-44.8 18.9-85 46-119.5 80.6a375.63 375.63 0 0 0-80.6 119.5A371.7 371.7 0 0 0 136 901.8a8 8 0 0 0 8 8.2h60c4.4 0 7.9-3.5 8-7.8c2-77.2 33-149.5 87.8-204.3c56.7-56.7 132-87.9 212.2-87.9s155.5 31.2 212.2 87.9C779 752.7 810 825 812 902.2c.1 4.4 3.6 7.8 8 7.8h60a8 8 0 0 0 8-8.2c-1-47.8-10.9-94.3-29.5-138.2zM512 534c-45.9 0-89.1-17.9-121.6-50.4S340 407.9 340 362c0-45.9 17.9-89.1 50.4-121.6S466.1 190 512 190s89.1 17.9 121.6 50.4S684 316.1 684 362c0 45.9-17.9 89.1-50.4 121.6S557.9 534 512 534z" fill="#1e90ff " /><rect x="0" y="0" width="1024" height="1024" fill="rgba(0, 0, 0, 0)" /></svg>
+                                            <span style="color:black;" class="comments__time">@positiveCommentItem.UserUserName @ProductDetailsPageResource.purchased @positiveCommentItem.ProductUserProductEnglishTitle</span>
+                                        </div>
+                                    }
+                                </li>
+                                @if (positiveCommentItem.ReplyComment == null)
+                                {
+                                    <li class="comments__item positive">
+                                        <div class="comments__autor">
+                                            <svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'><path d='M320,458.16S304,464,256,464s-74-16-96-32H96a64,64,0,0,1-64-64V320a64,64,0,0,1,64-64h30a32.34,32.34,0,0,0,27.37-15.4S162,221.81,188,176.78,264,64,272,48c29,0,43,22,34,47.71-10.28,29.39-23.71,54.38-27.46,87.09-.54,4.78,3.14,12,7.95,12L416,205' style='fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px' /><path d='M416,271l-80-2c-20-1.84-32-12.4-32-30h0c0-17.6,14-28.84,32-30l80-4c17.6,0,32,16.4,32,34v.17A32,32,0,0,1,416,271Z' style='fill:none;stroke-miterlimit:10;stroke-width:32px' /><path d='M448,336l-112-2c-18-.84-32-12.41-32-30h0c0-17.61,14-28.86,32-30l112-2a32.1,32.1,0,0,1,32,32h0A32.1,32.1,0,0,1,448,336Z' style='fill:none;stroke-miterlimit:10;stroke-width:32px' /><path d='M400,464l-64-3c-21-1.84-32-11.4-32-29h0c0-17.6,14.4-30,32-30l64-2a32.09,32.09,0,0,1,32,32h0A32.09,32.09,0,0,1,400,464Z' style='fill:none;stroke-miterlimit:10;stroke-width:32px' /><path d='M432,400l-96-2c-19-.84-32-12.4-32-30h0c0-17.6,13-28.84,32-30l96-2a32.09,32.09,0,0,1,32,32h0A32.09,32.09,0,0,1,432,400Z' style='fill:none;stroke-miterlimit:10;stroke-width:32px' /></svg>
+                                            <span class="comments__time">@positiveCommentItem.Date.ToShortDateString()</span>
+                                        </div>
+                                        <p class="comments__text">@positiveCommentItem.Description.</p>
+                                    </li>
+                                }
+                                else
+                                {
+                                    <li style="display:block;margin-top:15px;" class="positive">
+                                        <div class="comments__autor">
+                                            <svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'><path d='M320,458.16S304,464,256,464s-74-16-96-32H96a64,64,0,0,1-64-64V320a64,64,0,0,1,64-64h30a32.34,32.34,0,0,0,27.37-15.4S162,221.81,188,176.78,264,64,272,48c29,0,43,22,34,47.71-10.28,29.39-23.71,54.38-27.46,87.09-.54,4.78,3.14,12,7.95,12L416,205' style='fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px' /><path d='M416,271l-80-2c-20-1.84-32-12.4-32-30h0c0-17.6,14-28.84,32-30l80-4c17.6,0,32,16.4,32,34v.17A32,32,0,0,1,416,271Z' style='fill:none;stroke-miterlimit:10;stroke-width:32px' /><path d='M448,336l-112-2c-18-.84-32-12.41-32-30h0c0-17.61,14-28.86,32-30l112-2a32.1,32.1,0,0,1,32,32h0A32.1,32.1,0,0,1,448,336Z' style='fill:none;stroke-miterlimit:10;stroke-width:32px' /><path d='M400,464l-64-3c-21-1.84-32-11.4-32-29h0c0-17.6,14.4-30,32-30l64-2a32.09,32.09,0,0,1,32,32h0A32.09,32.09,0,0,1,400,464Z' style='fill:none;stroke-miterlimit:10;stroke-width:32px' /><path d='M432,400l-96-2c-19-.84-32-12.4-32-30h0c0-17.6,13-28.84,32-30l96-2a32.09,32.09,0,0,1,32,32h0A32.09,32.09,0,0,1,432,400Z' style='fill:none;stroke-miterlimit:10;stroke-width:32px' /></svg>
+                                            <span class="comments__time">@positiveCommentItem.Date.ToShortDateString()</span>
+                                            &nbsp;&nbsp;
+                                            <p class="comments__text">@positiveCommentItem.Description.</p>
+                                        </div>
+                                    </li>
+                                    <li style="padding:30px;margin-top:20px;" class="positive">
+                                        @if (Model.IsSeller)
+                                        {
+                                            <div style="direction:rtl;margin-right:-8px;" class="comments__autor">
+                                                <span style="margin-top:-24px;" class="comments__time">@ProductDetailsPageResource.Edit</span>
+                                                <svg onclick="editReplyComment('@(textAreaIndex)', '@(positiveCommentItem.ReplyComment.Description)', '@(index)')" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="replybutton" stroke="#1e90ff " aria-hidden="true" focusable="false" width="1em" height="1em" style="margin-top:-31px; cursor: pointer; -ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M7 17.013l4.413-.015l9.632-9.54c.378-.378.586-.88.586-1.414s-.208-1.036-.586-1.414l-1.586-1.586c-.756-.756-2.075-.752-2.825-.003L7 12.583v4.43zM18.045 4.458l1.589 1.583l-1.597 1.582l-1.586-1.585l1.594-1.58zM9 13.417l6.03-5.973l1.586 1.586l-6.029 5.971L9 15.006v-1.589z" fill="#1e90ff " /><path d="M5 21h14c1.103 0 2-.897 2-2v-8.668l-2 2V19H8.158c-.026 0-.053.01-.079.01c-.033 0-.066-.009-.1-.01H5V5h6.847l2-2H5c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2z" fill="#1e90ff " /><rect x="0" y="30" width="30" height="30" fill="rgba(0, 0, 0, 0)" /></svg>
+                                                <span style="margin-top:-24px;margin-right:10px;" class="comments__time">@ProductDetailsPageResource.Delete</span>
+                                                <svg onclick="deleteComment('@(positiveCommentItem.ReplyComment.Id)')" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" class="replybutton" stroke="#1e90ff " width="1em" height="1em" style="margin-top: -31px; cursor: pointer; -ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM8 9h8v10H8V9zm7.5-5l-1-1h-5l-1 1H5v2h14V4z" fill="#1e90ff " /><rect x="0" y="30" width="30" height="30" fill="rgba(0, 0, 0, 0)" /></svg>
+                                            </div>
+                                            <div style="margin-top:-35px;" class="comments__autor">
+                                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.2em" height="1.2em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1024 1024"><path d="M858.5 763.6a374 374 0 0 0-80.6-119.5a375.63 375.63 0 0 0-119.5-80.6c-.4-.2-.8-.3-1.2-.5C719.5 518 760 444.7 760 362c0-137-111-248-248-248S264 225 264 362c0 82.7 40.5 156 102.8 201.1c-.4.2-.8.3-1.2.5c-44.8 18.9-85 46-119.5 80.6a375.63 375.63 0 0 0-80.6 119.5A371.7 371.7 0 0 0 136 901.8a8 8 0 0 0 8 8.2h60c4.4 0 7.9-3.5 8-7.8c2-77.2 33-149.5 87.8-204.3c56.7-56.7 132-87.9 212.2-87.9s155.5 31.2 212.2 87.9C779 752.7 810 825 812 902.2c.1 4.4 3.6 7.8 8 7.8h60a8 8 0 0 0 8-8.2c-1-47.8-10.9-94.3-29.5-138.2zM512 534c-45.9 0-89.1-17.9-121.6-50.4S340 407.9 340 362c0-45.9 17.9-89.1 50.4-121.6S466.1 190 512 190s89.1 17.9 121.6 50.4S684 316.1 684 362c0 45.9-17.9 89.1-50.4 121.6S557.9 534 512 534z" fill="#1e90ff " /><rect x="0" y="0" width="1024" height="1024" fill="rgba(0, 0, 0, 0)" /></svg>
+                                                <span style="color:black;" class="comments__time">@ProductDetailsPageResource.You @ProductDetailsPageResource.replyed @positiveCommentItem.UserUserName</span>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div style="margin-top:-30px;" class="comments__autor">
+                                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.2em" height="1.2em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1024 1024"><path d="M858.5 763.6a374 374 0 0 0-80.6-119.5a375.63 375.63 0 0 0-119.5-80.6c-.4-.2-.8-.3-1.2-.5C719.5 518 760 444.7 760 362c0-137-111-248-248-248S264 225 264 362c0 82.7 40.5 156 102.8 201.1c-.4.2-.8.3-1.2.5c-44.8 18.9-85 46-119.5 80.6a375.63 375.63 0 0 0-80.6 119.5A371.7 371.7 0 0 0 136 901.8a8 8 0 0 0 8 8.2h60c4.4 0 7.9-3.5 8-7.8c2-77.2 33-149.5 87.8-204.3c56.7-56.7 132-87.9 212.2-87.9s155.5 31.2 212.2 87.9C779 752.7 810 825 812 902.2c.1 4.4 3.6 7.8 8 7.8h60a8 8 0 0 0 8-8.2c-1-47.8-10.9-94.3-29.5-138.2zM512 534c-45.9 0-89.1-17.9-121.6-50.4S340 407.9 340 362c0-45.9 17.9-89.1 50.4-121.6S466.1 190 512 190s89.1 17.9 121.6 50.4S684 316.1 684 362c0 45.9-17.9 89.1-50.4 121.6S557.9 534 512 534z" fill="#1e90ff " /><rect x="0" y="0" width="1024" height="1024" fill="rgba(0, 0, 0, 0)" /></svg>
+                                                <span style="color:black;" class="comments__time">@positiveCommentItem.ReplyComment.UserUserName @ProductDetailsPageResource.replyed @positiveCommentItem.UserUserName</span>
+                                            </div>
+                                        }
+                                    </li>
+                                    <li style="padding:-1px; margin-top:-55px !important;" class="comments__item positive">
+                                        <div class="comments__autor" style="margin-left:48px;">
+                                            <svg class="replybutton" stroke="#1e90ff " xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1em" height="1em" style="cursor:pointer; -ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 16 16"><g fill="#1e90ff "><path fill-rule="evenodd" d="M9.502 5.013a.144.144 0 0 0-.202.134V6.3a.5.5 0 0 1-.5.5c-.667 0-2.013.005-3.3.822c-.984.624-1.99 1.76-2.595 3.876C3.925 10.515 5.09 9.982 6.11 9.7a8.741 8.741 0 0 1 1.921-.306a7.403 7.403 0 0 1 .798.008h.013l.005.001h.001L8.8 9.9l.05-.498a.5.5 0 0 1 .45.498v1.153c0 .108.11.176.202.134l3.984-2.933a.494.494 0 0 1 .042-.028a.147.147 0 0 0 0-.252a.494.494 0 0 1-.042-.028L9.502 5.013zM8.3 10.386a7.745 7.745 0 0 0-1.923.277c-1.326.368-2.896 1.201-3.94 3.08a.5.5 0 0 1-.933-.305c.464-3.71 1.886-5.662 3.46-6.66c1.245-.79 2.527-.942 3.336-.971v-.66a1.144 1.144 0 0 1 1.767-.96l3.994 2.94a1.147 1.147 0 0 1 0 1.946l-3.994 2.94a1.144 1.144 0 0 1-1.767-.96v-.667z" /></g><rect x="0" y="20" width="20" height="20" fill="rgba(0, 0, 0, 0)" /></svg>
+                                            <span class="comments__time">@positiveCommentItem.ReplyComment.Date.ToShortDateString()</span>
+                                        </div>
+                                        <p class="comments__text">@positiveCommentItem.ReplyComment.Description.</p>
+                                    </li>
+                                }
+                                <li id="@(textAreaIndex)" style="margin-top:-5px;display:block;" class="comments__item positive replyTextArea @positiveCommentItem.Id">
+                                    <textarea required name="text" class="reply__textarea @(index)" placeholder="@ProductDetailsPageResource.Writeyourreplyfor @positiveCommentItem.UserUserName.ToLower()"></textarea>
+                                    <div style="direction:rtl;cursor:pointer;margin-top:-20px;" class="comments__autor">
+                                        <span class="comments__time">@ProductDetailsPageResource.Save</span>
+                                        @if (positiveCommentItem.ReplyComment == null)
+                                        {
+                                            <svg onclick="saveComment('@(positiveCommentItem.Id)', '@(index)')" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="replybutton" stroke="#1e90ff " aria-hidden="true" focusable="false" width="0.88em" height="1em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 448 512"><path d="M433.941 129.941l-83.882-83.882A48 48 0 0 0 316.118 32H48C21.49 32 0 53.49 0 80v352c0 26.51 21.49 48 48 48h352c26.51 0 48-21.49 48-48V163.882a48 48 0 0 0-14.059-33.941zM224 416c-35.346 0-64-28.654-64-64c0-35.346 28.654-64 64-64s64 28.654 64 64c0 35.346-28.654 64-64 64zm96-304.52V212c0 6.627-5.373 12-12 12H76c-6.627 0-12-5.373-12-12V108c0-6.627 5.373-12 12-12h228.52c3.183 0 6.235 1.264 8.485 3.515l3.48 3.48A11.996 11.996 0 0 1 320 111.48z" fill="#1e90ff " /><rect x="0" y="0" width="448" height="512" fill="rgba(0, 0, 0, 0)" /></svg>
+                                        }
+                                        else
+                                        {
+                                            <svg onclick="editComment('@(positiveCommentItem.ReplyComment.Id)', '@(index)')" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="replybutton" stroke="#1e90ff " aria-hidden="true" focusable="false" width="0.88em" height="1em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 448 512"><path d="M433.941 129.941l-83.882-83.882A48 48 0 0 0 316.118 32H48C21.49 32 0 53.49 0 80v352c0 26.51 21.49 48 48 48h352c26.51 0 48-21.49 48-48V163.882a48 48 0 0 0-14.059-33.941zM224 416c-35.346 0-64-28.654-64-64c0-35.346 28.654-64 64-64s64 28.654 64 64c0 35.346-28.654 64-64 64zm96-304.52V212c0 6.627-5.373 12-12 12H76c-6.627 0-12-5.373-12-12V108c0-6.627 5.373-12 12-12h228.52c3.183 0 6.235 1.264 8.485 3.515l3.48 3.48A11.996 11.996 0 0 1 320 111.48z" fill="#1e90ff " /><rect x="0" y="0" width="448" height="512" fill="rgba(0, 0, 0, 0)" /></svg>
+                                        }
+                                        <span style="margin-right:10px;" class="comments__time">@ProductDetailsPageResource.Cancel</span>
+                                        <svg onclick="cancelComment('@(positiveCommentItem.Id)')" class="replybutton" stroke="#1e90ff " xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1em" height="1em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8s8 3.59 8 8s-3.59 8-8 8zm3.59-13L12 10.59L8.41 7L7 8.41L10.59 12L7 15.59L8.41 17L12 13.41L15.59 17L17 15.59L13.41 12L17 8.41z" fill="#1e90ff " /><rect x="0" y="30" width="30" height="30" fill="rgba(0, 0, 0, 0)" /></svg>
+                                    </div>
+                                </li>
+                            }
+                        }
+                        else
+                        {
+                            <li>
+                                <div class="text-center my-5">
+                                    <p>
+                                    </p><h3 style="color:#626262"><b>@DGS.Resource.Resource.BaseResource.NoCommentYet</b></h3>
+                                    <p></p>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="tab-third" role="tabpanel">
+            <div class="row">
+                <div class="col-12">
+                    <ul class="comments__list">
+                        @if (Model.Comments.Where(a => a.CommentTypes == CommentType.Dislike).Count() > 0)
+                        {
+                            foreach (var negativeCommentItem in Model.Comments.Where(a => a.CommentTypes == CommentType.Dislike))
+                            {
+                                index++;
+                                textAreaIndex++;
+                                <li style="margin-top:10px;" class="negative">
+                                    @if (Model.IsSeller && negativeCommentItem.ReplyComment == null)
+                                    {
+                                        <div style="direction:rtl;" class="comments__autor">
+                                            <span class="comments__time">@ProductDetailsPageResource.Reply</span>
+                                            <svg onclick="replyComment('@(textAreaIndex)')" class="replybutton" stroke="#1e90ff " xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1em" height="1em" style="cursor:pointer; -ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 16 16"><g fill="#1e90ff "><path fill-rule="evenodd" d="M9.502 5.013a.144.144 0 0 0-.202.134V6.3a.5.5 0 0 1-.5.5c-.667 0-2.013.005-3.3.822c-.984.624-1.99 1.76-2.595 3.876C3.925 10.515 5.09 9.982 6.11 9.7a8.741 8.741 0 0 1 1.921-.306a7.403 7.403 0 0 1 .798.008h.013l.005.001h.001L8.8 9.9l.05-.498a.5.5 0 0 1 .45.498v1.153c0 .108.11.176.202.134l3.984-2.933a.494.494 0 0 1 .042-.028a.147.147 0 0 0 0-.252a.494.494 0 0 1-.042-.028L9.502 5.013zM8.3 10.386a7.745 7.745 0 0 0-1.923.277c-1.326.368-2.896 1.201-3.94 3.08a.5.5 0 0 1-.933-.305c.464-3.71 1.886-5.662 3.46-6.66c1.245-.79 2.527-.942 3.336-.971v-.66a1.144 1.144 0 0 1 1.767-.96l3.994 2.94a1.147 1.147 0 0 1 0 1.946l-3.994 2.94a1.144 1.144 0 0 1-1.767-.96v-.667z" /></g><rect x="0" y="20" width="20" height="20" fill="rgba(0, 0, 0, 0)" /></svg>
+                                        </div>
+                                        <div style="margin-top:-26px;" class="comments__autor">
+                                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.2em" height="1.2em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1024 1024"><path d="M858.5 763.6a374 374 0 0 0-80.6-119.5a375.63 375.63 0 0 0-119.5-80.6c-.4-.2-.8-.3-1.2-.5C719.5 518 760 444.7 760 362c0-137-111-248-248-248S264 225 264 362c0 82.7 40.5 156 102.8 201.1c-.4.2-.8.3-1.2.5c-44.8 18.9-85 46-119.5 80.6a375.63 375.63 0 0 0-80.6 119.5A371.7 371.7 0 0 0 136 901.8a8 8 0 0 0 8 8.2h60c4.4 0 7.9-3.5 8-7.8c2-77.2 33-149.5 87.8-204.3c56.7-56.7 132-87.9 212.2-87.9s155.5 31.2 212.2 87.9C779 752.7 810 825 812 902.2c.1 4.4 3.6 7.8 8 7.8h60a8 8 0 0 0 8-8.2c-1-47.8-10.9-94.3-29.5-138.2zM512 534c-45.9 0-89.1-17.9-121.6-50.4S340 407.9 340 362c0-45.9 17.9-89.1 50.4-121.6S466.1 190 512 190s89.1 17.9 121.6 50.4S684 316.1 684 362c0 45.9-17.9 89.1-50.4 121.6S557.9 534 512 534z" fill="#1e90ff " /><rect x="0" y="0" width="1024" height="1024" fill="rgba(0, 0, 0, 0)" /></svg>
+                                            <span style="color:black;" class="comments__time">@negativeCommentItem.UserUserName @ProductDetailsPageResource.purchased @negativeCommentItem.ProductUserProductEnglishTitle</span>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="comments__autor">
+                                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.2em" height="1.2em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1024 1024"><path d="M858.5 763.6a374 374 0 0 0-80.6-119.5a375.63 375.63 0 0 0-119.5-80.6c-.4-.2-.8-.3-1.2-.5C719.5 518 760 444.7 760 362c0-137-111-248-248-248S264 225 264 362c0 82.7 40.5 156 102.8 201.1c-.4.2-.8.3-1.2.5c-44.8 18.9-85 46-119.5 80.6a375.63 375.63 0 0 0-80.6 119.5A371.7 371.7 0 0 0 136 901.8a8 8 0 0 0 8 8.2h60c4.4 0 7.9-3.5 8-7.8c2-77.2 33-149.5 87.8-204.3c56.7-56.7 132-87.9 212.2-87.9s155.5 31.2 212.2 87.9C779 752.7 810 825 812 902.2c.1 4.4 3.6 7.8 8 7.8h60a8 8 0 0 0 8-8.2c-1-47.8-10.9-94.3-29.5-138.2zM512 534c-45.9 0-89.1-17.9-121.6-50.4S340 407.9 340 362c0-45.9 17.9-89.1 50.4-121.6S466.1 190 512 190s89.1 17.9 121.6 50.4S684 316.1 684 362c0 45.9-17.9 89.1-50.4 121.6S557.9 534 512 534z" fill="#1e90ff " /><rect x="0" y="0" width="1024" height="1024" fill="rgba(0, 0, 0, 0)" /></svg>
+                                            <span style="color:black;" class="comments__time">@negativeCommentItem.UserUserName @ProductDetailsPageResource.purchased @negativeCommentItem.ProductUserProductEnglishTitle</span>
+                                        </div>
+                                    }
+                                </li>
+                                @if (negativeCommentItem.ReplyComment == null)
+                                {
+                                    <li class="comments__item negative">
+                                        <div class="comments__autor">
+                                            <svg class="negative" xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><path d="M192,53.84S208,48,256,48s74,16,96,32h64a64,64,0,0,1,64,64v48a64,64,0,0,1-64,64H386a32.34,32.34,0,0,0-27.37,15.4S350,290.19,324,335.22,248,448,240,464c-29,0-43-22-34-47.71,10.28-29.39,23.71-54.38,27.46-87.09.54-4.78-3.14-12-8-12L96,307" style="fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px"></path><path d="M96,241l80,2c20,1.84,32,12.4,32,30h0c0,17.6-14,28.84-32,30l-80,4c-17.6,0-32-16.4-32-34v-.17A32,32,0,0,1,96,241Z" style="fill:none;stroke-miterlimit:10;stroke-width:32px"></path><path d="M64,176l112,2c18,.84,32,12.41,32,30h0c0,17.61-14,28.86-32,30L64,240a32.1,32.1,0,0,1-32-32h0A32.1,32.1,0,0,1,64,176Z" style="fill:none;stroke-miterlimit:10;stroke-width:32px"></path><path d="M112,48l64,3c21,1.84,32,11.4,32,29h0c0,17.6-14.4,30-32,30l-64,2A32.09,32.09,0,0,1,80,80h0A32.09,32.09,0,0,1,112,48Z" style="fill:none;stroke-miterlimit:10;stroke-width:32px"></path><path d="M80,112l96,2c19,.84,32,12.4,32,30h0c0,17.6-13,28.84-32,30l-96,2a32.09,32.09,0,0,1-32-32h0A32.09,32.09,0,0,1,80,112Z" style="fill:none;stroke-miterlimit:10;stroke-width:32px"></path></svg>
+                                            <span class="comments__time">@negativeCommentItem.Date.ToShortDateString()</span>
+                                        </div>
+                                        <p class="comments__text">@negativeCommentItem.Description.</p>
+                                    </li>
+                                }
+                                else
+                                {
+                                    <li style="display:block;margin-top:15px;" class="negative">
+                                        <div class="comments__autor">
+                                            <svg class="negative" xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><path d="M192,53.84S208,48,256,48s74,16,96,32h64a64,64,0,0,1,64,64v48a64,64,0,0,1-64,64H386a32.34,32.34,0,0,0-27.37,15.4S350,290.19,324,335.22,248,448,240,464c-29,0-43-22-34-47.71,10.28-29.39,23.71-54.38,27.46-87.09.54-4.78-3.14-12-8-12L96,307" style="fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px"></path><path d="M96,241l80,2c20,1.84,32,12.4,32,30h0c0,17.6-14,28.84-32,30l-80,4c-17.6,0-32-16.4-32-34v-.17A32,32,0,0,1,96,241Z" style="fill:none;stroke-miterlimit:10;stroke-width:32px"></path><path d="M64,176l112,2c18,.84,32,12.41,32,30h0c0,17.61-14,28.86-32,30L64,240a32.1,32.1,0,0,1-32-32h0A32.1,32.1,0,0,1,64,176Z" style="fill:none;stroke-miterlimit:10;stroke-width:32px"></path><path d="M112,48l64,3c21,1.84,32,11.4,32,29h0c0,17.6-14.4,30-32,30l-64,2A32.09,32.09,0,0,1,80,80h0A32.09,32.09,0,0,1,112,48Z" style="fill:none;stroke-miterlimit:10;stroke-width:32px"></path><path d="M80,112l96,2c19,.84,32,12.4,32,30h0c0,17.6-13,28.84-32,30l-96,2a32.09,32.09,0,0,1-32-32h0A32.09,32.09,0,0,1,80,112Z" style="fill:none;stroke-miterlimit:10;stroke-width:32px"></path></svg>
+                                            <span class="comments__time">@negativeCommentItem.Date.ToShortDateString()</span>
+                                            &nbsp;&nbsp;
+                                            <p class="comments__text">@negativeCommentItem.Description.</p>
+                                        </div>
+                                    </li>
+                                    <li style="padding:30px;margin-top:20px;" class="negative">
+                                        @if (Model.IsSeller)
+                                        {
+                                            <div style="direction:rtl;margin-right:-8px;" class="comments__autor">
+                                                <span style="margin-top:-24px;" class="comments__time">@ProductDetailsPageResource.Edit</span>
+                                                <svg onclick="editReplyComment('@(textAreaIndex)', '@(negativeCommentItem.ReplyComment.Description)', '@(index)')" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="replybutton" stroke="#1e90ff " aria-hidden="true" focusable="false" width="1em" height="1em" style="margin-top:-31px; cursor: pointer; -ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M7 17.013l4.413-.015l9.632-9.54c.378-.378.586-.88.586-1.414s-.208-1.036-.586-1.414l-1.586-1.586c-.756-.756-2.075-.752-2.825-.003L7 12.583v4.43zM18.045 4.458l1.589 1.583l-1.597 1.582l-1.586-1.585l1.594-1.58zM9 13.417l6.03-5.973l1.586 1.586l-6.029 5.971L9 15.006v-1.589z" fill="#1e90ff " /><path d="M5 21h14c1.103 0 2-.897 2-2v-8.668l-2 2V19H8.158c-.026 0-.053.01-.079.01c-.033 0-.066-.009-.1-.01H5V5h6.847l2-2H5c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2z" fill="#1e90ff " /><rect x="0" y="30" width="30" height="30" fill="rgba(0, 0, 0, 0)" /></svg>
+                                                <span style="margin-top:-24px;margin-right:10px;" class="comments__time">@ProductDetailsPageResource.Delete</span>
+                                                <svg onclick="deleteComment('@(negativeCommentItem.ReplyComment.Id)')" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" class="replybutton" stroke="#1e90ff " width="1em" height="1em" style="margin-top: -31px; cursor: pointer; -ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM8 9h8v10H8V9zm7.5-5l-1-1h-5l-1 1H5v2h14V4z" fill="#1e90ff " /><rect x="0" y="30" width="30" height="30" fill="rgba(0, 0, 0, 0)" /></svg>
+                                            </div>
+                                            <div style="margin-top:-35px;" class="comments__autor">
+                                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.2em" height="1.2em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1024 1024"><path d="M858.5 763.6a374 374 0 0 0-80.6-119.5a375.63 375.63 0 0 0-119.5-80.6c-.4-.2-.8-.3-1.2-.5C719.5 518 760 444.7 760 362c0-137-111-248-248-248S264 225 264 362c0 82.7 40.5 156 102.8 201.1c-.4.2-.8.3-1.2.5c-44.8 18.9-85 46-119.5 80.6a375.63 375.63 0 0 0-80.6 119.5A371.7 371.7 0 0 0 136 901.8a8 8 0 0 0 8 8.2h60c4.4 0 7.9-3.5 8-7.8c2-77.2 33-149.5 87.8-204.3c56.7-56.7 132-87.9 212.2-87.9s155.5 31.2 212.2 87.9C779 752.7 810 825 812 902.2c.1 4.4 3.6 7.8 8 7.8h60a8 8 0 0 0 8-8.2c-1-47.8-10.9-94.3-29.5-138.2zM512 534c-45.9 0-89.1-17.9-121.6-50.4S340 407.9 340 362c0-45.9 17.9-89.1 50.4-121.6S466.1 190 512 190s89.1 17.9 121.6 50.4S684 316.1 684 362c0 45.9-17.9 89.1-50.4 121.6S557.9 534 512 534z" fill="#1e90ff " /><rect x="0" y="0" width="1024" height="1024" fill="rgba(0, 0, 0, 0)" /></svg>
+                                                <span style="color:black;" class="comments__time">@ProductDetailsPageResource.You @ProductDetailsPageResource.replyed @negativeCommentItem.UserUserName</span>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div style="margin-top:-30px;" class="comments__autor">
+                                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1.2em" height="1.2em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1024 1024"><path d="M858.5 763.6a374 374 0 0 0-80.6-119.5a375.63 375.63 0 0 0-119.5-80.6c-.4-.2-.8-.3-1.2-.5C719.5 518 760 444.7 760 362c0-137-111-248-248-248S264 225 264 362c0 82.7 40.5 156 102.8 201.1c-.4.2-.8.3-1.2.5c-44.8 18.9-85 46-119.5 80.6a375.63 375.63 0 0 0-80.6 119.5A371.7 371.7 0 0 0 136 901.8a8 8 0 0 0 8 8.2h60c4.4 0 7.9-3.5 8-7.8c2-77.2 33-149.5 87.8-204.3c56.7-56.7 132-87.9 212.2-87.9s155.5 31.2 212.2 87.9C779 752.7 810 825 812 902.2c.1 4.4 3.6 7.8 8 7.8h60a8 8 0 0 0 8-8.2c-1-47.8-10.9-94.3-29.5-138.2zM512 534c-45.9 0-89.1-17.9-121.6-50.4S340 407.9 340 362c0-45.9 17.9-89.1 50.4-121.6S466.1 190 512 190s89.1 17.9 121.6 50.4S684 316.1 684 362c0 45.9-17.9 89.1-50.4 121.6S557.9 534 512 534z" fill="#1e90ff " /><rect x="0" y="0" width="1024" height="1024" fill="rgba(0, 0, 0, 0)" /></svg>
+                                                <span style="color:black;" class="comments__time">@negativeCommentItem.ReplyComment.UserUserName @ProductDetailsPageResource.replyed @negativeCommentItem.UserUserName</span>
+                                            </div>
+                                        }
+                                    </li>
+                                    <li style="padding:-1px; margin-top:-55px !important;" class="comments__item negative">
+                                        <div class="comments__autor" style="margin-left:48px;">
+                                            <svg class="replybutton" stroke="#1e90ff " xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1em" height="1em" style="cursor:pointer; -ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 16 16"><g fill="#1e90ff "><path fill-rule="evenodd" d="M9.502 5.013a.144.144 0 0 0-.202.134V6.3a.5.5 0 0 1-.5.5c-.667 0-2.013.005-3.3.822c-.984.624-1.99 1.76-2.595 3.876C3.925 10.515 5.09 9.982 6.11 9.7a8.741 8.741 0 0 1 1.921-.306a7.403 7.403 0 0 1 .798.008h.013l.005.001h.001L8.8 9.9l.05-.498a.5.5 0 0 1 .45.498v1.153c0 .108.11.176.202.134l3.984-2.933a.494.494 0 0 1 .042-.028a.147.147 0 0 0 0-.252a.494.494 0 0 1-.042-.028L9.502 5.013zM8.3 10.386a7.745 7.745 0 0 0-1.923.277c-1.326.368-2.896 1.201-3.94 3.08a.5.5 0 0 1-.933-.305c.464-3.71 1.886-5.662 3.46-6.66c1.245-.79 2.527-.942 3.336-.971v-.66a1.144 1.144 0 0 1 1.767-.96l3.994 2.94a1.147 1.147 0 0 1 0 1.946l-3.994 2.94a1.144 1.144 0 0 1-1.767-.96v-.667z" /></g><rect x="0" y="20" width="20" height="20" fill="rgba(0, 0, 0, 0)" /></svg>
+                                            <span class="comments__time">@negativeCommentItem.ReplyComment.Date.ToShortDateString()</span>
+                                        </div>
+                                        <p class="comments__text">@negativeCommentItem.ReplyComment.Description.</p>
+                                    </li>
+                                }
+                                <li id="@(textAreaIndex)" style="margin-top:-5px;display:block;" class="comments__item positive replyTextArea @negativeCommentItem.Id">
+                                    <textarea required name="text" class="reply__textarea @(index)" placeholder="@ProductDetailsPageResource.Writeyourreplyfor @negativeCommentItem.UserUserName.ToLower()"></textarea>
+                                    <div style="direction:rtl;cursor:pointer;margin-top:-20px;" class="comments__autor">
+                                        <span class="comments__time">@ProductDetailsPageResource.Save</span>
+                                        @if (negativeCommentItem.ReplyComment == null)
+                                        {
+                                            <svg onclick="saveComment('@(negativeCommentItem.Id)', '@(index)')" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="replybutton" stroke="#1e90ff " aria-hidden="true" focusable="false" width="0.88em" height="1em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 448 512"><path d="M433.941 129.941l-83.882-83.882A48 48 0 0 0 316.118 32H48C21.49 32 0 53.49 0 80v352c0 26.51 21.49 48 48 48h352c26.51 0 48-21.49 48-48V163.882a48 48 0 0 0-14.059-33.941zM224 416c-35.346 0-64-28.654-64-64c0-35.346 28.654-64 64-64s64 28.654 64 64c0 35.346-28.654 64-64 64zm96-304.52V212c0 6.627-5.373 12-12 12H76c-6.627 0-12-5.373-12-12V108c0-6.627 5.373-12 12-12h228.52c3.183 0 6.235 1.264 8.485 3.515l3.48 3.48A11.996 11.996 0 0 1 320 111.48z" fill="#1e90ff " /><rect x="0" y="0" width="448" height="512" fill="rgba(0, 0, 0, 0)" /></svg>
+                                        }
+                                        else
+                                        {
+                                            <svg onclick="editComment('@(negativeCommentItem.ReplyComment.Id)', '@(index)')" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="replybutton" stroke="#1e90ff " aria-hidden="true" focusable="false" width="0.88em" height="1em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 448 512"><path d="M433.941 129.941l-83.882-83.882A48 48 0 0 0 316.118 32H48C21.49 32 0 53.49 0 80v352c0 26.51 21.49 48 48 48h352c26.51 0 48-21.49 48-48V163.882a48 48 0 0 0-14.059-33.941zM224 416c-35.346 0-64-28.654-64-64c0-35.346 28.654-64 64-64s64 28.654 64 64c0 35.346-28.654 64-64 64zm96-304.52V212c0 6.627-5.373 12-12 12H76c-6.627 0-12-5.373-12-12V108c0-6.627 5.373-12 12-12h228.52c3.183 0 6.235 1.264 8.485 3.515l3.48 3.48A11.996 11.996 0 0 1 320 111.48z" fill="#1e90ff " /><rect x="0" y="0" width="448" height="512" fill="rgba(0, 0, 0, 0)" /></svg>
+                                        }
+                                        <span style="margin-right:10px;" class="comments__time">@ProductDetailsPageResource.Cancel</span>
+                                        <svg onclick="cancelComment('@(negativeCommentItem.Id)')" class="replybutton" stroke="#1e90ff " xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="1em" height="1em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8s8 3.59 8 8s-3.59 8-8 8zm3.59-13L12 10.59L8.41 7L7 8.41L10.59 12L7 15.59L8.41 17L12 13.41L15.59 17L17 15.59L13.41 12L17 8.41z" fill="#1e90ff " /><rect x="0" y="30" width="30" height="30" fill="rgba(0, 0, 0, 0)" /></svg>
+                                    </div>
+                                </li>
+                            }
+                        }
+                        else
+                        {
+                            <li>
+                                <div class="text-center my-5">
+                                    <p>
+                                    </p><h3 style="color:#626262"><b>@DGS.Resource.Resource.BaseResource.NoCommentYet</b></h3>
+                                    <p></p>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $(".replyTextArea").hide();
+    });
+
+    function replyComment(textAreaIndex) {
+        $("#" + textAreaIndex).show();
+    }
+
+    function cancelComment(commentId) {
+        $("." + commentId).hide();
+    }
+
+    function saveComment(commentId, index) {
+        var description = $("." + index).val();
+        if (description == '') {
+            $("." + index).css("border", "1px solid red");
+        }
+        else {
+            $('#seeCommentsModal').modal('hide');
+            $("." + index).css("border", "1px solid #d4d4d4");
+            var postUrl = "/Products/AddReplyComment";
+            var callBack =
+                function (data) {
+                    if (data.success) {
+                        $('#seeCommentsModal').modal('show');
+                        getSellerComments('@(Model.UserId)');
+                    }
+                    else {
+                        Agrin2.Notification.Error(data.message);
+                    }
+             }
+             Agrin2.AjaxManager.GeneralRequestWithConfirm(
+                 postUrl, callBack, { description, commentId },
+                 "Form - Edit Item", "body", "json",
+                 '@ProductDetailsPageResource.SaveReplayCommentConfirmMessage',
+                 "#3699FF", '@ProductDetailsPageResource.SaveReplayCommentYesButton', "info");
+
+             return false;
+        }
+    }
+
+    function editReplyComment(textAreaIndex, description, index) {
+        $("#" + textAreaIndex).show();
+        $("." + index).val(description);
+    }
+
+    function editComment(commentId, index) {
+        var description = $("." + index).val();
+        if (description == '') {
+            $("." + index).css("border", "1px solid red");
+        }
+        else {
+            $('#seeCommentsModal').modal('hide');
+            $("." + index).css("border", "1px solid #d4d4d4");
+            var postUrl = "/Products/EditReplyComment";
+            var callBack =
+                function (data) {
+                    if (data.success) {
+                        $('#seeCommentsModal').modal('show');
+                        getSellerComments('@(Model.UserId)');
+                    }
+                    else {
+                        Agrin2.Notification.Error(data.message);
+                    }
+                }
+            Agrin2.AjaxManager.GeneralRequestWithConfirm(
+                postUrl, callBack, { description, commentId },
+                "Form - Edit Item", "body", "json",
+                '@ProductDetailsPageResource.EditReplayCommentConfirmMessage',
+                "#3699FF", '@ProductDetailsPageResource.EditReplayCommentYesButton', "info");
+
+            return false;
+        }
+    }
+
+    function deleteComment(commentId) {
+        $('#seeCommentsModal').modal('hide');
+            var postUrl = "/Products/DeleteReplyComment";
+            var callBack =
+                function (data) {
+                    if (data.success) {
+                        $('#seeCommentsModal').modal('show');
+                        getSellerComments('@(Model.UserId)');
+                    }
+                    else {
+                        Agrin2.Notification.Error(data.message);
+                    }
+                }
+            Agrin2.AjaxManager.GeneralRequestWithConfirm(
+                postUrl, callBack, { commentId },
+                "Form - Edit Item", "body", "json",
+                '@ProductDetailsPageResource.DeleteReplayCommentConfirmMessage',
+                "#d33", '@ProductDetailsPageResource.DeleteReplayCommentYesButton', "warning");
+
+            return false;
+    }
+</script>

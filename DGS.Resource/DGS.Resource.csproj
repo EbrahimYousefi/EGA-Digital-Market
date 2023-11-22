@@ -1,0 +1,1726 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Update="Resource\Admin\Balance\BalanceResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>BalanceResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Balance\BalanceResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>BalanceResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Balance\BalanceResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>BalanceResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\BaseResource - Copy.ku.Designer.cs">
+      <DependentUpon>BaseResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Admin\BaseResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>BaseResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\BaseResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>BaseResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\BaseResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>BaseResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Blogs\BlogResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>BlogResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Blogs\BlogResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>BlogResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Blogs\BlogResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>BlogResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Chat\Conversation\ConversationResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ConversationResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Chat\Conversation\ConversationResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ConversationResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Chat\Conversation\ConversationResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ConversationResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\AdminProductUser\AdminProductUserResource - Copy.ku.Designer.cs">
+      <DependentUpon>AdminProductUserResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\AdminProductUser\AdminProductUserResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>AdminProductUserResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\AdminProductUser\AdminProductUserResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>AdminProductUserResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\AdminProductUser\AdminProductUserResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>AdminProductUserResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\Category\CategoryResource - Copy.ku.Designer.cs">
+      <DependentUpon>CategoryResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\Category\CategoryResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CategoryResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\Category\CategoryResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CategoryResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\Category\CategoryResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CategoryResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\Filter\ProductUserFilterResource - Copy.ku.Designer.cs">
+      <DependentUpon>ProductUserFilterResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\Filter\ProductUserFilterResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ProductUserFilterResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\Filter\ProductUserFilterResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ProductUserFilterResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\Filter\ProductUserFilterResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ProductUserFilterResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\PriceDiscount\PriceDiscountResource - Copy.ku.Designer.cs">
+      <DependentUpon>PriceDiscountResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\PriceDiscount\PriceDiscountResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>PriceDiscountResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\PriceDiscount\PriceDiscountResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>PriceDiscountResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\PriceDiscount\PriceDiscountResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>PriceDiscountResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\ProductUserDetail\ProductUserDetailResource - Copy.ku.Designer.cs">
+      <DependentUpon>ProductUserDetailResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\ProductUserDetail\ProductUserDetailResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ProductUserDetailResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\ProductUserDetail\ProductUserDetailResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ProductUserDetailResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\ProductUserDetail\ProductUserDetailResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ProductUserDetailResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\ProductUserKey\ProductUserKeyResource - Copy.ku.Designer.cs">
+      <DependentUpon>ProductUserKeyResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\ProductUserKey\ProductUserKeyResource.Designer.cs">
+      <DependentUpon>ProductUserKeyResource.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\ProductUserKey\ProductUserKeyResource.ar.Designer.cs">
+      <DependentUpon>ProductUserKeyResource.ar.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\ProductUserKey\ProductUserKeyResource.ku.Designer.cs">
+      <DependentUpon>ProductUserKeyResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\ProductUserPriceDiscount\ProductUserPriceDiscountResource - Copy.ku.Designer.cs">
+      <DependentUpon>ProductUserPriceDiscountResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\ProductUserPriceDiscount\ProductUserPriceDiscountResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ProductUserPriceDiscountResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\ProductUserPriceDiscount\ProductUserPriceDiscountResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ProductUserPriceDiscountResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\ProductUserPriceDiscount\ProductUserPriceDiscountResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ProductUserPriceDiscountResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\Product\ProductResource - Copy.ku.Designer.cs">
+      <DependentUpon>ProductResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\Product\ProductResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ProductResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\Product\ProductResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ProductResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\Product\ProductResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ProductResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\SellerProductUser\SellerProductUserResource - Copy.ku.Designer.cs">
+      <DependentUpon>SellerProductUserResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\SellerProductUser\SellerProductUserResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>SellerProductUserResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\SellerProductUser\SellerProductUserResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>SellerProductUserResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\SellerProductUser\SellerProductUserResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>SellerProductUserResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\Tag\TagResource - Copy.ku.Designer.cs">
+      <DependentUpon>TagResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\Tag\TagResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>TagResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\Tag\TagResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>TagResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Commudity\Tag\TagResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>TagResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Review\Comment\CommentResource - Copy.ku.Designer.cs">
+      <DependentUpon>CommentResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Admin\Review\Comment\CommentResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CommentResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Review\Comment\CommentResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CommentResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Review\Comment\CommentResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CommentResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Sale\Coupon\CouponResource - Copy.ku.Designer.cs">
+      <DependentUpon>CouponResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Admin\Sale\Coupon\CouponResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CouponResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Sale\Coupon\CouponResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CouponResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Sale\Coupon\CouponResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CouponResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Sale\CurrencyExchange\CurrencyExchangeResource - Copy.ku.Designer.cs">
+      <DependentUpon>CurrencyExchangeResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Admin\Sale\CurrencyExchange\CurrencyExchangeResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CurrencyExchangeResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Sale\CurrencyExchange\CurrencyExchangeResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CurrencyExchangeResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Sale\CurrencyExchange\CurrencyExchangeResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CurrencyExchangeResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Sale\Order\OrderResource - Copy.ku.Designer.cs">
+      <DependentUpon>OrderResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Admin\Sale\Order\OrderResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>OrderResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Sale\Order\OrderResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>OrderResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Sale\Order\OrderResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>OrderResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Sale\Payment\PaymentResource - Copy.ru.Designer.cs">
+      <DependentUpon>PaymentResource.ru.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Admin\Sale\Payment\PaymentResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>PaymentResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Sale\Payment\PaymentResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>PaymentResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Sale\Payment\PaymentResource.ru.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>PaymentResource.ru.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Sale\ProfitRange\ProfitRangeResource - Copy.ku.Designer.cs">
+      <DependentUpon>ProfitRangeResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Admin\Sale\ProfitRange\ProfitRangeResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ProfitRangeResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Sale\ProfitRange\ProfitRangeResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ProfitRangeResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Sale\ProfitRange\ProfitRangeResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ProfitRangeResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Setting\Company\CompanyResource - Copy.ku.Designer.cs">
+      <DependentUpon>CompanyResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Admin\Setting\Company\CompanyResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CompanyResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Setting\Company\CompanyResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CompanyResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Setting\Company\CompanyResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CompanyResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Setting\Roles\RolesResource - Copy.ku.Designer.cs">
+      <DependentUpon>RolesResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Admin\Setting\Roles\RolesResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>RolesResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Setting\Roles\RolesResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>RolesResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Setting\Roles\RolesResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>RolesResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Setting\User\UserResource - Copy.ku.Designer.cs">
+      <DependentUpon>UserResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Admin\Setting\User\UserResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>UserResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Setting\User\UserResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>UserResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Admin\Setting\User\UserResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>UserResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\BaseResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>BaseResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Customer\BaseResource - Copy.ar.Designer.cs">
+      <DependentUpon>BaseResource.ar.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\BaseResource.Designer.cs">
+      <DependentUpon>BaseResource.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\BaseResource.ar.Designer.cs">
+      <DependentUpon>BaseResource.ar.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\BaseResource.ku.Designer.cs">
+      <DependentUpon>BaseResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Chat\Conversation\ConversationResource - Copy.ku.Designer.cs">
+      <DependentUpon>ConversationResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Chat\Conversation\ConversationResource.Designer.cs">
+      <DependentUpon>ConversationResource.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Chat\Conversation\ConversationResource.ar.Designer.cs">
+      <DependentUpon>ConversationResource.ar.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Chat\Conversation\ConversationResource.ku.Designer.cs">
+      <DependentUpon>ConversationResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Commudity\Category\CategoryResource - Copy.ku.Designer.cs">
+      <DependentUpon>CategoryResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Commudity\Category\CategoryResource.Designer.cs">
+      <DependentUpon>CategoryResource.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Commudity\Category\CategoryResource.ar.Designer.cs">
+      <DependentUpon>CategoryResource.ar.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Commudity\Category\CategoryResource.ku.Designer.cs">
+      <DependentUpon>CategoryResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Commudity\PriceDiscount\PriceDiscountResource - Copy.ku.Designer.cs">
+      <DependentUpon>PriceDiscountResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Commudity\PriceDiscount\PriceDiscountResource.Designer.cs">
+      <DependentUpon>PriceDiscountResource.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Commudity\PriceDiscount\PriceDiscountResource.ar.Designer.cs">
+      <DependentUpon>PriceDiscountResource.ar.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Commudity\PriceDiscount\PriceDiscountResource.ku.Designer.cs">
+      <DependentUpon>PriceDiscountResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Commudity\Product\ProductResource - Copy.ku.Designer.cs">
+      <DependentUpon>ProductResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Commudity\Product\ProductResource.Designer.cs">
+      <DependentUpon>ProductResource.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Commudity\Product\ProductResource.ar.Designer.cs">
+      <DependentUpon>ProductResource.ar.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Commudity\Product\ProductResource.ku.Designer.cs">
+      <DependentUpon>ProductResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Commudity\Tag\TagResource - Copy.ku.Designer.cs">
+      <DependentUpon>TagResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Commudity\Tag\TagResource.Designer.cs">
+      <DependentUpon>TagResource.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Commudity\Tag\TagResource.ar.Designer.cs">
+      <DependentUpon>TagResource.ar.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Commudity\Tag\TagResource.ku.Designer.cs">
+      <DependentUpon>TagResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Review\Comment\CommentResource - Copy.ku.Designer.cs">
+      <DependentUpon>CommentResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Review\Comment\CommentResource.Designer.cs">
+      <DependentUpon>CommentResource.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Review\Comment\CommentResource.ar.Designer.cs">
+      <DependentUpon>CommentResource.ar.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Review\Comment\CommentResource.ku.Designer.cs">
+      <DependentUpon>CommentResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Sale\Coupon\CouponResource - Copy.ku.Designer.cs">
+      <DependentUpon>CouponResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Sale\Coupon\CouponResource.Designer.cs">
+      <DependentUpon>CouponResource.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Sale\Coupon\CouponResource.ar.Designer.cs">
+      <DependentUpon>CouponResource.ar.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Sale\Coupon\CouponResource.ku.Designer.cs">
+      <DependentUpon>CouponResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Sale\CurrencyExchange\CurrencyExchangeResource - Copy.ku.Designer.cs">
+      <DependentUpon>CurrencyExchangeResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Sale\CurrencyExchange\CurrencyExchangeResource.Designer.cs">
+      <DependentUpon>CurrencyExchangeResource.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Sale\CurrencyExchange\CurrencyExchangeResource.ar.Designer.cs">
+      <DependentUpon>CurrencyExchangeResource.ar.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Sale\CurrencyExchange\CurrencyExchangeResource.ku.Designer.cs">
+      <DependentUpon>CurrencyExchangeResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Sale\Order\OrderResource - Copy.ku.Designer.cs">
+      <DependentUpon>OrderResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Sale\Order\OrderResource.Designer.cs">
+      <DependentUpon>OrderResource.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Sale\Order\OrderResource.ar.Designer.cs">
+      <DependentUpon>OrderResource.ar.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Sale\Order\OrderResource.ku.Designer.cs">
+      <DependentUpon>OrderResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Sale\Payment\PaymentResource - Copy.ku.Designer.cs">
+      <DependentUpon>PaymentResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Sale\Payment\PaymentResource.Designer.cs">
+      <DependentUpon>PaymentResource.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Sale\Payment\PaymentResource.ar.Designer.cs">
+      <DependentUpon>PaymentResource.ar.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Sale\Payment\PaymentResource.ku.Designer.cs">
+      <DependentUpon>PaymentResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Sale\ProfitRange\ProfitRangeResource - Copy.ku.Designer.cs">
+      <DependentUpon>ProfitRangeResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Sale\ProfitRange\ProfitRangeResource.Designer.cs">
+      <DependentUpon>ProfitRangeResource.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Sale\ProfitRange\ProfitRangeResource.ar.Designer.cs">
+      <DependentUpon>ProfitRangeResource.ar.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Sale\ProfitRange\ProfitRangeResource.ku.Designer.cs">
+      <DependentUpon>ProfitRangeResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Setting\Company\CompanyResource - Copy.ar.Designer.cs">
+      <DependentUpon>CompanyResource.ar.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Setting\Company\CompanyResource.Designer.cs">
+      <DependentUpon>CompanyResource.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Setting\Company\CompanyResource.ar.Designer.cs">
+      <DependentUpon>CompanyResource.ar.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Setting\Company\CompanyResource.ku.Designer.cs">
+      <DependentUpon>CompanyResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Setting\Roles\RolesResource - Copy.ku.Designer.cs">
+      <DependentUpon>RolesResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Setting\Roles\RolesResource.Designer.cs">
+      <DependentUpon>RolesResource.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Setting\Roles\RolesResource.ar.Designer.cs">
+      <DependentUpon>RolesResource.ar.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Setting\Roles\RolesResource.ku.Designer.cs">
+      <DependentUpon>RolesResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Setting\User\UserResource - Copy.ku.Designer.cs">
+      <DependentUpon>UserResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Setting\User\UserResource.Designer.cs">
+      <DependentUpon>UserResource.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Setting\User\UserResource.ar.Designer.cs">
+      <DependentUpon>UserResource.ar.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Customer\Setting\User\UserResource.ku.Designer.cs">
+      <DependentUpon>UserResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\EndUser\BaseResource.Designer.cs">
+      <DependentUpon>BaseResource.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\EndUser\BaseResource.ar.Designer.cs">
+      <DependentUpon>BaseResource.ar.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\EndUser\BaseResource.ku.Designer.cs">
+      <DependentUpon>BaseResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\EndUser\BlogPage\BlogPageResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>BlogPageResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\CartPage\CartPageResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CartPageResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\CartPage\CartPageResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CartPageResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\CartPage\CartPageResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CartPageResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\FavoritePage\FavoritePageResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>FavoritePageResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\FavoritePage\FavoritePageResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>FavoritePageResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\FavoritePage\FavoritePageResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>FavoritePageResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\LoginPage\LoginPageResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>LoginPageResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\LoginPage\LoginPageResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>LoginPageResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\LoginPage\LoginPageResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>LoginPageResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\MainPage\MainPageResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>MainPageResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\MainPage\MainPageResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>MainPageResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\MainPage\MainPageResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>MainPageResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\PaymentPage\PaymentPageResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>PaymentPageResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\PaymentPage\PaymentPageResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>PaymentPageResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\PaymentPage\PaymentPageResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>PaymentPageResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\ProductDetailsPage\ProductDetailsPageResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ProductDetailsPageResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\ProductDetailsPage\ProductDetailsPageResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ProductDetailsPageResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\ProductDetailsPage\ProductDetailsPageResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ProductDetailsPageResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\ProductListPage\ProductListPageResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ProductListPageResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\ProductListPage\ProductListPageResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ProductListPageResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\ProductListPage\ProductListPageResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ProductListPageResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\RegisterPage\RegisterPageResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>RegisterPageResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\RegisterPage\RegisterPageResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>RegisterPageResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\RegisterPage\RegisterPageResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>RegisterPageResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\SupportPage\SupportPageResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>SupportPageResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\SupportPage\SupportPageResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>SupportPageResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\EndUser\SupportPage\SupportPageResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>SupportPageResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Notifications\NotificationMessage\NotificationMessageResource - Copy.ku.Designer.cs">
+      <DependentUpon>NotificationMessageResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Notifications\NotificationMessage\NotificationMessageResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>NotificationMessageResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Notifications\NotificationMessage\NotificationMessageResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>NotificationMessageResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Notifications\NotificationMessage\NotificationMessageResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>NotificationMessageResource.ku.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Notifications\NotificationViewModel\NotificationViewModelResource - Copy.ku.Designer.cs">
+      <DependentUpon>NotificationViewModelResource.ku.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Resource\Notifications\NotificationViewModel\NotificationViewModelResource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>NotificationViewModelResource.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Notifications\NotificationViewModel\NotificationViewModelResource.ar.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>NotificationViewModelResource.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resource\Notifications\NotificationViewModel\NotificationViewModelResource.ku.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>NotificationViewModelResource.ku.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Resource\Admin\Balance\BalanceResource.ru.resx">
+      <LastGenOutput>BalanceResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Balance\BalanceResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>BalanceResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Balance\BalanceResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>BalanceResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Balance\BalanceResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>BalanceResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\BaseResource.ru.resx">
+      <LastGenOutput>BaseResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\BaseResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>BaseResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\BaseResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>BaseResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\BaseResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>BaseResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Blogs\BlogResource.ru.resx">
+      <LastGenOutput>BlogResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Blogs\BlogResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>BlogResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Blogs\BlogResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>BlogResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Blogs\BlogResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>BlogResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Chat\Conversation\ConversationResource.ru.resx">
+      <LastGenOutput>ConversationResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Chat\Conversation\ConversationResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>ConversationResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Chat\Conversation\ConversationResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>ConversationResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Chat\Conversation\ConversationResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>ConversationResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\AdminProductUser\AdminProductUserResource.ru.resx">
+      <LastGenOutput>AdminProductUserResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\AdminProductUser\AdminProductUserResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>AdminProductUserResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\AdminProductUser\AdminProductUserResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>AdminProductUserResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\AdminProductUser\AdminProductUserResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>AdminProductUserResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\Category\CategoryResource.ru.resx">
+      <LastGenOutput>CategoryResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\Category\CategoryResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CategoryResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\Category\CategoryResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CategoryResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\Category\CategoryResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CategoryResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\Filter\ProductUserFilterResource.ru.resx">
+      <LastGenOutput>ProductUserFilterResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\Filter\ProductUserFilterResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>ProductUserFilterResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\Filter\ProductUserFilterResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>ProductUserFilterResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\Filter\ProductUserFilterResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>ProductUserFilterResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\PriceDiscount\PriceDiscountResource.ru.resx">
+      <LastGenOutput>PriceDiscountResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\PriceDiscount\PriceDiscountResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>PriceDiscountResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\PriceDiscount\PriceDiscountResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>PriceDiscountResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\PriceDiscount\PriceDiscountResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>PriceDiscountResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\ProductUserDetail\ProductUserDetailResource.ru.resx">
+      <LastGenOutput>ProductUserDetailResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\ProductUserDetail\ProductUserDetailResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>ProductUserDetailResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\ProductUserDetail\ProductUserDetailResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>ProductUserDetailResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\ProductUserDetail\ProductUserDetailResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>ProductUserDetailResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\ProductUserKey\ProductUserKeyResource.ru.resx">
+      <LastGenOutput>ProductUserKeyResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\ProductUserKey\ProductUserKeyResource.resx">
+      <LastGenOutput>ProductUserKeyResource.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\ProductUserKey\ProductUserKeyResource.ar.resx">
+      <LastGenOutput>ProductUserKeyResource.ar.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\ProductUserKey\ProductUserKeyResource.ku.resx">
+      <LastGenOutput>ProductUserKeyResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\ProductUserPriceDiscount\ProductUserPriceDiscountResource.ru.resx">
+      <LastGenOutput>ProductUserPriceDiscountResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\ProductUserPriceDiscount\ProductUserPriceDiscountResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>ProductUserPriceDiscountResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\ProductUserPriceDiscount\ProductUserPriceDiscountResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>ProductUserPriceDiscountResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\ProductUserPriceDiscount\ProductUserPriceDiscountResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>ProductUserPriceDiscountResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\Product\ProductResource.ru.resx">
+      <LastGenOutput>ProductResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\Product\ProductResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>ProductResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\Product\ProductResource.ar.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>ProductResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\Product\ProductResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>ProductResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\SellerProductUser\SellerProductUserResource.ru.resx">
+      <LastGenOutput>SellerProductUserResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\SellerProductUser\SellerProductUserResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>SellerProductUserResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\SellerProductUser\SellerProductUserResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>SellerProductUserResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\SellerProductUser\SellerProductUserResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>SellerProductUserResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\Tag\TagResource.ru.resx">
+      <LastGenOutput>TagResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\Tag\TagResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>TagResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\Tag\TagResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>TagResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Commudity\Tag\TagResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>TagResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Review\Comment\CommentResource.ru.resx">
+      <LastGenOutput>CommentResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Review\Comment\CommentResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CommentResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Review\Comment\CommentResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CommentResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Review\Comment\CommentResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CommentResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Sale\Coupon\CouponResource.ru.resx">
+      <LastGenOutput>CouponResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Sale\Coupon\CouponResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CouponResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Sale\Coupon\CouponResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CouponResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Sale\Coupon\CouponResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CouponResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Sale\CurrencyExchange\CurrencyExchangeResource.ru.resx">
+      <LastGenOutput>CurrencyExchangeResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Sale\CurrencyExchange\CurrencyExchangeResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CurrencyExchangeResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Sale\CurrencyExchange\CurrencyExchangeResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CurrencyExchangeResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Sale\CurrencyExchange\CurrencyExchangeResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CurrencyExchangeResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Sale\Order\OrderResource.ru.resx">
+      <LastGenOutput>OrderResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Sale\Order\OrderResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>OrderResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Sale\Order\OrderResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>OrderResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Sale\Order\OrderResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>OrderResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Sale\Payment\PaymentResource.ku.resx">
+      <LastGenOutput>PaymentResource.ru.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Sale\Payment\PaymentResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>PaymentResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Sale\Payment\PaymentResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>PaymentResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Sale\Payment\PaymentResource.ru.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>PaymentResource.ru.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Sale\ProfitRange\ProfitRangeResource.ru.resx">
+      <LastGenOutput>ProfitRangeResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Sale\ProfitRange\ProfitRangeResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>ProfitRangeResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Sale\ProfitRange\ProfitRangeResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>ProfitRangeResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Sale\ProfitRange\ProfitRangeResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>ProfitRangeResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Setting\Company\CompanyResource.ru.resx">
+      <LastGenOutput>CompanyResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Setting\Company\CompanyResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CompanyResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Setting\Company\CompanyResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CompanyResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Setting\Company\CompanyResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CompanyResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Setting\Roles\RolesResource.ru.resx">
+      <LastGenOutput>RolesResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Setting\Roles\RolesResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>RolesResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Setting\Roles\RolesResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>RolesResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Setting\Roles\RolesResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>RolesResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Setting\User\UserResource.ru.resx">
+      <LastGenOutput>UserResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Setting\User\UserResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>UserResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Setting\User\UserResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>UserResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Admin\Setting\User\UserResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>UserResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\BaseResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>BaseResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\BaseResource.ru.resx">
+      <LastGenOutput>BaseResource.ar.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\BaseResource.resx">
+      <LastGenOutput>BaseResource.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\BaseResource.ar.resx">
+      <LastGenOutput>BaseResource.ar.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\BaseResource.ku.resx">
+      <LastGenOutput>BaseResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Chat\Conversation\ConversationResource.ru.resx">
+      <LastGenOutput>ConversationResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Chat\Conversation\ConversationResource.resx">
+      <LastGenOutput>ConversationResource.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Chat\Conversation\ConversationResource.ar.resx">
+      <LastGenOutput>ConversationResource.ar.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Chat\Conversation\ConversationResource.ku.resx">
+      <LastGenOutput>ConversationResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Commudity\Category\CategoryResource.ru.resx">
+      <LastGenOutput>CategoryResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Commudity\Category\CategoryResource.resx">
+      <LastGenOutput>CategoryResource.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Commudity\Category\CategoryResource.ar.resx">
+      <LastGenOutput>CategoryResource.ar.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Commudity\Category\CategoryResource.ku.resx">
+      <LastGenOutput>CategoryResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Commudity\PriceDiscount\PriceDiscountResource.ru.resx">
+      <LastGenOutput>PriceDiscountResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Commudity\PriceDiscount\PriceDiscountResource.resx">
+      <LastGenOutput>PriceDiscountResource.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Commudity\PriceDiscount\PriceDiscountResource.ar.resx">
+      <LastGenOutput>PriceDiscountResource.ar.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Commudity\PriceDiscount\PriceDiscountResource.ku.resx">
+      <LastGenOutput>PriceDiscountResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Commudity\Product\ProductResource.ru.resx">
+      <LastGenOutput>ProductResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Commudity\Product\ProductResource.resx">
+      <LastGenOutput>ProductResource.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Commudity\Product\ProductResource.ar.resx">
+      <LastGenOutput>ProductResource.ar.Designer.cs</LastGenOutput>
+      <Generator>ResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Commudity\Product\ProductResource.ku.resx">
+      <LastGenOutput>ProductResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Commudity\Tag\TagResource.ru.resx">
+      <LastGenOutput>TagResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Commudity\Tag\TagResource.resx">
+      <LastGenOutput>TagResource.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Commudity\Tag\TagResource.ar.resx">
+      <LastGenOutput>TagResource.ar.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Commudity\Tag\TagResource.ku.resx">
+      <LastGenOutput>TagResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Review\Comment\CommentResource.ru.resx">
+      <LastGenOutput>CommentResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Review\Comment\CommentResource.resx">
+      <LastGenOutput>CommentResource.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Review\Comment\CommentResource.ar.resx">
+      <LastGenOutput>CommentResource.ar.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Review\Comment\CommentResource.ku.resx">
+      <LastGenOutput>CommentResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Sale\Coupon\CouponResource.ru.resx">
+      <LastGenOutput>CouponResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Sale\Coupon\CouponResource.resx">
+      <LastGenOutput>CouponResource.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Sale\Coupon\CouponResource.ar.resx">
+      <LastGenOutput>CouponResource.ar.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Sale\Coupon\CouponResource.ku.resx">
+      <LastGenOutput>CouponResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Sale\CurrencyExchange\CurrencyExchangeResource.ru.resx">
+      <LastGenOutput>CurrencyExchangeResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Sale\CurrencyExchange\CurrencyExchangeResource.resx">
+      <LastGenOutput>CurrencyExchangeResource.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Sale\CurrencyExchange\CurrencyExchangeResource.ar.resx">
+      <LastGenOutput>CurrencyExchangeResource.ar.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Sale\CurrencyExchange\CurrencyExchangeResource.ku.resx">
+      <LastGenOutput>CurrencyExchangeResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Sale\Order\OrderResource.ru.resx">
+      <LastGenOutput>OrderResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Sale\Order\OrderResource.resx">
+      <LastGenOutput>OrderResource.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Sale\Order\OrderResource.ar.resx">
+      <LastGenOutput>OrderResource.ar.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Sale\Order\OrderResource.ku.resx">
+      <LastGenOutput>OrderResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Sale\Payment\PaymentResource.ru.resx">
+      <LastGenOutput>PaymentResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Sale\Payment\PaymentResource.resx">
+      <LastGenOutput>PaymentResource.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Sale\Payment\PaymentResource.ar.resx">
+      <LastGenOutput>PaymentResource.ar.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Sale\Payment\PaymentResource.ku.resx">
+      <LastGenOutput>PaymentResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Sale\ProfitRange\ProfitRangeResource.ru.resx">
+      <LastGenOutput>ProfitRangeResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Sale\ProfitRange\ProfitRangeResource.resx">
+      <LastGenOutput>ProfitRangeResource.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Sale\ProfitRange\ProfitRangeResource.ar.resx">
+      <LastGenOutput>ProfitRangeResource.ar.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Sale\ProfitRange\ProfitRangeResource.ku.resx">
+      <LastGenOutput>ProfitRangeResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Setting\Company\CompanyResource.ru.resx">
+      <LastGenOutput>CompanyResource.ar.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Setting\Company\CompanyResource.resx">
+      <LastGenOutput>CompanyResource.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Setting\Company\CompanyResource.ar.resx">
+      <LastGenOutput>CompanyResource.ar.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Setting\Company\CompanyResource.ku.resx">
+      <LastGenOutput>CompanyResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Setting\Roles\RolesResource.ru.resx">
+      <LastGenOutput>RolesResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Setting\Roles\RolesResource.resx">
+      <LastGenOutput>RolesResource.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Setting\Roles\RolesResource.ar.resx">
+      <LastGenOutput>RolesResource.ar.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Setting\Roles\RolesResource.ku.resx">
+      <LastGenOutput>RolesResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Setting\User\UserResource.ru.resx">
+      <LastGenOutput>UserResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Setting\User\UserResource.resx">
+      <LastGenOutput>UserResource.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Setting\User\UserResource.ar.resx">
+      <LastGenOutput>UserResource.ar.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Customer\Setting\User\UserResource.ku.resx">
+      <LastGenOutput>UserResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\BaseResource.resx">
+      <LastGenOutput>BaseResource.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\BaseResource.ar.resx">
+      <LastGenOutput>BaseResource.ar.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\BaseResource.ku.resx">
+      <LastGenOutput>BaseResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\BlogPage\BlogPageResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>BlogPageResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\CartPage\CartPageResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CartPageResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\CartPage\CartPageResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CartPageResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\CartPage\CartPageResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CartPageResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\FavoritePage\FavoritePageResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>FavoritePageResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\FavoritePage\FavoritePageResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>FavoritePageResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\FavoritePage\FavoritePageResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>FavoritePageResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\LoginPage\LoginPageResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>LoginPageResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\LoginPage\LoginPageResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>LoginPageResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\LoginPage\LoginPageResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>LoginPageResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\MainPage\MainPageResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>MainPageResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\MainPage\MainPageResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>MainPageResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\MainPage\MainPageResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>MainPageResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\PaymentPage\PaymentPageResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>PaymentPageResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\PaymentPage\PaymentPageResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>PaymentPageResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\PaymentPage\PaymentPageResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>PaymentPageResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\ProductDetailsPage\ProductDetailsPageResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>ProductDetailsPageResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\ProductDetailsPage\ProductDetailsPageResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>ProductDetailsPageResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\ProductDetailsPage\ProductDetailsPageResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>ProductDetailsPageResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\ProductListPage\ProductListPageResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>ProductListPageResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\ProductListPage\ProductListPageResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>ProductListPageResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\ProductListPage\ProductListPageResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>ProductListPageResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\RegisterPage\RegisterPageResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>RegisterPageResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\RegisterPage\RegisterPageResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>RegisterPageResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\RegisterPage\RegisterPageResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>RegisterPageResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\SupportPage\SupportPageResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>SupportPageResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\SupportPage\SupportPageResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>SupportPageResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\EndUser\SupportPage\SupportPageResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>SupportPageResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Notifications\NotificationMessage\NotificationMessageResource.ru.resx">
+      <LastGenOutput>NotificationMessageResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Notifications\NotificationMessage\NotificationMessageResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>NotificationMessageResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Notifications\NotificationMessage\NotificationMessageResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>NotificationMessageResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Notifications\NotificationMessage\NotificationMessageResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>NotificationMessageResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Notifications\NotificationViewModel\NotificationViewModelResource.ru.resx">
+      <LastGenOutput>NotificationViewModelResource.ku.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Notifications\NotificationViewModel\NotificationViewModelResource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>NotificationViewModelResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Notifications\NotificationViewModel\NotificationViewModelResource.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>NotificationViewModelResource.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resource\Notifications\NotificationViewModel\NotificationViewModelResource.ku.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>NotificationViewModelResource.ku.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>

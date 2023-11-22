@@ -1,0 +1,28 @@
+﻿@model IEnumerable<DGS.UI.Areas.Admin.ViewModels.Commudity.CategoryJsTreeViewModel>
+
+<ul class="mobile-menu">
+    @foreach (var menuItem in Model)
+    {
+        string menuItemText = Regex.Replace(menuItem.text, @"[^\w\d]", "-");
+        <li class="active">
+            <a  href='@Url.Action("Index", "Products",new {categoryCode = menuItem.code, categoryTitle = menuItemText})'>@menuItem.text</a>
+            <ul class="mobile-menu">
+                @foreach (var categoryItem in menuItem.children)
+                {
+                    string categoryItemText = Regex.Replace(categoryItem.text, @"[^\w\d]", "-");
+                    <li class="active">
+                        <a  href='@Url.Action("Index", "Products",new {categoryCode = categoryItem.code, categoryTitle = categoryItemText})'>@categoryItem.text</a>
+                        <ul>
+                            @foreach (var subMenu in categoryItem.children)
+                            {
+                                string subMenuText = Regex.Replace(subMenu.text, @"[^\w\d]", "-");
+                                <li><a  href='@Url.Action("Index", "Products",new {categoryCode = subMenu.code, categoryTitle = subMenuText})'>@subMenu.text</a></li>
+                            }
+                        </ul>
+                    </li>
+                }
+
+            </ul>
+        </li>
+    }
+</ul>

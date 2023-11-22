@@ -1,0 +1,52 @@
+﻿@model TagsViewModel
+
+@{
+    Layout = null;
+}
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id)
+
+    <div class="form-group row">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.EnglishTitle)</label>
+        <div class="col-md-12">
+            <div class="typeahead">
+                @Html.TextBoxFor(model => model.EnglishTitle, new { @class = "form-control", @dir = "ltr", @placeholder = TagResource.EnglishTitle })
+                <i class="icon-exclamation-circle"></i>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.KurdishTitle)</label>
+        <div class="col-md-12">
+            <div class="typeahead">
+                @Html.TextBoxFor(model => model.KurdishTitle, new { @class = "form-control", @dir = "ltr", @placeholder = TagResource.KurdishTitle })
+                <i class="icon-exclamation-circle"></i>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ArabicTitle)</label>
+        <div class="col-md-12">
+            <div class="typeahead">
+                @Html.TextBoxFor(model => model.ArabicTitle, new { @class = "form-control", @dir = "ltr", @placeholder = TagResource.ArabicTitle })
+                <i class="icon-exclamation-circle"></i>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.RussianTitle)</label>
+        <div class="col-md-12">
+            <div class="typeahead">
+                @Html.TextBoxFor(model => model.RussianTitle, new { @class = "form-control", @dir = "ltr", @placeholder = TagResource.RussianTitle })
+                <i class="icon-exclamation-circle"></i>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal"> @BaseResource.CancelButton</button>
+        <button type="submit" data-submit="ajax" data-callback="afterSaveTags" id="btnSubmit" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+    </div>
+}
+

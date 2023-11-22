@@ -1,0 +1,498 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+		<xsd:element name="root" msdata:IsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="metadata">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" />
+							</xsd:sequence>
+							<xsd:attribute name="name" use="required" type="xsd:string" />
+							<xsd:attribute name="type" type="xsd:string" />
+							<xsd:attribute name="mimetype" type="xsd:string" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="assembly">
+						<xsd:complexType>
+							<xsd:attribute name="alias" type="xsd:string" />
+							<xsd:attribute name="name" type="xsd:string" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="AboutUs" xml:space="preserve">
+    <value>о нас</value>
+  </data>
+	<data name="AboutUsArabic" xml:space="preserve">
+    <value>О нас Арабский</value>
+  </data>
+	<data name="AboutUsKurdish" xml:space="preserve">
+    <value>О нас Арабский</value>
+  </data>
+	<data name="AboutUsRussian" xml:space="preserve">
+    <value>О нас Русский</value>
+  </data>
+	<data name="AddAboutUs" xml:space="preserve">
+    <value>Добавить о нас</value>
+  </data>
+	<data name="AddNews" xml:space="preserve">
+    <value>Добавить новость</value>
+  </data>
+	<data name="AddOurCommunity" xml:space="preserve">
+    <value>Добавить наше сообщество</value>
+  </data>
+	<data name="AddPageContent" xml:space="preserve">
+    <value>Добавить содержимое страницы</value>
+  </data>
+	<data name="AddPrivacyCookies" xml:space="preserve">
+    <value>Добавить конфиденциальность и файлы cookie</value>
+  </data>
+	<data name="AddRefundPolicy" xml:space="preserve">
+    <value>Добавить политику возврата</value>
+  </data>
+	<data name="AddTermsConditions" xml:space="preserve">
+    <value>Добавить условия</value>
+  </data>
+	<data name="ArabicDescription" xml:space="preserve">
+    <value>арабское описание</value>
+  </data>
+	<data name="ArabicTitle" xml:space="preserve">
+    <value>арабское название</value>
+  </data>
+	<data name="asn" xml:space="preserve">
+    <value>ASN</value>
+  </data>
+	<data name="Attachment" xml:space="preserve">
+    <value>Вложение</value>
+  </data>
+	<data name="Attachments" xml:space="preserve">
+    <value>Слайдер веб/мобильное изображение</value>
+  </data>
+	<data name="Categories" xml:space="preserve">
+    <value>выбрать категорию</value>
+  </data>
+	<data name="city" xml:space="preserve">
+    <value>Город</value>
+  </data>
+	<data name="CompanyName" xml:space="preserve">
+    <value>название компании</value>
+  </data>
+	<data name="CompanyPhone" xml:space="preserve">
+    <value>Телефон компании</value>
+  </data>
+	<data name="CompanyPhoneRequired" xml:space="preserve">
+    <value>Нужен телефон компании</value>
+  </data>
+	<data name="CompanyTitle" xml:space="preserve">
+    <value>Настройка сайта</value>
+  </data>
+	<data name="ContactsDeletedSuccessfully" xml:space="preserve">
+    <value>Контакты успешно удалены</value>
+  </data>
+	<data name="ContactsDetail" xml:space="preserve">
+    <value>Контакты Подробнее</value>
+  </data>
+	<data name="ContactsTitle" xml:space="preserve">
+    <value>Список контактов</value>
+  </data>
+	<data name="ContactsUsCode" xml:space="preserve">
+    <value>Контакты №</value>
+  </data>
+	<data name="ContactsUsEmail" xml:space="preserve">
+    <value>Электронное письмо</value>
+  </data>
+	<data name="continent_name" xml:space="preserve">
+    <value>Континент</value>
+  </data>
+	<data name="country_capital" xml:space="preserve">
+    <value>Страна Столица</value>
+  </data>
+	<data name="country_name" xml:space="preserve">
+    <value>Страна</value>
+  </data>
+	<data name="DeleteLogoConfirmMessage" xml:space="preserve">
+    <value>Хотите удалить логотип?</value>
+  </data>
+	<data name="DeleteSiteLogo" xml:space="preserve">
+    <value>ЛОГОТИП САЙТА БЫЛ УСПЕШНО УДАЛЕН И ЗАМЕНЕН ЛОГОТИП ПО УМОЛЧАНИЮ</value>
+  </data>
+	<data name="Detail" xml:space="preserve">
+    <value>Деталь</value>
+  </data>
+	<data name="DiscordLink" xml:space="preserve">
+    <value>Идентификатор раздора</value>
+  </data>
+	<data name="district" xml:space="preserve">
+    <value>Округ</value>
+  </data>
+	<data name="Email" xml:space="preserve">
+    <value>Электронное письмо</value>
+  </data>
+	<data name="EmailBody" xml:space="preserve">
+    <value>Электронная почта</value>
+  </data>
+	<data name="EmailSentSuccessfully" xml:space="preserve">
+    <value>ПИСЬМО УСПЕШНО ОТПРАВЛЕНО</value>
+  </data>
+	<data name="EnglishDescription" xml:space="preserve">
+    <value>Английское описание</value>
+  </data>
+	<data name="EnglishTitle" xml:space="preserve">
+    <value>английское название</value>
+  </data>
+	<data name="FacebookLink" xml:space="preserve">
+    <value>Facebook ID</value>
+  </data>
+	<data name="FacebookLinkRequired" xml:space="preserve">
+    <value>ссылка на фейсбук обязательна</value>
+  </data>
+	<data name="InformationSavedSuccessfully" xml:space="preserve">
+    <value>Информация успешно сохранена</value>
+  </data>
+	<data name="InstagramLink" xml:space="preserve">
+    <value>Имя пользователя в инстаграме</value>
+  </data>
+	<data name="InstagramLinkRequired" xml:space="preserve">
+    <value>ссылка на инстаграм обязательна</value>
+  </data>
+	<data name="ip" xml:space="preserve">
+    <value>Ip</value>
+  </data>
+	<data name="isp" xml:space="preserve">
+    <value>Интернет-провайдер</value>
+  </data>
+	<data name="KurdishDescription" xml:space="preserve">
+    <value>Курдское описание</value>
+  </data>
+	<data name="KurdishTitle" xml:space="preserve">
+    <value>Курдское название</value>
+  </data>
+	<data name="languages" xml:space="preserve">
+    <value>Языки</value>
+  </data>
+	<data name="Link" xml:space="preserve">
+    <value>Ссылка на сайт</value>
+  </data>
+	<data name="LinkedinLink" xml:space="preserve">
+    <value>Профиль LinkedIn</value>
+  </data>
+	<data name="LinkLogo" xml:space="preserve">
+    <value>Ссылка и логотип</value>
+  </data>
+	<data name="Logo" xml:space="preserve">
+    <value>Логотип веб-сайта</value>
+  </data>
+	<data name="Message" xml:space="preserve">
+    <value>Сообщение</value>
+  </data>
+	<data name="MessageReply" xml:space="preserve">
+    <value>Электронная почта</value>
+  </data>
+	<data name="MobileViewImage" xml:space="preserve">
+    <value>Слайдер мобильного просмотра изображения</value>
+  </data>
+	<data name="MobileViewImageSizeMessage" xml:space="preserve">
+    <value>Слайдер мобильного просмотра изображения</value>
+  </data>
+	<data name="Name" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+	<data name="NewNavigation" xml:space="preserve">
+    <value>Новая навигация</value>
+  </data>
+	<data name="News" xml:space="preserve">
+    <value>Новости</value>
+  </data>
+	<data name="NewsArabic" xml:space="preserve">
+    <value>Новости арабский</value>
+  </data>
+	<data name="NewsKurdish" xml:space="preserve">
+    <value>Новости Курдский</value>
+  </data>
+	<data name="NewsRussian" xml:space="preserve">
+    <value>Новости русский</value>
+  </data>
+	<data name="NewSupportHub" xml:space="preserve">
+    <value>Новый центр поддержки</value>
+  </data>
+	<data name="NoFile" xml:space="preserve">
+    <value>НЕТ ФАЙЛА</value>
+  </data>
+	<data name="OrderNumber" xml:space="preserve">
+    <value>№ заказа.</value>
+  </data>
+	<data name="OurCommudity" xml:space="preserve">
+    <value>Наше общество</value>
+  </data>
+	<data name="OurCommudityArabic" xml:space="preserve">
+    <value>Наше сообщество на арабском языке</value>
+  </data>
+	<data name="OurCommudityKurdish" xml:space="preserve">
+    <value>Наше сообщество Курдский</value>
+  </data>
+	<data name="OurCommudityRussian" xml:space="preserve">
+    <value>Наше сообщество русский</value>
+  </data>
+	<data name="PleaseSelectSupportType" xml:space="preserve">
+    <value>Пожалуйста, выберите тип поддержки</value>
+  </data>
+	<data name="PreOrderViewOrderButton" xml:space="preserve">
+    <value>Дизайн предзаказа</value>
+  </data>
+	<data name="PreOrderViewOrderTitle" xml:space="preserve">
+    <value>Предзаказ Просмотр раздела Заказ</value>
+  </data>
+	<data name="PrivacyCookies" xml:space="preserve">
+    <value>Конфиденциальность и файлы cookie</value>
+  </data>
+	<data name="PrivacyCookiesArabic" xml:space="preserve">
+    <value>Конфиденциальность Cookies Арабский</value>
+  </data>
+	<data name="PrivacyCookiesKurdish" xml:space="preserve">
+    <value>Конфиденциальность Cookies Курдский</value>
+  </data>
+	<data name="PrivacyCookiesRussian" xml:space="preserve">
+    <value>Конфиденциальность Cookies Русский</value>
+  </data>
+	<data name="ProductEnglishTitle" xml:space="preserve">
+    <value>Название продукта</value>
+  </data>
+	<data name="ProfileImage" xml:space="preserve">
+    <value>Изображение профиля</value>
+  </data>
+	<data name="RefundPolicy" xml:space="preserve">
+    <value>Политика возврата</value>
+  </data>
+	<data name="RefundPolicyArabic" xml:space="preserve">
+    <value>Политика возврата средств на арабском языке</value>
+  </data>
+	<data name="RefundPolicyKurdish" xml:space="preserve">
+    <value>Политика возврата курдский</value>
+  </data>
+	<data name="RefundPolicyRussian" xml:space="preserve">
+    <value>Политика возврата на русском языке</value>
+  </data>
+	<data name="Replay" xml:space="preserve">
+    <value>Повтор</value>
+  </data>
+	<data name="ReplayContacts" xml:space="preserve">
+    <value>Воспроизвести контакт</value>
+  </data>
+	<data name="ReplayContactsTitle" xml:space="preserve">
+    <value>Воспроизвести список контактов</value>
+  </data>
+	<data name="ReplayYourContact" xml:space="preserve">
+    <value>Воспроизведите ваш контакт</value>
+  </data>
+	<data name="ReplyDate" xml:space="preserve">
+    <value>Дата ответа</value>
+  </data>
+	<data name="ReplyDetail" xml:space="preserve">
+    <value>Подробности ответа</value>
+  </data>
+	<data name="RussianDescription" xml:space="preserve">
+    <value>Русское описание</value>
+  </data>
+	<data name="RussianTitle" xml:space="preserve">
+    <value>Русское название</value>
+  </data>
+	<data name="SectionAddedSuccessfully" xml:space="preserve">
+    <value>Раздел успешно добавлен</value>
+  </data>
+	<data name="SectionDeletedSuccessfully" xml:space="preserve">
+    <value>Раздел успешно удален</value>
+  </data>
+	<data name="SectionDesign" xml:space="preserve">
+    <value>Дизайн раздела</value>
+  </data>
+	<data name="SectionEditedSuccessfully" xml:space="preserve">
+    <value>Раздел успешно отредактирован</value>
+  </data>
+	<data name="Show" xml:space="preserve">
+    <value>Показать спрятать</value>
+  </data>
+	<data name="SiteLogo" xml:space="preserve">
+    <value>Логотип веб-сайта</value>
+  </data>
+	<data name="SitePages" xml:space="preserve">
+    <value>Страницы сайта</value>
+  </data>
+	<data name="SliderAddedSuccessfully" xml:space="preserve">
+    <value>Слайдер успешно добавлен</value>
+  </data>
+	<data name="SliderDeletedSuccessfully" xml:space="preserve">
+    <value>Слайдер успешно удален</value>
+  </data>
+	<data name="SliderEditedSuccessfully" xml:space="preserve">
+    <value>Слайдер успешно изменен</value>
+  </data>
+	<data name="state_prov" xml:space="preserve">
+    <value>Государственная пров.</value>
+  </data>
+	<data name="SteamLink" xml:space="preserve">
+    <value>Имя пользователя Steam</value>
+  </data>
+	<data name="Subject" xml:space="preserve">
+    <value>Предмет</value>
+  </data>
+	<data name="SupportHubDeletedSuccessfully" xml:space="preserve">
+    <value>Центр поддержки успешно удален</value>
+  </data>
+	<data name="SupportHubEditedSuccessfully" xml:space="preserve">
+    <value>Центр поддержки изменен успешно</value>
+  </data>
+	<data name="SupportHubList" xml:space="preserve">
+    <value>Список центров поддержки</value>
+  </data>
+	<data name="SupportHubSavedSuccessfully" xml:space="preserve">
+    <value>Центр поддержки успешно сохранен</value>
+  </data>
+	<data name="SupportHubType" xml:space="preserve">
+    <value>Тип поддержки</value>
+  </data>
+	<data name="TelegramLink" xml:space="preserve">
+    <value>Имя пользователя Telegram</value>
+  </data>
+	<data name="TelegramLinkRequired" xml:space="preserve">
+    <value>ссылка на телеграм обязательна</value>
+  </data>
+	<data name="TermsConditions" xml:space="preserve">
+    <value>Условия</value>
+  </data>
+	<data name="TermsConditionsArabic" xml:space="preserve">
+    <value>Условия арабский</value>
+  </data>
+	<data name="TermsConditionsKurdish" xml:space="preserve">
+    <value>Положения и условия Курдский</value>
+  </data>
+	<data name="TermsConditionsRussian" xml:space="preserve">
+    <value>Условия Русский</value>
+  </data>
+	<data name="Title" xml:space="preserve">
+    <value>Заголовок</value>
+  </data>
+	<data name="TwitterLink" xml:space="preserve">
+    <value>Имя пользователя в Твиттере</value>
+  </data>
+	<data name="TwitterLinkRequired" xml:space="preserve">
+    <value>ссылка на твиттер обязательна</value>
+  </data>
+	<data name="ViewOrder" xml:space="preserve">
+    <value>Посмотреть заказ</value>
+  </data>
+	<data name="WebViewImage" xml:space="preserve">
+    <value>Изображение слайдера веб-представления</value>
+  </data>
+	<data name="WebViewImageSizeMessage" xml:space="preserve">
+    <value>ИЗОБРАЖЕНИЕ СЛАЙДЕРА ДЛЯ ИНТЕРНЕТ-ПРОСМОТРА ДОЛЖНО БЫТЬ В ФОРМЕ PNG, JPG ИЛИ JPEG И ЕГО РАЗМЕР ДОЛЖЕН БЫТЬ 1000 X 360 ПИКСЕЛОВ</value>
+  </data>
+	<data name="YesConfirmButton" xml:space="preserve">
+    <value>Да, удалить!</value>
+  </data>
+	<data name="YouCanNotDeleteThisItem" xml:space="preserve">
+    <value>Вы не можете удалить этот элемент</value>
+  </data>
+	<data name="YoutubeLink" xml:space="preserve">
+    <value>Ссылка на ютуб</value>
+  </data>
+	<data name="zipcode" xml:space="preserve">
+    <value>Почтовый Индекс</value>
+  </data>
+</root>

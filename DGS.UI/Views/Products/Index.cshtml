@@ -1,0 +1,108 @@
+﻿@model int
+
+@{
+    ViewData["Title"] = "Buy & Sell PC Games, Softwares, Hardwares, Digital Products and More on EGA Digital Market";
+    ViewData["Description"] = "You are in the right place! check out our deals, pre-order games, cheap game keys, PC accessories, gaming consoles and more.";
+}
+
+<section class="section section--last section--catalog">
+    <div class="container">
+        <div class="row catalog">
+            <div class="col-md-3 col-lg-30">
+                <div id="filterBox">
+
+                </div>
+            </div>
+            <div class="col-md-9 col-lg-70">
+                <div id="filterProductList">
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    $(document).ready(function () {
+        getCategoryTitle('@Model');
+        filterBoxResult('@Model');
+    });
+
+    function filterBoxResult(categoryCode) {
+        var url = `/Products/FilterBox?categoryCode=${categoryCode}`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $('#filterBox').html(data);
+        }, "none");
+    }
+
+    function titleResult(categoryTitle, productCount) {
+        $('#categoryTitleSection').html(categoryTitle + '&nbsp;<span>(' + productCount + ' @(ProductListPageResource.Products))</span>');
+        $('#categoryTitleSectionInITag').text(categoryTitle);
+    }
+
+    function backToIndex(categoryCode, categoryTitle) {
+        var url = `/Products/Index?categoryCode=${categoryCode}&categoryTitle=${categoryTitle}`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            window.history.pushState("Products", "Index", categoryTitle.toLowerCase());
+            filterBoxResult(categoryCode);
+            productListResult(categoryCode, categoryTitle);
+        }, "none");
+    }
+
+    function getCategoryTitle(categoryCode) {
+        var postUrl = `/Products/GetCategoryTitle`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    productListResult(categoryCode, data.categoryTitle);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { 'categoryCode': categoryCode }, "Form - Add Item", "body", "json");
+        return false;
+    }
+
+    function productListResult(categoryCode, categoryTitle, filterParameters, pageNumber) {
+        var url = `/Products/FilterProduct?categoryCode=${categoryCode}&filterParameters=${filterParameters}&pageNumber=${pageNumber}`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $('#filterProductList').html(data);
+            if (filterParameters == null) {
+                filterBoxResult(categoryCode);
+            }
+            window.history.pushState("Products", "Index", categoryTitle.toLowerCase());
+        }, "none");
+    }
+
+    function serializeFilterModel(categoryCode, categoryTitle, platformIds, fromPriceValue, toPriceValue, keywordValue, sortBy) {
+        var tempFromPriceValue;
+        var tempToPriceValue;
+
+        if (parseInt(toPriceValue) < parseInt(fromPriceValue)) {
+            tempFromPriceValue = fromPriceValue;
+            tempToPriceValue = fromPriceValue;
+        }
+        else {
+            tempFromPriceValue = fromPriceValue;
+            tempToPriceValue = toPriceValue;
+        }
+        var model = {
+            PlatformIds: platformIds,
+            FromPrice: tempFromPriceValue,
+            ToPrice: tempToPriceValue,
+            Keyword: keywordValue,
+            SortBy: sortBy,
+        }
+
+        if (model.PlatformIds.length != 0 || model.ToPrice != null || model.FromPrice != null || model.SortBy != "BestMatch" || model.Keyword != null) {
+            var postUrl = `/Products/SerializeFilterModel`;
+            var callBack =
+                function (data) {
+                    productListResult(categoryCode, categoryTitle, data.result);
+                }
+
+            Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { 'model': model }, "Form - Add Item", "body", "json");
+
+            return false;
+        }
+    }
+</script>

@@ -1,0 +1,393 @@
+﻿@model SalesAnalysisViewModel
+@using DGS.Core.DomainModels.Setting
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="content d-flex flex-column flex-column-fluid">
+    <div class="d-flex flex-column-fluid">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-xl-3">
+                    <div class="card card-custom bg-secondary bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 30% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-1.svg)">
+                        <div class="card-body">
+                            <div class="card-body-container">
+                                <span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 26 26"><path d="M7 0c-.551 0-1 .449-1 1v3c0 .551.449 1 1 1c.551 0 1-.449 1-1V1c0-.551-.449-1-1-1zm12 0c-.551 0-1 .449-1 1v3c0 .551.449 1 1 1c.551 0 1-.449 1-1V1c0-.551-.449-1-1-1zM3 2C1.344 2 0 3.344 0 5v18c0 1.656 1.344 3 3 3h20c1.656 0 3-1.344 3-3V5c0-1.656-1.344-3-3-3h-2v2a2 2 0 0 1-4 0V2H9v2a2 2 0 0 1-4 0V2H3zM2 9h22v14c0 .551-.449 1-1 1H3c-.551 0-1-.449-1-1V9zm14.906 2.156a.575.575 0 0 0-.375.25l-4.906 7.25l-2.281-2.25a.595.595 0 0 0-.844 0l-.875.844a.627.627 0 0 0 0 .875l3.469 3.469c.195.193.505.343.781.343s.572-.176.75-.437l5.906-8.719a.607.607 0 0 0-.156-.844l-1-.687a.64.64 0 0 0-.469-.094zM902 1469v2h26v-2h-26zm4 5v2h18v-2h-18zm-4 5v2h26v-2h-26zm4 5v2h18v-2h-18zm-4 5v2h26v-2h-26z" fill="#8950FC" /></svg>
+                                </span>
+                                <span class="card-title font-weight-bolder box-span-text font-size-h2 mb-0 mt-6 d-block">@Model.DaySales</span>
+                                <span style=" font-size: 15px;" class="font-weight-bold box-span-text font-size-sm">@DGS.Resource.Resource.Admin.BaseResource.DaySale </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3">
+                    <div class="card card-custom bg-custom-green bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 30% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-1.svg)">
+                        <div class="card-body">
+                            <div class="card-body-container">
+                                <span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><g fill="none"><path d="M15 2h2v2h4v18H3V4h4V2h2v2h6V2zM9 6H5v2h14V6H9zm-4 4v10h14V10H5zm2 2h2v2H7v-2zm6 0h-2v2h2v-2zm2 0h2v2h-2v-2zm-6 4H7v2h2v-2zm2 0h2v2h-2v-2zm6 0h-2v2h2v-2z" fill="#8950FC" /></g></svg>
+                                </span>
+                                <span class="card-title font-weight-bolder box-span-text font-size-h2 mb-0 mt-6 d-block">@Model.MonthlySales</span>
+                                <span style=" font-size: 15px;" class="font-weight-bold box-span-text font-size-sm">@DGS.Resource.Resource.Admin.BaseResource.MonthlySales</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3">
+                    <div class="card card-custom bg-custom-green-2 bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 30% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-1.svg)">
+                        <div class="card-body">
+                            <div class="card-body-container">
+                                <span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 40 40"><g fill="#8950FC"><path d="M36.389 4.962h-5.906a.446.446 0 0 0-.446.446c0 .076.024.144.057.206v3.398a.947.947 0 0 1-.948.948h-1.838a.88.88 0 0 1-.88-.88V5.669a.435.435 0 0 0 .094-.261a.445.445 0 0 0-.446-.446H14.171a.446.446 0 0 0-.446.446c0 .069.019.132.047.191v3.437a.925.925 0 0 1-.925.925h-1.632a.934.934 0 0 1-.934-.934V5.624a.432.432 0 0 0 .063-.216a.445.445 0 0 0-.446-.446H3.675a.993.993 0 0 0-.992.991v29.534c0 .548.445.993.992.993h32.714a.993.993 0 0 0 .991-.993V5.953a.993.993 0 0 0-.991-.991zm0 30.626H3.675a.1.1 0 0 1-.1-.101V13.214h32.913v22.272a.1.1 0 0 1-.099.102z" /><path d="M12.147 8.944c.246 0 .446-.2.446-.446V2.5a.446.446 0 1 0-.892 0v5.999c0 .246.2.445.446.445z" /><path d="M28.301 8.944c.246 0 .446-.2.446-.446V2.5a.446.446 0 1 0-.892 0v5.999c0 .246.199.445.446.445z" /><circle cx="9.842" cy="17.503" r="2.458" /><circle cx="16.906" cy="17.503" r="2.458" /><circle cx="23.969" cy="17.503" r="2.458" /><circle cx="9.842" cy="24.348" r="2.458" /><circle cx="16.906" cy="24.348" r="2.458" /><circle cx="23.969" cy="24.348" r="2.458" /><circle cx="9.842" cy="31.193" r="2.458" /><circle cx="16.906" cy="31.193" r="2.458" /><circle cx="23.969" cy="31.193" r="2.458" /><circle cx="30.867" cy="17.503" r="2.458" /><circle cx="30.867" cy="24.348" r="2.458" /><circle cx="30.867" cy="31.193" r="2.458" /></g></svg>
+                                </span>
+                                <span class="card-title font-weight-bolder box-span-text font-size-h2 mb-0 mt-6 d-block">@Model.YearSales</span>
+                                <span style=" font-size: 15px;" class="font-weight-bold box-span-text font-size-sm">@DGS.Resource.Resource.Admin.BaseResource.YearlySales</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3">
+                    <div class="card card-custom bg-custom-green-1 bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 30% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-1.svg)">
+                        <div class="card-body">
+                            <div class="card-body-container">
+                                <span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 32 32"><circle cx="10" cy="28" r="2" fill="#8950FC" /><circle cx="24" cy="28" r="2" fill="#8950FC" /><path d="M4.98 2.804A1 1 0 0 0 4 2H0v2h3.18l3.84 19.196A1 1 0 0 0 8 24h18v-2H8.82l-.8-4H26a1 1 0 0 0 .976-.783L29.244 7h-2.047l-1.999 9H7.62z" fill="#8950FC" /><path d="M21.586 6.586L18 10.172V2h-2v8.172l-3.586-3.586L11 8l6 6l6-6l-1.414-1.414z" fill="#8950FC" /></svg>
+                                </span>
+                                <span class="card-title font-weight-bolder box-span-text font-size-h2 mb-0 mt-6 d-block">@Model.TotalSales</span>
+                                <span style=" font-size: 15px;" class="font-weight-bold box-span-text font-size-sm">@DGS.Resource.Resource.Admin.BaseResource.TotalSales</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6">
+                    <div class="col-lg-12" style="padding:0;">
+                        <div class="card card-custom gutter-b">
+                            <div class="card-header h-auto">
+                                <div class="card-title py-5">
+                                    <h3 class="card-label">@DGS.Resource.Resource.Admin.BaseResource.WeeklySaleChart</h3>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div id="weekly_sale_chart_1"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6">
+                    <div class="card card-custom gutter-b">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <h3 class="card-label">@DGS.Resource.Resource.Admin.BaseResource.WeeklySaleChart</h3>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div id="weekly_sale_chart_2"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6">
+                    <div class="col-lg-12" style="padding:0;">
+                        <div class="card card-custom gutter-b">
+                            <div class="card-header h-auto">
+                                <div class="card-title py-5">
+                                    <h3 class="card-label">@DGS.Resource.Resource.Admin.BaseResource.YearlySaleChart</h3>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div id="yearly_sale_chart_1"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6">
+                    <div class="card card-custom gutter-b">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <h3 class="card-label">@DGS.Resource.Resource.Admin.BaseResource.YearlySaleChart</h3>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div id="yearly_sale_chart_2"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3">
+                    <div class="card card-custom bg-custom-green-3 bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 40% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-2.svg)">
+                        <div class="card-body">
+                            <div class="card-body-container">
+                                <span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 26 26"><path d="M7 0c-.551 0-1 .449-1 1v3c0 .551.449 1 1 1c.551 0 1-.449 1-1V1c0-.551-.449-1-1-1zm12 0c-.551 0-1 .449-1 1v3c0 .551.449 1 1 1c.551 0 1-.449 1-1V1c0-.551-.449-1-1-1zM3 2C1.344 2 0 3.344 0 5v18c0 1.656 1.344 3 3 3h20c1.656 0 3-1.344 3-3V5c0-1.656-1.344-3-3-3h-2v2a2 2 0 0 1-4 0V2H9v2a2 2 0 0 1-4 0V2H3zM2 9h22v14c0 .551-.449 1-1 1H3c-.551 0-1-.449-1-1V9zm14.906 2.156a.575.575 0 0 0-.375.25l-4.906 7.25l-2.281-2.25a.595.595 0 0 0-.844 0l-.875.844a.627.627 0 0 0 0 .875l3.469 3.469c.195.193.505.343.781.343s.572-.176.75-.437l5.906-8.719a.607.607 0 0 0-.156-.844l-1-.687a.64.64 0 0 0-.469-.094zM902 1469v2h26v-2h-26zm4 5v2h18v-2h-18zm-4 5v2h26v-2h-26zm4 5v2h18v-2h-18zm-4 5v2h26v-2h-26z" fill="#8950FC" /></svg>
+                                </span>
+                                <span class="card-title font-weight-bolder box-span-text font-size-h2 mb-0 mt-6 d-block">@Model.DayRefunds</span>
+                                <span style=" font-size: 15px;" class="font-weight-bold box-span-text font-size-sm">@DGS.Resource.Resource.Admin.BaseResource.DayRefunds</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3">
+                    <div class="card card-custom bg-custom-green-4 bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 40% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-2.svg)">
+                        <div class="card-body">
+                            <div class="card-body-container">
+                                <span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><g fill="none"><path d="M15 2h2v2h4v18H3V4h4V2h2v2h6V2zM9 6H5v2h14V6H9zm-4 4v10h14V10H5zm2 2h2v2H7v-2zm6 0h-2v2h2v-2zm2 0h2v2h-2v-2zm-6 4H7v2h2v-2zm2 0h2v2h-2v-2zm6 0h-2v2h2v-2z" fill="#8950FC" /></g></svg>
+                                </span>
+                                <span class="card-title font-weight-bolder box-span-text font-size-h2 mb-0 mt-6 d-block">@Model.MonthlyRefunds</span>
+                                <span style=" font-size: 15px;" class="font-weight-bold box-span-text font-size-sm">@DGS.Resource.Resource.Admin.BaseResource.MonthlyRefunds</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3">
+                    <div class="card card-custom bg-custom-green-5 bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 40% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-2.svg)">
+                        <div class="card-body">
+                            <div class="card-body-container">
+                                <span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 40 40"><g fill="#8950FC"><path d="M36.389 4.962h-5.906a.446.446 0 0 0-.446.446c0 .076.024.144.057.206v3.398a.947.947 0 0 1-.948.948h-1.838a.88.88 0 0 1-.88-.88V5.669a.435.435 0 0 0 .094-.261a.445.445 0 0 0-.446-.446H14.171a.446.446 0 0 0-.446.446c0 .069.019.132.047.191v3.437a.925.925 0 0 1-.925.925h-1.632a.934.934 0 0 1-.934-.934V5.624a.432.432 0 0 0 .063-.216a.445.445 0 0 0-.446-.446H3.675a.993.993 0 0 0-.992.991v29.534c0 .548.445.993.992.993h32.714a.993.993 0 0 0 .991-.993V5.953a.993.993 0 0 0-.991-.991zm0 30.626H3.675a.1.1 0 0 1-.1-.101V13.214h32.913v22.272a.1.1 0 0 1-.099.102z" /><path d="M12.147 8.944c.246 0 .446-.2.446-.446V2.5a.446.446 0 1 0-.892 0v5.999c0 .246.2.445.446.445z" /><path d="M28.301 8.944c.246 0 .446-.2.446-.446V2.5a.446.446 0 1 0-.892 0v5.999c0 .246.199.445.446.445z" /><circle cx="9.842" cy="17.503" r="2.458" /><circle cx="16.906" cy="17.503" r="2.458" /><circle cx="23.969" cy="17.503" r="2.458" /><circle cx="9.842" cy="24.348" r="2.458" /><circle cx="16.906" cy="24.348" r="2.458" /><circle cx="23.969" cy="24.348" r="2.458" /><circle cx="9.842" cy="31.193" r="2.458" /><circle cx="16.906" cy="31.193" r="2.458" /><circle cx="23.969" cy="31.193" r="2.458" /><circle cx="30.867" cy="17.503" r="2.458" /><circle cx="30.867" cy="24.348" r="2.458" /><circle cx="30.867" cy="31.193" r="2.458" /></g></svg>
+                                </span>
+                                <span class="card-title font-weight-bolder box-span-text font-size-h2 mb-0 mt-6 d-block">@Model.YearRefunds</span>
+                                <span style=" font-size: 15px;" class="font-weight-bold box-span-text font-size-sm">@DGS.Resource.Resource.Admin.BaseResource.YearlyRefunds</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3">
+                    <div class="card card-custom bg-custom-green-6 bgi-no-repeat card-stretch gutter-b" style="background-position: right top; background-size: 40% auto; background-image: url(https://preview.keenthemes.com/metronic/theme/html/demo1/dist/assets/media/svg/shapes/abstract-2.svg)">
+                        <div class="card-body">
+                            <div class="card-body-container">
+                                <span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="3em" height="3em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M18 11H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2m0 6H6v-3h12m-1-9v5h-1.5V6.5H9.88l2.42 2.43L11.24 10L7 5.75l4.24-4.25l1.06 1.07L9.88 5z" fill="#8950FC" /></svg>
+                                </span>
+                                <span class="card-title font-weight-bolder box-span-text font-size-h2 mb-0 mt-6 d-block">@Model.TotalRefunds</span>
+                                <span style=" font-size: 15px;" class="font-weight-bold box-span-text font-size-sm">@DGS.Resource.Resource.Admin.BaseResource.TotalRefunds</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6">
+                    <div class="col-lg-12" style="padding:0;">
+                        <div class="card card-custom gutter-b">
+                            <div class="card-header h-auto">
+                                <div class="card-title py-5">
+                                    <h3 class="card-label">@DGS.Resource.Resource.Admin.BaseResource.WeeklyRefundChart</h3>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div id="weekly_refund_chart_1"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6">
+                    <div class="card card-custom gutter-b">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <h3 class="card-label">@DGS.Resource.Resource.Admin.BaseResource.WeeklyRefundChart</h3>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div id="weekly_refund_chart_2"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6">
+                    <div class="col-lg-12" style="padding:0;">
+                        <div class="card card-custom gutter-b">
+                            <div class="card-header h-auto">
+                                <div class="card-title py-5">
+                                    <h3 class="card-label">@DGS.Resource.Resource.Admin.BaseResource.YearlyRefundChart</h3>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div id="yearly_refund_chart_1"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6">
+                    <div class="card card-custom gutter-b">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <h3 class="card-label">@DGS.Resource.Resource.Admin.BaseResource.YearlyRefundChart</h3>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div id="yearly_refund_chart_2"></div>
+                        </div>
+                    </div>
+                </div>
+                @if (Model.UserType == UserType.Admin || Model.UserType == UserType.SubAdmin)
+                {
+                    <div class="col-xl-12">
+                        <div id="topSellerSection">
+                        </div>
+                    </div>
+                    <div class="col-xl-12">
+                        <div id="topCustomerSection">
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        loadTopSellers();
+        loadTopCustomers();
+        loadWeeklySale();
+        loadYearlySale();
+        loadWeeklyRefundChart();
+        loadYearlyRefundChart();
+    });
+
+    function loadTopSellers() {
+        var url = `/Admin/Order/TopSeller`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#topSellerSection").html(data);
+        }, "#topSellerSection");
+    }
+
+    function loadTopCustomers() {
+        var url = `/Admin/Order/TopCustomer`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#topCustomerSection").html(data);
+        }, "#topCustomerSection");
+    }
+
+    function loadWeeklyRefundChart() {
+        var postUrl = `/Admin/Order/WeeklyRefund`;
+        var chartId1 = '#weekly_refund_chart_1';
+        var chartId2 = '#weekly_refund_chart_2';
+        var chartLable = '@(DGS.Resource.Resource.BaseResource.WeeklyRefund)';
+        loadChartData(postUrl, chartId1, chartId2, chartLable);
+    }
+
+    function loadYearlyRefundChart() {
+        var postUrl = `/Admin/Order/YearlyRefund`;
+        var chartId1 = '#yearly_refund_chart_1';
+        var chartId2 = '#yearly_refund_chart_2';
+        var chartLable = '@(DGS.Resource.Resource.BaseResource.YearlyRefund)';
+        loadChartData(postUrl, chartId1, chartId2, chartLable);
+    }
+
+    function loadWeeklySale() {
+        var postUrl = `/Admin/Order/WeeklySale`;
+        var chartId1 = '#weekly_sale_chart_1';
+        var chartId2 = '#weekly_sale_chart_2';
+        var chartLable = '@(DGS.Resource.Resource.BaseResource.WeeklySale)';
+        loadChartData(postUrl, chartId1, chartId2, chartLable);
+    }
+
+    function loadYearlySale() {
+        var postUrl = `/Admin/Order/YearlySale`;
+        var chartId1 = '#yearly_sale_chart_1';
+        var chartId2 = '#yearly_sale_chart_2';
+        var chartLable = '@(DGS.Resource.Resource.BaseResource.YearlySale)';
+        loadChartData(postUrl, chartId1, chartId2, chartLable);
+    }
+
+    function loadChartData(postUrl, chartId1, chartId2, chartLable) {
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    showSalesCharts(data.lables, data.dataset, chartLable, chartId1)
+                    showLineSaleCharts(data.lables, data.dataset, chartLable, chartId2)
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, "Form - Add Item", "body", "json");
+
+        return false;
+    }
+
+    function showSalesCharts(labels, chartData, lable, chartId) {
+        console.log(labels);
+        const apexChart = chartId;
+            var options = {
+                series: [{
+                    name: lable,
+                    data: chartData
+                }],
+                chart: {
+                    height: 350,
+                    type: 'line',
+                    zoom: {
+                        enabled: false
+                    }
+                },
+                dataLabels: {
+                    enabled: false
+                },
+                stroke: {
+                    curve: 'straight'
+                },
+                grid: {
+                    row: {
+                        colors: ['#f3f3f3', 'transparent'],
+                        opacity: 0.5
+                    },
+                },
+                xaxis: {
+                    categories: labels,
+                },
+                colors: [primary]
+            };
+
+            var chart = new ApexCharts(document.querySelector(apexChart), options);
+            chart.render();
+    }
+
+    function showLineSaleCharts(labels, chartData, lable, chartId) {
+        const apexChart = chartId;
+        var options = {
+            series: [{
+                name: lable,
+                data: chartData
+            }],
+            chart: {
+                type: 'bar',
+                height: 350
+            },
+            plotOptions: {
+                bar: {
+                    horizontal: false,
+                    columnWidth: '55%',
+                    endingShape: 'rounded'
+                },
+            },
+            dataLabels: {
+                enabled: false
+            },
+            stroke: {
+                show: true,
+                width: 2,
+                colors: ['transparent']
+            },
+            xaxis: {
+                categories: labels,
+            },
+            yaxis: {
+                title: {
+                    text: `(${lable})`
+                }
+            },
+            fill: {
+                opacity: 1
+            },
+            tooltip: {
+                y: {
+                    formatter: function (val) {
+                        return val + '@(DGS.Resource.Resource.Admin.BaseResource.Sales)'
+                    }
+                }
+            },
+            colors: [success]
+        };
+
+        var chart = new ApexCharts(document.querySelector(apexChart), options);
+        chart.render();
+    }
+</script>

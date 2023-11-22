@@ -1,0 +1,130 @@
+﻿@model SellerDetailViewModel
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<script src="~/js/select2/select2.js?@version"></script>
+
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserName)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.UserName</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Email)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.Email</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.AvailableProducts)</label>
+        <div class="col-md-12">
+            <span style="font-size: 16px;" class="form-control-plaintext font-weight-bolder text-primary">@Model.AvailableProducts</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.NumberOfSales)</label>
+        <div class="col-md-12">
+            <span style="font-size: 16px;" class="form-control-plaintext font-weight-bolder text-primary">@Model.NumberOfSales</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.NumberOfLike)</label>
+        <div class="col-md-12">
+            <b style="font-size:13px;" class="badge badge-success">@Model.NumberOfLike</b>
+            <i style="color:forestgreen;" class="fa fa-thumbs-up"></i>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.NumberOfComplaint)</label>
+        <div class="col-md-12">
+            <b style="font-size:13px;" class="badge badge-light">@Model.NumberOfComplaint</b>
+            <i style="color:red;" class="fa fa-thumbs-down"></i>
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Currency)</label>
+        <div class="col-md-12">
+            @Html.DropDownListFor(m => m.Currency, Model.CurrencyList, htmlAttributes: new { @class = "form-control js-example-basic-single countrySelect", @id = "kt_select2_1", @style = "width:100%;" })
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@OrderResource.ThisSellerTotalSales</label>
+        <div class="col-md-12">
+            <span style="font-size: 16px;" id="totalSellProfitSection" class="form-control-plaintext font-weight-bolder text-primary"></span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@OrderResource.ThisSellerProfit</label>
+        <div class="col-md-12">
+            <span style="font-size: 16px;" id="sellerProfitSection" class="form-control-plaintext font-weight-bolder text-info"></span>
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@OrderResource.SellerDebt</label>
+        <div class="col-md-12">
+            <span style="font-size: 16px;" id="refundFeeProfitSection" class="form-control-plaintext font-weight-bolder text-warning"></span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@OrderResource.ThisSellerSiteProfitTotalSales</label>
+        <div class="col-md-12">
+            <span style="font-size: 16px;" id="siteProfitSection" class="form-control-plaintext font-weight-bolder text-success"></span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@DGS.Resource.Resource.Admin.BaseResource.UserMessage4 </label>
+        <div class="col-md-12">
+            <span style="font-size: 16px;" id="allAvailableWithdrawals" class="form-control-plaintext font-weight-bolder text-danger"></span>
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#kt_select2_1').on('change', currencyConfiguration);
+        currencyConfiguration();
+    });
+
+    function currencyConfiguration() {
+        var value = this.value;
+        if (!value) value = $('#kt_select2_1').val();
+        if (value && value != '') {
+            var postUrl = `/Admin/User/GetSellerProfitByCurrency`;
+            var callBack =
+                function (data) {
+                    if (data.success) {
+                        console.log(data);
+                        $("#totalSellProfitSection").text(data.model.totalSale);
+                        $("#sellerProfitSection").text(data.model.sellerProfit);
+                        $("#refundFeeProfitSection").text(data.model.sellerDebt);
+                        $("#siteProfitSection").text(data.model.siteProfit);
+                        $("#allAvailableWithdrawals").text(data.model.availableWithdrawals);
+                    }
+                }
+
+            Agrin2.AjaxManager.GeneralRequest(postUrl, callBack,
+                { 'currencyValue': value, 'sellerId': '@(Model.SellerId)' },
+                "Form - Add Item", "body", "json");
+
+            return false;
+        }
+    }
+</script>

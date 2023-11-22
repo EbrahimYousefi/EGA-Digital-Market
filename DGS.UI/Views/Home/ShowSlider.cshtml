@@ -1,0 +1,129 @@
+﻿@model IEnumerable<SliderListViewModel>
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<script src="~/js/home-slider.js?@version"></script>
+<script src="~/js/footer.js?@version"></script>
+
+<div class="section pt-5">
+    <div id="slide_show_wrp">
+        <div id="slide_show">
+            <ul class="show">
+                @if (Model.Any() && Model.Count() > 1)
+                {
+                    @foreach (var sliderItem in Model)
+                    {
+                        <li>
+                            @if (sliderItem.ProductId != null && sliderItem.ProductId != Guid.Empty)
+                            {
+                                string productTitle = Regex.Replace(sliderItem.ProductEnglishTitle, @"[^\w\d]", "-");
+
+                            <a href='@Url.Action("Details", "Products",new {productCode = sliderItem.ProductCode, productTitle = productTitle, store = "product"})' rel="noopener" title="@sliderItem.EnglishTitle">
+                                <img class="lazy" width="1000" height="360" src="~/image/slider/ShowProductImage.png" data-original="@Context.Request.PathBase/File/Images/Slider/@sliderItem.Code/Orginal/@sliderItem.WebViewImage.FileName?@version" alt="@sliderItem.EnglishTitle">
+                                <div class="lazy-bg" data-original="@Context.Request.PathBase/File/Images/Slider/@sliderItem.Code/Orginal/@sliderItem.MobileViewImage.FileName?@version" alt="@sliderItem.EnglishTitle" style="background: url('@Context.Request.PathBase/File/Images/Slider/@sliderItem.Code/Orginal/@sliderItem.MobileViewImage.FileName?@version')">
+                                </div>
+                            </a>
+                            }
+                            else
+                            {
+                                @if (sliderItem.Link == "#")
+                                {
+                                    <a href='#' rel="noopener" title="@sliderItem.EnglishTitle">
+                                        <img class="lazy" width="1000" height="360" src="~/image/slider/ShowProductImage.png" data-original="@Context.Request.PathBase/File/Images/Slider/@sliderItem.Code/Orginal/@sliderItem.WebViewImage.FileName?@version" alt="@sliderItem.EnglishTitle">
+                                        <div class="lazy-bg" data-original="@Context.Request.PathBase/File/Images/Slider/@sliderItem.Code/Orginal/@sliderItem.MobileViewImage.FileName?@version" style="background: url('@Context.Request.PathBase/File/Images/Slider/@sliderItem.Code/Orginal/@sliderItem.MobileViewImage.FileName?@version')">
+                                        </div>
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a href='@sliderItem.Link' rel="noopener" target="_blank" title="@sliderItem.EnglishTitle">
+                                        <img class="lazy" width="1000" height="360" src="~/image/slider/ShowProductImage.png" data-original="@Context.Request.PathBase/File/Images/Slider/@sliderItem.Code/Orginal/@sliderItem.WebViewImage.FileName?@version" alt="@sliderItem.EnglishTitle">
+                                        <div class="lazy-bg" data-original="@Context.Request.PathBase/File/Images/Slider/@sliderItem.Code/Orginal/@sliderItem.MobileViewImage.FileName?@version" style="background: url('@Context.Request.PathBase/File/Images/Slider/@sliderItem.Code/Orginal/@sliderItem.MobileViewImage.FileName?@version')">
+                                        </div>
+                                    </a>
+                                }
+                            }
+                        </li>
+                    }
+                }
+                else
+                {
+                    <li>
+                        <a href="#" rel="noopener" title="EGADM">
+                            <img class="lazy" width="1000" height="360" src="~/image/slider/ShowProductImage.png" data-original="/image/slider/pw1-web-en.png" alt="EGADM">
+                            <div class="lazy-bg" data-original="/image/slider/pw1-mob-en.png" style="background: url('/image/slider/pw1-mob-en.png');">
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" rel="noopener" title="EGADM">
+                            <img class="lazy" width="1000" height="360" src="~/image/slider/ShowProductImage.png" data-original="/image/slider/pw1-web-ku.png" alt="EGADM">
+                            <div class="lazy-bg" data-original="/image/slider/pw1-mob-ku.png" style="background: url('/image/slider/pw1-mob-ku.png');">
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" rel="noopener" title="EGADM">
+                            <img class="lazy" width="1000" height="360" src="~/image/slider/ShowProductImage.png" data-original="/image/slider/pw1-web-ar.png" alt="EGADM">
+                            <div class="lazy-bg" data-original="/image/slider/pw1-mob-ar.png" style="background: url('/image/slider/pw1-mob-ar.png');">
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" rel="noopener" title="EGADM">
+                            <img class="lazy" width="1000" height="360" src="~/image/slider/ShowProductImage.png" data-original="/image/slider/pw2-web-en.png" alt="EGADM">
+                            <div class="lazy-bg" data-original="/image/slider/pw2-mob-en.png" style="background: url('/image/slider/pw2-mob-en.png');">
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" rel="noopener" title="EGADM">
+                            <img class="lazy" width="1000" height="360" src="~/image/slider/ShowProductImage.png" data-original="/image/slider/pw2-web-ku.png" alt="EGADM">
+                            <div class="lazy-bg" data-original="/image/slider/pw2-mob-ku.png" style="background: url('/image/slider/pw2-mob-ku.png');">
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" rel="noopener" title="EGADM">
+                            <img class="lazy" width="1000" height="360" src="~/image/slider/ShowProductImage.png" data-original="/image/slider/pw2-web-ar.png" alt="EGADM">
+                            <div class="lazy-bg" data-original="/image/slider/pw2-mob-ar.png" style="background: url('/image/slider/pw2-mob-ar.png');">
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" rel="noopener" title="EGADM">
+                            <img class="lazy" width="1000" height="360" src="~/image/slider/ShowProductImage.png" data-original="/image/slider/pw3-web-en.png" alt="EGADM">
+                            <div class="lazy-bg" data-original="/image/slider/pw3-mob-en.png" style="background: url('/image/slider/pw3-mob-en.png');">
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" rel="noopener" title="EGADM">
+                            <img class="lazy" width="1000" height="360" src="~/image/slider/ShowProductImage.png" data-original="/image/slider/pw3-web-ku.png" alt="EGADM">
+                            <div class="lazy-bg" data-original="/image/slider/pw3-mob-ku.png" style="background: url('/image/slider/pw3-mob-ku.png');">
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" rel="noopener" title="EGADM">
+                            <img class="lazy" width="1000" height="360" src="~/image/slider/ShowProductImage.png" data-original="/image/slider/pw3-web-ar.png" alt="EGADM">
+                            <div class="lazy-bg" data-original="/image/slider/pw3-mob-ar.png" style="background: url('/image/slider/pw3-mob-ar.png');">
+                            </div>
+                        </a>
+                    </li>
+                }
+            </ul>
+            <div class="control">
+                <div class="btw pre">
+                    <span icon-only="navigate_before">preview</span>
+                </div>
+                <div class="btw next">
+                    <span icon-only="navigate_next">next</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

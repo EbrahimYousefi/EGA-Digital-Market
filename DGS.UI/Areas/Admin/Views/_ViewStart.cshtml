@@ -1,0 +1,28 @@
+﻿
+@{
+    var currentCulture = _entityHelper.GetCurrentCulture();
+
+    if (currentCulture == "en" || currentCulture == "ru")
+    {
+        Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    }
+    else
+    {
+        Layout = "~/Areas/Admin/Views/Shared/_RTLAdminLayout.cshtml";
+    }
+}
+
+<script>
+    var ConfirmResources = {
+        DeleteConfirmMessage : "@Html.Raw(DGS.Resource.Resource.Admin.BaseResource.AreYouSure)",
+        YesDeleteConfirmMessage: "@Html.Raw(DGS.Resource.Resource.Admin.BaseResource.YesDeleteIt)",
+        SaveItemConfirmMessage: "@Html.Raw(DGS.Resource.Resource.Admin.BaseResource.SaveItemConfirmMessage)",
+        YesSaveItemConfirmMessage: "@Html.Raw(DGS.Resource.Resource.Admin.BaseResource.YesSaveIt)",
+        AddCategory: "@Html.Raw(DGS.Resource.Resource.Admin.BaseResource.AddCategory)",
+        AddSbuMenu: "@Html.Raw(DGS.Resource.Resource.Admin.BaseResource.AddSbuMenu)",
+        More: "@Html.Raw(DGS.Resource.Resource.Admin.BaseResource.More)",
+        AddSubNavigation: "@Html.Raw(DGS.Resource.Resource.Admin.BaseResource.AddSubNavigation)",
+        AddShortDescription: "@Html.Raw(DGS.Resource.Resource.Admin.BaseResource.AddShortDescription)",
+        CancleButtonText: "@Html.Raw(DGS.Resource.Resource.Admin.BaseResource.CancelButton)",
+    };
+</script>

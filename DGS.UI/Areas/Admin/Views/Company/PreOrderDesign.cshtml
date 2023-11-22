@@ -1,0 +1,32 @@
+﻿@model PreOrderDesignViewModel
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<script src="~/js/select2/select2.js?@version"></script>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id)
+
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.PreOrderViewOrder)</label>
+            <div class="col-md-12">
+                @Html.DropDownListFor(model => model.PreOrderViewOrder, Model.ViewOrderList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_2", @style = "width:100%;" })
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.SectionDesign)</label>
+            <div class="col-md-12">
+                @Html.DropDownListFor(model => model.SectionDesign, Model.SectionDesignList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_1", @style = "width:100%;" })
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+        <button type="submit" data-submit="ajax" data-callback="afterSavePreOrderDesign" id="btnSubmit" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+    </div>
+}

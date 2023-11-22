@@ -1,0 +1,273 @@
+﻿@model ProfitRangeViewModel
+
+@{
+    Layout = null;
+    var version = _entityHelper.GetStaticFileVersion();
+}
+
+<script src="~/js/select2/select2.js?@version"></script>
+<script src="~/js/bootstrap-datepicker.js?@version"></script>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id)
+
+    @if (Model.IsEdit)
+    {
+        @Html.HiddenFor(model => model.Currency)
+        @Html.HiddenFor(model => model.ApplyTo)
+        @Html.HiddenFor(model => model.ProfitRangeType)
+        @Html.HiddenFor(model => model.CategoryId)
+        @Html.HiddenFor(model => model.ProductId)
+        @Html.HiddenFor(model => model.IsPercentage)
+        @Html.HiddenFor(model => model.IsSum)
+    }
+
+    @if (Model.IsEdit)
+    {
+        <div class="form-group row text-center">
+            <div class="col-md-12">
+                <span class="text-danger font-weight-bold text-center">@DGS.Resource.Resource.Admin.BaseResource.ProfitRangeMessage1</span>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="form-group row text-center">
+            <div class="col-md-12">
+                <span class="text-danger font-weight-bold">@DGS.Resource.Resource.Admin.BaseResource.ProfitRangeMessage2</span>
+            </div>
+        </div>
+    }
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ProfitRangeType)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    <select disabled asp-for="ProfitRangeType" asp-items="Html.GetEnumSelectList<DGS.Core.DomainModels.Sale.ProfitRangeType>()" style="width:100%;" class="form-control" id="kt_select2_1" name="ProfitRangeType"></select>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="col-md-12">
+                <div class="typeahead">
+                    <div class="switch mt-6">
+                        <label>
+                            @if (Model.IsEdit)
+                            {
+                                <input disabled asp-for="IsPercentage" name="IsPercentage" id="isPercentageSwitch" type="checkbox">
+                            }
+                            else
+                            {
+                                <input asp-for="IsPercentage" name="IsPercentage" id="isPercentageSwitch" type="checkbox">
+                            }
+                            <span class="lever"></span>
+                        </label>
+                        <label id="isPercentageLable" class="font-weight-bold ml-5">@ProfitRangeResource.IsPercentage</label>
+                    </div>
+                    <div class="switch mt-3">
+                        <label>
+                            @if (Model.IsEdit)
+                            {
+                                <input disabled asp-for="IsSum" name="IsSum" id="isSumSwitch" type="checkbox">
+                            }
+                            else
+                            {
+                                <input asp-for="IsSum" name="IsSum" id="isSumSwitch" type="checkbox">
+                            }
+                            <span class="lever"></span>
+                        </label>
+                        <label id="isSumLable" class="font-weight-bold ml-5">@ProfitRangeResource.IsSum</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-6" id="currencySection">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Currency)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @if (Model.IsEdit)
+                    {
+                        @Html.DropDownListFor(model => model.Currency, Model.CurrencyList, htmlAttributes: new { @id = "kt_select2_1", @style = "width:100%;", @disabled = "disabled" })
+                    }
+                    else
+                    {
+                        @Html.DropDownListFor(model => model.Currency, Model.CurrencyList, htmlAttributes: new { @id = "kt_select2_1", @style = "width:100%;" })
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Rate)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.Rate, new { @class = "form-control", @dir = "ltr", @placeholder = ProfitRangeResource.Rate })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ApplyTo)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @if (Model.IsEdit)
+                    {
+                        @Html.DropDownListFor(model => model.ApplyTo, Model.ApplyToList, htmlAttributes: new { @id = "kt_select2_2", @style = "width:100%;", @disabled = "disabled" })
+                    }
+                    else
+                    {
+                        @Html.DropDownListFor(model => model.ApplyTo, Model.ApplyToList, htmlAttributes: new { @id = "kt_select2_2", @style = "width:100%;" })
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6" id="productListDropdown">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ProductId)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @if (Model.IsEdit)
+                    {
+                        @Html.DropDownListFor(m => m.ProductId, Model.ProductList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_3", @style = "width:100%;", @disabled = "disabled" })
+                    }
+                    else
+                    {
+                        @Html.DropDownListFor(m => m.ProductId, Model.ProductList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_3", @style = "width:100%;" })
+                    }
+                </div>
+            </div>
+            <div class="col-md-12 mt-5">
+                <span class="text-info font-weight-bold" id="selectProductSearchMessage"></span>
+            </div>
+        </div>
+        <div class="col-md-6" id="categoryListDropdown">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.CategoryId)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @if (Model.IsEdit)
+                    {
+                        @Html.DropDownListFor(m => m.CategoryId, Model.CategoryList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_4", @style = "width:100%;", @disabled = "disabled" })
+                    }
+                    else
+                    {
+                        @Html.DropDownListFor(m => m.CategoryId, Model.CategoryList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_4", @style = "width:100%;" })
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">@BaseResource.CancelButton</button>
+        <button type="submit" data-submit="ajax" data-callback="afterSaveProfitRange" id="btnSubmit" class="btn btn-primary font-weight-bold">@BaseResource.SubmitButton</button>
+    </div>
+}
+
+<script>
+    var productId;
+    var categoryId;
+
+    $(document).ready(function () {
+        $('input[type="checkbox"]').on('change', function () {
+            $('input[type="checkbox"]').not(this).prop('checked', false);
+        });
+
+        $('#isPercentageSwitch').on('change', isPercentageConfiguration);
+        $('#isSumSwitch').on('change', isSumConfiguration);
+        $('#kt_select2_2').on('change', applyToConfiguration);
+
+        productId = '@(Model.ProductId)';
+        categoryId = '@(Model.CategoryId)';
+
+        $("#currencySection").hide();
+
+        isPercentageConfiguration();
+        isSumConfiguration();
+        applyToConfiguration();
+    });
+
+    function isPercentageConfiguration() {
+        if ($('#isPercentageSwitch').is(':checked')) {
+            $('#isSumSwitch').removeAttr('Checked');
+            $("#isPercentageLable").css({ color: "#00c851" });
+            $("#isSumLable").css({ color: "#ff3547" });
+            $("#currencySection").hide();
+        }
+        else if (!($('#isPercentageSwitch').is(':checked')) && (!($('#isSumSwitch').is(':checked')))) {
+            $("#isSumSwitch").prop('checked', true);
+            $("#isSumLable").css({ color: "#00c851" });
+            $("#isPercentageLable").css({ color: "#ff3547" });
+            $("#currencySection").show();
+        }
+    }
+
+    function isSumConfiguration() {
+        if ($('#isSumSwitch').is(':checked')) {
+            $('#isPercentageSwitch').removeAttr('Checked');
+            $("#isSumLable").css({ color: "#00c851" });
+            $("#isPercentageLable").css({ color: "#ff3547" });
+            $("#currencySection").show();
+        }
+        else if (!($('#isPercentageSwitch').is(':checked')) && (!($('#isSumSwitch').is(':checked')))) {
+            $("#isPercentageSwitch").prop('checked', true);
+            $("#isPercentageLable").css({ color: "#00c851" });
+            $("#isSumLable").css({ color: "#ff3547" });
+            $("#currencySection").hide();
+        }
+    }
+
+    function applyToConfiguration() {
+        var value = this.value;
+        if (!value) value = $('#kt_select2_2').val();
+        if (value && value != '') {
+            if (value == "AllProduct") {
+                $("#selectProductSearchMessage").text("");
+                $("#categoryListDropdown").hide();
+                $("#productListDropdown").hide();
+                $("#kt_select2_3 option:selected").prop("selected", false);
+                $("#kt_select2_4 option:selected").prop("selected", false);
+            }
+            else if (value == "SpecificProduct") {
+                @if (!Model.IsEdit)
+                {
+                    <Text>
+                         $("#selectProductSearchMessage").text('@DGS.Resource.Resource.Admin.BaseResource.ProfitRangeMessage3');
+                    </Text>
+                }
+                else
+                {
+                    <Text>
+                        $("#selectProductSearchMessage").text("");
+                    </Text>
+                }
+
+                $("#categoryListDropdown").hide();
+                $("#kt_select2_4 option:selected").prop("selected", false);
+                $("#productListDropdown").show();
+            }
+            else if (value == "SpecificCategory") {
+                $("#selectProductSearchMessage").text("");
+                $("#categoryListDropdown").show();
+                $("#productListDropdown").hide();
+                $("#kt_select2_3 option:selected").prop("selected", false);
+            }
+        }
+        else {
+            $("#selectProductSearchMessage").text("");
+            $("#categoryListDropdown").hide();
+            $("#productListDropdown").hide();
+            $("#kt_select2_3 option:selected").prop("selected", false);
+            $("#kt_select2_4 option:selected").prop("selected", false);
+        }
+    }
+
+    function unselectDropDown(dropDwonId) {
+        $("#" + dropDwonId + "option").each(function () {
+            if (this.selected) {
+                this.selected = false;
+            }
+        });
+    }
+</script>

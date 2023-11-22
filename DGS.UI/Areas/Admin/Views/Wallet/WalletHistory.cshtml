@@ -1,0 +1,38 @@
+﻿
+@model Guid
+
+@{
+    ViewData["Title"] = "Index";
+
+    if (Model != null && Model != Guid.Empty)
+    {
+        Layout = null;
+    }
+}
+
+@using Agrin2.Helper.UIHelper
+
+@{ var walletAssignGridUrl = Url.Action("WalletHistoryList", "Wallet", new { @userId = Model});}
+@(Html.Agrin2().Grid<WalletHistoryViewModelList>("walletAssignGrid", url: walletAssignGridUrl, gridTitle: @DGS.Resource.Resource.Admin.BaseResource.RedeemingHistory, initiateGrid: false,showEdit:false,showDelete:false,showAddButton:false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        Agrin2.View.Search("#walletAssignGrid", "initiateWalletAssignGrid");
+    })
+
+    $(function () {
+        initiateWalletAssignGrid();
+    })
+
+    function initiateWalletAssignGrid(data) {
+        if (data) {
+            walletAssignGrid.filterParameters = data;
+        }
+        else {
+            walletAssignGrid.filterParameters = "";
+        }
+        walletAssignGrid.isGetAndInitiateTogether = true;
+        walletAssignGrid.PageNumber = 1;
+        walletAssignGrid.InitialAndGetCountTogether();
+    }
+</script>

@@ -1,0 +1,42 @@
+﻿@model IEnumerable<DGS.UI.Areas.Admin.ViewModels.Commudity.CategoryJsTreeViewModel>
+
+<ul class="header__nav menu sf-arrows">
+    @foreach (var menuItem in Model)
+    {
+        string menuItemText = Regex.Replace(menuItem.text, @"[^\w\d]", "-");
+        <li class="header__nav-item megamenu-container">
+            <a href='@Url.Action("Index", "Products",new {categoryCode = menuItem.code, categoryTitle = menuItemText})' class="sf-with-ul">
+                @menuItem.text
+            </a>
+            <div class="megamenu demo">
+                <div class="menu-col">
+                    <div class="row">
+                        @foreach (var categoryItem in menuItem.children)
+                        {
+                            string categoryItemText = Regex.Replace(categoryItem.text, @"[^\w\d]", "-");
+
+                            <div class="col-md-3">
+                                <div class="menu-title">
+                                    <a style="color:#ff9800;" href='@Url.Action("Index", "Products",new {categoryCode = categoryItem.code, categoryTitle = categoryItemText})' class="sf-with-ul">
+                                        @categoryItem.text
+                                    </a>
+                                </div>
+                                <ul>
+                                    @foreach (var subMenu in categoryItem.children)
+                                    {
+                                        string subMenuText = Regex.Replace(subMenu.text, @"[^\w\d]", "-");
+                                        <li>
+                                            <a href='@Url.Action("Index", "Products",new {categoryCode = subMenu.code, categoryTitle = subMenuText})'>
+                                                @subMenu.text
+                                            </a>
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </li>
+    }
+</ul>

@@ -1,0 +1,44 @@
+﻿
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<AdminRefundViewModelList>("orderItemRefundGrid", url: Url.Action("GetRefundList", "Order"), gridTitle: OrderResource.RefundList, initiateGrid: false,showAddButton:false,showEdit:false,showDelete:false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        Agrin2.View.Search("#orderItemRefundGrid", "initiateOrderItemRefundGrid");
+        initiateOrderItemRefundGrid();
+    })
+
+    function initiateOrderItemRefundGrid(data) {
+        if (data) {
+            orderItemRefundGrid.filterParameters = data;
+        }
+        else {
+            orderItemRefundGrid.filterParameters = "";
+        }
+        orderItemRefundGrid.isGetAndInitiateTogether = true;
+        orderItemRefundGrid.PageNumber = 1;
+        orderItemRefundGrid.InitialAndGetCountTogether();
+    }
+
+    function acceptRefundCustmer(id) {
+        Agrin2.View.CloseModal("refundDetailModal");
+        var url = `/Admin/Order/AcceptRefund?id=${id}`;
+        Agrin2.View.LoadModal(url, '@Html.Raw(OrderResource.RefundDetail)', "acceptRefundDetailModalModal");
+    }
+
+    function afterAcceptRefund(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("acceptRefundDetailModalModal");
+            orderItemRefundGrid.InitialAndGetCountTogether();
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function refundCustmerDetail(id) {
+        Agrin2.View.LoadModal("/Admin/Order/RefundDetali/" + id, '@Html.Raw(OrderResource.RefundDetail)', "refundDetailModal");
+    }
+</script>

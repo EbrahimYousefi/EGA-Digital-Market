@@ -1,0 +1,31 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<ProductUserBlackListViewModelList>("blackListGrid",gridTitle: DGS.Resource.Resource.Admin.BaseResource.StoreBlackList, initiateGrid: false,showAddButton:false, showEdit:false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        Agrin2.View.Search("#blackListGrid", "initiateBlackListGrid");
+    })
+
+    $(function () {
+        initiateBlackListGrid();
+    })
+
+    function initiateBlackListGrid(data) {
+        if (data) {
+            blackListGrid.filterParameters = data;
+        }
+        else {
+            blackListGrid.filterParameters = "";
+        }
+        blackListGrid.isGetAndInitiateTogether = true;
+        blackListGrid.PageNumber = 1;
+        blackListGrid.InitialAndGetCountTogether();
+    }
+</script>

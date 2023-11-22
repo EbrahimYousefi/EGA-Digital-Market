@@ -1,0 +1,52 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<TagViewModelList>("tagGrid",gridTitle:TagResource.TagTitle, initiateGrid: false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        bindAddTagDialog();
+        Agrin2.View.Search("#tagGrid","initiateTagGrid");
+    })
+
+    function bindAddTagDialog() {
+        $("#tagGrid").find("[name='btnNewRecord']").click(function () {
+            Agrin2.View.LoadModal("/Admin/Tag/Create", '@Html.Raw(TagResource.NewTag)', "updateTagModal");
+        });
+    }
+
+    function loadEditTagDialog(id) {
+        Agrin2.View.LoadModal("/Admin/Tag/Edit/" + id, '@Html.Raw(TagResource.EditTag)', "updateTagModal");
+    }
+
+    function afterSaveTag(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("updateTagModal");
+            tagGrid.InitialAndGetCountTogether();
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    $(function () {
+        initiateTagGrid();
+    })
+
+    function initiateTagGrid(data) {
+        if (data) {
+            tagGrid.filterParameters = data;
+        }
+        else {
+            tagGrid.filterParameters = "";
+        }
+        tagGrid.isGetAndInitiateTogether = true;
+        tagGrid.PageNumber = 1;
+        tagGrid.InitialAndGetCountTogether();
+    }
+</script>

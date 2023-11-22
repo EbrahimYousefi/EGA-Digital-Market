@@ -1,0 +1,130 @@
+﻿@model TwoFactorAuthenticationEmailViewModel
+
+<!DOCTYPE html>
+
+<html lang="en" xmlns:o="urn:schemas-microsoft-com:office:office">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta name="x-apple-disable-message-reformatting" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta content="telephone=no" name="format-detection" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+    <meta name="author" content="">
+
+    <title>Buy & Sell PC Games, Softwares, Hardwares, Digital Products and More on EGA Digital Market</title>
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,400i,700,700i" rel="stylesheet" />
+
+    <style>
+        * {
+            font-family: Helvetica, Arial, sans-serif !important;
+        }
+
+
+        a {
+            text-decoration: none !important;
+            color: #000000 !important;
+        }
+
+        .wrapper {
+            width: 600px;
+        }
+
+        .order-info-box {
+            padding: 0 10px;
+        }
+
+            .order-info-box p {
+                width: 50%;
+            }
+
+                .order-info-box p span {
+                    font-weight: normal;
+                }
+
+
+        @@media (max-width: 630px) {
+            .wrapper {
+                width: 100%;
+            }
+        }
+
+        @@media (max-width: 500px) {
+            .order-info-box p {
+                width: 100%
+            }
+        }
+
+        .table td:not(:first-child), .table th:not(:first-child) {
+            text-align: center;
+        }
+
+        th {
+            text-align: inherit;
+        }
+    </style>
+</head>
+
+<body style="font-family: 'Helvetica', 'Arial', 'sans-serif'; margin: 0; color: #000">
+    <div class="wrapper" style="background-color: #141414; margin: auto;">
+        <header class="header">
+            <div class="header__wrap">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="header__content">
+                                <a href="https://egadm.com" class="header__logo" style="width: 100%; margin: auto; display: block; text-align: center;">
+                                    <img src="https://res.cloudinary.com/ebrahimyousefi/image/upload/v1645522089/egadm_logo_e9shpd.png" alt="logo" style="width: 60%; margin: auto; padding: 25px 40px;">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section class="section" style="background-color: #fff; border-radius: 10px;border: 1px solid #D9D9D9; padding: 20px;">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12" style="text-align: center;">
+                        <h2 style="color:#000000 !important;margin:0; font-size:25px; font-weight: normal;">Hi (<span class="user-name">@Model.UserName</span>)</h2>
+                    </div>
+                    <div class="col-12">
+                        <h5 style="color: #000000 !important; margin: 6px 6px;margin-top:30px;margin-bottom:20px; font-size: 13px;"><strong>YOUR VERIFICATION CODE TO TURN ON TWO-FACTOR AUTHENTICATION!</strong></h5>
+                    </div>
+                    <div class="col-12">
+                        <div class="col-12" style="margin-top:20px;">
+                            <p style="color: #000000 !important; padding: 0 7px; font-size: 13px; letter-spacing: 0.1px; line-height: 19px; text-align: left;">Dear user, a request to been sent to turn on two-factor authentication for your account. If you are, enter the code <strong style="color: forestgreen">@Model.ConfirmCode</strong> to confirm your account, otherwise change your password as soon as possible.</p>
+                        </div>
+                        <div class="col-12" style="margin-top:20px;">
+                            <p style="color: red !important; padding: 0 7px; font-size: 13px; letter-spacing: 0.1px; line-height: 19px; text-align: left;"><strong style="color: red">NOTE:</strong> THIS CODE EXPIRES AFTER 2 MINUTES.</p>
+                        </div>
+                        <div class="col-12" style="margin-top:20px;">
+                            <p style="color: #000000 !important; padding: 0 7px; font-size: 13px; letter-spacing: 0.1px; line-height: 19px; text-align: left;"><strong>Best Regards.</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <footer class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="need-contact" style="text-align: center; color: #fff; padding:12px 25px 20px;">
+                            <p style="font-size: 15px; margin-top:0px;">Need Help? <a href="https://mail.google.com/mail/?view=cm&fs=1&to=support@egadm.com" style="color: #ffff00 !important; text-decoration: none; font-size: 15px;">support@egadm.com</a></p>
+                            <p style="color: #fff !important; font-size: 14px; line-height: 18px; letter-spacing: 0.1px;">&#169; 2020-2021 EGA Digital Market. All rights reserved. All trademarks are property of their respective owners. EGA is a Global Digital Market accepting worldwide payment methods, ensures safety of both seller and customer within the platform.</p>
+                            <p style="margin-top:0px; margin-bottom: 10px;">
+                                <a href="http://egadm.com/Terms" style="color:#fff !important; font-size: 14px; text-decoration: none;">Terms and Conditions </a> |
+                                <a href="http://egadm.com/PrivacyAndCookies" style="color:#fff !important;text-decoration: none; font-size: 14px;">Privacy Policy</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>
