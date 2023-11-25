@@ -1,12 +1,21 @@
-<Project Sdk="Microsoft.NET.Sdk">
+class Program
+    {
+        static void Main(string[] args)
+        {
+            Timer timer = new Timer(TimeSpan.FromMinutes(30).TotalMilliseconds);
+            timer.AutoReset = true;
+            timer.Elapsed += new ElapsedEventHandler(UpdatePayment);
+            timer.Start();
+            Console.ReadKey();
+        }
 
-  <PropertyGroup>
-    <OutputType>Exe</OutputType>
-    <TargetFramework>netcoreapp3.1</TargetFramework>
-  </PropertyGroup>
+        public static void UpdatePayment(object sender, ElapsedEventArgs e)
+        {
+            var client = new RestClient("https://egadm.com/api/v1/transaction/e5YTc1MzY2NWFhMCIsImlhdCI6MTYxODc0ODQzM/updatewaitingpayment?secretKey=c3MiOiJPbmxpbmUgSldUIEJ1aWxkZXIiLCJpYXQiOjE2MTg3NDk5OTcsImV4cCI6MTY1MDI");
+            client.Timeout = -1;
+            var request = new RestRequest(Method.POST);
+            IRestResponse response = client.Execute(request);
+            Console.WriteLine(response.Content);
 
-  <ItemGroup>
-    <PackageReference Include="RestSharp" Version="106.11.7" />
-  </ItemGroup>
-
-</Project>
+        }
+    }
