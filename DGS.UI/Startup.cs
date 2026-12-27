@@ -217,7 +217,7 @@ namespace DGS.UI
 
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
-            StripeConfiguration.ApiKey = "sk_test_51H1S5BEEzoo2H3Z0zgMoF2onLuBbb3BM5HZPXIcbKGpEgAD6kCG4HLcqArVo8u7ArLmuf8adcg8z8rjRGu3gYkoH000EEsVkvB";
+            StripeConfiguration.ApiKey = "";
 
             app.Use(async (ctx, next) =>
             {
