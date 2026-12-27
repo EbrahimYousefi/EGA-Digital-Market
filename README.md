@@ -1,6 +1,6 @@
 # EGA Digital Market
 
-A full-featured, multi-vendor, multi-language digital goods marketplace built with **ASP.NET Core 3.1**, **Entity Framework Core**, and **SQL Server**. Designed and developed end-to-end with a clean N-Tier architecture to handle digital key sales, vendor payouts, wallet systems, multi-currency pricing, and role-based access control.
+A full-featured, multi-vendor, multi-language digital goods marketplace built with **ASP.NET Core 3.1 (MVC & Web API)**, **Entity Framework Core**, and **SQL Server**. Designed and developed end-to-end with a clean N-Tier architecture—covering the public storefront, customer/vendor dashboards, and the full administration panel.
 
 > **Status:** Archived / Discontinued (Source code published for portfolio and reference purposes).
 
@@ -8,53 +8,43 @@ A full-featured, multi-vendor, multi-language digital goods marketplace built wi
 
 ## Key Features
 
-### Multi-Vendor Marketplace
+### Multi-Vendor Marketplace & Digital Keys
 * Vendors can list, manage, and price their own digital products (`ProductUser`, `SellerProductUser`).
 * Full audit history for product edits and price changes (`ProductUserHistory`, `ProductUserPriceHistory`).
-* Blacklist controls for restricted products or vendors (`ProductUserBlackList`).
+* Automated storage and delivery of digital license keys (`ProductKey`) with country-based availability (`ProductCountry`).
+* Dynamic category management with tree-view support (`jsTree`) and blacklist controls.
 
-### Digital Goods & License Key Management
-* Structured catalog with categories, tags, and configurable price discounts (`Category`, `Tag`, `PriceDiscount`).
-* Automated storage and delivery of digital license keys (`ProductKey`).
-* Country-based availability and regional restrictions (`ProductCountry`).
+### Wallet, Orders, Payments & Withdrawals
+* Integrated user wallet accounts with top-up codes, transaction tracking, and confirmation workflows.
+* Complete order lifecycle management including item-level logs, coupons/discounts, and refund workflows.
+* **Multi-currency exchange**, configurable payment methods, and profit/commission range tracking.
+* Vendor **withdrawal system** with payout fees, history, and multiple withdrawal types.
+* Built-in sales and profit analytics views (annual profit, seller profit, top products, top sellers, and top customers).
 
-### Wallet & Balance System
-* Integrated user wallet accounts (`Wallet`, `WalletUserAccount`).
-* Wallet top-up codes, assignments, and regional wallet support (`WalletCodes`, `WalletAssign`, `WalletCountry`).
-* Full transaction progress tracking and history (`WalletProgress`, `WalletProgressHistory`).
-
-### Orders, Payments & Vendor Withdrawals
-* Complete order lifecycle management including item-level logs and refunds (`Order`, `OrderItem`, `OrderItemLogs`, `OrderItemRefund`).
-* Coupon and promotional discount engine (`Coupon`, `CouponItems`, `CouponOrderItem`).
-* Support for multiple payment methods and payment tokens (`Payment`, `PaymentMethod`, `PaymentToken`).
-* **Multi-currency exchange** support (`CurrencyExchange`).
-* Configurable commission and profit range tracking (`ProfitRange`, `ProfitRangeHistory`).
-* Vendor **withdrawal system** with payout fees, history, and multiple withdrawal methods (`Withdrawal`, `WithdrawalCost`, `WithdrawalHistory`, `WithdrawalPaymentType`).
+### Full-Stack Web UI (`DGS.UI`)
+Built with **ASP.NET Core MVC (Razor Views)** using modular **Areas**, **ViewModels**, and **ViewComponents** (dynamic menus and notifications) across three main layers:
+* **Public Storefront (`EndUser`):** Homepage, product catalog & filtering, product details, shopping cart, checkout/payment flow, favorites/wishlist, blog, support hub, and authentication (login/register).
+* **Customer & Vendor Dashboards:** Order & purchase history, wallet balance & top-ups, product reviews, internal messaging, and seller payout/withdrawal requests.
+* **Admin Panel (`Admin`):**
+  * **Role-Based Access Control (RBAC)** with dynamic roles, section permissions, login activity logs, and block history.
+  * **Two-Factor Authentication (2FA)**, email confirmation, password reset, and profile management.
+  * Automated **email notification templates** for registration, 2FA, orders, refunds, withdrawals, low stock, negative reviews, and seller requests.
+  * Internal **chat and messaging system** separating admin, buyer, and seller conversations.
+  * Full **CMS**: Blog, News, Newsletter, Product Reviews, Dynamic Homepage Sections, Sliders, Support Hub, and Static Policy Pages (Terms, Privacy, Refund Policy).
 
 ### Multi-Language / Localization
 * Built-in localization powered by `.resx` resource files (`DGS.Resource`).
 * Full UI and notification translation across **4 languages**: Default (English), **Arabic (`ar`)**, **Kurdish (`ku`)**, and **Russian (`ru`)**.
 
-### Security & Role-Based Access Control (RBAC)
-* Dynamic roles, section-level permissions, and granular access control (`Roles`, `RoleSections`, `Permission`).
-* User account lifecycle with email confirmation codes, login activity logs, block history, and token management (`User`, `UserEmailConfirmCode`, `UserLoginActivity`, `UserBlockHistory`, `UserToken`).
-
-### Communication, CMS & Support
-* Internal messaging/chat system (`Conversation`, `ConversationDetail`).
-* User notifications and contact/support ticket workflows (`Notification`, `ContactsUs`, `ReplyContact`, `SupportHub`).
-* Built-in Blog, News, Tags, and related products linking (`Blog`, `News`, `Tags`, `BlogRelatedProducts`).
-* Product reviews/comments and dynamic homepage configuration (`Comment`, `HomeSection`, `Slider`, `YoutubeLink`).
-
 ---
 
 ## Architecture & Project Structure
-
-The solution follows a layered **N-Tier architecture** for separation of concerns and maintainability:
 
 ```text
 EGA-Digital-Market/
 ├── DGS.Core/             # Domain models (Entities), EF Core configurations, and service interfaces
 ├── DGS.Data/             # DbContext (DGSContext) and Entity Framework Core migrations
 ├── DGS.Infrastructure/   # Business logic and service implementations
-├── DGS.API/              # ASP.NET Core Web API layer (Controllers, Startup, Program)
+├── DGS.API/              # ASP.NET Core Web API layer
+├── DGS.UI/               # Full ASP.NET Core MVC web app (Storefront, Customer/Vendor Dashboards & Admin Area)
 └── DGS.Resource/         # Multi-language .resx localization resources (Default, ar, ku, ru)
